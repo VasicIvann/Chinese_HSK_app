@@ -71,6 +71,8 @@ export type RateRequest = {
   /** Optional context stored in the review history. */
   mode?: "auto-assess" | "pinyin-input" | "hanzi-input";
   elapsed_ms?: number;
+  /** Replace the user's last rating (it must be for this entry): mis-click correction. */
+  replaces_last?: boolean;
 };
 
 export type MasterySnapshotResponse = {

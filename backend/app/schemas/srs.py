@@ -16,6 +16,8 @@ class RateRequest(BaseModel):
     # Optional context stored in the review history.
     mode: Literal["auto-assess", "pinyin-input", "hanzi-input"] | None = None
     elapsed_ms: int | None = Field(default=None, ge=0)
+    # True to replace the user's last rating (mis-click on the previous card).
+    replaces_last: bool = False
 
 
 class MasterySnapshotResponse(BaseModel):

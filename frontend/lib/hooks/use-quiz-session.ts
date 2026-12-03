@@ -19,6 +19,8 @@ export type SessionState = {
   questions: DueEntry[];
   currentIndex: number;
   history: HistoryItem[];
+  /** Entry being re-rated after going back one card (its first rating is to be replaced). */
+  correcting: { entryId: number; previous: RatingEnum } | null;
 };
 
 /**
@@ -31,6 +33,7 @@ export function useQuizSession(initialQuestions: DueEntry[]) {
     questions: initialQuestions,
     currentIndex: 0,
     history: [],
+    correcting: null,
   });
 
   const currentEntry = state.questions[state.currentIndex];
@@ -57,6 +60,7 @@ export function useQuizSession(initialQuestions: DueEntry[]) {
           ...prev,
           currentIndex: prev.currentIndex + 1,
           history: [...prev.history, item],
+          correcting: null,
         };
       });
     },
@@ -81,8 +85,23 @@ export function useQuizSession(initialQuestions: DueEntry[]) {
     []
   );
 
+  /** Back to the previous card to change its rating. One card only, not while already correcting. */
+  const canGoBack = state.history.length > 0 && state.currentIndex > 0 && state.correcting === null;
+  const goBack = useCallback(() => {
+    setState((prev) => {
+      const last = prev.history[prev.history.length - 1];
+      if (!last || prev.currentIndex === 0 || prev.correcting) return prev;
+      return {
+        ...prev,
+        currentIndex: prev.currentIndex - 1,
+        history: prev.history.slice(0, -1),
+        correcting: { entryId: last.entry.id, previous: last.rating },
+      };
+    });
+  }, []);
+
   const reset = useCallback((newQuestions: DueEntry[]) => {
-    setState({ questions: newQuestions, currentIndex: 0, history: [] });
+    setState({ questions: newQuestions, currentIndex: 0, history: [], correcting: null });
   }, []);
 
   const score = useMemo(
@@ -97,6 +116,8 @@ export function useQuizSession(initialQuestions: DueEntry[]) {
     progress,
     score,
     recordRating,
+    canGoBack,
+    goBack,
     attachSnapshot,
     reset,
   };
