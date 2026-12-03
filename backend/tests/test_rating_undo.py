@@ -19,6 +19,10 @@ def _auth(token: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {token}"}
 
 
+def _word(client: TestClient, token: str, quiz: str) -> int:
+    return client.get(f"/v1/quizzes/{quiz}/entries", headers=_auth(token)).json()[0]["id"]
+
+
 def _rate(client: TestClient, token: str, entry_id: int, rating: str, **extra):
     return client.post(
         "/v1/srs/rate", headers=_auth(token), json={"entry_id": entry_id, "rating": rating, **extra}
@@ -41,7 +45,7 @@ def _logs() -> list[tuple[int, int, bool]]:
 
 def test_replacing_the_last_rating_gives_the_same_result_as_rating_right(client: TestClient, seed_quizzes) -> None:
     token = _register(client, "undo@example.com")
-    first, second = [e["id"] for e in client.get("/v1/quizzes/HSK1/entries", headers=_auth(token)).json()[:2]]
+    first, second = (_word(client, token, "HSK1"), _word(client, token, "HSK2"))
 
     # Reference: the word rated "good" then "easy" straight away.
     assert _rate(client, token, first, "good").status_code == 200
@@ -74,7 +78,7 @@ def test_correcting_a_new_word_keeps_it_new(client: TestClient, seed_quizzes) ->
 def test_only_the_last_rating_of_the_user_can_be_replaced(client: TestClient, seed_quizzes) -> None:
     token = _register(client, "undo-guard@example.com")
     other = _register(client, "undo-other@example.com")
-    first, second = [e["id"] for e in client.get("/v1/quizzes/HSK1/entries", headers=_auth(token)).json()[:2]]
+    first, second = (_word(client, token, "HSK1"), _word(client, token, "HSK2"))
 
     assert _rate(client, token, first, "good", replaces_last=True).status_code == 409  # nothing to replace
     _rate(client, token, first, "good")
