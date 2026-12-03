@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { RotateCw, Sparkles } from "lucide-react";
+import { ArrowLeft, RotateCw, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,9 +43,12 @@ function formatNextReview(iso: string | null | undefined): string {
 export function QuizSummary({
   history,
   onRestart,
+  onBack,
 }: {
   history: HistoryItem[];
   onRestart: () => void;
+  /** Back to the last card to change its rating. */
+  onBack?: () => void;
 }) {
   const total = history.length;
   const correct = history.filter((h) => h.rating === "good" || h.rating === "easy").length;
@@ -68,7 +71,13 @@ export function QuizSummary({
             {correct} / {total} maîtrisés ({pct}%). Les prochaines révisions sont déjà planifiées.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col gap-2 sm:flex-row">
+          {onBack && (
+            <Button onClick={onBack} size="lg" variant="outline" className="w-full sm:w-auto">
+              <ArrowLeft className="mr-1 h-4 w-4" />
+              Corriger le dernier mot
+            </Button>
+          )}
           <Button onClick={onRestart} size="lg" className="w-full sm:w-auto">
             <RotateCw className="mr-1 h-4 w-4" />
             Nouvelle session

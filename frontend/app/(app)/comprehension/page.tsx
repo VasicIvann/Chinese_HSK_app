@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -24,6 +25,14 @@ type RateVars = {
   rating: RatingEnum;
   mode?: SessionConfig["mode"];
   elapsedMs?: number;
+  replacesLast?: boolean;
+};
+
+const RATING_LABEL: Record<RatingEnum, string> = {
+  again: "Faux",
+  hard: "Difficile",
+  good: "Juste",
+  easy: "Je connais",
 };
 
 export default function ComprehensionPage() {
@@ -34,9 +43,25 @@ export default function ComprehensionPage() {
 
   const session = useQuizSession(questions);
 
+  // Ratings are sent one after the other: a correction must reach the server after
+  // the rating it replaces.
+  const rateQueue = useRef<Promise<unknown>>(Promise.resolve());
   const rateMutation = useMutation({
-    mutationFn: ({ entryId, rating, mode, elapsedMs }: RateVars) =>
-      postRate({ entry_id: entryId, rating, mode, elapsed_ms: elapsedMs }),
+    mutationFn: ({ entryId, rating, mode, elapsedMs, replacesLast }: RateVars) => {
+      const next = rateQueue.current
+        .catch(() => undefined)
+        .then(() =>
+          postRate({
+            entry_id: entryId,
+            rating,
+            mode,
+            elapsed_ms: elapsedMs,
+            ...(replacesLast ? { replaces_last: true } : {}),
+          })
+        );
+      rateQueue.current = next;
+      return next;
+    },
     onSuccess: (snapshot: MasterySnapshotResponse) => {
       session.attachSnapshot(snapshot.entry_id, {
         nextReviewAt: snapshot.next_review_at,
@@ -99,12 +124,14 @@ export default function ComprehensionPage() {
     (rating: RatingEnum, meta?: { userInput?: string; inputCorrect?: boolean }) => {
       const entry = session.currentEntry;
       if (!entry) return;
+      const replacesLast = session.state.correcting?.entryId === entry.id;
       session.recordRating(rating, meta);
       rateMutation.mutate({
         entryId: entry.id,
         rating,
         mode: config?.mode,
         elapsedMs: shownAt.current ? Math.max(0, Date.now() - shownAt.current) : undefined,
+        replacesLast,
       });
       // Once the last question is answered, switch to summary.
       if (session.state.currentIndex + 1 >= session.state.questions.length) {
@@ -125,14 +152,38 @@ export default function ComprehensionPage() {
   }
 
   if (phase === "summary") {
-    return <QuizSummary history={session.state.history} onRestart={handleRestart} />;
+    return (
+      <QuizSummary
+        history={session.state.history}
+        onRestart={handleRestart}
+        onBack={
+          session.canGoBack
+            ? () => {
+                session.goBack();
+                setPhase("running");
+              }
+            : undefined
+        }
+      />
+    );
   }
 
   // phase === "running"
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
+      <div className="flex items-center justify-between gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={session.goBack}
+          disabled={!session.canGoBack}
+          aria-label="Revenir au mot précédent"
+          title="Revenir au mot précédent pour changer ta note"
+          className="h-8 w-8 shrink-0"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </Button>
+        <p className="flex-1 text-sm text-muted-foreground">
           {config?.quizzes.map(quizLabel).join(" + ")}
           {config?.words === "new" ? " · Nouveaux" : config?.words === "seen" ? " · Révision" : ""} · Question {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
           {session.state.questions.length}
@@ -150,6 +201,12 @@ export default function ComprehensionPage() {
           transition={{ duration: 0.3, ease: "easeOut" }}
         />
       </div>
+
+      {session.state.correcting && (
+        <p className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-center text-sm" role="status">
+          Tu avais mis « {RATING_LABEL[session.state.correcting.previous]} ». Choisis la bonne note.
+        </p>
+      )}
 
       {session.currentEntry && config && (
         <QuizQuestion

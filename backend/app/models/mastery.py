@@ -11,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     String,
+    Text,
     UniqueConstraint,
 )
 
@@ -46,3 +47,7 @@ class UserVocabMastery(Base):
     fsrs_due_at = Column(DateTime, nullable=True, index=True)
     fsrs_last_review_at = Column(DateTime, nullable=True)
     fsrs_last_rating = Column(Integer, nullable=True)
+
+    # JSON of the state before the last rating (or {"absent": true} if the rating created
+    # the row): lets the quiz replace a mis-clicked rating of the previous card.
+    previous_state = Column(Text, nullable=True)

@@ -10,7 +10,13 @@ from app.db.session import get_db
 from app.models import User
 from app.schemas import DueEntry, MasterySnapshotResponse, RateRequest, StatsResponse
 from app.services.quiz_service import get_quiz_by_key
-from app.services.srs_service import get_due_count, rate_entry, select_due_entries
+from app.services.srs_service import (
+    CannotReplaceError,
+    get_due_count,
+    rate_entry,
+    select_due_entries,
+    undo_last_rating,
+)
 from app.services.version_service import get_user_version
 
 
@@ -27,6 +33,11 @@ def post_rate(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> MasterySnapshotResponse:
+    if payload.replaces_last:
+        try:
+            undo_last_rating(db, user_id=user.id, entry_id=payload.entry_id)
+        except CannotReplaceError as exc:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     try:
         snapshot = rate_entry(
             db,

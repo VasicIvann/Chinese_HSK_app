@@ -6,6 +6,7 @@ Wraps the `fsrs` library. The API contract uses the standard English SRS enum
 
 from __future__ import annotations
 
+import json
 import random
 from collections.abc import Sequence
 from datetime import datetime, timezone
@@ -13,7 +14,7 @@ from enum import Enum
 from typing import Optional
 
 from fsrs import Card, Rating, Scheduler, State
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.models import Entry, Quiz, QuizEntry, ReviewLog, UserVocabMastery
@@ -90,6 +91,75 @@ def _write_card_into_record(record: UserVocabMastery, card: Card, rating_value: 
     record.fsrs_last_rating = rating_value
 
 
+_UNDO_FIELDS = (
+    "status",
+    "confidence_score",
+    "review_count",
+    "last_seen_at",
+    "fsrs_state",
+    "fsrs_step",
+    "fsrs_stability",
+    "fsrs_difficulty",
+    "fsrs_due_at",
+    "fsrs_last_review_at",
+    "fsrs_last_rating",
+)
+
+
+def _dump_state(record: UserVocabMastery | None) -> str:
+    if record is None:
+        return json.dumps({"absent": True})
+    out = {}
+    for name in _UNDO_FIELDS:
+        value = getattr(record, name)
+        out[name] = value.isoformat() if isinstance(value, datetime) else value
+    return json.dumps(out)
+
+
+def _restore_state(record: UserVocabMastery, raw: str) -> bool:
+    """Put back the state saved before the last rating. False if the row did not exist then."""
+    state = json.loads(raw)
+    if state.get("absent"):
+        return False
+    for name in _UNDO_FIELDS:
+        value = state.get(name)
+        if isinstance(value, str) and name.endswith("_at"):
+            value = datetime.fromisoformat(value)
+        setattr(record, name, value)
+    return True
+
+
+class CannotReplaceError(ValueError):
+    """The rating to replace is not the user's last one (or is too old)."""
+
+
+def undo_last_rating(db: Session, *, user_id: int, entry_id: int) -> None:
+    """Cancel the user's last quiz rating, which must be for `entry_id`.
+
+    Restores the word's scheduling state and removes the review-history row, so a
+    mis-click leaves no trace once the right rating is sent.
+    """
+    last = db.execute(
+        select(ReviewLog)
+        .where(ReviewLog.user_id == user_id)
+        .order_by(ReviewLog.reviewed_at.desc(), ReviewLog.id.desc())
+        .limit(1)
+    ).scalars().first()
+    record = db.execute(
+        select(UserVocabMastery).where(
+            UserVocabMastery.user_id == user_id, UserVocabMastery.entry_id == entry_id
+        )
+    ).scalars().first()
+    if last is None or last.entry_id != entry_id or record is None or not record.previous_state:
+        raise CannotReplaceError("Seule la note du dernier mot peut être corrigée.")
+    db.execute(delete(ReviewLog).where(ReviewLog.id == last.id))
+    if _restore_state(record, record.previous_state):
+        record.previous_state = None
+    else:
+        db.delete(record)
+    db.flush()
+
+
 class MasterySnapshot(dict):
     """Plain dict subclass used as a transparent return type for rate_entry()."""
 
@@ -126,6 +196,7 @@ def rate_entry(
         UserVocabMastery.entry_id == entry_id,
     )
     record = db.execute(stmt).scalars().first()
+    previous_state = _dump_state(record)
     was_new = _is_new(record)
     was_due = (
         not was_new and record.fsrs_due_at is not None and record.fsrs_due_at <= now_naive
@@ -154,6 +225,8 @@ def rate_entry(
     record.review_count = new_count
     record.status = legacy_status
     record.last_seen_at = now_naive
+    # Only a quiz answer can be corrected; an internal re-queue makes the saved state stale.
+    record.previous_state = previous_state if record_log else None
 
     if record_log:
         db.add(
