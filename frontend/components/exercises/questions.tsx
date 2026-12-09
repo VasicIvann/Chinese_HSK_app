@@ -5,6 +5,8 @@ import { Check, Delete, Lightbulb, Loader2, Sparkles, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { AudioPanel } from "@/components/exercises/audio-panel";
+import { DictationQuestion } from "@/components/exercises/dictation-question";
+import { ReadingQuestion } from "@/components/exercises/reading-questions";
 import { JudgeChoices, PictureChoices, TextChoices } from "@/components/exercises/choices";
 import { toPinyin, ZhText } from "@/components/exercises/zh-text";
 import { ListenButton } from "@/components/listen-button";
@@ -61,7 +63,7 @@ export function Transcript({ lines, fr, question, questionFr }: { lines: AudioLi
   );
 }
 
-function Verdict({ correct, children }: { correct: boolean; children?: React.ReactNode }) {
+export function Verdict({ correct, children }: { correct: boolean; children?: React.ReactNode }) {
   return (
     <div
       role="status"
@@ -160,6 +162,21 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
       return <ReorderQuestion item={item} result={result} onAnswer={onAnswer} />;
     case "make_sentence":
       return <MakeSentenceQuestion item={item} level={level} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />;
+    case "read_pic_match":
+    case "read_match":
+    case "word_fill":
+    case "read_mcq":
+    case "read_passage":
+      return <ReadingQuestion item={item} sub={sub} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />;
+    case "dictation":
+      return (
+        <DictationQuestion
+          item={item}
+          showPinyin={showPinyin}
+          result={result as { correct: boolean; given: string } | undefined}
+          onAnswer={onAnswer}
+        />
+      );
   }
 }
 

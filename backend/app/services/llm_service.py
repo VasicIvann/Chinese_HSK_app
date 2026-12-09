@@ -422,6 +422,34 @@ EXERCISE_FORMAT_GUIDE: dict[str, str] = {
         '"answer": "<la phrase avec ponctuation>", "alt": ["<autre ordre correct éventuel>"], "fr": "<traduction>"}. '
         "Les morceaux recomposent exactement la phrase."
     ),
+    "read_pic_match": (
+        'Lecture (pas d\'audio). Série de 5 phrases et 6 images. JSON : {"options": ["<image A>", ..., "<image F>"], '
+        '"items": [{"text": "<phrase en chinois>", "fr": "<traduction>", "answer": "A-F"} × 5]}. Chaque image sert '
+        "au plus une fois ; une image ne sert pas. Images décrites en français, chacune correspond clairement à une seule phrase."
+    ),
+    "read_match": (
+        'Lecture. Série de 5 phrases et 6 phrases A–F : chaque phrase va avec une seule autre (une question et sa '
+        'réponse, ou deux répliques qui se suivent). JSON : {"options": ["<phrase A>", ..., "<phrase F>"], '
+        '"ofr": ["<trad A>", ..., "<trad F>"], "items": [{"text": "<phrase>", "fr": "<traduction>", "answer": "A-F"} × 5]}. '
+        "Une option ne sert pas et ne va avec aucune phrase."
+    ),
+    "word_fill": (
+        'Lecture. Série de 5 phrases à trou et 6 mots. JSON : {"options": ["<mot A>", ..., "<mot F>"], "items": '
+        '[{"text": "<phrase avec （ ） à la place du mot>", "fr": "<traduction de la phrase complète>", "answer": "A-F"} × 5]}. '
+        "Un seul mot convient à chaque trou ; un mot ne sert pas. Au niveau 3, les phrases peuvent être des dialogues "
+        '"A：…\\nB：…" (le trou dans une des deux répliques).'
+    ),
+    "read_mcq": (
+        'Lecture. Un petit texte (1 à 3 phrases) puis une question ★. JSON : {"text": "<texte>", "q": "<question, '
+        'ou début de phrase à compléter terminé par ：>", "fr": "<traduction du texte>", "qfr": "<traduction de la '
+        'question>", "options": ["<A>", "<B>", "<C>"], "ofr": ["<trad A>", "<trad B>", "<trad C>"], "answer": "A|B|C"}. '
+        "La bonne réponse reformule le texte, les autres sont plausibles mais fausses."
+    ),
+    "read_passage": (
+        'Lecture. Un texte de 4 à 6 phrases puis 2 questions ★. JSON : {"text": "<texte>", "fr": "<traduction>", '
+        '"items": [{"q": "<question>", "qfr": "<traduction>", "options": ["<A>", "<B>", "<C>"], "ofr": ["…", "…", "…"], '
+        '"answer": "A|B|C"} × 2]}.'
+    ),
     "make_sentence": (
         'Mot imposé pour écrire une phrase. JSON : {"word": "<mot du niveau>", "reference": "<phrase modèle qui le '
         'contient>", "fr": "<traduction de la phrase modèle>"}.'

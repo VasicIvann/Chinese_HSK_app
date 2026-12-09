@@ -72,6 +72,9 @@ def test_paper_structure_matches_the_official_counts() -> None:
     # HSK 3.0 (2025): listening 20 / 25 / 30, writing — / 10 / 10
     assert [total("3.0", lv, "listening") for lv in (1, 2, 3)] == [20, 25, 30]
     assert [total("3.0", lv, "writing") for lv in (1, 2, 3)] == [0, 10, 10]
+    # Reading (2025): 20 / 25 / 30 questions; not reproduced for HSK 2.0.
+    assert [total("3.0", lv, "reading") for lv in (1, 2, 3)] == [20, 25, 30]
+    assert [total("2.0", lv, "reading") for lv in (1, 2, 3)] == [0, 0, 0]
     # HSK 2.0 (2012): listening 20 / 35 / 40, writing only at level 3
     assert [total("2.0", lv, "listening") for lv in (1, 2, 3)] == [20, 35, 40]
     assert [total("2.0", lv, "writing") for lv in (1, 2, 3)] == [0, 0, 10]

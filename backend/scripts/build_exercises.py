@@ -118,20 +118,29 @@ def shuffle_options(item: dict) -> None:
     """Deterministic shuffle (seeded by the item id), so the right answer is not
     always where it was written."""
     rng = random.Random(item["id"])
-    if item["type"] in ("pic_choice", "pic_answer", "short_mcq", "long_mcq", "passage_mcq"):
+    if item["type"] in ("pic_choice", "pic_answer", "short_mcq", "long_mcq", "passage_mcq", "read_mcq"):
         order = list(range(len(item["options"])))
         rng.shuffle(order)
         item["options"] = [item["options"][i] for i in order]
         if item.get("options_fr"):
             item["options_fr"] = [item["options_fr"][i] for i in order]
         item["answer"] = order.index(item["answer"])
-    elif item["type"] in ("pic_match", "word_match"):
+    elif item["type"] in ("pic_match", "word_match", "read_pic_match", "read_match", "word_fill"):
         order = list(range(len(item["options"])))
         rng.shuffle(order)
         item["options"] = [item["options"][i] for i in order]
+        if item.get("options_fr"):
+            item["options_fr"] = [item["options_fr"][i] for i in order]
         for q in item["items"]:
             q["answer"] = order.index(q["answer"])
         rng.shuffle(item["items"])
+    elif item["type"] == "read_passage":
+        for q in item["items"]:
+            order = list(range(len(q["options"])))
+            rng.shuffle(order)
+            q["options"] = [q["options"][i] for i in order]
+            q["options_fr"] = [q["options_fr"][i] for i in order]
+            q["answer"] = order.index(q["answer"])
 
 
 def build(check_only: bool) -> int:

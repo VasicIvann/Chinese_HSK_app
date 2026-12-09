@@ -1,0 +1,336 @@
+# HSK 2 — reading (阅读), HSK 3.0 format: questions written for this app.
+# The build script shuffles the options: in read_mcq the right answer is written first.
+# Append new items at the end (ids are numbered by position).
+
+read_pic_match:
+  - options:
+      - Un homme qui joue au basket
+      - Une femme qui court dans un parc
+      - Un garçon qui nage dans une piscine
+      - Une femme qui prend un médicament
+      - Deux personnes qui attendent le bus
+      - Un couple qui danse
+    items:
+      - text: 每个星期六，我都去打篮球。
+        fr: Tous les samedis, je vais jouer au basket.
+        answer: A
+      - text: 我每天早上跑步半个小时。
+        fr: Tous les matins, je cours une demi-heure.
+        answer: B
+      - text: 我儿子很喜欢游泳。
+        fr: Mon fils adore nager.
+        answer: C
+      - text: 头很疼，你先吃药吧。
+        fr: Si tu as très mal à la tête, prends d'abord un médicament.
+        answer: D
+      - text: 我们在这儿等公交车吧。
+        fr: Attendons le bus ici.
+        answer: E
+  - options:
+      - Une femme qui lave des vêtements
+      - Un homme qui regarde sa montre
+      - Une fille qui dessine
+      - Un homme qui achète un billet d'avion sur son ordinateur
+      - Un grand-père qui se promène avec son petit chien
+      - Des gens qui boivent du café
+    items:
+      - text: 快八点了，他还没来。
+        fr: Il est bientôt huit heures, et il n'est toujours pas arrivé.
+        answer: B
+      - text: 我女儿从小就爱画画。
+        fr: Depuis toute petite, ma fille adore dessiner.
+        answer: C
+      - text: 我在网上买了机票。
+        fr: J'ai acheté le billet d'avion sur Internet.
+        answer: D
+      - text: 爷爷每天下午都跟小狗一起出去走一走。
+        fr: Tous les après-midi, grand-père sort marcher un peu avec son petit chien.
+        answer: E
+      - text: 我在洗衣服，一会儿给你打电话。
+        fr: Je fais la lessive, je te rappelle dans un moment.
+        answer: A
+  - options:
+      - Une fille malade au lit
+      - Une femme qui ouvre la porte
+      - Un garçon qui joue au football
+      - Une famille qui fête un anniversaire
+      - Une femme qui cherche son chemin sur un plan
+      - Un élève qui révise ses cours à son bureau
+    items:
+      - text: 今天是妈妈的生日，我们都很快乐。
+        fr: Aujourd'hui c'est l'anniversaire de maman, nous sommes tous très heureux.
+        answer: D
+      - text: 她身体不舒服，在床上休息。
+        fr: Elle ne se sent pas bien, elle se repose au lit.
+        answer: A
+      - text: 请进，门开着呢。
+        fr: Entrez, la porte est ouverte.
+        answer: B
+      - text: 我弟弟每个星期都去踢足球。
+        fr: Mon petit frère va jouer au football toutes les semaines.
+        answer: C
+      - text: 明天就要考试了，我得准备一下。
+        fr: L'examen est demain, je dois le préparer.
+        answer: F
+
+word_fill:
+  - options: [已经, 一起, 离, 因为, 得, 次]
+    items:
+      - text: 我来这里（ ）三年了。
+        fr: Ça fait déjà trois ans que je suis ici.
+        answer: A
+      - text: 我们（ ）去吃饭吧。
+        fr: Allons manger ensemble.
+        answer: B
+      - text: 我家（ ）公司很近。
+        fr: Ma maison est tout près du bureau.
+        answer: C
+      - text: （ ）下雨，我没去跑步。
+        fr: Comme il pleuvait, je ne suis pas allé courir.
+        answer: D
+      - text: 他跑（ ）很快。
+        fr: Il court très vite.
+        answer: E
+  - options: [还是, 介绍, 最, 从, 送, 别]
+    extra: [北京]
+    items:
+      - text: 你喝咖啡（ ）喝茶？
+        fr: Tu bois du café ou du thé ?
+        answer: A
+      - text: 我来（ ）一下，这是我朋友小王。
+        fr: Je fais les présentations, voici mon ami Xiao Wang.
+        answer: B
+      - text: 这是我（ ）喜欢的颜色。
+        fr: C'est ma couleur préférée.
+        answer: C
+      - text: 他（ ）北京来。
+        fr: Il vient de Pékin.
+        answer: D
+      - text: 这本书是我哥哥（ ）我的。
+        fr: Ce livre, c'est mon grand frère qui me l'a offert.
+        answer: E
+  - options: [记得, 每, 往, 着, 可能, 对]
+    items:
+      - text: 你还（ ）我吗？
+        fr: Tu te souviens encore de moi ?
+        answer: A
+      - text: 我（ ）天都六点起床。
+        fr: Je me lève à six heures tous les jours.
+        answer: B
+      - text: （ ）前走，就在左边。
+        fr: Allez tout droit, c'est sur la gauche.
+        answer: C
+      - text: 他笑（ ）说："没关系。"
+        fr: "Il a dit en souriant : « Ce n'est rien. »"
+        answer: D
+      - text: 外面阴天了，明天（ ）会下雨。
+        fr: Le ciel s'est couvert, il va peut-être pleuvoir demain.
+        answer: E
+
+read_match:
+  - options:
+      - 他出去了，一会儿就回来。
+      - 对，我们是大学同学。
+      - 不太远，走路十分钟就到。
+      - 还没有，我晚上再吃。
+      - 因为昨天晚上睡得太晚了。
+      - 好啊，你喜欢什么颜色？
+    ofr:
+      - Il est sorti, il revient dans un moment.
+      - Oui, nous étions camarades à l'université.
+      - Pas très loin, dix minutes à pied.
+      - Pas encore, je mangerai ce soir.
+      - Parce que je me suis couché trop tard hier soir.
+      - Bonne idée, quelle couleur tu aimes ?
+    items:
+      - text: 李老师在哪儿？
+        fr: Où est le professeur Li ?
+        answer: A
+      - text: 你们认识很多年了吧？
+        fr: Vous vous connaissez depuis de nombreuses années, non ?
+        answer: B
+      - text: 你家离这儿远吗？
+        fr: Ta maison est loin d'ici ?
+        answer: C
+      - text: 你吃饭了吗？
+        fr: Tu as mangé ?
+        answer: D
+      - text: 你今天怎么这么累？
+        fr: Pourquoi es-tu si fatigué aujourd'hui ?
+        answer: E
+  - options:
+      - 那我们打车去吧。
+      - 我也是第一次来。
+      - 我丈夫，他是医生。
+      - 没事，我自己能拿。
+      - 她在楼上看书呢。
+      - 下午三点开始。
+    ofr:
+      - Alors prenons un taxi.
+      - Moi aussi, c'est la première fois que je viens.
+      - Mon mari, il est médecin.
+      - Ça va, je peux les porter moi-même.
+      - Elle lit en haut.
+      - Ça commence à trois heures de l'après-midi.
+    items:
+      - text: 快八点了，坐公交车可能会晚。
+        fr: Il est presque huit heures, en bus on risque d'être en retard.
+        answer: A
+      - text: 这儿真漂亮！
+        fr: C'est vraiment beau ici !
+        answer: B
+      - text: 那个高个子男人是谁？
+        fr: Qui est ce grand homme ?
+        answer: C
+      - text: 东西这么多，我帮你吧。
+        fr: Ça fait beaucoup d'affaires, je t'aide.
+        answer: D
+      - text: 你女儿呢？
+        fr: Et ta fille ?
+        answer: E
+  - options:
+      - 没问题，我送你去。
+      - 是吗？那我们明天去看看。
+      - 这是我的，谢谢你！
+      - 我在学校旁边的饭馆等你。
+      - 因为我想去中国旅游。
+      - 我不会游泳。
+    ofr:
+      - Pas de problème, je t'y emmène.
+      - Ah bon ? Alors allons voir demain.
+      - C'est le mien, merci !
+      - Je t'attends au restaurant à côté de l'école.
+      - Parce que je veux voyager en Chine.
+      - Je ne sais pas nager.
+    items:
+      - text: 明天早上能送我去机场吗？
+        fr: Tu peux m'emmener à l'aéroport demain matin ?
+        answer: A
+      - text: 那个商场里的东西很便宜。
+        fr: Dans ce centre commercial, les choses ne sont pas chères.
+        answer: B
+      - text: 这个手机是你的吗？
+        fr: Ce téléphone est à toi ?
+        answer: C
+      - text: 你在哪儿？我找不到你。
+        fr: Tu es où ? Je ne te trouve pas.
+        answer: D
+      - text: 你为什么学习汉语？
+        fr: Pourquoi apprends-tu le chinois ?
+        answer: E
+  - options:
+      - 好的，我现在就来。
+      - 不错，我很喜欢。
+      - 已经好多了，谢谢。
+      - 一个星期两次。
+      - 红色的那个。
+      - 我坐地铁去。
+    ofr:
+      - D'accord, j'arrive tout de suite.
+      - Pas mal, il me plaît beaucoup.
+      - Ça va beaucoup mieux, merci.
+      - Deux fois par semaine.
+      - Le rouge.
+      - J'y vais en métro.
+    items:
+      - text: 你的病怎么样了？
+        fr: Comment va ta maladie ?
+        answer: C
+      - text: 你每个星期去游泳几次？
+        fr: Combien de fois par semaine vas-tu nager ?
+        answer: D
+      - text: 吃饭了，快来！
+        fr: À table, viens vite !
+        answer: A
+      - text: 你觉得这本书怎么样？
+        fr: Que penses-tu de ce livre ?
+        answer: B
+      - text: 哪个是你的书包？
+        fr: Lequel est ton cartable ?
+        answer: E
+
+read_mcq:
+  - text: 我姐姐很喜欢运动，每天早上都去跑步。
+    q: 他姐姐：
+    fr: Ma grande sœur adore le sport, elle va courir tous les matins.
+    qfr: "Sa grande sœur :"
+    options: [每天跑步, 不喜欢运动, 晚上跑步]
+    ofr: [court tous les jours, n'aime pas le sport, court le soir]
+    answer: A
+  - text: 今天下雨了，地铁里人很多，所以我来晚了。
+    q: 他为什么来晚了？
+    fr: Il pleuvait aujourd'hui, il y avait beaucoup de monde dans le métro, donc je suis arrivé en retard.
+    qfr: Pourquoi est-il arrivé en retard ?
+    options: [地铁里人很多, 起床晚了, 忘了时间]
+    ofr: [il y avait du monde dans le métro, il s'est levé tard, il a oublié l'heure]
+    answer: A
+  - text: 这家饭馆的鱼很好吃，也不贵，我们经常来这儿吃饭。
+    q: 这家饭馆：
+    fr: Le poisson de ce restaurant est très bon et pas cher, nous venons souvent manger ici.
+    qfr: "Ce restaurant :"
+    options: [鱼很好吃, 很贵, 离家很远]
+    ofr: [son poisson est très bon, il est cher, il est loin de chez eux]
+    answer: A
+  - text: 我的手表坏了，现在几点了？
+    q: 说话人想知道什么？
+    fr: Ma montre est cassée, quelle heure est-il ?
+    qfr: Que veut savoir la personne ?
+    options: [时间, 天气, 名字]
+    ofr: [l'heure, le temps qu'il fait, un nom]
+    answer: A
+  - text: 弟弟从小就喜欢画画，现在每天都在家画画。
+    q: 弟弟：
+    fr: Depuis tout petit, mon petit frère aime dessiner ; maintenant il dessine tous les jours à la maison.
+    qfr: "Le petit frère :"
+    options: [喜欢画画, 不爱在家, 喜欢跳舞]
+    ofr: [aime dessiner, n'aime pas rester à la maison, aime danser]
+    answer: A
+  - text: 我们班有二十个学生，十二个是女孩儿。
+    q: 他们班有几个男孩儿？
+    fr: Il y a vingt élèves dans notre classe, dont douze filles.
+    qfr: Combien de garçons y a-t-il dans leur classe ?
+    options: [八个, 十二个, 二十个]
+    ofr: [huit, douze, vingt]
+    answer: A
+  - text: 我丈夫是医生，他每天工作很长时间，很累。
+    q: 她丈夫：
+    fr: Mon mari est médecin, il travaille de longues heures tous les jours, il est très fatigué.
+    qfr: "Son mari :"
+    options: [工作很累, 是老师, 每天休息]
+    ofr: [a un travail fatigant, est professeur, se repose tous les jours]
+    answer: A
+  - text: 这件衣服是红色的，我想要一件白色的。
+    q: 说话人想要什么颜色的衣服？
+    fr: Ce vêtement est rouge, je voudrais un blanc.
+    qfr: De quelle couleur veut-elle le vêtement ?
+    options: [白色, 红色, 黑色]
+    ofr: [blanc, rouge, noir]
+    answer: A
+  - text: 我已经在这家公司工作五年了，我很喜欢这里。
+    q: 他在这家公司工作了多长时间？
+    fr: Je travaille déjà depuis cinq ans dans cette entreprise, je m'y plais beaucoup.
+    qfr: Depuis combien de temps travaille-t-il dans cette entreprise ?
+    options: [五年, 一年, 十年]
+    ofr: [cinq ans, un an, dix ans]
+    answer: A
+  - text: 明天要考试了，今天晚上我不出去玩儿了，在家准备一下。
+    q: 他今天晚上要做什么？
+    fr: Il y a un examen demain, ce soir je ne sors pas m'amuser, je le prépare à la maison.
+    qfr: Que va-t-il faire ce soir ?
+    options: [准备考试, 出去玩儿, 看电影]
+    ofr: [préparer l'examen, sortir s'amuser, voir un film]
+    answer: A
+  - text: 从我家到机场很远，坐地铁要一个半小时。
+    q: 从他家到机场坐地铁要多长时间？
+    fr: L'aéroport est loin de chez moi, il faut une heure et demie en métro.
+    qfr: Combien de temps faut-il en métro de chez lui à l'aéroport ?
+    options: [一个半小时, 半个小时, 两个小时]
+    ofr: [une heure et demie, une demi-heure, deux heures]
+    answer: A
+  - text: 妈妈说外面很冷，让我多穿点儿衣服。
+    q: 现在外面：
+    fr: Maman dit qu'il fait très froid dehors et me demande de mettre plus de vêtements.
+    qfr: "En ce moment, dehors :"
+    options: [很冷, 很热, 下雨了]
+    ofr: [il fait très froid, il fait très chaud, il pleut]
+    answer: A

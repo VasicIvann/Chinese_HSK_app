@@ -17,6 +17,7 @@ from app.services.srs_service import (
     select_due_entries,
     undo_last_rating,
 )
+from app.services.synonym_service import synonyms_for
 from app.services.version_service import get_user_version
 
 
@@ -111,7 +112,11 @@ def get_due(
         only_seen=only_seen,
     )
     # quiz_id = the level the word was picked from (a word can sit in a 2.0 and a 3.0 quiz).
-    return [DueEntry.model_validate(e).model_copy(update={"quiz_id": quiz_id}) for e, quiz_id in picked]
+    synonyms = synonyms_for(db, [e.id for e, _ in picked])
+    return [
+        DueEntry.model_validate(e).model_copy(update={"quiz_id": quiz_id, "synonyms": synonyms.get(e.id, [])})
+        for e, quiz_id in picked
+    ]
 
 
 @router.get(

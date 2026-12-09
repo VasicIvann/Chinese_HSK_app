@@ -26,7 +26,7 @@ from app.models import (
 from app.services.account_service import MASTERED_CONFIDENCE_THRESHOLD
 from app.services.version_service import get_user_version
 
-SECTIONS = ("listening", "writing", "grammar", "classifiers", "tones")
+SECTIONS = ("listening", "reading", "writing", "grammar", "classifiers", "tones")
 
 
 def _activity_times(db: Session, since: datetime | None = None) -> dict[int, list[datetime]]:

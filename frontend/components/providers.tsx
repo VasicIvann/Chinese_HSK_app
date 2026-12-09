@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode, useState } from "react";
 import { ThemeProvider } from "next-themes";
 
+import { ServerStatusBanner } from "@/components/server-status-banner";
 import { AuthProvider } from "@/lib/auth/auth-context";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -34,6 +35,7 @@ export function Providers({ children }: { children: ReactNode }) {
       disableTransitionOnChange
     >
       <QueryClientProvider client={queryClient}>
+        <ServerStatusBanner />
         <AuthProvider>{children}</AuthProvider>
       </QueryClientProvider>
     </ThemeProvider>

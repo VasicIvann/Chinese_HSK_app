@@ -13,14 +13,14 @@ from sqlalchemy.orm import Session
 from app.api.deps import enforce_quota, get_current_user, quota_remaining
 from app.db.session import get_db
 from app.models import User
-from app.services import exercise_service, expression_service, grammar_service, llm_service
-from app.services.exercise_schema import InvalidItem, normalize
+from app.services import dictation_service, exercise_service, expression_service, grammar_service, llm_service
+from app.services.exercise_schema import GROUP_SIZES, InvalidItem, normalize
 from app.services.version_service import get_user_version
 
 log = logging.getLogger(__name__)
 router = APIRouter(tags=["exercises"])
 
-Section = Literal["listening", "writing"]
+Section = Literal["listening", "reading", "writing"]
 Level = Literal[1, 2, 3]
 Version = Literal["2.0", "3.0"]
 
@@ -36,7 +36,7 @@ class Answer(BaseModel):
 
 
 class ResultRequest(BaseModel):
-    section: Literal["listening", "writing", "grammar", "classifiers", "tones"]
+    section: Literal["listening", "reading", "writing", "grammar", "classifiers", "tones"]
     version: Version | None = None
     level: Level
     part: str = Field(min_length=1, max_length=32)
@@ -88,12 +88,25 @@ def get_catalog(
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     version = _version(db, user, version)
-    return {
+    out: dict[str, Any] = {
         "version": version,
         "level": level,
         "section": section,
         "parts": exercise_service.catalog(db, user.id, version, level, section),
     }
+    if section == "listening":
+        out["dictation"] = dictation_service.summary(db, user.id, version, level)
+    return out
+
+
+@router.get("/exercises/dictation", summary="A series of sentences to write down from the recording.")
+def get_dictation(
+    level: int = Query(..., ge=1, le=3),
+    version: Version | None = Query(None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    return dictation_service.build_set(db, user.id, _version(db, user, version), level)
 
 
 @router.get("/exercises/set", summary="A practice set for one part (or part=all for the whole section).")
@@ -154,7 +167,8 @@ def post_generate(
     items: list[dict[str, Any]] = []
     tokens_in = tokens_out = 0
     for item_type, count in exercise_service.part_slots(part):
-        wanted = max(1, count // exercise_service.GROUP_SIZE) if item_type in exercise_service.GROUP_TYPES else count
+        group = GROUP_SIZES.get(item_type)
+        wanted = max(1, count // group) if group else count
         existing = exercise_service.pool(db, user.id, version, payload.level, item_type)
         try:
             raw_items, usage = llm_service.generate_exercises(

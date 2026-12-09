@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Ban, BookOpen, Clock, History, Loader2, Play, Sparkles, TriangleAlert, Trophy } from "lucide-react";
+import { Ban, BookOpen, Clock, History, Loader2, PenLine, Play, Sparkles, TriangleAlert, Trophy } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -15,6 +15,8 @@ import { ApiError } from "@/lib/api/client";
 import {
   generateExerciseSet,
   getCatalog,
+  getDictationSet,
+  type DictationSummary,
   getExerciseSet,
   type CatalogPart,
   type ExerciseSet,
@@ -75,6 +77,11 @@ const COPY: Record<Section, { title: string; intro: string; noun: string }> = {
     intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois, comme à l'examen.",
     noun: "l'épreuve d'écoute",
   },
+  reading: {
+    title: "Lecture",
+    intro: "Les parties de l'épreuve de compréhension écrite (阅读) du nouveau HSK : associer des phrases, compléter avec le bon mot, lire un petit texte et répondre aux questions ★.",
+    noun: "l'épreuve de lecture",
+  },
   writing: {
     title: "Écriture HSK",
     intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractère d'après le pinyin, phrase à remettre dans l'ordre ou à écrire avec un mot imposé.",
@@ -96,7 +103,11 @@ export function PracticePage({ section }: { section: Section }) {
 
   const start = useMutation({
     mutationFn: ({ part, fresh }: { part: string; fresh: boolean }) =>
-      fresh ? generateExerciseSet(section, level, part, version) : getExerciseSet(section, level, part, version, words),
+      part === "D"
+        ? getDictationSet(level, version)
+        : fresh
+          ? generateExerciseSet(section, level, part, version)
+          : getExerciseSet(section, level, part, version, words),
     retry: 0,
     onSuccess: (set, { part }) => {
       if (set.parts.length === 0) {
@@ -160,8 +171,17 @@ export function PracticePage({ section }: { section: Section }) {
       ) : parts.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-muted-foreground">
-            Le HSK {level} ({VERSION_INFO[version].label}) n&apos;a pas d&apos;épreuve d&apos;écriture : elle commence au HSK 2 dans
-            le nouveau format et au HSK 3 dans l&apos;ancien.
+            {section === "reading" ? (
+              <>
+                La lecture n&apos;est proposée qu&apos;au format {VERSION_INFO["3.0"].label}. Change de format en haut à droite
+                pour t&apos;entraîner.
+              </>
+            ) : (
+              <>
+                Le HSK {level} ({VERSION_INFO[version].label}) n&apos;a pas d&apos;épreuve d&apos;écriture : elle commence au HSK 2
+                dans le nouveau format et au HSK 3 dans l&apos;ancien.
+              </>
+            )}
           </CardContent>
         </Card>
       ) : (
@@ -196,6 +216,14 @@ export function PracticePage({ section }: { section: Section }) {
               />
             ))}
           </div>
+          {catalog.data?.dictation && (
+            <DictationCard
+              info={catalog.data.dictation}
+              busy={start.isPending}
+              loading={start.isPending && start.variables?.part === "D"}
+              onStart={() => start.mutate({ part: "D", fresh: false })}
+            />
+          )}
         </>
       )}
     </div>
@@ -310,6 +338,58 @@ function PartCard({
             <span className="text-xs text-muted-foreground">{part.available} questions dans la banque</span>
           </>
         )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function DictationCard({
+  info,
+  busy,
+  loading,
+  onStart,
+}: {
+  info: DictationSummary;
+  busy: boolean;
+  loading: boolean;
+  onStart: () => void;
+}) {
+  return (
+    <Card className="border-dashed">
+      <CardHeader className="gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">En plus de l&apos;examen</span>
+          <span>Séries de 10 phrases</span>
+          {info.best && (
+            <span className="inline-flex items-center gap-1">
+              <Trophy className="h-3.5 w-3.5" />
+              Meilleur : {info.best.score}/{info.best.total}
+            </span>
+          )}
+          {info.last && (
+            <span className="inline-flex items-center gap-1">
+              <Clock className="h-3.5 w-3.5" />
+              Dernier : {info.last.score}/{info.last.total}
+            </span>
+          )}
+        </div>
+        <CardTitle className="flex items-center gap-2 text-lg">
+          <PenLine className="h-5 w-5 text-primary" />
+          Dictée de phrases
+        </CardTitle>
+        <CardDescription>
+          Une phrase entière lue deux fois : écris-la en caractères, puis vois chaque caractère corrigé, avec le pinyin et la
+          traduction. Les phrases jamais faites passent d&apos;abord, puis celles ratées.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center gap-2">
+        <Button onClick={onStart} disabled={busy || info.available === 0}>
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+          Commencer une dictée
+        </Button>
+        <span className="text-xs text-muted-foreground">
+          {info.available} phrases à ce niveau · {info.new} jamais faite{info.new > 1 ? "s" : ""}
+        </span>
       </CardContent>
     </Card>
   );

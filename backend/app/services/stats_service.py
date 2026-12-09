@@ -25,8 +25,8 @@ from app.models import ExerciseResult, ExpressionAttempt, ReviewLog, UserVocabMa
 from app.services.version_service import version_entries, version_entry_ids
 
 PERIODS = (7, 30, 90)
-TABS = ("vocab", "listening", "writing", "grammar", "classifiers", "tones", "expression", "drawings")
-EXERCISE_TABS = ("listening", "writing", "grammar", "classifiers", "tones")
+TABS = ("vocab", "listening", "reading", "writing", "grammar", "classifiers", "tones", "expression", "drawings")
+EXERCISE_TABS = ("listening", "reading", "writing", "grammar", "classifiers", "tones")
 # A card left open for longer is counted as 2 minutes (the user was away).
 MAX_CARD_MS = 120_000
 

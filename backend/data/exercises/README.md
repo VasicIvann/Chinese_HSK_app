@@ -10,6 +10,9 @@
   only six picture options and its instruction is not published in text.
 - `src/l1.yaml`, `src/l2.yaml`, `src/l3.yaml` — the question bank, written for this
   app (format of each item type: `app/services/exercise_schema.py`).
+- `src/l1_reading.yaml`, `src/l2_reading.yaml`, `src/l3_reading.yaml` — the reading
+  (阅读) parts, HSK 3.0 format only: sentence ↔ picture, sentence ↔ reply, word in the
+  blank, short text + ★ question, longer text + two questions.
 - `bank.json` — built from the sources by `python scripts/build_exercises.py`,
   which validates every item, checks that its Chinese only uses characters of the
   level's word lists (`../hsk2`, `../hsk3`), records which versions it fits, and
@@ -17,3 +20,6 @@
 
 Learners can also ask Claude for a brand-new series of any part ("Nouvelle série"):
 generated items go through the same validation and are kept for that learner.
+
+The Listening tab also offers a sentence dictation (`app/services/dictation_service.py`):
+single sentences of this bank that have their own French translation.

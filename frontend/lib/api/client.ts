@@ -8,10 +8,12 @@
  * - Sends the browser time zone (X-Timezone) so "today" follows the user's clock
  * - On 401 for an authenticated call, signals the auth context to sign out
  * - Throws an `ApiError` with the parsed detail on non-2xx responses
+ * - Reports slow or failed requests to `server-status` (server waking up / down)
  */
 
 import { browserTimeZone, notifyUnauthorized } from "@/lib/auth/session-events";
 import { getStoredToken } from "@/lib/auth/storage";
+import { trackRequest } from "@/lib/api/server-status";
 
 const DEFAULT_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -63,12 +65,21 @@ export async function apiRequest<TResponse>(
     }
   }
 
-  const res = await fetch(`${DEFAULT_BASE_URL}${path}`, {
-    method,
-    headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    signal,
-  });
+  const done = trackRequest();
+  let res: Response;
+  try {
+    res = await fetch(`${DEFAULT_BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal,
+    });
+  } catch (error) {
+    done(signal?.aborted ? "aborted" : "down");
+    throw error;
+  }
+  // 502/503/504 come from the hosting platform (instance starting, suspended…), not the API.
+  done(res.status === 502 || res.status === 503 || res.status === 504 ? "down" : "ok");
 
   if (!res.ok) {
     if (res.status === 401 && sentToken) {
