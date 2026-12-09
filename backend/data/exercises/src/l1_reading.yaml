@@ -1,0 +1,269 @@
+# HSK 1 — reading (阅读), HSK 3.0 format: questions written for this app.
+# The build script shuffles the options: in read_mcq the right answer is written first.
+# Append new items at the end (ids are numbered by position).
+
+read_pic_match:
+  - options:
+      - Un garçon qui lit un livre
+      - Une femme qui fait la cuisine
+      - Un chat qui dort sur une chaise
+      - Deux personnes qui boivent du thé
+      - Un homme qui téléphone
+      - Une fille qui achète des pommes
+    items:
+      - text: 我很喜欢看这本书。
+        fr: J'aime beaucoup lire ce livre.
+        answer: A
+      - text: 妈妈在做饭呢。
+        fr: Maman est en train de faire à manger.
+        answer: B
+      - text: 小猫在椅子上睡觉。
+        fr: Le petit chat dort sur la chaise.
+        answer: C
+      - text: 我们喝一点儿茶吧。
+        fr: Buvons un peu de thé.
+        answer: D
+      - text: 他在给朋友打电话。
+        fr: Il est en train de téléphoner à un ami.
+        answer: E
+  - options:
+      - Un homme qui conduit une voiture
+      - Des enfants qui jouent dehors
+      - Il neige dans la rue
+      - Un médecin qui parle avec un malade
+      - Une femme qui regarde la télévision
+      - Un garçon qui écrit des caractères chinois
+    items:
+      - text: 爸爸开车去上班。
+        fr: Papa va au travail en voiture.
+        answer: A
+      - text: 今天下雪了，很冷。
+        fr: Il a neigé aujourd'hui, il fait très froid.
+        answer: C
+      - text: 医生，我的孩子生病了。
+        fr: Docteur, mon enfant est malade.
+        answer: D
+      - text: 她晚上喜欢看电视。
+        fr: Le soir, elle aime regarder la télévision.
+        answer: E
+      - text: 他在写汉字。
+        fr: Il écrit des caractères chinois.
+        answer: F
+  - options:
+      - Un homme qui mange des raviolis
+      - Un réveil qui indique sept heures
+      - Une femme qui achète des vêtements dans un magasin
+      - Un chien devant une maison
+      - Des élèves dans une salle de classe
+      - Un avion dans le ciel
+    items:
+      - text: 我中午吃饺子。
+        fr: À midi, je mange des raviolis.
+        answer: A
+      - text: 现在七点了，起床吧！
+        fr: Il est sept heures, lève-toi !
+        answer: B
+      - text: 这件衣服很漂亮，也不贵。
+        fr: Ce vêtement est très joli, et il n'est pas cher.
+        answer: C
+      - text: 我家有一只狗。
+        fr: Nous avons un chien à la maison.
+        answer: D
+      - text: 同学们在上课。
+        fr: Les élèves sont en cours.
+        answer: E
+
+read_match:
+  - options: [好的，谢谢！, 我叫王小明。, 不客气。, 在桌子上。, 三十块钱。, 明天下午。]
+    ofr: ["D'accord, merci !", Je m'appelle Wang Xiaoming., De rien., Sur la table., Trente yuans., Demain après-midi.]
+    items:
+      - text: 你喝水吗？
+        fr: Tu bois de l'eau ?
+        answer: A
+      - text: 你叫什么名字？
+        fr: Comment tu t'appelles ?
+        answer: B
+      - text: 谢谢你！
+        fr: Merci !
+        answer: C
+      - text: 我的手机在哪儿？
+        fr: Où est mon téléphone ?
+        answer: D
+      - text: 这个杯子多少钱？
+        fr: Combien coûte cette tasse ?
+        answer: E
+  - options: [没关系。, 他是我哥哥。, 我坐出租车去。, 很好，不冷也不热。, 八点。, 我想吃米饭。]
+    ofr: [Ce n'est rien., C'est mon grand frère., J'y vais en taxi., "Très beau, ni froid ni chaud.", À huit heures., J'ai envie de manger du riz.]
+    items:
+      - text: 对不起！
+        fr: Pardon !
+        answer: A
+      - text: 那个人是谁？
+        fr: Qui est cette personne ?
+        answer: B
+      - text: 你怎么去学校？
+        fr: Comment vas-tu à l'école ?
+        answer: C
+      - text: 今天天气怎么样？
+        fr: Quel temps fait-il aujourd'hui ?
+        answer: D
+      - text: 你几点去上班？
+        fr: À quelle heure pars-tu au travail ?
+        answer: E
+  - options: [是的，我是老师。, 我家有四个人。, 好的，我们几点去？, 她在医院工作。, 我今年二十岁。, 我喜欢喝牛奶。]
+    ofr: ["Oui, je suis professeur.", Nous sommes quatre dans ma famille., "D'accord, on y va à quelle heure ?", Elle travaille à l'hôpital., J'ai vingt ans cette année., J'aime boire du lait.]
+    items:
+      - text: 你是老师吗？
+        fr: Tu es professeur ?
+        answer: A
+      - text: 你家有几个人？
+        fr: Combien êtes-vous dans ta famille ?
+        answer: B
+      - text: 明天我们去看电影，好吗？
+        fr: Demain on va voir un film, d'accord ?
+        answer: C
+      - text: 你妈妈在哪儿工作？
+        fr: Où travaille ta mère ?
+        answer: D
+      - text: 你多大了？
+        fr: Quel âge as-tu ?
+        answer: E
+
+word_fill:
+  - options: [叫, 喝, 去, 在, 本, 是]
+    items:
+      - text: 你（ ）什么名字？
+        fr: Comment t'appelles-tu ?
+        answer: A
+      - text: 我想（ ）一杯茶。
+        fr: Je voudrais boire une tasse de thé.
+        answer: B
+      - text: 明天我（ ）商店买东西。
+        fr: Demain je vais au magasin faire des courses.
+        answer: C
+      - text: 我妈妈（ ）医院工作。
+        fr: Ma mère travaille à l'hôpital.
+        answer: D
+      - text: 这（ ）书是我的。
+        fr: Ce livre est à moi.
+        answer: E
+  - options: [点, 认识, 下雨, 块, 漂亮, 多]
+    items:
+      - text: 现在几（ ）了？
+        fr: Quelle heure est-il ?
+        answer: A
+      - text: 很高兴（ ）你！
+        fr: Très heureux de faire ta connaissance !
+        answer: B
+      - text: 今天（ ）了，我们在家吧。
+        fr: Il pleut aujourd'hui, restons à la maison.
+        answer: C
+      - text: 这个苹果五（ ）钱。
+        fr: Cette pomme coûte cinq yuans.
+        answer: D
+      - text: 你女朋友很（ ）。
+        fr: Ta petite amie est très jolie.
+        answer: E
+  - options: [和, 会, 都, 岁, 看, 吃]
+    items:
+      - text: 我（ ）我妹妹都是学生。
+        fr: Ma petite sœur et moi sommes toutes les deux étudiantes.
+        answer: A
+      - text: 你（ ）说汉语吗？
+        fr: Tu sais parler chinois ?
+        answer: B
+      - text: 我们（ ）喜欢中国菜。
+        fr: Nous aimons tous la cuisine chinoise.
+        answer: C
+      - text: 我儿子今年六（ ）。
+        fr: Mon fils a six ans cette année.
+        answer: D
+      - text: 我晚上想（ ）电影。
+        fr: Ce soir, j'ai envie de voir un film.
+        answer: E
+
+read_mcq:
+  - text: 我叫李明，是这个学校的老师。
+    q: 李明是做什么的？
+    fr: Je m'appelle Li Ming, je suis professeur dans cette école.
+    qfr: Que fait Li Ming ?
+    options: [老师, 学生, 医生]
+    ofr: [professeur, étudiant, médecin]
+    answer: A
+  - text: 我今天生病了，下午去医院看病。
+    q: 他下午去哪儿？
+    fr: Je suis malade aujourd'hui, cet après-midi je vais voir le médecin à l'hôpital.
+    qfr: Où va-t-il cet après-midi ?
+    options: [医院, 学校, 商店]
+    ofr: [à l'hôpital, à l'école, au magasin]
+    answer: A
+  - text: 这件衣服三百块，太贵了，我不买了。
+    q: 他觉得那件衣服怎么样？
+    fr: Ce vêtement coûte trois cents yuans, c'est trop cher, je ne le prends pas.
+    qfr: Que pense-t-il de ce vêtement ?
+    options: [太贵了, 很便宜, 不漂亮]
+    ofr: [trop cher, très bon marché, pas joli]
+    answer: A
+  - text: 我家有三个人：爸爸、妈妈和我。
+    q: 他家有几个人？
+    fr: "Nous sommes trois dans ma famille : papa, maman et moi."
+    qfr: Combien sont-ils dans sa famille ?
+    options: [三个, 四个, 两个]
+    ofr: [trois, quatre, deux]
+    answer: A
+  - text: 你好，请问这儿有书店吗？
+    q: 说话人想找什么？
+    fr: Bonjour, excusez-moi, est-ce qu'il y a une librairie ici ?
+    qfr: Que cherche la personne ?
+    options: [书店, 饭店, 商店]
+    ofr: [une librairie, un restaurant, un magasin]
+    answer: A
+  - text: 明天是星期六，我和朋友去看电影。
+    q: 他们明天做什么？
+    fr: Demain c'est samedi, je vais voir un film avec un ami.
+    qfr: Que font-ils demain ?
+    options: [看电影, 去上课, 去上班]
+    ofr: [voir un film, aller en cours, aller au travail]
+    answer: A
+  - text: 我很喜欢吃水果，今天吃了两个苹果。
+    q: 他今天吃了几个苹果？
+    fr: J'aime beaucoup les fruits, aujourd'hui j'ai mangé deux pommes.
+    qfr: Combien de pommes a-t-il mangées aujourd'hui ?
+    options: [两个, 三个, 一个]
+    ofr: [deux, trois, une]
+    answer: A
+  - text: 外边下雨了，你开车去公司吧。
+    q: 现在天气怎么样？
+    fr: Il pleut dehors, va au bureau en voiture.
+    qfr: Quel temps fait-il maintenant ?
+    options: [下雨了, 很热, 下雪了]
+    ofr: [il pleut, il fait très chaud, il neige]
+    answer: A
+  - text: 我妹妹今年九岁，是小学生。
+    q: 他妹妹多大了？
+    fr: Ma petite sœur a neuf ans cette année, elle est à l'école primaire.
+    qfr: Quel âge a sa petite sœur ?
+    options: [九岁, 十岁, 七岁]
+    ofr: [neuf ans, dix ans, sept ans]
+    answer: A
+  - text: 喂，你好！王先生在家吗？
+    q: 说话人在做什么？
+    fr: Allô, bonjour ! Monsieur Wang est-il à la maison ?
+    qfr: Que fait la personne qui parle ?
+    options: [打电话, 看电视, 做饭]
+    ofr: [elle téléphone, elle regarde la télévision, elle fait à manger]
+    answer: A
+  - text: 我女儿在中国学习汉语，她很喜欢中国。
+    q: 他女儿在中国做什么？
+    fr: Ma fille étudie le chinois en Chine, elle aime beaucoup la Chine.
+    qfr: Que fait sa fille en Chine ?
+    options: [学习汉语, 工作, 看朋友]
+    ofr: [elle étudie le chinois, elle travaille, elle rend visite à des amis]
+    answer: A
+  - text: 我中午不回家，在公司吃午饭。
+    q: 他中午在哪儿吃饭？
+    fr: À midi je ne rentre pas à la maison, je déjeune au bureau.
+    qfr: Où mange-t-il à midi ?
+    options: [公司, 家里, 饭店]
+    ofr: [au bureau, à la maison, au restaurant]
+    answer: A

@@ -88,7 +88,10 @@ export type MasterySnapshotResponse = {
   state: number | null;
 };
 
-export type DueEntry = EntryPublic;
+export type DueEntry = EntryPublic & {
+  /** Other HSK words with the same meaning, accepted when typing the hanzi. */
+  synonyms?: string[];
+};
 
 export type StatsResponse = {
   due: number;

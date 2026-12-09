@@ -19,6 +19,14 @@ import {
 } from "@/lib/api/exercises";
 import { cn } from "@/lib/utils";
 
+/** Name of the paper section a part belongs to, from its key (L1, R2, W1, D). */
+export const PART_SECTION: Record<string, string> = { L: "Écoute", R: "Lecture", W: "Écriture", D: "Dictée" };
+
+function partLabel(part: PartInfo): string {
+  if (part.part === "D") return "Dictée";
+  return `${PART_SECTION[part.part[0]] ?? ""} · partie ${part.part.slice(1)}`;
+}
+
 type Question = {
   key: string; // answer id sent to the API (group questions: "<group id>#<n>")
   partIndex: number;
@@ -32,7 +40,8 @@ export function flattenSet(set: ExerciseSet): Question[] {
   set.parts.forEach((part, partIndex) => {
     let number = Number(part.numbers.split("-")[0]) || 1;
     for (const item of part.items) {
-      if (item.type === "pic_match" || item.type === "word_match") {
+      if ("items" in item && Array.isArray(item.items)) {
+        // Several questions sharing one set of options (or one text): one key each.
         item.items.forEach((_, sub) => questions.push({ key: `${item.id}#${sub}`, partIndex, number: number++, item, sub }));
       } else {
         questions.push({ key: item.id, partIndex, number: number++, item });
@@ -140,7 +149,7 @@ export function ExerciseRunner({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-medium">
-            {part.part.startsWith("L") ? "Écoute" : "Écriture"} · partie {part.part.slice(1)} · question {question.number}
+            {partLabel(part)} · question {question.number}
           </p>
           <p className="text-sm text-muted-foreground">{part.title}</p>
         </div>
@@ -247,7 +256,7 @@ function Summary({
             return (
               <div key={part.part} className="flex items-center justify-between rounded-lg border border-border px-4 py-3 text-sm">
                 <span>
-                  Partie {part.part.slice(1)} · {part.title}
+                  {partLabel(part)} · {part.title}
                 </span>
                 <span className="font-medium">
                   {ok} / {qs.length}

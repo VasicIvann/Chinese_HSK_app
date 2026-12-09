@@ -4,22 +4,34 @@
   "L1 pic_choice": 15,
   "L1 pic_judge": 15,
   "L1 pic_match": 3,
+  "L1 read_match": 3,
+  "L1 read_mcq": 12,
+  "L1 read_pic_match": 3,
   "L1 short_mcq": 15,
+  "L1 word_fill": 3,
   "L1 word_match": 3,
   "L2 char_pinyin": 15,
   "L2 long_mcq": 15,
   "L2 pic_choice": 15,
   "L2 pic_judge": 25,
   "L2 pic_match": 6,
+  "L2 read_match": 4,
+  "L2 read_mcq": 12,
+  "L2 read_pic_match": 3,
   "L2 short_mcq": 30,
+  "L2 word_fill": 3,
   "L3 char_pinyin": 20,
   "L3 long_mcq": 25,
   "L3 make_sentence": 15,
   "L3 passage_judge": 25,
   "L3 passage_mcq": 25,
   "L3 pic_match": 6,
+  "L3 read_match": 6,
+  "L3 read_mcq": 18,
+  "L3 read_passage": 6,
   "L3 reorder": 15,
-  "L3 short_mcq": 30
+  "L3 short_mcq": 30,
+  "L3 word_fill": 6
  },
  "items": [
   {
@@ -1910,6 +1922,699 @@
    "id": "1-short_mcq-015",
    "versions": [
     "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_pic_match",
+   "level": 1,
+   "options": [
+    "Une femme qui fait la cuisine",
+    "Un chat qui dort sur une chaise",
+    "Un homme qui téléphone",
+    "Un garçon qui lit un livre",
+    "Deux personnes qui boivent du thé",
+    "Une fille qui achète des pommes"
+   ],
+   "items": [
+    {
+     "text": "妈妈在做饭呢。",
+     "fr": "Maman est en train de faire à manger.",
+     "answer": 0
+    },
+    {
+     "text": "我很喜欢看这本书。",
+     "fr": "J'aime beaucoup lire ce livre.",
+     "answer": 3
+    },
+    {
+     "text": "我们喝一点儿茶吧。",
+     "fr": "Buvons un peu de thé.",
+     "answer": 4
+    },
+    {
+     "text": "他在给朋友打电话。",
+     "fr": "Il est en train de téléphoner à un ami.",
+     "answer": 2
+    },
+    {
+     "text": "小猫在椅子上睡觉。",
+     "fr": "Le petit chat dort sur la chaise.",
+     "answer": 1
+    }
+   ],
+   "id": "1-read_pic_match-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_pic_match",
+   "level": 1,
+   "options": [
+    "Une femme qui regarde la télévision",
+    "Un garçon qui écrit des caractères chinois",
+    "Il neige dans la rue",
+    "Un homme qui conduit une voiture",
+    "Un médecin qui parle avec un malade",
+    "Des enfants qui jouent dehors"
+   ],
+   "items": [
+    {
+     "text": "今天下雪了，很冷。",
+     "fr": "Il a neigé aujourd'hui, il fait très froid.",
+     "answer": 2
+    },
+    {
+     "text": "他在写汉字。",
+     "fr": "Il écrit des caractères chinois.",
+     "answer": 1
+    },
+    {
+     "text": "她晚上喜欢看电视。",
+     "fr": "Le soir, elle aime regarder la télévision.",
+     "answer": 0
+    },
+    {
+     "text": "爸爸开车去上班。",
+     "fr": "Papa va au travail en voiture.",
+     "answer": 3
+    },
+    {
+     "text": "医生，我的孩子生病了。",
+     "fr": "Docteur, mon enfant est malade.",
+     "answer": 4
+    }
+   ],
+   "id": "1-read_pic_match-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_pic_match",
+   "level": 1,
+   "options": [
+    "Un chien devant une maison",
+    "Une femme qui achète des vêtements dans un magasin",
+    "Un homme qui mange des raviolis",
+    "Des élèves dans une salle de classe",
+    "Un réveil qui indique sept heures",
+    "Un avion dans le ciel"
+   ],
+   "items": [
+    {
+     "text": "我家有一只狗。",
+     "fr": "Nous avons un chien à la maison.",
+     "answer": 0
+    },
+    {
+     "text": "同学们在上课。",
+     "fr": "Les élèves sont en cours.",
+     "answer": 3
+    },
+    {
+     "text": "我中午吃饺子。",
+     "fr": "À midi, je mange des raviolis.",
+     "answer": 2
+    },
+    {
+     "text": "这件衣服很漂亮，也不贵。",
+     "fr": "Ce vêtement est très joli, et il n'est pas cher.",
+     "answer": 1
+    },
+    {
+     "text": "现在七点了，起床吧！",
+     "fr": "Il est sept heures, lève-toi !",
+     "answer": 4
+    }
+   ],
+   "id": "1-read_pic_match-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 1,
+   "options": [
+    "我叫王小明。",
+    "明天下午。",
+    "不客气。",
+    "三十块钱。",
+    "好的，谢谢！",
+    "在桌子上。"
+   ],
+   "options_fr": [
+    "Je m'appelle Wang Xiaoming.",
+    "Demain après-midi.",
+    "De rien.",
+    "Trente yuans.",
+    "D'accord, merci !",
+    "Sur la table."
+   ],
+   "items": [
+    {
+     "text": "我的手机在哪儿？",
+     "fr": "Où est mon téléphone ?",
+     "answer": 5
+    },
+    {
+     "text": "这个杯子多少钱？",
+     "fr": "Combien coûte cette tasse ?",
+     "answer": 3
+    },
+    {
+     "text": "你叫什么名字？",
+     "fr": "Comment tu t'appelles ?",
+     "answer": 0
+    },
+    {
+     "text": "谢谢你！",
+     "fr": "Merci !",
+     "answer": 2
+    },
+    {
+     "text": "你喝水吗？",
+     "fr": "Tu bois de l'eau ?",
+     "answer": 4
+    }
+   ],
+   "id": "1-read_match-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 1,
+   "options": [
+    "很好，不冷也不热。",
+    "我坐出租车去。",
+    "没关系。",
+    "我想吃米饭。",
+    "八点。",
+    "他是我哥哥。"
+   ],
+   "options_fr": [
+    "Très beau, ni froid ni chaud.",
+    "J'y vais en taxi.",
+    "Ce n'est rien.",
+    "J'ai envie de manger du riz.",
+    "À huit heures.",
+    "C'est mon grand frère."
+   ],
+   "items": [
+    {
+     "text": "那个人是谁？",
+     "fr": "Qui est cette personne ?",
+     "answer": 5
+    },
+    {
+     "text": "你怎么去学校？",
+     "fr": "Comment vas-tu à l'école ?",
+     "answer": 1
+    },
+    {
+     "text": "今天天气怎么样？",
+     "fr": "Quel temps fait-il aujourd'hui ?",
+     "answer": 0
+    },
+    {
+     "text": "对不起！",
+     "fr": "Pardon !",
+     "answer": 2
+    },
+    {
+     "text": "你几点去上班？",
+     "fr": "À quelle heure pars-tu au travail ?",
+     "answer": 4
+    }
+   ],
+   "id": "1-read_match-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 1,
+   "options": [
+    "我今年二十岁。",
+    "是的，我是老师。",
+    "好的，我们几点去？",
+    "我家有四个人。",
+    "我喜欢喝牛奶。",
+    "她在医院工作。"
+   ],
+   "options_fr": [
+    "J'ai vingt ans cette année.",
+    "Oui, je suis professeur.",
+    "D'accord, on y va à quelle heure ?",
+    "Nous sommes quatre dans ma famille.",
+    "J'aime boire du lait.",
+    "Elle travaille à l'hôpital."
+   ],
+   "items": [
+    {
+     "text": "你妈妈在哪儿工作？",
+     "fr": "Où travaille ta mère ?",
+     "answer": 5
+    },
+    {
+     "text": "你多大了？",
+     "fr": "Quel âge as-tu ?",
+     "answer": 0
+    },
+    {
+     "text": "明天我们去看电影，好吗？",
+     "fr": "Demain on va voir un film, d'accord ?",
+     "answer": 2
+    },
+    {
+     "text": "你家有几个人？",
+     "fr": "Combien êtes-vous dans ta famille ?",
+     "answer": 3
+    },
+    {
+     "text": "你是老师吗？",
+     "fr": "Tu es professeur ?",
+     "answer": 1
+    }
+   ],
+   "id": "1-read_match-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 1,
+   "options": [
+    "叫",
+    "去",
+    "本",
+    "是",
+    "喝",
+    "在"
+   ],
+   "items": [
+    {
+     "text": "你（ ）什么名字？",
+     "fr": "Comment t'appelles-tu ?",
+     "answer": 0
+    },
+    {
+     "text": "我想（ ）一杯茶。",
+     "fr": "Je voudrais boire une tasse de thé.",
+     "answer": 4
+    },
+    {
+     "text": "我妈妈（ ）医院工作。",
+     "fr": "Ma mère travaille à l'hôpital.",
+     "answer": 5
+    },
+    {
+     "text": "这（ ）书是我的。",
+     "fr": "Ce livre est à moi.",
+     "answer": 2
+    },
+    {
+     "text": "明天我（ ）商店买东西。",
+     "fr": "Demain je vais au magasin faire des courses.",
+     "answer": 1
+    }
+   ],
+   "id": "1-word_fill-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 1,
+   "options": [
+    "点",
+    "认识",
+    "块",
+    "下雨",
+    "漂亮",
+    "多"
+   ],
+   "items": [
+    {
+     "text": "这个苹果五（ ）钱。",
+     "fr": "Cette pomme coûte cinq yuans.",
+     "answer": 2
+    },
+    {
+     "text": "你女朋友很（ ）。",
+     "fr": "Ta petite amie est très jolie.",
+     "answer": 4
+    },
+    {
+     "text": "现在几（ ）了？",
+     "fr": "Quelle heure est-il ?",
+     "answer": 0
+    },
+    {
+     "text": "今天（ ）了，我们在家吧。",
+     "fr": "Il pleut aujourd'hui, restons à la maison.",
+     "answer": 3
+    },
+    {
+     "text": "很高兴（ ）你！",
+     "fr": "Très heureux de faire ta connaissance !",
+     "answer": 1
+    }
+   ],
+   "id": "1-word_fill-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 1,
+   "options": [
+    "看",
+    "会",
+    "岁",
+    "和",
+    "都",
+    "吃"
+   ],
+   "items": [
+    {
+     "text": "我儿子今年六（ ）。",
+     "fr": "Mon fils a six ans cette année.",
+     "answer": 2
+    },
+    {
+     "text": "我晚上想（ ）电影。",
+     "fr": "Ce soir, j'ai envie de voir un film.",
+     "answer": 0
+    },
+    {
+     "text": "你（ ）说汉语吗？",
+     "fr": "Tu sais parler chinois ?",
+     "answer": 1
+    },
+    {
+     "text": "我（ ）我妹妹都是学生。",
+     "fr": "Ma petite sœur et moi sommes toutes les deux étudiantes.",
+     "answer": 3
+    },
+    {
+     "text": "我们（ ）喜欢中国菜。",
+     "fr": "Nous aimons tous la cuisine chinoise.",
+     "answer": 4
+    }
+   ],
+   "id": "1-word_fill-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我叫李明，是这个学校的老师。",
+   "question": "李明是做什么的？",
+   "fr": "Je m'appelle Li Ming, je suis professeur dans cette école.",
+   "question_fr": "Que fait Li Ming ?",
+   "options": [
+    "医生",
+    "学生",
+    "老师"
+   ],
+   "options_fr": [
+    "médecin",
+    "étudiant",
+    "professeur"
+   ],
+   "answer": 2,
+   "id": "1-read_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我今天生病了，下午去医院看病。",
+   "question": "他下午去哪儿？",
+   "fr": "Je suis malade aujourd'hui, cet après-midi je vais voir le médecin à l'hôpital.",
+   "question_fr": "Où va-t-il cet après-midi ?",
+   "options": [
+    "学校",
+    "医院",
+    "商店"
+   ],
+   "options_fr": [
+    "à l'école",
+    "à l'hôpital",
+    "au magasin"
+   ],
+   "answer": 1,
+   "id": "1-read_mcq-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "这件衣服三百块，太贵了，我不买了。",
+   "question": "他觉得那件衣服怎么样？",
+   "fr": "Ce vêtement coûte trois cents yuans, c'est trop cher, je ne le prends pas.",
+   "question_fr": "Que pense-t-il de ce vêtement ?",
+   "options": [
+    "很便宜",
+    "太贵了",
+    "不漂亮"
+   ],
+   "options_fr": [
+    "très bon marché",
+    "trop cher",
+    "pas joli"
+   ],
+   "answer": 1,
+   "id": "1-read_mcq-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我家有三个人：爸爸、妈妈和我。",
+   "question": "他家有几个人？",
+   "fr": "Nous sommes trois dans ma famille : papa, maman et moi.",
+   "question_fr": "Combien sont-ils dans sa famille ?",
+   "options": [
+    "两个",
+    "四个",
+    "三个"
+   ],
+   "options_fr": [
+    "deux",
+    "quatre",
+    "trois"
+   ],
+   "answer": 2,
+   "id": "1-read_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "你好，请问这儿有书店吗？",
+   "question": "说话人想找什么？",
+   "fr": "Bonjour, excusez-moi, est-ce qu'il y a une librairie ici ?",
+   "question_fr": "Que cherche la personne ?",
+   "options": [
+    "饭店",
+    "商店",
+    "书店"
+   ],
+   "options_fr": [
+    "un restaurant",
+    "un magasin",
+    "une librairie"
+   ],
+   "answer": 2,
+   "id": "1-read_mcq-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "明天是星期六，我和朋友去看电影。",
+   "question": "他们明天做什么？",
+   "fr": "Demain c'est samedi, je vais voir un film avec un ami.",
+   "question_fr": "Que font-ils demain ?",
+   "options": [
+    "看电影",
+    "去上课",
+    "去上班"
+   ],
+   "options_fr": [
+    "voir un film",
+    "aller en cours",
+    "aller au travail"
+   ],
+   "answer": 0,
+   "id": "1-read_mcq-006",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我很喜欢吃水果，今天吃了两个苹果。",
+   "question": "他今天吃了几个苹果？",
+   "fr": "J'aime beaucoup les fruits, aujourd'hui j'ai mangé deux pommes.",
+   "question_fr": "Combien de pommes a-t-il mangées aujourd'hui ?",
+   "options": [
+    "两个",
+    "一个",
+    "三个"
+   ],
+   "options_fr": [
+    "deux",
+    "une",
+    "trois"
+   ],
+   "answer": 0,
+   "id": "1-read_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "外边下雨了，你开车去公司吧。",
+   "question": "现在天气怎么样？",
+   "fr": "Il pleut dehors, va au bureau en voiture.",
+   "question_fr": "Quel temps fait-il maintenant ?",
+   "options": [
+    "下雪了",
+    "很热",
+    "下雨了"
+   ],
+   "options_fr": [
+    "il neige",
+    "il fait très chaud",
+    "il pleut"
+   ],
+   "answer": 2,
+   "id": "1-read_mcq-008",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我妹妹今年九岁，是小学生。",
+   "question": "他妹妹多大了？",
+   "fr": "Ma petite sœur a neuf ans cette année, elle est à l'école primaire.",
+   "question_fr": "Quel âge a sa petite sœur ?",
+   "options": [
+    "十岁",
+    "七岁",
+    "九岁"
+   ],
+   "options_fr": [
+    "dix ans",
+    "sept ans",
+    "neuf ans"
+   ],
+   "answer": 2,
+   "id": "1-read_mcq-009",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "喂，你好！王先生在家吗？",
+   "question": "说话人在做什么？",
+   "fr": "Allô, bonjour ! Monsieur Wang est-il à la maison ?",
+   "question_fr": "Que fait la personne qui parle ?",
+   "options": [
+    "做饭",
+    "看电视",
+    "打电话"
+   ],
+   "options_fr": [
+    "elle fait à manger",
+    "elle regarde la télévision",
+    "elle téléphone"
+   ],
+   "answer": 2,
+   "id": "1-read_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我女儿在中国学习汉语，她很喜欢中国。",
+   "question": "他女儿在中国做什么？",
+   "fr": "Ma fille étudie le chinois en Chine, elle aime beaucoup la Chine.",
+   "question_fr": "Que fait sa fille en Chine ?",
+   "options": [
+    "学习汉语",
+    "工作",
+    "看朋友"
+   ],
+   "options_fr": [
+    "elle étudie le chinois",
+    "elle travaille",
+    "elle rend visite à des amis"
+   ],
+   "answer": 0,
+   "id": "1-read_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 1,
+   "text": "我中午不回家，在公司吃午饭。",
+   "question": "他中午在哪儿吃饭？",
+   "fr": "À midi je ne rentre pas à la maison, je déjeune au bureau.",
+   "question_fr": "Où mange-t-il à midi ?",
+   "options": [
+    "饭店",
+    "公司",
+    "家里"
+   ],
+   "options_fr": [
+    "au restaurant",
+    "au bureau",
+    "à la maison"
+   ],
+   "answer": 1,
+   "id": "1-read_mcq-012",
+   "versions": [
     "3.0"
    ]
   },
@@ -5030,6 +5735,755 @@
    "answer": "手",
    "fr": "Ton téléphone est sur la table.",
    "id": "2-char_pinyin-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_pic_match",
+   "level": 2,
+   "options": [
+    "Un couple qui danse",
+    "Deux personnes qui attendent le bus",
+    "Une femme qui prend un médicament",
+    "Un garçon qui nage dans une piscine",
+    "Un homme qui joue au basket",
+    "Une femme qui court dans un parc"
+   ],
+   "items": [
+    {
+     "text": "我每天早上跑步半个小时。",
+     "fr": "Tous les matins, je cours une demi-heure.",
+     "answer": 5
+    },
+    {
+     "text": "每个星期六，我都去打篮球。",
+     "fr": "Tous les samedis, je vais jouer au basket.",
+     "answer": 4
+    },
+    {
+     "text": "头很疼，你先吃药吧。",
+     "fr": "Si tu as très mal à la tête, prends d'abord un médicament.",
+     "answer": 2
+    },
+    {
+     "text": "我们在这儿等公交车吧。",
+     "fr": "Attendons le bus ici.",
+     "answer": 1
+    },
+    {
+     "text": "我儿子很喜欢游泳。",
+     "fr": "Mon fils adore nager.",
+     "answer": 3
+    }
+   ],
+   "id": "2-read_pic_match-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_pic_match",
+   "level": 2,
+   "options": [
+    "Un homme qui regarde sa montre",
+    "Une femme qui lave des vêtements",
+    "Un homme qui achète un billet d'avion sur son ordinateur",
+    "Des gens qui boivent du café",
+    "Une fille qui dessine",
+    "Un grand-père qui se promène avec son petit chien"
+   ],
+   "items": [
+    {
+     "text": "我在洗衣服，一会儿给你打电话。",
+     "fr": "Je fais la lessive, je te rappelle dans un moment.",
+     "answer": 1
+    },
+    {
+     "text": "我女儿从小就爱画画。",
+     "fr": "Depuis toute petite, ma fille adore dessiner.",
+     "answer": 4
+    },
+    {
+     "text": "我在网上买了机票。",
+     "fr": "J'ai acheté le billet d'avion sur Internet.",
+     "answer": 2
+    },
+    {
+     "text": "快八点了，他还没来。",
+     "fr": "Il est bientôt huit heures, et il n'est toujours pas arrivé.",
+     "answer": 0
+    },
+    {
+     "text": "爷爷每天下午都跟小狗一起出去走一走。",
+     "fr": "Tous les après-midi, grand-père sort marcher un peu avec son petit chien.",
+     "answer": 5
+    }
+   ],
+   "id": "2-read_pic_match-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_pic_match",
+   "level": 2,
+   "options": [
+    "Un élève qui révise ses cours à son bureau",
+    "Un garçon qui joue au football",
+    "Une famille qui fête un anniversaire",
+    "Une femme qui cherche son chemin sur un plan",
+    "Une fille malade au lit",
+    "Une femme qui ouvre la porte"
+   ],
+   "items": [
+    {
+     "text": "今天是妈妈的生日，我们都很快乐。",
+     "fr": "Aujourd'hui c'est l'anniversaire de maman, nous sommes tous très heureux.",
+     "answer": 2
+    },
+    {
+     "text": "请进，门开着呢。",
+     "fr": "Entrez, la porte est ouverte.",
+     "answer": 5
+    },
+    {
+     "text": "我弟弟每个星期都去踢足球。",
+     "fr": "Mon petit frère va jouer au football toutes les semaines.",
+     "answer": 1
+    },
+    {
+     "text": "明天就要考试了，我得准备一下。",
+     "fr": "L'examen est demain, je dois le préparer.",
+     "answer": 0
+    },
+    {
+     "text": "她身体不舒服，在床上休息。",
+     "fr": "Elle ne se sent pas bien, elle se repose au lit.",
+     "answer": 4
+    }
+   ],
+   "id": "2-read_pic_match-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 2,
+   "options": [
+    "已经",
+    "一起",
+    "离",
+    "得",
+    "次",
+    "因为"
+   ],
+   "items": [
+    {
+     "text": "（ ）下雨，我没去跑步。",
+     "fr": "Comme il pleuvait, je ne suis pas allé courir.",
+     "answer": 5
+    },
+    {
+     "text": "我来这里（ ）三年了。",
+     "fr": "Ça fait déjà trois ans que je suis ici.",
+     "answer": 0
+    },
+    {
+     "text": "我家（ ）公司很近。",
+     "fr": "Ma maison est tout près du bureau.",
+     "answer": 2
+    },
+    {
+     "text": "我们（ ）去吃饭吧。",
+     "fr": "Allons manger ensemble.",
+     "answer": 1
+    },
+    {
+     "text": "他跑（ ）很快。",
+     "fr": "Il court très vite.",
+     "answer": 3
+    }
+   ],
+   "id": "2-word_fill-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 2,
+   "options": [
+    "介绍",
+    "还是",
+    "从",
+    "送",
+    "最",
+    "别"
+   ],
+   "items": [
+    {
+     "text": "他（ ）北京来。",
+     "fr": "Il vient de Pékin.",
+     "answer": 2
+    },
+    {
+     "text": "这是我（ ）喜欢的颜色。",
+     "fr": "C'est ma couleur préférée.",
+     "answer": 4
+    },
+    {
+     "text": "我来（ ）一下，这是我朋友小王。",
+     "fr": "Je fais les présentations, voici mon ami Xiao Wang.",
+     "answer": 0
+    },
+    {
+     "text": "你喝咖啡（ ）喝茶？",
+     "fr": "Tu bois du café ou du thé ?",
+     "answer": 1
+    },
+    {
+     "text": "这本书是我哥哥（ ）我的。",
+     "fr": "Ce livre, c'est mon grand frère qui me l'a offert.",
+     "answer": 3
+    }
+   ],
+   "id": "2-word_fill-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 2,
+   "options": [
+    "记得",
+    "往",
+    "着",
+    "可能",
+    "每",
+    "对"
+   ],
+   "items": [
+    {
+     "text": "他笑（ ）说：\"没关系。\"",
+     "fr": "Il a dit en souriant : « Ce n'est rien. »",
+     "answer": 2
+    },
+    {
+     "text": "外面阴天了，明天（ ）会下雨。",
+     "fr": "Le ciel s'est couvert, il va peut-être pleuvoir demain.",
+     "answer": 3
+    },
+    {
+     "text": "你还（ ）我吗？",
+     "fr": "Tu te souviens encore de moi ?",
+     "answer": 0
+    },
+    {
+     "text": "我（ ）天都六点起床。",
+     "fr": "Je me lève à six heures tous les jours.",
+     "answer": 4
+    },
+    {
+     "text": "（ ）前走，就在左边。",
+     "fr": "Allez tout droit, c'est sur la gauche.",
+     "answer": 1
+    }
+   ],
+   "id": "2-word_fill-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 2,
+   "options": [
+    "还没有，我晚上再吃。",
+    "他出去了，一会儿就回来。",
+    "好啊，你喜欢什么颜色？",
+    "不太远，走路十分钟就到。",
+    "因为昨天晚上睡得太晚了。",
+    "对，我们是大学同学。"
+   ],
+   "options_fr": [
+    "Pas encore, je mangerai ce soir.",
+    "Il est sorti, il revient dans un moment.",
+    "Bonne idée, quelle couleur tu aimes ?",
+    "Pas très loin, dix minutes à pied.",
+    "Parce que je me suis couché trop tard hier soir.",
+    "Oui, nous étions camarades à l'université."
+   ],
+   "items": [
+    {
+     "text": "你们认识很多年了吧？",
+     "fr": "Vous vous connaissez depuis de nombreuses années, non ?",
+     "answer": 5
+    },
+    {
+     "text": "李老师在哪儿？",
+     "fr": "Où est le professeur Li ?",
+     "answer": 1
+    },
+    {
+     "text": "你吃饭了吗？",
+     "fr": "Tu as mangé ?",
+     "answer": 0
+    },
+    {
+     "text": "你家离这儿远吗？",
+     "fr": "Ta maison est loin d'ici ?",
+     "answer": 3
+    },
+    {
+     "text": "你今天怎么这么累？",
+     "fr": "Pourquoi es-tu si fatigué aujourd'hui ?",
+     "answer": 4
+    }
+   ],
+   "id": "2-read_match-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 2,
+   "options": [
+    "下午三点开始。",
+    "那我们打车去吧。",
+    "我丈夫，他是医生。",
+    "她在楼上看书呢。",
+    "我也是第一次来。",
+    "没事，我自己能拿。"
+   ],
+   "options_fr": [
+    "Ça commence à trois heures de l'après-midi.",
+    "Alors prenons un taxi.",
+    "Mon mari, il est médecin.",
+    "Elle lit en haut.",
+    "Moi aussi, c'est la première fois que je viens.",
+    "Ça va, je peux les porter moi-même."
+   ],
+   "items": [
+    {
+     "text": "快八点了，坐公交车可能会晚。",
+     "fr": "Il est presque huit heures, en bus on risque d'être en retard.",
+     "answer": 1
+    },
+    {
+     "text": "那个高个子男人是谁？",
+     "fr": "Qui est ce grand homme ?",
+     "answer": 2
+    },
+    {
+     "text": "东西这么多，我帮你吧。",
+     "fr": "Ça fait beaucoup d'affaires, je t'aide.",
+     "answer": 5
+    },
+    {
+     "text": "你女儿呢？",
+     "fr": "Et ta fille ?",
+     "answer": 3
+    },
+    {
+     "text": "这儿真漂亮！",
+     "fr": "C'est vraiment beau ici !",
+     "answer": 4
+    }
+   ],
+   "id": "2-read_match-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 2,
+   "options": [
+    "没问题，我送你去。",
+    "我不会游泳。",
+    "我在学校旁边的饭馆等你。",
+    "因为我想去中国旅游。",
+    "是吗？那我们明天去看看。",
+    "这是我的，谢谢你！"
+   ],
+   "options_fr": [
+    "Pas de problème, je t'y emmène.",
+    "Je ne sais pas nager.",
+    "Je t'attends au restaurant à côté de l'école.",
+    "Parce que je veux voyager en Chine.",
+    "Ah bon ? Alors allons voir demain.",
+    "C'est le mien, merci !"
+   ],
+   "items": [
+    {
+     "text": "那个商场里的东西很便宜。",
+     "fr": "Dans ce centre commercial, les choses ne sont pas chères.",
+     "answer": 4
+    },
+    {
+     "text": "你为什么学习汉语？",
+     "fr": "Pourquoi apprends-tu le chinois ?",
+     "answer": 3
+    },
+    {
+     "text": "明天早上能送我去机场吗？",
+     "fr": "Tu peux m'emmener à l'aéroport demain matin ?",
+     "answer": 0
+    },
+    {
+     "text": "这个手机是你的吗？",
+     "fr": "Ce téléphone est à toi ?",
+     "answer": 5
+    },
+    {
+     "text": "你在哪儿？我找不到你。",
+     "fr": "Tu es où ? Je ne te trouve pas.",
+     "answer": 2
+    }
+   ],
+   "id": "2-read_match-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 2,
+   "options": [
+    "我坐地铁去。",
+    "不错，我很喜欢。",
+    "红色的那个。",
+    "已经好多了，谢谢。",
+    "好的，我现在就来。",
+    "一个星期两次。"
+   ],
+   "options_fr": [
+    "J'y vais en métro.",
+    "Pas mal, il me plaît beaucoup.",
+    "Le rouge.",
+    "Ça va beaucoup mieux, merci.",
+    "D'accord, j'arrive tout de suite.",
+    "Deux fois par semaine."
+   ],
+   "items": [
+    {
+     "text": "吃饭了，快来！",
+     "fr": "À table, viens vite !",
+     "answer": 4
+    },
+    {
+     "text": "哪个是你的书包？",
+     "fr": "Lequel est ton cartable ?",
+     "answer": 2
+    },
+    {
+     "text": "你每个星期去游泳几次？",
+     "fr": "Combien de fois par semaine vas-tu nager ?",
+     "answer": 5
+    },
+    {
+     "text": "你的病怎么样了？",
+     "fr": "Comment va ta maladie ?",
+     "answer": 3
+    },
+    {
+     "text": "你觉得这本书怎么样？",
+     "fr": "Que penses-tu de ce livre ?",
+     "answer": 1
+    }
+   ],
+   "id": "2-read_match-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "我姐姐很喜欢运动，每天早上都去跑步。",
+   "question": "他姐姐：",
+   "fr": "Ma grande sœur adore le sport, elle va courir tous les matins.",
+   "question_fr": "Sa grande sœur :",
+   "options": [
+    "每天跑步",
+    "不喜欢运动",
+    "晚上跑步"
+   ],
+   "options_fr": [
+    "court tous les jours",
+    "n'aime pas le sport",
+    "court le soir"
+   ],
+   "answer": 0,
+   "id": "2-read_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "今天下雨了，地铁里人很多，所以我来晚了。",
+   "question": "他为什么来晚了？",
+   "fr": "Il pleuvait aujourd'hui, il y avait beaucoup de monde dans le métro, donc je suis arrivé en retard.",
+   "question_fr": "Pourquoi est-il arrivé en retard ?",
+   "options": [
+    "起床晚了",
+    "忘了时间",
+    "地铁里人很多"
+   ],
+   "options_fr": [
+    "il s'est levé tard",
+    "il a oublié l'heure",
+    "il y avait du monde dans le métro"
+   ],
+   "answer": 2,
+   "id": "2-read_mcq-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "这家饭馆的鱼很好吃，也不贵，我们经常来这儿吃饭。",
+   "question": "这家饭馆：",
+   "fr": "Le poisson de ce restaurant est très bon et pas cher, nous venons souvent manger ici.",
+   "question_fr": "Ce restaurant :",
+   "options": [
+    "离家很远",
+    "很贵",
+    "鱼很好吃"
+   ],
+   "options_fr": [
+    "il est loin de chez eux",
+    "il est cher",
+    "son poisson est très bon"
+   ],
+   "answer": 2,
+   "id": "2-read_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "我的手表坏了，现在几点了？",
+   "question": "说话人想知道什么？",
+   "fr": "Ma montre est cassée, quelle heure est-il ?",
+   "question_fr": "Que veut savoir la personne ?",
+   "options": [
+    "时间",
+    "名字",
+    "天气"
+   ],
+   "options_fr": [
+    "l'heure",
+    "un nom",
+    "le temps qu'il fait"
+   ],
+   "answer": 0,
+   "id": "2-read_mcq-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "弟弟从小就喜欢画画，现在每天都在家画画。",
+   "question": "弟弟：",
+   "fr": "Depuis tout petit, mon petit frère aime dessiner ; maintenant il dessine tous les jours à la maison.",
+   "question_fr": "Le petit frère :",
+   "options": [
+    "喜欢跳舞",
+    "不爱在家",
+    "喜欢画画"
+   ],
+   "options_fr": [
+    "aime danser",
+    "n'aime pas rester à la maison",
+    "aime dessiner"
+   ],
+   "answer": 2,
+   "id": "2-read_mcq-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "我们班有二十个学生，十二个是女孩儿。",
+   "question": "他们班有几个男孩儿？",
+   "fr": "Il y a vingt élèves dans notre classe, dont douze filles.",
+   "question_fr": "Combien de garçons y a-t-il dans leur classe ?",
+   "options": [
+    "八个",
+    "十二个",
+    "二十个"
+   ],
+   "options_fr": [
+    "huit",
+    "douze",
+    "vingt"
+   ],
+   "answer": 0,
+   "id": "2-read_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "我丈夫是医生，他每天工作很长时间，很累。",
+   "question": "她丈夫：",
+   "fr": "Mon mari est médecin, il travaille de longues heures tous les jours, il est très fatigué.",
+   "question_fr": "Son mari :",
+   "options": [
+    "每天休息",
+    "工作很累",
+    "是老师"
+   ],
+   "options_fr": [
+    "se repose tous les jours",
+    "a un travail fatigant",
+    "est professeur"
+   ],
+   "answer": 1,
+   "id": "2-read_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "这件衣服是红色的，我想要一件白色的。",
+   "question": "说话人想要什么颜色的衣服？",
+   "fr": "Ce vêtement est rouge, je voudrais un blanc.",
+   "question_fr": "De quelle couleur veut-elle le vêtement ?",
+   "options": [
+    "白色",
+    "红色",
+    "黑色"
+   ],
+   "options_fr": [
+    "blanc",
+    "rouge",
+    "noir"
+   ],
+   "answer": 0,
+   "id": "2-read_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "我已经在这家公司工作五年了，我很喜欢这里。",
+   "question": "他在这家公司工作了多长时间？",
+   "fr": "Je travaille déjà depuis cinq ans dans cette entreprise, je m'y plais beaucoup.",
+   "question_fr": "Depuis combien de temps travaille-t-il dans cette entreprise ?",
+   "options": [
+    "一年",
+    "十年",
+    "五年"
+   ],
+   "options_fr": [
+    "un an",
+    "dix ans",
+    "cinq ans"
+   ],
+   "answer": 2,
+   "id": "2-read_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "明天要考试了，今天晚上我不出去玩儿了，在家准备一下。",
+   "question": "他今天晚上要做什么？",
+   "fr": "Il y a un examen demain, ce soir je ne sors pas m'amuser, je le prépare à la maison.",
+   "question_fr": "Que va-t-il faire ce soir ?",
+   "options": [
+    "准备考试",
+    "出去玩儿",
+    "看电影"
+   ],
+   "options_fr": [
+    "préparer l'examen",
+    "sortir s'amuser",
+    "voir un film"
+   ],
+   "answer": 0,
+   "id": "2-read_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "从我家到机场很远，坐地铁要一个半小时。",
+   "question": "从他家到机场坐地铁要多长时间？",
+   "fr": "L'aéroport est loin de chez moi, il faut une heure et demie en métro.",
+   "question_fr": "Combien de temps faut-il en métro de chez lui à l'aéroport ?",
+   "options": [
+    "两个小时",
+    "半个小时",
+    "一个半小时"
+   ],
+   "options_fr": [
+    "deux heures",
+    "une demi-heure",
+    "une heure et demie"
+   ],
+   "answer": 2,
+   "id": "2-read_mcq-011",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 2,
+   "text": "妈妈说外面很冷，让我多穿点儿衣服。",
+   "question": "现在外面：",
+   "fr": "Maman dit qu'il fait très froid dehors et me demande de mettre plus de vêtements.",
+   "question_fr": "En ce moment, dehors :",
+   "options": [
+    "很冷",
+    "下雨了",
+    "很热"
+   ],
+   "options_fr": [
+    "il fait très froid",
+    "il pleut",
+    "il fait très chaud"
+   ],
+   "answer": 0,
+   "id": "2-read_mcq-012",
    "versions": [
     "2.0",
     "3.0"
@@ -9535,6 +10989,1263 @@
    "reference": "妈妈在医院照顾奶奶。",
    "fr": "Maman s'occupe de grand-mère à l'hôpital.",
    "id": "3-make_sentence-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 3,
+   "options": [
+    "这个周末我们去爬山，怎么样？",
+    "这件衬衫有大一点儿的吗？",
+    "你感冒好点儿了吗？",
+    "你知道最近的银行在哪儿吗？",
+    "经理今天怎么没来上班？",
+    "你的汉语说得越来越好了。"
+   ],
+   "options_fr": [
+    "Ce week-end, on va faire de la montagne, ça te dit ?",
+    "Vous avez cette chemise dans une taille plus grande ?",
+    "Ton rhume va mieux ?",
+    "Tu sais où est la banque la plus proche ?",
+    "Pourquoi le directeur n'est-il pas venu au travail aujourd'hui ?",
+    "Ton chinois est de mieux en mieux."
+   ],
+   "items": [
+    {
+     "text": "好啊，如果不下雨的话就去。",
+     "fr": "D'accord, on y va s'il ne pleut pas.",
+     "answer": 0
+    },
+    {
+     "text": "谢谢，我每天都练习一个小时。",
+     "fr": "Merci, je m'entraîne une heure tous les jours.",
+     "answer": 5
+    },
+    {
+     "text": "他请假了，有事你可以给他打电话。",
+     "fr": "Il a pris un congé ; si tu as besoin de quelque chose, tu peux l'appeler.",
+     "answer": 4
+    },
+    {
+     "text": "往前走，过了红绿灯就是。",
+     "fr": "Allez tout droit, c'est juste après le feu.",
+     "answer": 3
+    },
+    {
+     "text": "好多了，已经不发烧了。",
+     "fr": "Beaucoup mieux, je n'ai plus de fièvre.",
+     "answer": 2
+    }
+   ],
+   "id": "3-read_match-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 3,
+   "options": [
+    "你家附近有超市吗？",
+    "你这次考试考得怎么样？",
+    "我的雨伞不见了。",
+    "你怎么又迟到了？",
+    "我们几点出发？",
+    "你的房间真干净！"
+   ],
+   "options_fr": [
+    "Il y a un supermarché près de chez toi ?",
+    "Comment s'est passé ton examen cette fois-ci ?",
+    "Mon parapluie a disparu.",
+    "Pourquoi es-tu encore en retard ?",
+    "À quelle heure on part ?",
+    "Ta chambre est vraiment propre !"
+   ],
+   "items": [
+    {
+     "text": "八点吧，别忘了带护照。",
+     "fr": "Vers huit heures ; n'oublie pas ton passeport.",
+     "answer": 4
+    },
+    {
+     "text": "有，走路五分钟就到了。",
+     "fr": "Oui, c'est à cinq minutes à pied.",
+     "answer": 0
+    },
+    {
+     "text": "比上次好，数学得了九十分。",
+     "fr": "Mieux que la dernière fois, j'ai eu quatre-vingt-dix en maths.",
+     "answer": 1
+    },
+    {
+     "text": "是不是放在门口了？你去看看。",
+     "fr": "Tu ne l'aurais pas laissé à l'entrée ? Va voir.",
+     "answer": 2
+    },
+    {
+     "text": "对不起，路上车太多了。",
+     "fr": "Désolé, il y avait trop de voitures sur la route.",
+     "answer": 3
+    }
+   ],
+   "id": "3-read_match-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 3,
+   "options": [
+    "你昨天怎么没参加晚会？",
+    "你们公司离地铁站远吗？",
+    "你最近怎么这么忙？",
+    "我想搬家，你能帮我吗？",
+    "这个菜是你做的吗？",
+    "你喜欢什么季节？"
+   ],
+   "options_fr": [
+    "Pourquoi n'es-tu pas venu à la soirée hier ?",
+    "Ton entreprise est loin de la station de métro ?",
+    "Pourquoi es-tu si occupé en ce moment ?",
+    "Je veux déménager, tu peux m'aider ?",
+    "C'est toi qui as fait ce plat ?",
+    "Quelle saison préfères-tu ?"
+   ],
+   "items": [
+    {
+     "text": "我生病了，在家休息了一天。",
+     "fr": "J'étais malade, je me suis reposé toute la journée à la maison.",
+     "answer": 0
+    },
+    {
+     "text": "是啊，我妈妈教我的，你尝尝。",
+     "fr": "Oui, c'est ma mère qui me l'a appris, goûte.",
+     "answer": 4
+    },
+    {
+     "text": "公司要开一个重要的会议，我得准备很多东西。",
+     "fr": "L'entreprise organise une réunion importante, je dois préparer beaucoup de choses.",
+     "answer": 2
+    },
+    {
+     "text": "秋天，不冷也不热，很舒服。",
+     "fr": "L'automne, ni froid ni chaud, c'est très agréable.",
+     "answer": 5
+    },
+    {
+     "text": "当然可以，你什么时候搬？",
+     "fr": "Bien sûr, tu déménages quand ?",
+     "answer": 3
+    }
+   ],
+   "id": "3-read_match-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 3,
+   "options": [
+    "晚上一起去看电影吧？",
+    "你看见我的笔记本了吗？",
+    "外面风很大吗？",
+    "这个冰箱怎么样？",
+    "你为什么想去中国留学？",
+    "你弟弟多高？"
+   ],
+   "options_fr": [
+    "On va voir un film ensemble ce soir ?",
+    "Tu as vu mon carnet ?",
+    "Il y a beaucoup de vent dehors ?",
+    "Que penses-tu de ce réfrigérateur ?",
+    "Pourquoi veux-tu aller étudier en Chine ?",
+    "Il mesure combien, ton petit frère ?"
+   ],
+   "items": [
+    {
+     "text": "对不起，今天晚上我要加班。",
+     "fr": "Désolé, ce soir je dois faire des heures supplémentaires.",
+     "answer": 0
+    },
+    {
+     "text": "在桌子上，在那几本书下面。",
+     "fr": "Sur la table, sous ces quelques livres.",
+     "answer": 1
+    },
+    {
+     "text": "太旧了，我们换一个新的吧。",
+     "fr": "Il est trop vieux, changeons-le pour un neuf.",
+     "answer": 3
+    },
+    {
+     "text": "是啊，你出门的时候多穿件衣服。",
+     "fr": "Oui, mets un vêtement de plus quand tu sors.",
+     "answer": 2
+    },
+    {
+     "text": "因为我对中国文化很感兴趣。",
+     "fr": "Parce que la culture chinoise m'intéresse beaucoup.",
+     "answer": 4
+    }
+   ],
+   "id": "3-read_match-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 3,
+   "options": [
+    "这双鞋多少钱？",
+    "你想喝点儿什么？",
+    "你怎么不吃了？",
+    "小王结婚了吗？",
+    "你去过南方吗？",
+    "图书馆几点关门？"
+   ],
+   "options_fr": [
+    "Combien coûte cette paire de chaussures ?",
+    "Qu'est-ce que tu veux boire ?",
+    "Pourquoi tu ne manges plus ?",
+    "Xiao Wang est marié ?",
+    "Tu es déjà allé dans le Sud ?",
+    "À quelle heure ferme la bibliothèque ?"
+   ],
+   "items": [
+    {
+     "text": "我已经吃饱了。",
+     "fr": "J'ai déjà assez mangé.",
+     "answer": 2
+    },
+    {
+     "text": "两百块，有点儿贵。",
+     "fr": "Deux cents yuans, c'est un peu cher.",
+     "answer": 0
+    },
+    {
+     "text": "一杯咖啡吧，谢谢。",
+     "fr": "Un café, merci.",
+     "answer": 1
+    },
+    {
+     "text": "晚上九点，你还有一个小时。",
+     "fr": "À neuf heures du soir, il te reste une heure.",
+     "answer": 5
+    },
+    {
+     "text": "去年就结婚了，他妻子是老师。",
+     "fr": "Il s'est marié l'an dernier, sa femme est professeure.",
+     "answer": 3
+    }
+   ],
+   "id": "3-read_match-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_match",
+   "level": 3,
+   "options": [
+    "你的箱子怎么这么重？",
+    "电梯坏了吗？",
+    "我们坐船还是坐飞机？",
+    "你在看什么呢？",
+    "你认为这个办法怎么样？",
+    "你女儿几年级了？"
+   ],
+   "options_fr": [
+    "Pourquoi ta valise est-elle si lourde ?",
+    "L'ascenseur est en panne ?",
+    "On prend le bateau ou l'avion ?",
+    "Qu'est-ce que tu regardes ?",
+    "Que penses-tu de cette solution ?",
+    "Ta fille est en quelle année ?"
+   ],
+   "items": [
+    {
+     "text": "坐船吧，又便宜又有意思。",
+     "fr": "Prenons le bateau, c'est moins cher et plus amusant.",
+     "answer": 2
+    },
+    {
+     "text": "我觉得不错，可以试试。",
+     "fr": "Je la trouve bien, on peut essayer.",
+     "answer": 4
+    },
+    {
+     "text": "里面都是书，我从图书馆借的。",
+     "fr": "Elle est pleine de livres que j'ai empruntés à la bibliothèque.",
+     "answer": 0
+    },
+    {
+     "text": "今年上三年级了，学习很认真。",
+     "fr": "Elle est en troisième année cette année, elle travaille sérieusement.",
+     "answer": 5
+    },
+    {
+     "text": "一个关于大熊猫的节目。",
+     "fr": "Une émission sur les pandas géants.",
+     "answer": 3
+    }
+   ],
+   "id": "3-read_match-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 3,
+   "options": [
+    "终于",
+    "被",
+    "一共",
+    "而且",
+    "地方",
+    "极"
+   ],
+   "items": [
+    {
+     "text": "我的自行车（ ）朋友借走了。",
+     "fr": "Mon vélo a été emprunté par un ami.",
+     "answer": 1
+    },
+    {
+     "text": "这个（ ）很安静，我很喜欢。",
+     "fr": "Cet endroit est très calme, il me plaît beaucoup.",
+     "answer": 4
+    },
+    {
+     "text": "这家饭店的菜很好吃，（ ）不贵。",
+     "fr": "La cuisine de ce restaurant est très bonne, et en plus elle n'est pas chère.",
+     "answer": 3
+    },
+    {
+     "text": "他找了三个小时，（ ）找到了他的护照。",
+     "fr": "Il a cherché pendant trois heures et a enfin retrouvé son passeport.",
+     "answer": 0
+    },
+    {
+     "text": "这些东西（ ）多少钱？",
+     "fr": "Combien coûtent ces articles en tout ?",
+     "answer": 2
+    }
+   ],
+   "id": "3-word_fill-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 3,
+   "options": [
+    "认真",
+    "刚",
+    "只要",
+    "把",
+    "习惯",
+    "突然"
+   ],
+   "items": [
+    {
+     "text": "他学习很（ ），每天都复习。",
+     "fr": "Il étudie très sérieusement, il révise tous les jours.",
+     "answer": 0
+    },
+    {
+     "text": "请（ ）门关上。",
+     "fr": "Ferme la porte, s'il te plaît.",
+     "answer": 3
+    },
+    {
+     "text": "我（ ）到家，他就来了。",
+     "fr": "Je venais à peine d'arriver à la maison qu'il est arrivé.",
+     "answer": 1
+    },
+    {
+     "text": "我们正在聊天儿，外面（ ）下起了大雨。",
+     "fr": "Nous étions en train de discuter quand il s'est soudain mis à pleuvoir à verse.",
+     "answer": 5
+    },
+    {
+     "text": "来中国以后，我慢慢（ ）了这里的天气。",
+     "fr": "Depuis que je suis en Chine, je me suis peu à peu habitué au climat d'ici.",
+     "answer": 4
+    }
+   ],
+   "id": "3-word_fill-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 3,
+   "options": [
+    "除了",
+    "变化",
+    "关于",
+    "一共",
+    "方便",
+    "应该"
+   ],
+   "items": [
+    {
+     "text": "你感冒了，（ ）多喝水。",
+     "fr": "Tu es enrhumé, tu devrais boire beaucoup d'eau.",
+     "answer": 5
+    },
+    {
+     "text": "这儿离地铁站很近，很（ ）。",
+     "fr": "C'est tout près de la station de métro, très pratique.",
+     "answer": 4
+    },
+    {
+     "text": "这几年，我们城市的（ ）很大。",
+     "fr": "Ces dernières années, notre ville a beaucoup changé.",
+     "answer": 1
+    },
+    {
+     "text": "这是一本（ ）中国历史的书。",
+     "fr": "C'est un livre sur l'histoire de la Chine.",
+     "answer": 2
+    },
+    {
+     "text": "（ ）小李，别的同学都来了。",
+     "fr": "À part Xiao Li, tous les autres camarades sont venus.",
+     "answer": 0
+    }
+   ],
+   "id": "3-word_fill-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 3,
+   "options": [
+    "然后",
+    "差不多",
+    "一定",
+    "简单",
+    "担心",
+    "一块儿"
+   ],
+   "items": [
+    {
+     "text": "A：今天的作业难吗？\nB：不难，很（ ），半个小时就做完了。",
+     "fr": "— Les devoirs d'aujourd'hui sont difficiles ? — Non, très simples, je les ai finis en une demi-heure.",
+     "answer": 3
+    },
+    {
+     "text": "A：我先去洗个澡，（ ）跟你们去吃饭。\nB：好，我们等你。",
+     "fr": "— Je vais d'abord prendre une douche, puis j'irai manger avec vous. — D'accord, on t'attend.",
+     "answer": 0
+    },
+    {
+     "text": "A：我明天去北京开会。\nB：路上（ ）要注意安全。",
+     "fr": "— Demain je vais à une réunion à Pékin. — Fais bien attention sur la route.",
+     "answer": 2
+    },
+    {
+     "text": "A：你们几点到？\nB：（ ）七点吧。",
+     "fr": "— Vous arrivez à quelle heure ? — Vers sept heures, à peu près.",
+     "answer": 1
+    },
+    {
+     "text": "A：孩子还没回来，我有点儿（ ）。\nB：别着急，他马上就到了。",
+     "fr": "— L'enfant n'est pas encore rentré, je suis un peu inquiet. — Ne t'en fais pas, il arrive tout de suite.",
+     "answer": 4
+    }
+   ],
+   "id": "3-word_fill-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 3,
+   "options": [
+    "结束",
+    "满意",
+    "刚才",
+    "合适",
+    "打算",
+    "记"
+   ],
+   "items": [
+    {
+     "text": "A：这件衬衫你穿着很（ ）。\nB：是吗？那我就买这件。",
+     "fr": "— Cette chemise te va très bien. — Ah oui ? Alors je prends celle-ci.",
+     "answer": 3
+    },
+    {
+     "text": "A：经理在吗？\nB：他（ ）出去了，你下午再来吧。",
+     "fr": "— Le directeur est là ? — Il vient de sortir, revenez cet après-midi.",
+     "answer": 2
+    },
+    {
+     "text": "A：你的手机号码是多少？\nB：我说，你（ ）一下。",
+     "fr": "— Quel est ton numéro de téléphone ? — Je te le dis, note-le.",
+     "answer": 5
+    },
+    {
+     "text": "A：周末你有什么（ ）？\nB：我想去看看爷爷奶奶。",
+     "fr": "— Qu'est-ce que tu prévois ce week-end ? — Je voudrais aller voir mes grands-parents.",
+     "answer": 4
+    },
+    {
+     "text": "A：你对这个房子（ ）吗？\nB：很好，又大又干净。",
+     "fr": "— Tu es content de cette maison ? — Très, elle est grande et propre.",
+     "answer": 1
+    }
+   ],
+   "id": "3-word_fill-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 3,
+   "options": [
+    "以为",
+    "借",
+    "需要",
+    "层",
+    "遇到",
+    "小心"
+   ],
+   "items": [
+    {
+     "text": "A：外面下雪了，路上（ ）点儿。\nB：好的，我会慢慢开车的。",
+     "fr": "— Il neige dehors, sois prudent sur la route. — D'accord, je conduirai doucement.",
+     "answer": 5
+    },
+    {
+     "text": "A：你的电脑能（ ）我用一下吗？\nB：可以，你用吧。",
+     "fr": "— Tu peux me prêter ton ordinateur un moment ? — Oui, vas-y.",
+     "answer": 1
+    },
+    {
+     "text": "A：我今天在超市（ ）了我的小学老师。\nB：真的？她还记得你吗？",
+     "fr": "— Aujourd'hui j'ai croisé mon institutrice au supermarché. — C'est vrai ? Elle se souvenait encore de toi ?",
+     "answer": 4
+    },
+    {
+     "text": "A：我（ ）你今天不来了。\nB：对不起，路上车太多了。",
+     "fr": "— Je croyais que tu ne viendrais pas aujourd'hui. — Désolé, il y avait trop de voitures.",
+     "answer": 0
+    },
+    {
+     "text": "A：你住在几（ ）？\nB：十二楼。",
+     "fr": "— Tu habites à quel étage ? — Au douzième.",
+     "answer": 3
+    }
+   ],
+   "id": "3-word_fill-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "我们公司从下个月开始，每个星期五下午不用上班，大家可以早点儿回家休息。",
+   "question": "从下个月开始，星期五下午：",
+   "fr": "À partir du mois prochain, dans notre entreprise, on ne travaillera plus le vendredi après-midi ; tout le monde pourra rentrer plus tôt se reposer.",
+   "question_fr": "À partir du mois prochain, le vendredi après-midi :",
+   "options": [
+    "要开会",
+    "要加班",
+    "不用上班"
+   ],
+   "options_fr": [
+    "il y a une réunion",
+    "il faut faire des heures en plus",
+    "on ne travaille pas"
+   ],
+   "answer": 2,
+   "id": "3-read_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "小王以前很胖，后来他每天坚持锻炼身体，现在瘦了十公斤。",
+   "question": "关于小王，可以知道：",
+   "fr": "Xiao Wang était très gros ; ensuite il a fait du sport tous les jours sans abandonner, et maintenant il a perdu dix kilos.",
+   "question_fr": "Au sujet de Xiao Wang, on sait que :",
+   "options": [
+    "他瘦了",
+    "他身体不好",
+    "他不爱运动"
+   ],
+   "options_fr": [
+    "il a maigri",
+    "il est en mauvaise santé",
+    "il n'aime pas le sport"
+   ],
+   "answer": 0,
+   "id": "3-read_mcq-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "这家宾馆离火车站很近，房间也很干净，就是早饭不太好吃。",
+   "question": "说话人觉得这家宾馆哪方面不好？",
+   "fr": "Cet hôtel est tout près de la gare et les chambres sont propres ; seul le petit déjeuner n'est pas très bon.",
+   "question_fr": "Qu'est-ce qui ne va pas dans cet hôtel, selon la personne ?",
+   "options": [
+    "离车站远",
+    "房间",
+    "早饭"
+   ],
+   "options_fr": [
+    "il est loin de la gare",
+    "les chambres",
+    "le petit déjeuner"
+   ],
+   "answer": 2,
+   "id": "3-read_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "我女儿特别喜欢动物，所以我们一有时间就带她去动物园。",
+   "question": "他们经常去动物园，是因为：",
+   "fr": "Ma fille adore les animaux, alors dès que nous avons du temps, nous l'emmenons au zoo.",
+   "question_fr": "Ils vont souvent au zoo parce que :",
+   "options": [
+    "动物园离家很近",
+    "女儿喜欢动物",
+    "门票很便宜"
+   ],
+   "options_fr": [
+    "le zoo est près de chez eux",
+    "leur fille aime les animaux",
+    "l'entrée n'est pas chère"
+   ],
+   "answer": 1,
+   "id": "3-read_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "现在很多年轻人喜欢在网上买东西，因为又方便又便宜，不用出门。",
+   "question": "年轻人为什么喜欢在网上买东西？",
+   "fr": "Aujourd'hui, beaucoup de jeunes aiment acheter sur Internet, parce que c'est pratique et bon marché, et qu'on n'a pas besoin de sortir.",
+   "question_fr": "Pourquoi les jeunes aiment-ils acheter sur Internet ?",
+   "options": [
+    "可以认识朋友",
+    "又方便又便宜",
+    "东西很漂亮"
+   ],
+   "options_fr": [
+    "on peut se faire des amis",
+    "c'est pratique et pas cher",
+    "les articles sont jolis"
+   ],
+   "answer": 1,
+   "id": "3-read_mcq-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "明天的数学考试不在教室，在三楼的会议室，大家别走错了。",
+   "question": "明天的考试在哪儿？",
+   "fr": "Demain, l'examen de maths n'aura pas lieu dans la salle de classe mais dans la salle de réunion du troisième étage ; ne vous trompez pas.",
+   "question_fr": "Où a lieu l'examen de demain ?",
+   "options": [
+    "图书馆",
+    "会议室",
+    "教室"
+   ],
+   "options_fr": [
+    "à la bibliothèque",
+    "dans la salle de réunion",
+    "dans la salle de classe"
+   ],
+   "answer": 1,
+   "id": "3-read_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "春天到了，公园里的花都开了，很多人周末带着孩子来这儿照相。",
+   "question": "人们周末来公园做什么？",
+   "fr": "Le printemps est arrivé, toutes les fleurs du parc sont écloses ; le week-end, beaucoup de gens viennent ici prendre des photos avec leurs enfants.",
+   "question_fr": "Que viennent faire les gens au parc le week-end ?",
+   "options": [
+    "跑步",
+    "开会",
+    "照相"
+   ],
+   "options_fr": [
+    "courir",
+    "faire une réunion",
+    "prendre des photos"
+   ],
+   "answer": 2,
+   "id": "3-read_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "我的行李箱坏了，明天去旅游以前得买个新的。",
+   "question": "他明天以前要做什么？",
+   "fr": "Ma valise est cassée, je dois en acheter une neuve avant de partir en voyage demain.",
+   "question_fr": "Que doit-il faire avant demain ?",
+   "options": [
+    "买行李箱",
+    "去银行",
+    "找护照"
+   ],
+   "options_fr": [
+    "acheter une valise",
+    "aller à la banque",
+    "chercher son passeport"
+   ],
+   "answer": 0,
+   "id": "3-read_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "小李的爱好是踢足球，虽然他个子不高，但是踢得非常好。",
+   "question": "小李：",
+   "fr": "Le passe-temps de Xiao Li, c'est le football ; il n'est pas grand, mais il joue extrêmement bien.",
+   "question_fr": "Xiao Li :",
+   "options": [
+    "不喜欢运动",
+    "足球踢得很好",
+    "个子很高"
+   ],
+   "options_fr": [
+    "n'aime pas le sport",
+    "joue très bien au football",
+    "est très grand"
+   ],
+   "answer": 1,
+   "id": "3-read_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "王阿姨养了一只小狗，它很聪明，能听懂王阿姨说的话。",
+   "question": "那只小狗怎么样？",
+   "fr": "Tante Wang a un petit chien ; il est très intelligent, il comprend ce qu'elle dit.",
+   "question_fr": "Comment est ce petit chien ?",
+   "options": [
+    "很聪明",
+    "不听话",
+    "很胖"
+   ],
+   "options_fr": [
+    "très intelligent",
+    "désobéissant",
+    "très gros"
+   ],
+   "answer": 0,
+   "id": "3-read_mcq-010",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "这个季节天气变化很大，早上冷，中午热，大家要注意别感冒。",
+   "question": "这个季节：",
+   "fr": "En cette saison, le temps change beaucoup ; il fait froid le matin et chaud à midi, faites attention à ne pas vous enrhumer.",
+   "question_fr": "En cette saison :",
+   "options": [
+    "常常下雨",
+    "天气变化大",
+    "一直很冷"
+   ],
+   "options_fr": [
+    "il pleut souvent",
+    "le temps change beaucoup",
+    "il fait toujours froid"
+   ],
+   "answer": 1,
+   "id": "3-read_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "以前我总是骑自行车上班，现在公司搬到了城市东边，离家很远，我只能坐地铁了。",
+   "question": "他现在怎么上班？",
+   "fr": "Avant, j'allais toujours au travail à vélo ; maintenant l'entreprise a déménagé à l'est de la ville, loin de chez moi, et je n'ai pas d'autre choix que le métro.",
+   "question_fr": "Comment va-t-il au travail maintenant ?",
+   "options": [
+    "骑自行车",
+    "开车",
+    "坐地铁"
+   ],
+   "options_fr": [
+    "à vélo",
+    "en voiture",
+    "en métro"
+   ],
+   "answer": 2,
+   "id": "3-read_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "我和丈夫是在大学的运动会上认识的，那时候他是运动员。",
+   "question": "她丈夫以前是：",
+   "fr": "Mon mari et moi nous sommes rencontrés lors des jeux sportifs de l'université ; à l'époque il était athlète.",
+   "question_fr": "Son mari était autrefois :",
+   "options": [
+    "医生",
+    "老师",
+    "运动员"
+   ],
+   "options_fr": [
+    "médecin",
+    "professeur",
+    "athlète"
+   ],
+   "answer": 2,
+   "id": "3-read_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "有些人觉得喝咖啡对身体不好，其实每天喝一两杯是没有关系的。",
+   "question": "说话人认为每天喝一两杯咖啡：",
+   "fr": "Certains pensent que le café est mauvais pour la santé ; en fait, en boire une ou deux tasses par jour ne pose aucun problème.",
+   "question_fr": "Selon la personne, boire une ou deux tasses de café par jour :",
+   "options": [
+    "会睡不好",
+    "没关系",
+    "对身体不好"
+   ],
+   "options_fr": [
+    "empêche de bien dormir",
+    "ne pose pas de problème",
+    "est mauvais pour la santé"
+   ],
+   "answer": 1,
+   "id": "3-read_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "这本书的故事很有意思，我一个晚上就看完了，你也可以借去看看。",
+   "question": "说话人觉得那本书：",
+   "fr": "L'histoire de ce livre est passionnante, je l'ai lu en une soirée ; tu peux aussi l'emprunter pour le lire.",
+   "question_fr": "Selon la personne, ce livre :",
+   "options": [
+    "很有意思",
+    "太长了",
+    "很难懂"
+   ],
+   "options_fr": [
+    "est passionnant",
+    "est trop long",
+    "est difficile à comprendre"
+   ],
+   "answer": 0,
+   "id": "3-read_mcq-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "我们小区旁边新开了一个超市，东西很新鲜，而且晚上十一点才关门。",
+   "question": "关于新超市，可以知道：",
+   "fr": "Un nouveau supermarché a ouvert à côté de notre résidence ; les produits sont très frais, et en plus il ne ferme qu'à onze heures du soir.",
+   "question_fr": "Au sujet du nouveau supermarché, on sait que :",
+   "options": [
+    "东西很新鲜",
+    "晚上九点关门",
+    "离小区很远"
+   ],
+   "options_fr": [
+    "les produits sont frais",
+    "il ferme à neuf heures du soir",
+    "il est loin de la résidence"
+   ],
+   "answer": 0,
+   "id": "3-read_mcq-016",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "今天是我们结婚十年的日子，我丈夫给我买了一个很漂亮的礼物。",
+   "question": "今天是什么日子？",
+   "fr": "Aujourd'hui, ça fait dix ans que nous sommes mariés ; mon mari m'a offert un très beau cadeau.",
+   "question_fr": "Quel jour est-ce aujourd'hui ?",
+   "options": [
+    "她的生日",
+    "新年",
+    "结婚十年"
+   ],
+   "options_fr": [
+    "son anniversaire",
+    "le Nouvel An",
+    "leurs dix ans de mariage"
+   ],
+   "answer": 2,
+   "id": "3-read_mcq-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 3,
+   "text": "李经理，客人已经到了，在会议室等您，您现在过去吗？",
+   "question": "客人在哪儿？",
+   "fr": "Monsieur Li, les invités sont arrivés, ils vous attendent dans la salle de réunion ; vous y allez maintenant ?",
+   "question_fr": "Où sont les invités ?",
+   "options": [
+    "会议室",
+    "宾馆",
+    "办公室"
+   ],
+   "options_fr": [
+    "dans la salle de réunion",
+    "à l'hôtel",
+    "dans le bureau"
+   ],
+   "answer": 0,
+   "id": "3-read_mcq-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 3,
+   "text": "我叫马丽，是一名留学生，来中国已经两年了。刚来的时候，我的汉语不太好，也不习惯这里的生活。后来我认识了很多中国朋友，他们经常帮助我，带我去很多地方。现在我的汉语水平提高了很多，我也越来越喜欢这里了。",
+   "fr": "Je m'appelle Ma Li, je suis étudiante étrangère et je suis en Chine depuis deux ans. Au début, mon chinois n'était pas très bon et je n'étais pas habituée à la vie d'ici. Ensuite, j'ai rencontré beaucoup d'amis chinois ; ils m'ont souvent aidée et m'ont emmenée dans beaucoup d'endroits. Aujourd'hui, mon chinois a beaucoup progressé et je me plais de plus en plus ici.",
+   "items": [
+    {
+     "question": "马丽刚来中国的时候：",
+     "question_fr": "Quand Ma Li est arrivée en Chine :",
+     "options": [
+      "汉语不太好",
+      "有很多朋友",
+      "很喜欢这里"
+     ],
+     "options_fr": [
+      "son chinois n'était pas très bon",
+      "elle avait beaucoup d'amis",
+      "elle aimait beaucoup cet endroit"
+     ],
+     "answer": 0
+    },
+    {
+     "question": "根据这段话，可以知道马丽：",
+     "question_fr": "D'après ce texte, on sait que Ma Li :",
+     "options": [
+      "汉语水平提高了",
+      "不喜欢中国朋友",
+      "想回国了"
+     ],
+     "options_fr": [
+      "a fait des progrès en chinois",
+      "n'aime pas ses amis chinois",
+      "veut rentrer dans son pays"
+     ],
+     "answer": 0
+    }
+   ],
+   "id": "3-read_passage-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 3,
+   "text": "周末我和爸爸妈妈去爬山了。早上七点我们就出发了，路上车不多，一个小时就到了山下。山不太高，但是很漂亮，到处都是花和树。我们在山上吃了午饭，下午四点才回家。虽然有点儿累，但是大家都很开心。",
+   "fr": "Ce week-end, je suis allé faire de la montagne avec mes parents. Nous sommes partis dès sept heures du matin ; il y avait peu de voitures, et en une heure nous étions au pied de la montagne. Elle n'est pas très haute, mais elle est très belle, avec des fleurs et des arbres partout. Nous avons déjeuné là-haut et ne sommes rentrés qu'à quatre heures de l'après-midi. Nous étions un peu fatigués, mais tout le monde était très content.",
+   "items": [
+    {
+     "question": "他们几点出发？",
+     "question_fr": "À quelle heure sont-ils partis ?",
+     "options": [
+      "八点",
+      "四点",
+      "七点"
+     ],
+     "options_fr": [
+      "à huit heures",
+      "à quatre heures",
+      "à sept heures"
+     ],
+     "answer": 2
+    },
+    {
+     "question": "关于那个山，可以知道：",
+     "question_fr": "Au sujet de cette montagne, on sait que :",
+     "options": [
+      "很高",
+      "很漂亮",
+      "人很多"
+     ],
+     "options_fr": [
+      "elle est très haute",
+      "elle est très belle",
+      "il y a beaucoup de monde"
+     ],
+     "answer": 1
+    }
+   ],
+   "id": "3-read_passage-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 3,
+   "text": "我奶奶今年八十岁了，身体非常健康。她每天早上六点起床，先去公园走半个小时，然后回家做早饭。她说，人老了更要多运动，还要每天都开开心心的。",
+   "fr": "Ma grand-mère a quatre-vingts ans cette année et elle est en excellente santé. Elle se lève tous les matins à six heures, va d'abord marcher une demi-heure au parc, puis rentre préparer le petit déjeuner. Elle dit qu'en vieillissant il faut bouger encore plus, et être joyeux chaque jour.",
+   "items": [
+    {
+     "question": "奶奶每天早上先做什么？",
+     "question_fr": "Que fait la grand-mère en premier chaque matin ?",
+     "options": [
+      "去公园走路",
+      "做早饭",
+      "看报纸"
+     ],
+     "options_fr": [
+      "elle va marcher au parc",
+      "elle prépare le petit déjeuner",
+      "elle lit le journal"
+     ],
+     "answer": 0
+    },
+    {
+     "question": "奶奶认为老人应该：",
+     "question_fr": "Selon la grand-mère, les personnes âgées devraient :",
+     "options": [
+      "少出门",
+      "多休息",
+      "多运动"
+     ],
+     "options_fr": [
+      "sortir moins",
+      "se reposer davantage",
+      "bouger davantage"
+     ],
+     "answer": 2
+    }
+   ],
+   "id": "3-read_passage-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 3,
+   "text": "很多人喜欢养猫和狗。养小动物不但能让人开心，而且能让人更有爱心。但是养动物也需要花很多时间和钱，比如要带它们去看病，给它们买吃的东西。所以，在养以前，你要想清楚自己能不能照顾好它们。",
+   "fr": "Beaucoup de gens aiment avoir un chat ou un chien. Avoir un petit animal rend non seulement heureux, mais aussi plus bienveillant. Mais cela demande aussi beaucoup de temps et d'argent, par exemple pour l'emmener chez le vétérinaire ou lui acheter à manger. Avant d'en prendre un, il faut donc bien réfléchir : saurez-vous vous en occuper ?",
+   "items": [
+    {
+     "question": "养小动物能让人：",
+     "question_fr": "Avoir un petit animal peut rendre les gens :",
+     "options": [
+      "生病",
+      "开心",
+      "更忙"
+     ],
+     "options_fr": [
+      "malades",
+      "heureux",
+      "plus occupés"
+     ],
+     "answer": 1
+    },
+    {
+     "question": "说话人认为在养小动物以前应该：",
+     "question_fr": "Selon l'auteur, avant de prendre un petit animal, il faut :",
+     "options": [
+      "买很多东西",
+      "问问医生",
+      "想清楚"
+     ],
+     "options_fr": [
+      "acheter beaucoup de choses",
+      "demander à un médecin",
+      "bien réfléchir"
+     ],
+     "answer": 2
+    }
+   ],
+   "id": "3-read_passage-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 3,
+   "text": "我是一名司机，已经开了十几年出租车了。每天我都会遇到很多不同的客人，有的人喜欢跟我聊天儿，有的人一上车就睡觉。我最喜欢的是给外地来的游客介绍我们的城市，告诉他们哪儿好玩儿，哪儿的东西好吃。",
+   "fr": "Je suis chauffeur, je conduis un taxi depuis plus de dix ans. Chaque jour, je rencontre beaucoup de clients différents ; certains aiment discuter avec moi, d'autres s'endorment dès qu'ils montent. Ce que je préfère, c'est présenter notre ville aux touristes venus d'ailleurs, leur dire où l'on s'amuse et où l'on mange bien.",
+   "items": [
+    {
+     "question": "说话人是做什么的？",
+     "question_fr": "Que fait la personne qui parle ?",
+     "options": [
+      "服务员",
+      "出租车司机",
+      "老师"
+     ],
+     "options_fr": [
+      "serveur",
+      "chauffeur de taxi",
+      "professeur"
+     ],
+     "answer": 1
+    },
+    {
+     "question": "他最喜欢做什么？",
+     "question_fr": "Qu'est-ce qu'il préfère faire ?",
+     "options": [
+      "跟客人聊天儿",
+      "在车上睡觉",
+      "给游客介绍城市"
+     ],
+     "options_fr": [
+      "discuter avec les clients",
+      "dormir dans la voiture",
+      "présenter la ville aux touristes"
+     ],
+     "answer": 2
+    }
+   ],
+   "id": "3-read_passage-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 3,
+   "text": "上个月我搬家了，新房子离公司很近，走路只要十分钟。以前我每天早上六点就得起床，坐一个多小时地铁去上班。现在我可以七点半起床，还有时间做早饭。就是房租比以前的贵一些，但是我很满意。",
+   "fr": "Le mois dernier, j'ai déménagé ; le nouveau logement est tout près du bureau, à seulement dix minutes à pied. Avant, je devais me lever à six heures tous les matins et prendre le métro plus d'une heure pour aller travailler. Maintenant je peux me lever à sept heures et demie, et j'ai même le temps de préparer le petit déjeuner. Le loyer est juste un peu plus cher qu'avant, mais j'en suis très content.",
+   "items": [
+    {
+     "question": "搬家以后，他每天早上几点起床？",
+     "question_fr": "Depuis son déménagement, à quelle heure se lève-t-il le matin ?",
+     "options": [
+      "七点半",
+      "八点",
+      "六点"
+     ],
+     "options_fr": [
+      "à sept heures et demie",
+      "à huit heures",
+      "à six heures"
+     ],
+     "answer": 0
+    },
+    {
+     "question": "关于新房子，可以知道：",
+     "question_fr": "Au sujet du nouveau logement, on sait que :",
+     "options": [
+      "离公司很近",
+      "比以前的便宜",
+      "在地铁站旁边"
+     ],
+     "options_fr": [
+      "il est près du bureau",
+      "il est moins cher qu'avant",
+      "il est à côté du métro"
+     ],
+     "answer": 0
+    }
+   ],
+   "id": "3-read_passage-006",
    "versions": [
     "2.0",
     "3.0"

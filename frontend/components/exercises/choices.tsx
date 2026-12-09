@@ -70,15 +70,23 @@ export function TextChoices({
   state,
   onPick,
   showPinyin,
+  list = false,
 }: {
   options: string[];
   translations?: string[];
   state: ChoiceState;
   onPick: (i: number) => void;
   showPinyin: boolean;
+  /** One option per row (whole sentences). */
+  list?: boolean;
 }) {
   return (
-    <div className={cn("grid gap-2", options.length > 3 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-3")}>
+    <div
+      className={cn(
+        "grid gap-2",
+        list ? "sm:grid-cols-2" : options.length > 3 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-3"
+      )}
+    >
       {options.map((text, i) => (
         <button
           key={i}

@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { href: "/comprehension", label: "Compréhension" },
   { href: "/listening", label: "Écoute" },
+  { href: "/reading", label: "Lecture" },
   { href: "/writing", label: "Écriture HSK" },
   { href: "/grammar", label: "Grammaire" },
   { href: "/classifiers", label: "Classificateurs" },

@@ -1,0 +1,530 @@
+# HSK 3 — reading (阅读), HSK 3.0 format: questions written for this app.
+# read_match: a sentence and the one it answers (or that answers it), no pinyin.
+# word_fill: groups 1-3 are sentences (questions 41-45), groups 4-6 dialogues A / B (46-50).
+# The build script shuffles the options: in read_mcq / read_passage the right answer is written first.
+# Append new items at the end (ids are numbered by position).
+
+read_match:
+  - options:
+      - 经理今天怎么没来上班？
+      - 你的汉语说得越来越好了。
+      - 你知道最近的银行在哪儿吗？
+      - 这个周末我们去爬山，怎么样？
+      - 你感冒好点儿了吗？
+      - 这件衬衫有大一点儿的吗？
+    ofr:
+      - Pourquoi le directeur n'est-il pas venu au travail aujourd'hui ?
+      - Ton chinois est de mieux en mieux.
+      - Tu sais où est la banque la plus proche ?
+      - Ce week-end, on va faire de la montagne, ça te dit ?
+      - Ton rhume va mieux ?
+      - Vous avez cette chemise dans une taille plus grande ?
+    items:
+      - text: 他请假了，有事你可以给他打电话。
+        fr: Il a pris un congé ; si tu as besoin de quelque chose, tu peux l'appeler.
+        answer: A
+      - text: 谢谢，我每天都练习一个小时。
+        fr: Merci, je m'entraîne une heure tous les jours.
+        answer: B
+      - text: 往前走，过了红绿灯就是。
+        fr: Allez tout droit, c'est juste après le feu.
+        answer: C
+      - text: 好啊，如果不下雨的话就去。
+        fr: D'accord, on y va s'il ne pleut pas.
+        answer: D
+      - text: 好多了，已经不发烧了。
+        fr: Beaucoup mieux, je n'ai plus de fièvre.
+        answer: E
+  - options:
+      - 你这次考试考得怎么样？
+      - 你家附近有超市吗？
+      - 我的雨伞不见了。
+      - 你怎么又迟到了？
+      - 我们几点出发？
+      - 你的房间真干净！
+    ofr:
+      - Comment s'est passé ton examen cette fois-ci ?
+      - Il y a un supermarché près de chez toi ?
+      - Mon parapluie a disparu.
+      - Pourquoi es-tu encore en retard ?
+      - À quelle heure on part ?
+      - Ta chambre est vraiment propre !
+    items:
+      - text: 是不是放在门口了？你去看看。
+        fr: Tu ne l'aurais pas laissé à l'entrée ? Va voir.
+        answer: C
+      - text: 比上次好，数学得了九十分。
+        fr: Mieux que la dernière fois, j'ai eu quatre-vingt-dix en maths.
+        answer: A
+      - text: 有，走路五分钟就到了。
+        fr: Oui, c'est à cinq minutes à pied.
+        answer: B
+      - text: 对不起，路上车太多了。
+        fr: Désolé, il y avait trop de voitures sur la route.
+        answer: D
+      - text: 八点吧，别忘了带护照。
+        fr: Vers huit heures ; n'oublie pas ton passeport.
+        answer: E
+  - options:
+      - 你最近怎么这么忙？
+      - 这个菜是你做的吗？
+      - 我想搬家，你能帮我吗？
+      - 你昨天怎么没参加晚会？
+      - 你喜欢什么季节？
+      - 你们公司离地铁站远吗？
+    ofr:
+      - Pourquoi es-tu si occupé en ce moment ?
+      - C'est toi qui as fait ce plat ?
+      - Je veux déménager, tu peux m'aider ?
+      - Pourquoi n'es-tu pas venu à la soirée hier ?
+      - Quelle saison préfères-tu ?
+      - Ton entreprise est loin de la station de métro ?
+    items:
+      - text: 是啊，我妈妈教我的，你尝尝。
+        fr: Oui, c'est ma mère qui me l'a appris, goûte.
+        answer: B
+      - text: 公司要开一个重要的会议，我得准备很多东西。
+        fr: L'entreprise organise une réunion importante, je dois préparer beaucoup de choses.
+        answer: A
+      - text: 我生病了，在家休息了一天。
+        fr: J'étais malade, je me suis reposé toute la journée à la maison.
+        answer: D
+      - text: 当然可以，你什么时候搬？
+        fr: Bien sûr, tu déménages quand ?
+        answer: C
+      - text: 秋天，不冷也不热，很舒服。
+        fr: L'automne, ni froid ni chaud, c'est très agréable.
+        answer: E
+  - options:
+      - 你看见我的笔记本了吗？
+      - 你为什么想去中国留学？
+      - 这个冰箱怎么样？
+      - 晚上一起去看电影吧？
+      - 外面风很大吗？
+      - 你弟弟多高？
+    ofr:
+      - Tu as vu mon carnet ?
+      - Pourquoi veux-tu aller étudier en Chine ?
+      - Que penses-tu de ce réfrigérateur ?
+      - On va voir un film ensemble ce soir ?
+      - Il y a beaucoup de vent dehors ?
+      - Il mesure combien, ton petit frère ?
+    items:
+      - text: 在桌子上，在那几本书下面。
+        fr: Sur la table, sous ces quelques livres.
+        answer: A
+      - text: 因为我对中国文化很感兴趣。
+        fr: Parce que la culture chinoise m'intéresse beaucoup.
+        answer: B
+      - text: 太旧了，我们换一个新的吧。
+        fr: Il est trop vieux, changeons-le pour un neuf.
+        answer: C
+      - text: 对不起，今天晚上我要加班。
+        fr: Désolé, ce soir je dois faire des heures supplémentaires.
+        answer: D
+      - text: 是啊，你出门的时候多穿件衣服。
+        fr: Oui, mets un vêtement de plus quand tu sors.
+        answer: E
+  - options:
+      - 这双鞋多少钱？
+      - 你怎么不吃了？
+      - 小王结婚了吗？
+      - 你想喝点儿什么？
+      - 你去过南方吗？
+      - 图书馆几点关门？
+    ofr:
+      - Combien coûte cette paire de chaussures ?
+      - Pourquoi tu ne manges plus ?
+      - Xiao Wang est marié ?
+      - Qu'est-ce que tu veux boire ?
+      - Tu es déjà allé dans le Sud ?
+      - À quelle heure ferme la bibliothèque ?
+    items:
+      - text: 我已经吃饱了。
+        fr: J'ai déjà assez mangé.
+        answer: B
+      - text: 两百块，有点儿贵。
+        fr: Deux cents yuans, c'est un peu cher.
+        answer: A
+      - text: 去年就结婚了，他妻子是老师。
+        fr: Il s'est marié l'an dernier, sa femme est professeure.
+        answer: C
+      - text: 一杯咖啡吧，谢谢。
+        fr: Un café, merci.
+        answer: D
+      - text: 晚上九点，你还有一个小时。
+        fr: À neuf heures du soir, il te reste une heure.
+        answer: F
+  - options:
+      - 你认为这个办法怎么样？
+      - 你女儿几年级了？
+      - 我们坐船还是坐飞机？
+      - 你的箱子怎么这么重？
+      - 你在看什么呢？
+      - 电梯坏了吗？
+    ofr:
+      - Que penses-tu de cette solution ?
+      - Ta fille est en quelle année ?
+      - On prend le bateau ou l'avion ?
+      - Pourquoi ta valise est-elle si lourde ?
+      - Qu'est-ce que tu regardes ?
+      - L'ascenseur est en panne ?
+    items:
+      - text: 今年上三年级了，学习很认真。
+        fr: Elle est en troisième année cette année, elle travaille sérieusement.
+        answer: B
+      - text: 我觉得不错，可以试试。
+        fr: Je la trouve bien, on peut essayer.
+        answer: A
+      - text: 坐船吧，又便宜又有意思。
+        fr: Prenons le bateau, c'est moins cher et plus amusant.
+        answer: C
+      - text: 里面都是书，我从图书馆借的。
+        fr: Elle est pleine de livres que j'ai empruntés à la bibliothèque.
+        answer: D
+      - text: 一个关于大熊猫的节目。
+        fr: Une émission sur les pandas géants.
+        answer: E
+
+word_fill:
+  - options: [地方, 终于, 被, 一共, 而且, 极]
+    items:
+      - text: 这个（ ）很安静，我很喜欢。
+        fr: Cet endroit est très calme, il me plaît beaucoup.
+        answer: A
+      - text: 他找了三个小时，（ ）找到了他的护照。
+        fr: Il a cherché pendant trois heures et a enfin retrouvé son passeport.
+        answer: B
+      - text: 我的自行车（ ）朋友借走了。
+        fr: Mon vélo a été emprunté par un ami.
+        answer: C
+      - text: 这些东西（ ）多少钱？
+        fr: Combien coûtent ces articles en tout ?
+        answer: D
+      - text: 这家饭店的菜很好吃，（ ）不贵。
+        fr: La cuisine de ce restaurant est très bonne, et en plus elle n'est pas chère.
+        answer: E
+  - options: [习惯, 把, 突然, 刚, 认真, 只要]
+    items:
+      - text: 来中国以后，我慢慢（ ）了这里的天气。
+        fr: Depuis que je suis en Chine, je me suis peu à peu habitué au climat d'ici.
+        answer: A
+      - text: 请（ ）门关上。
+        fr: Ferme la porte, s'il te plaît.
+        answer: B
+      - text: 我们正在聊天儿，外面（ ）下起了大雨。
+        fr: Nous étions en train de discuter quand il s'est soudain mis à pleuvoir à verse.
+        answer: C
+      - text: 我（ ）到家，他就来了。
+        fr: Je venais à peine d'arriver à la maison qu'il est arrivé.
+        answer: D
+      - text: 他学习很（ ），每天都复习。
+        fr: Il étudie très sérieusement, il révise tous les jours.
+        answer: E
+  - options: [方便, 除了, 变化, 应该, 关于, 一共]
+    items:
+      - text: 这儿离地铁站很近，很（ ）。
+        fr: C'est tout près de la station de métro, très pratique.
+        answer: A
+      - text: （ ）小李，别的同学都来了。
+        fr: À part Xiao Li, tous les autres camarades sont venus.
+        answer: B
+      - text: 这几年，我们城市的（ ）很大。
+        fr: Ces dernières années, notre ville a beaucoup changé.
+        answer: C
+      - text: 你感冒了，（ ）多喝水。
+        fr: Tu es enrhumé, tu devrais boire beaucoup d'eau.
+        answer: D
+      - text: 这是一本（ ）中国历史的书。
+        fr: C'est un livre sur l'histoire de la Chine.
+        answer: E
+  - options: [简单, 一定, 差不多, 然后, 担心, 一块儿]
+    items:
+      - text: |-
+          A：今天的作业难吗？
+          B：不难，很（ ），半个小时就做完了。
+        fr: "— Les devoirs d'aujourd'hui sont difficiles ? — Non, très simples, je les ai finis en une demi-heure."
+        answer: A
+      - text: |-
+          A：我明天去北京开会。
+          B：路上（ ）要注意安全。
+        fr: "— Demain je vais à une réunion à Pékin. — Fais bien attention sur la route."
+        answer: B
+      - text: |-
+          A：你们几点到？
+          B：（ ）七点吧。
+        fr: "— Vous arrivez à quelle heure ? — Vers sept heures, à peu près."
+        answer: C
+      - text: |-
+          A：我先去洗个澡，（ ）跟你们去吃饭。
+          B：好，我们等你。
+        fr: "— Je vais d'abord prendre une douche, puis j'irai manger avec vous. — D'accord, on t'attend."
+        answer: D
+      - text: |-
+          A：孩子还没回来，我有点儿（ ）。
+          B：别着急，他马上就到了。
+        fr: "— L'enfant n'est pas encore rentré, je suis un peu inquiet. — Ne t'en fais pas, il arrive tout de suite."
+        answer: E
+    extra: [北京]
+  - options: [打算, 满意, 刚才, 合适, 记, 结束]
+    items:
+      - text: |-
+          A：周末你有什么（ ）？
+          B：我想去看看爷爷奶奶。
+        fr: "— Qu'est-ce que tu prévois ce week-end ? — Je voudrais aller voir mes grands-parents."
+        answer: A
+      - text: |-
+          A：你对这个房子（ ）吗？
+          B：很好，又大又干净。
+        fr: "— Tu es content de cette maison ? — Très, elle est grande et propre."
+        answer: B
+      - text: |-
+          A：经理在吗？
+          B：他（ ）出去了，你下午再来吧。
+        fr: "— Le directeur est là ? — Il vient de sortir, revenez cet après-midi."
+        answer: C
+      - text: |-
+          A：这件衬衫你穿着很（ ）。
+          B：是吗？那我就买这件。
+        fr: "— Cette chemise te va très bien. — Ah oui ? Alors je prends celle-ci."
+        answer: D
+      - text: |-
+          A：你的手机号码是多少？
+          B：我说，你（ ）一下。
+        fr: "— Quel est ton numéro de téléphone ? — Je te le dis, note-le."
+        answer: E
+  - options: [借, 小心, 以为, 层, 遇到, 需要]
+    items:
+      - text: |-
+          A：你的电脑能（ ）我用一下吗？
+          B：可以，你用吧。
+        fr: "— Tu peux me prêter ton ordinateur un moment ? — Oui, vas-y."
+        answer: A
+      - text: |-
+          A：外面下雪了，路上（ ）点儿。
+          B：好的，我会慢慢开车的。
+        fr: "— Il neige dehors, sois prudent sur la route. — D'accord, je conduirai doucement."
+        answer: B
+      - text: |-
+          A：我（ ）你今天不来了。
+          B：对不起，路上车太多了。
+        fr: "— Je croyais que tu ne viendrais pas aujourd'hui. — Désolé, il y avait trop de voitures."
+        answer: C
+      - text: |-
+          A：你住在几（ ）？
+          B：十二楼。
+        fr: "— Tu habites à quel étage ? — Au douzième."
+        answer: D
+      - text: |-
+          A：我今天在超市（ ）了我的小学老师。
+          B：真的？她还记得你吗？
+        fr: "— Aujourd'hui j'ai croisé mon institutrice au supermarché. — C'est vrai ? Elle se souvenait encore de toi ?"
+        answer: E
+
+read_mcq:
+  - text: 我们公司从下个月开始，每个星期五下午不用上班，大家可以早点儿回家休息。
+    q: 从下个月开始，星期五下午：
+    fr: À partir du mois prochain, dans notre entreprise, on ne travaillera plus le vendredi après-midi ; tout le monde pourra rentrer plus tôt se reposer.
+    qfr: "À partir du mois prochain, le vendredi après-midi :"
+    options: [不用上班, 要开会, 要加班]
+    ofr: [on ne travaille pas, il y a une réunion, il faut faire des heures en plus]
+    answer: A
+  - text: 小王以前很胖，后来他每天坚持锻炼身体，现在瘦了十公斤。
+    q: 关于小王，可以知道：
+    fr: Xiao Wang était très gros ; ensuite il a fait du sport tous les jours sans abandonner, et maintenant il a perdu dix kilos.
+    qfr: "Au sujet de Xiao Wang, on sait que :"
+    options: [他瘦了, 他不爱运动, 他身体不好]
+    ofr: [il a maigri, il n'aime pas le sport, il est en mauvaise santé]
+    answer: A
+  - text: 这家宾馆离火车站很近，房间也很干净，就是早饭不太好吃。
+    q: 说话人觉得这家宾馆哪方面不好？
+    fr: Cet hôtel est tout près de la gare et les chambres sont propres ; seul le petit déjeuner n'est pas très bon.
+    qfr: Qu'est-ce qui ne va pas dans cet hôtel, selon la personne ?
+    options: [早饭, 房间, 离车站远]
+    ofr: [le petit déjeuner, les chambres, il est loin de la gare]
+    answer: A
+  - text: 我女儿特别喜欢动物，所以我们一有时间就带她去动物园。
+    q: 他们经常去动物园，是因为：
+    fr: Ma fille adore les animaux, alors dès que nous avons du temps, nous l'emmenons au zoo.
+    qfr: "Ils vont souvent au zoo parce que :"
+    options: [女儿喜欢动物, 动物园离家很近, 门票很便宜]
+    ofr: [leur fille aime les animaux, le zoo est près de chez eux, l'entrée n'est pas chère]
+    answer: A
+  - text: 现在很多年轻人喜欢在网上买东西，因为又方便又便宜，不用出门。
+    q: 年轻人为什么喜欢在网上买东西？
+    fr: Aujourd'hui, beaucoup de jeunes aiment acheter sur Internet, parce que c'est pratique et bon marché, et qu'on n'a pas besoin de sortir.
+    qfr: Pourquoi les jeunes aiment-ils acheter sur Internet ?
+    options: [又方便又便宜, 可以认识朋友, 东西很漂亮]
+    ofr: [c'est pratique et pas cher, on peut se faire des amis, les articles sont jolis]
+    answer: A
+  - text: 明天的数学考试不在教室，在三楼的会议室，大家别走错了。
+    q: 明天的考试在哪儿？
+    fr: Demain, l'examen de maths n'aura pas lieu dans la salle de classe mais dans la salle de réunion du troisième étage ; ne vous trompez pas.
+    qfr: Où a lieu l'examen de demain ?
+    options: [会议室, 教室, 图书馆]
+    ofr: [dans la salle de réunion, dans la salle de classe, à la bibliothèque]
+    answer: A
+  - text: 春天到了，公园里的花都开了，很多人周末带着孩子来这儿照相。
+    q: 人们周末来公园做什么？
+    fr: Le printemps est arrivé, toutes les fleurs du parc sont écloses ; le week-end, beaucoup de gens viennent ici prendre des photos avec leurs enfants.
+    qfr: Que viennent faire les gens au parc le week-end ?
+    options: [照相, 跑步, 开会]
+    ofr: [prendre des photos, courir, faire une réunion]
+    answer: A
+  - text: 我的行李箱坏了，明天去旅游以前得买个新的。
+    q: 他明天以前要做什么？
+    fr: Ma valise est cassée, je dois en acheter une neuve avant de partir en voyage demain.
+    qfr: Que doit-il faire avant demain ?
+    options: [买行李箱, 找护照, 去银行]
+    ofr: [acheter une valise, chercher son passeport, aller à la banque]
+    answer: A
+  - text: 小李的爱好是踢足球，虽然他个子不高，但是踢得非常好。
+    q: 小李：
+    fr: Le passe-temps de Xiao Li, c'est le football ; il n'est pas grand, mais il joue extrêmement bien.
+    qfr: "Xiao Li :"
+    options: [足球踢得很好, 个子很高, 不喜欢运动]
+    ofr: [joue très bien au football, est très grand, n'aime pas le sport]
+    answer: A
+  - text: 王阿姨养了一只小狗，它很聪明，能听懂王阿姨说的话。
+    q: 那只小狗怎么样？
+    fr: Tante Wang a un petit chien ; il est très intelligent, il comprend ce qu'elle dit.
+    qfr: Comment est ce petit chien ?
+    options: [很聪明, 很胖, 不听话]
+    ofr: [très intelligent, très gros, désobéissant]
+    answer: A
+  - text: 这个季节天气变化很大，早上冷，中午热，大家要注意别感冒。
+    q: 这个季节：
+    fr: En cette saison, le temps change beaucoup ; il fait froid le matin et chaud à midi, faites attention à ne pas vous enrhumer.
+    qfr: "En cette saison :"
+    options: [天气变化大, 一直很冷, 常常下雨]
+    ofr: [le temps change beaucoup, il fait toujours froid, il pleut souvent]
+    answer: A
+  - text: 以前我总是骑自行车上班，现在公司搬到了城市东边，离家很远，我只能坐地铁了。
+    q: 他现在怎么上班？
+    fr: Avant, j'allais toujours au travail à vélo ; maintenant l'entreprise a déménagé à l'est de la ville, loin de chez moi, et je n'ai pas d'autre choix que le métro.
+    qfr: Comment va-t-il au travail maintenant ?
+    options: [坐地铁, 骑自行车, 开车]
+    ofr: [en métro, à vélo, en voiture]
+    answer: A
+  - text: 我和丈夫是在大学的运动会上认识的，那时候他是运动员。
+    q: 她丈夫以前是：
+    fr: Mon mari et moi nous sommes rencontrés lors des jeux sportifs de l'université ; à l'époque il était athlète.
+    qfr: "Son mari était autrefois :"
+    options: [运动员, 老师, 医生]
+    ofr: [athlète, professeur, médecin]
+    answer: A
+  - text: 有些人觉得喝咖啡对身体不好，其实每天喝一两杯是没有关系的。
+    q: 说话人认为每天喝一两杯咖啡：
+    fr: Certains pensent que le café est mauvais pour la santé ; en fait, en boire une ou deux tasses par jour ne pose aucun problème.
+    qfr: "Selon la personne, boire une ou deux tasses de café par jour :"
+    options: [没关系, 对身体不好, 会睡不好]
+    ofr: [ne pose pas de problème, est mauvais pour la santé, empêche de bien dormir]
+    answer: A
+  - text: 这本书的故事很有意思，我一个晚上就看完了，你也可以借去看看。
+    q: 说话人觉得那本书：
+    fr: L'histoire de ce livre est passionnante, je l'ai lu en une soirée ; tu peux aussi l'emprunter pour le lire.
+    qfr: "Selon la personne, ce livre :"
+    options: [很有意思, 太长了, 很难懂]
+    ofr: [est passionnant, est trop long, est difficile à comprendre]
+    answer: A
+  - text: 我们小区旁边新开了一个超市，东西很新鲜，而且晚上十一点才关门。
+    q: 关于新超市，可以知道：
+    fr: Un nouveau supermarché a ouvert à côté de notre résidence ; les produits sont très frais, et en plus il ne ferme qu'à onze heures du soir.
+    qfr: "Au sujet du nouveau supermarché, on sait que :"
+    options: [东西很新鲜, 离小区很远, 晚上九点关门]
+    ofr: [les produits sont frais, il est loin de la résidence, il ferme à neuf heures du soir]
+    answer: A
+  - text: 今天是我们结婚十年的日子，我丈夫给我买了一个很漂亮的礼物。
+    q: 今天是什么日子？
+    fr: Aujourd'hui, ça fait dix ans que nous sommes mariés ; mon mari m'a offert un très beau cadeau.
+    qfr: Quel jour est-ce aujourd'hui ?
+    options: [结婚十年, 她的生日, 新年]
+    ofr: [leurs dix ans de mariage, son anniversaire, le Nouvel An]
+    answer: A
+  - text: 李经理，客人已经到了，在会议室等您，您现在过去吗？
+    q: 客人在哪儿？
+    fr: Monsieur Li, les invités sont arrivés, ils vous attendent dans la salle de réunion ; vous y allez maintenant ?
+    qfr: Où sont les invités ?
+    options: [会议室, 办公室, 宾馆]
+    ofr: [dans la salle de réunion, dans le bureau, à l'hôtel]
+    answer: A
+
+read_passage:
+  - text: 我叫马丽，是一名留学生，来中国已经两年了。刚来的时候，我的汉语不太好，也不习惯这里的生活。后来我认识了很多中国朋友，他们经常帮助我，带我去很多地方。现在我的汉语水平提高了很多，我也越来越喜欢这里了。
+    fr: Je m'appelle Ma Li, je suis étudiante étrangère et je suis en Chine depuis deux ans. Au début, mon chinois n'était pas très bon et je n'étais pas habituée à la vie d'ici. Ensuite, j'ai rencontré beaucoup d'amis chinois ; ils m'ont souvent aidée et m'ont emmenée dans beaucoup d'endroits. Aujourd'hui, mon chinois a beaucoup progressé et je me plais de plus en plus ici.
+    items:
+      - q: 马丽刚来中国的时候：
+        qfr: "Quand Ma Li est arrivée en Chine :"
+        options: [汉语不太好, 有很多朋友, 很喜欢这里]
+        ofr: [son chinois n'était pas très bon, elle avait beaucoup d'amis, elle aimait beaucoup cet endroit]
+        answer: A
+      - q: 根据这段话，可以知道马丽：
+        qfr: "D'après ce texte, on sait que Ma Li :"
+        options: [汉语水平提高了, 想回国了, 不喜欢中国朋友]
+        ofr: [a fait des progrès en chinois, veut rentrer dans son pays, n'aime pas ses amis chinois]
+        answer: A
+  - text: 周末我和爸爸妈妈去爬山了。早上七点我们就出发了，路上车不多，一个小时就到了山下。山不太高，但是很漂亮，到处都是花和树。我们在山上吃了午饭，下午四点才回家。虽然有点儿累，但是大家都很开心。
+    fr: Ce week-end, je suis allé faire de la montagne avec mes parents. Nous sommes partis dès sept heures du matin ; il y avait peu de voitures, et en une heure nous étions au pied de la montagne. Elle n'est pas très haute, mais elle est très belle, avec des fleurs et des arbres partout. Nous avons déjeuné là-haut et ne sommes rentrés qu'à quatre heures de l'après-midi. Nous étions un peu fatigués, mais tout le monde était très content.
+    items:
+      - q: 他们几点出发？
+        qfr: À quelle heure sont-ils partis ?
+        options: [七点, 八点, 四点]
+        ofr: [à sept heures, à huit heures, à quatre heures]
+        answer: A
+      - q: 关于那个山，可以知道：
+        qfr: "Au sujet de cette montagne, on sait que :"
+        options: [很漂亮, 很高, 人很多]
+        ofr: [elle est très belle, elle est très haute, il y a beaucoup de monde]
+        answer: A
+  - text: 我奶奶今年八十岁了，身体非常健康。她每天早上六点起床，先去公园走半个小时，然后回家做早饭。她说，人老了更要多运动，还要每天都开开心心的。
+    fr: Ma grand-mère a quatre-vingts ans cette année et elle est en excellente santé. Elle se lève tous les matins à six heures, va d'abord marcher une demi-heure au parc, puis rentre préparer le petit déjeuner. Elle dit qu'en vieillissant il faut bouger encore plus, et être joyeux chaque jour.
+    items:
+      - q: 奶奶每天早上先做什么？
+        qfr: Que fait la grand-mère en premier chaque matin ?
+        options: [去公园走路, 做早饭, 看报纸]
+        ofr: [elle va marcher au parc, elle prépare le petit déjeuner, elle lit le journal]
+        answer: A
+      - q: 奶奶认为老人应该：
+        qfr: "Selon la grand-mère, les personnes âgées devraient :"
+        options: [多运动, 多休息, 少出门]
+        ofr: [bouger davantage, se reposer davantage, sortir moins]
+        answer: A
+  - text: 很多人喜欢养猫和狗。养小动物不但能让人开心，而且能让人更有爱心。但是养动物也需要花很多时间和钱，比如要带它们去看病，给它们买吃的东西。所以，在养以前，你要想清楚自己能不能照顾好它们。
+    fr: "Beaucoup de gens aiment avoir un chat ou un chien. Avoir un petit animal rend non seulement heureux, mais aussi plus bienveillant. Mais cela demande aussi beaucoup de temps et d'argent, par exemple pour l'emmener chez le vétérinaire ou lui acheter à manger. Avant d'en prendre un, il faut donc bien réfléchir : saurez-vous vous en occuper ?"
+    items:
+      - q: 养小动物能让人：
+        qfr: "Avoir un petit animal peut rendre les gens :"
+        options: [开心, 更忙, 生病]
+        ofr: [heureux, plus occupés, malades]
+        answer: A
+      - q: 说话人认为在养小动物以前应该：
+        qfr: "Selon l'auteur, avant de prendre un petit animal, il faut :"
+        options: [想清楚, 买很多东西, 问问医生]
+        ofr: [bien réfléchir, acheter beaucoup de choses, demander à un médecin]
+        answer: A
+  - text: 我是一名司机，已经开了十几年出租车了。每天我都会遇到很多不同的客人，有的人喜欢跟我聊天儿，有的人一上车就睡觉。我最喜欢的是给外地来的游客介绍我们的城市，告诉他们哪儿好玩儿，哪儿的东西好吃。
+    fr: Je suis chauffeur, je conduis un taxi depuis plus de dix ans. Chaque jour, je rencontre beaucoup de clients différents ; certains aiment discuter avec moi, d'autres s'endorment dès qu'ils montent. Ce que je préfère, c'est présenter notre ville aux touristes venus d'ailleurs, leur dire où l'on s'amuse et où l'on mange bien.
+    items:
+      - q: 说话人是做什么的？
+        qfr: Que fait la personne qui parle ?
+        options: [出租车司机, 服务员, 老师]
+        ofr: [chauffeur de taxi, serveur, professeur]
+        answer: A
+      - q: 他最喜欢做什么？
+        qfr: Qu'est-ce qu'il préfère faire ?
+        options: [给游客介绍城市, 跟客人聊天儿, 在车上睡觉]
+        ofr: [présenter la ville aux touristes, discuter avec les clients, dormir dans la voiture]
+        answer: A
+  - text: 上个月我搬家了，新房子离公司很近，走路只要十分钟。以前我每天早上六点就得起床，坐一个多小时地铁去上班。现在我可以七点半起床，还有时间做早饭。就是房租比以前的贵一些，但是我很满意。
+    fr: Le mois dernier, j'ai déménagé ; le nouveau logement est tout près du bureau, à seulement dix minutes à pied. Avant, je devais me lever à six heures tous les matins et prendre le métro plus d'une heure pour aller travailler. Maintenant je peux me lever à sept heures et demie, et j'ai même le temps de préparer le petit déjeuner. Le loyer est juste un peu plus cher qu'avant, mais j'en suis très content.
+    items:
+      - q: 搬家以后，他每天早上几点起床？
+        qfr: Depuis son déménagement, à quelle heure se lève-t-il le matin ?
+        options: [七点半, 六点, 八点]
+        ofr: [à sept heures et demie, à six heures, à huit heures]
+        answer: A
+      - q: 关于新房子，可以知道：
+        qfr: "Au sujet du nouveau logement, on sait que :"
+        options: [离公司很近, 比以前的便宜, 在地铁站旁边]
+        ofr: [il est près du bureau, il est moins cher qu'avant, il est à côté du métro]
+        answer: A

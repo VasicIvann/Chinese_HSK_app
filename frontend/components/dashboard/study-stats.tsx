@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 export const TAB_INFO: Record<StatTab, { label: string; unit: string; one: string }> = {
   vocab: { label: "Vocabulaire", unit: "cartes", one: "carte" },
   listening: { label: "Écoute", unit: "questions", one: "question" },
+  reading: { label: "Lecture", unit: "questions", one: "question" },
   writing: { label: "Écriture HSK", unit: "questions", one: "question" },
   grammar: { label: "Grammaire", unit: "questions", one: "question" },
   classifiers: { label: "Classificateurs", unit: "questions", one: "question" },

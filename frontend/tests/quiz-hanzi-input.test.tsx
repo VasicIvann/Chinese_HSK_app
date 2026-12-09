@@ -28,6 +28,7 @@ const ENTRY: DueEntry = {
   translation: "aider",
   alt_translations: "aider; aide",
   tags: null,
+  synonyms: ["帮", "帮忙"],
 };
 
 function renderQuestion(mode: QuizMode = "hanzi-input") {
@@ -87,12 +88,23 @@ describe("QuizQuestion — hanzi input mode", () => {
 
   it("shows the expected word after a wrong answer", () => {
     const onRate = renderQuestion();
-    fireEvent.change(answerBox(), { target: { value: "帮忙" } });
+    fireEvent.change(answerBox(), { target: { value: "帮手" } });
     fireEvent.keyDown(answerBox(), { key: "Enter" });
     expect(screen.getByText("Mot attendu : 帮助")).toBeInTheDocument();
     expect(answerBox()).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /faux/i }));
-    expect(onRate).toHaveBeenCalledWith("again", { userInput: "帮忙", inputCorrect: false });
+    expect(onRate).toHaveBeenCalledWith("again", { userInput: "帮手", inputCorrect: false });
+  });
+
+  it("accepts another word with the same meaning, and shows the expected one", () => {
+    const onRate = renderQuestion();
+    fireEvent.change(answerBox(), { target: { value: "帮忙" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vérifier" }));
+    expect(
+      screen.getByText("Accepté : 帮忙 a aussi ce sens. Le mot de la carte était 帮助 (bāngzhù).")
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /juste/i }));
+    expect(onRate).toHaveBeenCalledWith("good", { userInput: "帮忙", inputCorrect: true });
   });
 
   it("does not check while the IME is still composing", () => {

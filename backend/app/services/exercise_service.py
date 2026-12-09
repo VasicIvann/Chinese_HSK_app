@@ -25,13 +25,14 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import Entry, ExerciseResult, GeneratedExercise, UserVocabMastery
-from app.services.exercise_schema import chinese_texts
+from app.services.exercise_schema import GROUP_SIZES, chinese_texts
 from app.services.version_service import version_entries
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "exercises"
-SECTIONS = ("listening", "writing")
+SECTIONS = ("listening", "reading", "writing")
 LEVELS = (1, 2, 3)
-GROUP_TYPES = {"pic_match", "word_match"}  # one item = 6 options shared by 5 questions
+# One item = several questions sharing options (6 options, 5 questions) or a text (2 questions).
+GROUP_TYPES = set(GROUP_SIZES)
 GROUP_SIZE = 5
 
 
@@ -457,8 +458,10 @@ def recent_texts(items: list[dict[str, Any]], limit: int = 30) -> list[str]:
     for item in items[-limit:]:
         if item.get("audio"):
             out.append(" / ".join(line["t"] for line in item["audio"])[:60])
+        elif item.get("text"):
+            out.append(item["text"][:60])
         elif item.get("items"):
-            out.append(" / ".join(q["audio"][0]["t"] for q in item["items"])[:60])
+            out.append(" / ".join(q["audio"][0]["t"] if q.get("audio") else q.get("text", "") for q in item["items"])[:60])
         elif item.get("before") is not None:
             out.append(f"{item['before']}（{item['pinyin']}）{item['after']}")
         elif item.get("word"):

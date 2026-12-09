@@ -30,7 +30,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
   const [pinyinHintVisible, setPinyinHintVisible] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
   const [input, setInput] = useState("");
-  const [checked, setChecked] = useState<null | { correct: boolean; value: string }>(null);
+  const [checked, setChecked] = useState<null | { correct: boolean; value: string; synonym?: string }>(null);
   const pinyinLock = usePinyinLock();
   const typing = mode !== "auto-assess";
   const hanziMode = mode === "hanzi-input";
@@ -49,8 +49,14 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
   }, [entry.id]);
 
   const handleCheck = () => {
-    const correct = hanziMode ? hanziMatches(input, entry.hanzi) : pinyinMatches(input, entry.pinyin);
-    setChecked({ correct, value: input });
+    if (hanziMode) {
+      // Another HSK word with the same meaning answers the prompt too.
+      const exact = hanziMatches(input, entry.hanzi);
+      const synonym = exact ? undefined : entry.synonyms?.find((word) => hanziMatches(input, word));
+      setChecked({ correct: exact || !!synonym, value: input, synonym });
+    } else {
+      setChecked({ correct: pinyinMatches(input, entry.pinyin), value: input });
+    }
     setHintVisible(true);
   };
 
@@ -170,7 +176,9 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
                   checked.correct ? "text-emerald-600 dark:text-emerald-400" : "text-destructive"
                 }`}
               >
-                {checked.correct
+                {checked.synonym
+                  ? `Accepté : ${checked.synonym} a aussi ce sens. Le mot de la carte était ${entry.hanzi} (${entry.pinyin}).`
+                  : checked.correct
                   ? "Bonne réponse !"
                   : hanziMode
                     ? `Mot attendu : ${entry.hanzi}`

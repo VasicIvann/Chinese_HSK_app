@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Flag } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -46,7 +46,11 @@ export default function ComprehensionPage() {
   // Ratings are sent one after the other: a correction must reach the server after
   // the rating it replaces.
   const rateQueue = useRef<Promise<unknown>>(Promise.resolve());
+  // Ratings sent but not yet confirmed by the server.
+  const [pending, setPending] = useState(0);
   const rateMutation = useMutation({
+    onMutate: () => setPending((n) => n + 1),
+    onSettled: () => setPending((n) => Math.max(0, n - 1)),
     mutationFn: ({ entryId, rating, mode, elapsedMs, replacesLast }: RateVars) => {
       const next = rateQueue.current
         .catch(() => undefined)
@@ -120,10 +124,17 @@ export default function ComprehensionPage() {
     shownAt.current = Date.now();
   }, [currentEntryId]);
 
+  // The card that is leaving (during its exit animation) keeps its old buttons: a second
+  // quick click there must not rate the same word again.
+  const currentRef = useRef<DueEntry | undefined>(undefined);
+  useEffect(() => {
+    currentRef.current = session.currentEntry;
+  });
+
   const handleRate = useCallback(
-    (rating: RatingEnum, meta?: { userInput?: string; inputCorrect?: boolean }) => {
+    (entryId: number, rating: RatingEnum, meta?: { userInput?: string; inputCorrect?: boolean }) => {
       const entry = session.currentEntry;
-      if (!entry) return;
+      if (!entry || currentRef.current?.id !== entryId) return;
       const replacesLast = session.state.correcting?.entryId === entry.id;
       session.recordRating(rating, meta);
       rateMutation.mutate({
@@ -141,6 +152,19 @@ export default function ComprehensionPage() {
     [session, rateMutation, config]
   );
 
+  // Warn before closing the page while answers are still being sent.
+  useEffect(() => {
+    if (pending === 0) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [pending]);
+
+  // Stop before the last card: every answer given so far is already sent, show the summary.
+  const handleFinish = useCallback(() => setPhase("summary"), []);
+
   const handleRestart = useCallback(() => {
     setPhase("setup");
     setConfig(null);
@@ -156,6 +180,8 @@ export default function ComprehensionPage() {
       <QuizSummary
         history={session.state.history}
         onRestart={handleRestart}
+        plannedCount={session.state.questions.length}
+        saving={pending > 0}
         onBack={
           session.canGoBack
             ? () => {
@@ -169,6 +195,7 @@ export default function ComprehensionPage() {
   }
 
   // phase === "running"
+  const currentEntry = session.currentEntry;
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
@@ -188,9 +215,26 @@ export default function ComprehensionPage() {
           {config?.words === "new" ? " · Nouveaux" : config?.words === "seen" ? " · Révision" : ""} · Question {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
           {session.state.questions.length}
         </p>
-        <Button variant="ghost" size="sm" onClick={handleRestart}>
-          Quitter
-        </Button>
+        {session.state.history.length > 0 || session.state.correcting ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleFinish}
+            disabled={session.state.correcting !== null}
+            title={
+              session.state.correcting
+                ? "Choisis d'abord la note de ce mot"
+                : "Arrêter ici : les mots déjà notés sont enregistrés"
+            }
+          >
+            <Flag className="mr-1 h-4 w-4" />
+            Terminer
+          </Button>
+        ) : (
+          <Button variant="ghost" size="sm" onClick={handleRestart}>
+            Quitter
+          </Button>
+        )}
       </div>
 
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
@@ -208,11 +252,11 @@ export default function ComprehensionPage() {
         </p>
       )}
 
-      {session.currentEntry && config && (
+      {currentEntry && config && (
         <QuizQuestion
-          entry={session.currentEntry}
+          entry={currentEntry}
           mode={config.mode}
-          onRate={handleRate}
+          onRate={(rating, meta) => handleRate(currentEntry.id, rating, meta)}
         />
       )}
     </div>

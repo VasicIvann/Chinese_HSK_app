@@ -8,7 +8,7 @@ import type { StatPeriod, StudyStats } from "@/lib/api/stats";
 import type { HskVersion } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/auth-context";
 
-export const ADMIN_SECTIONS = ["listening", "writing", "grammar", "classifiers", "tones"] as const;
+export const ADMIN_SECTIONS = ["listening", "reading", "writing", "grammar", "classifiers", "tones"] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
 export type AdminUser = {

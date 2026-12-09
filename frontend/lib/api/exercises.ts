@@ -1,9 +1,9 @@
-/** Types and calls for the HSK-format practice (listening, writing, grammar). */
+/** Types and calls for the HSK-format practice (listening, reading, writing, grammar). */
 
 import { apiRequest } from "@/lib/api/client";
 import type { HskVersion } from "@/lib/api/types";
 
-export type Section = "listening" | "writing";
+export type Section = "listening" | "reading" | "writing";
 export type ExerciseLevel = 1 | 2 | 3;
 
 /** One spoken turn: m = man, f = woman, n = narrator / single speaker. */
@@ -71,6 +71,49 @@ export type MakeSentenceItem = Base & {
   history?: "new" | "failed" | "passed";
 };
 
+// ---- Reading (阅读): the text is read, not heard. Group items hold several questions.
+
+/** 5 sentences, 6 pictures described in French. */
+export type ReadPicMatchItem = Base & {
+  type: "read_pic_match";
+  options: string[];
+  items: { text: string; fr: string; answer: number }[];
+};
+/** 5 sentences, 6 Chinese sentences that answer / follow them. */
+export type ReadMatchItem = Base & {
+  type: "read_match";
+  options: string[];
+  options_fr: string[];
+  items: { text: string; fr: string; answer: number }[];
+};
+/** 5 sentences with a blank written （ ）, 6 words. Dialogues are "A：…\nB：…". */
+export type WordFillItem = Base & {
+  type: "word_fill";
+  options: string[];
+  items: { text: string; fr: string; answer: number }[];
+};
+export type ReadQuestion = {
+  question: string;
+  question_fr: string;
+  options: string[];
+  options_fr: string[];
+  answer: number;
+};
+/** A short text and one ★ question. */
+export type ReadMcqItem = Base & ReadQuestion & { type: "read_mcq"; text: string; fr: string };
+/** A longer text and two ★ questions. */
+export type ReadPassageItem = Base & { type: "read_passage"; text: string; fr: string; items: ReadQuestion[] };
+
+export type ReadingItem = ReadPicMatchItem | ReadMatchItem | WordFillItem | ReadMcqItem | ReadPassageItem;
+
+/** Dictation (listening tab): a sentence from the bank to write down from the recording. */
+export type DictationItem = Base & {
+  type: "dictation";
+  text: string;
+  fr: string;
+  history?: "new" | "failed" | "passed";
+};
+
 /**
  * What is imposed: any already-seen word, one of the 50 weakest "À revoir" words,
  * or a grammar structure of HSK 2-3.
@@ -85,7 +128,9 @@ export type ExerciseItem =
   | PassageJudgeItem
   | CharPinyinItem
   | ReorderItem
-  | MakeSentenceItem;
+  | MakeSentenceItem
+  | DictationItem
+  | ReadingItem;
 
 export type PartInfo = {
   part: string;
@@ -107,7 +152,23 @@ export type CatalogPart = PartInfo & {
   best: { score: number; total: number } | null;
 };
 
-export type Catalog = { version: HskVersion; level: number; section: Section; parts: CatalogPart[] };
+export type DictationSummary = {
+  available: number;
+  /** Sentences never dictated yet. */
+  new: number;
+  attempts: number;
+  last: { score: number; total: number; at: string } | null;
+  best: { score: number; total: number } | null;
+};
+
+export type Catalog = {
+  version: HskVersion;
+  level: number;
+  section: Section;
+  parts: CatalogPart[];
+  /** Listening only. */
+  dictation?: DictationSummary;
+};
 
 export type ExerciseSet = {
   version: HskVersion;
@@ -155,6 +216,10 @@ export type GrammarPoint = {
 
 export function getCatalog(section: Section, level: ExerciseLevel, version: HskVersion) {
   return apiRequest<Catalog>(`/v1/exercises/catalog?section=${section}&level=${level}&version=${version}`);
+}
+
+export function getDictationSet(level: ExerciseLevel, version: HskVersion) {
+  return apiRequest<ExerciseSet>(`/v1/exercises/dictation?level=${level}&version=${version}`);
 }
 
 export function getExerciseSet(

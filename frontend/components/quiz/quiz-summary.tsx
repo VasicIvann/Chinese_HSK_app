@@ -44,15 +44,22 @@ export function QuizSummary({
   history,
   onRestart,
   onBack,
+  plannedCount,
+  saving = false,
 }: {
   history: HistoryItem[];
   onRestart: () => void;
   /** Back to the last card to change its rating. */
   onBack?: () => void;
+  /** Number of cards the session had: shown when it was ended before the last one. */
+  plannedCount?: number;
+  /** Ratings still being sent to the server. */
+  saving?: boolean;
 }) {
   const total = history.length;
   const correct = history.filter((h) => h.rating === "good" || h.rating === "easy").length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
+  const endedEarly = plannedCount !== undefined && plannedCount > total;
 
   return (
     <motion.div
@@ -65,10 +72,23 @@ export function QuizSummary({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Session terminée
+            {endedEarly ? "Session arrêtée" : "Session terminée"}
           </CardTitle>
           <CardDescription>
-            {correct} / {total} maîtrisés ({pct}%). Les prochaines révisions sont déjà planifiées.
+            {endedEarly && (
+              <>
+                {total} mot{total > 1 ? "s" : ""} révisé{total > 1 ? "s" : ""} sur {plannedCount}.{" "}
+              </>
+            )}
+            {correct} / {total} maîtrisés ({pct}%).{" "}
+            {saving ? (
+              <span data-testid="saving">Enregistrement de tes réponses…</span>
+            ) : (
+              <span data-testid="saved">
+                {endedEarly ? "Tes réponses sont enregistrées, l" : "L"}es prochaines révisions sont
+                déjà planifiées.
+              </span>
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2 sm:flex-row">

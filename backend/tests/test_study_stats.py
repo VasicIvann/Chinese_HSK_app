@@ -70,7 +70,7 @@ def test_stats_per_tab_words_and_time(client: TestClient, seed_quizzes) -> None:
     assert (oct17["vocab"], oct17["listening"], oct17["expression"], oct17["drawings"]) == (1, 10, 1, 1)
     assert day[date(2026, 10, 16)]["grammar"] == 3
     assert stats["totals"] == {
-        "vocab": 2, "listening": 10, "writing": 0, "grammar": 3, "classifiers": 10, "tones": 0, "expression": 1, "drawings": 1,
+        "vocab": 2, "listening": 10, "reading": 0, "writing": 0, "grammar": 3, "classifiers": 10, "tones": 0, "expression": 1, "drawings": 1,
     }
     assert stats["active_days"] == 3
 

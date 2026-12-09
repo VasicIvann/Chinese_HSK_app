@@ -17,7 +17,7 @@ vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   getAccountSettings: async () => ({ hsk_version: "3.0", pinyin_locked: false }),
 }));
 
-const q = { listening: 10, writing: 0, grammar: 3, classifiers: 0, tones: 20 };
+const q = { listening: 10, reading: 0, writing: 0, grammar: 3, classifiers: 0, tones: 20 };
 const user = (id: number, email: string, extra = {}) => ({
   id,
   email,

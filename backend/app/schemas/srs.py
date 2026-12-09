@@ -45,6 +45,8 @@ class DueEntry(BaseModel):
     translation: str
     alt_translations: str | None = None
     tags: str | None = None
+    # Other HSK words with the same meaning, accepted in the "type the hanzi" mode.
+    synonyms: list[str] = []
 
 
 class StatsResponse(BaseModel):
