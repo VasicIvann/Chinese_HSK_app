@@ -139,6 +139,10 @@ def fill_question(sentence: dict[str, Any], version: str, level: int, rng: rando
         "answer": options.index(sentence["answer"]),
         "fr": sentence.get("fr", ""),
         "classifier": sentence["answer"],
+        # Every classifier that is right here with the same meaning (written mode accepts them all).
+        "accepted": [sentence["answer"], *[c for c in sentence.get("ok", []) if c != sentence["answer"]]],
+        # Correct Chinese but another meaning: classifier -> what the sentence would then say.
+        "other_meanings": dict(sentence.get("alt", {})),
         "explain": answer["usage"],
         # for the "write it yourself" mode: the usage without the classifier itself
         "hint": masked_usage(answer),
@@ -302,12 +306,19 @@ def validate_generated(raw: dict[str, Any], version: str, level: int) -> dict[st
     answer = blanks[0]
     if len(wrong) != 3 or len(set(wrong)) != 3 or answer in wrong or any(w not in known for w in wrong):
         return None
+    # other classifiers just as correct here (never among the wrong options)
+    ok = [str(w).strip() for w in raw.get("ok") or [] if str(w).strip()][:3]
+    if any(w in wrong or w == answer or len(w) > 2 for w in ok):
+        return None
     # at most one character outside the level's lists (a name, a rare word)
     chars = known_chars(version, level) | set(known)
     unknown = {ch for ch in BLANK.sub(r"\1", zh) if "\u4e00" <= ch <= "\u9fff" and ch not in chars}
     if len(unknown) > 1:
         return None
-    return {"zh": zh, "answer": answer, "wrong": wrong, "fr": str(raw.get("fr") or "").strip()[:200], "level": level}
+    out = {"zh": zh, "answer": answer, "wrong": wrong, "fr": str(raw.get("fr") or "").strip()[:200], "level": level}
+    if ok:
+        out["ok"] = ok
+    return out
 
 
 def save_generated(

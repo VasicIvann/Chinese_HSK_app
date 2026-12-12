@@ -14,10 +14,11 @@
   traps: >-
     把 est aussi la particule de la phrase en 把 (把门关上). Une table : 张 ; une chaise : 把.
   sentences:
-    - "教室里有三十{把}椅子。 | 本 条 件 杯 辆 | Il y a trente chaises dans la salle."
+    - "教室里有三十{把}椅子。 | 本 条 件 杯 辆 | Il y a trente chaises dans la salle. | ok=张"
     - "外面下雨了，带一{把}伞吧。 | 本 张 件 杯 双 | Il pleut dehors, prends un parapluie."
-    - "这{把}椅子是谁的？ | 本 条 件 杯 辆 | À qui est cette chaise ?"
+    - "这{把}椅子是谁的？ | 本 条 件 杯 辆 | À qui est cette chaise ? | ok=张"
     - "我买了一{把}新伞。 | 本 张 件 杯 双 | J'ai acheté un nouveau parapluie."
+    - "请给我一{把}钥匙。 | 本 条 件 杯 辆 | Donne-moi une clé, s'il te plaît. | extra=钥匙"
 
 - hanzi: 段
   pinyin: duàn
@@ -36,8 +37,9 @@
   sentences:
     - "我在北京住过一{段}时间。 | 本 张 件 辆 双 | J'ai vécu un certain temps à Pékin."
     - "从这儿到车站还有一{段}路。 | 本 张 件 辆 双 | D'ici à la gare, il reste un bout de chemin."
-    - "请读一下这{段}话。 | 本 张 件 辆 双 | Lis ce passage, s'il te plaît."
+    - "请读一下这{段}话。 | 本 张 件 辆 双 | Lis ce passage, s'il te plaît. | alt=句:« lis cette phrase » (une seule phrase, pas un passage)"
     - "这{段}时间我很忙。 | 本 张 件 辆 双 | Ces temps-ci, je suis très occupé."
+    - "这{段}路不好走，你开车慢一点儿。 | 本 张 件 辆 双 | Cette portion de route est difficile, conduis doucement."
 
 - hanzi: 节
   pinyin: jié
@@ -56,6 +58,7 @@
     - "我今天上午有两{节}课。 | 本 张 件 辆 双 | J'ai deux cours ce matin."
     - "一{节}课四十五分钟。 | 本 张 件 辆 双 | Un cours dure quarante-cinq minutes."
     - "下一{节}是数学课。 | 本 张 件 辆 双 | Le prochain cours est un cours de maths."
+    - "今天的最后一{节}课是体育课。 | 本 张 件 辆 双 | Le dernier cours de la journée, c'est le sport."
 
 - hanzi: 句
   pinyin: jù
@@ -70,9 +73,10 @@
     - ["他一句话也没说。", "Il n'a pas dit un mot."]
   sentences:
     - "我只会说几{句}汉语。 | 本 张 件 辆 双 | Je ne sais dire que quelques phrases de chinois."
-    - "这{句}话是什么意思？ | 本 张 件 辆 双 | Que veut dire cette phrase ?"
+    - "这{句}话是什么意思？ | 本 张 件 辆 双 | Que veut dire cette phrase ? | alt=段:« ce passage » (plusieurs phrases)"
     - "他一{句}话也没说。 | 本 张 件 辆 双 | Il n'a pas dit un mot."
     - "我想跟你说几{句}话。 | 本 张 只 辆 双 | Je voudrais te dire quelques mots."
+    - "老师说的那{句}话我没听懂。 | 本 张 件 辆 双 | Je n'ai pas compris la phrase que le professeur a dite. | alt=段:« le passage » (plusieurs phrases)"
 
 - hanzi: 辆
   pinyin: liàng
@@ -91,6 +95,7 @@
     - "门口有两{辆}出租车。 | 本 张 件 双 杯 | Il y a deux taxis devant l'entrée."
     - "这{辆}自行车是谁的？ | 本 张 件 双 杯 | À qui est ce vélo ?"
     - "我们家有一{辆}汽车。 | 本 张 只 双 杯 | Nous avons une voiture."
+    - "这{辆}公共汽车去火车站吗？ | 本 张 件 双 杯 | Ce bus va-t-il à la gare ?"
 
 - hanzi: 声
   pinyin: shēng
@@ -120,10 +125,11 @@
   traps: >-
     Une seule chaussure : 一只鞋. Deux personnes formant un couple : 一对.
   sentences:
-    - "我想买一{双}新鞋。 | 本 张 件 辆 杯 | Je voudrais acheter une nouvelle paire de chaussures."
+    - "我想买一{双}新鞋。 | 本 张 件 辆 杯 | Je voudrais acheter une nouvelle paire de chaussures. | alt=只:« une seule chaussure »;种:« une sorte de chaussures »"
     - "请给我一{双}筷子。 | 本 张 件 辆 杯 | Une paire de baguettes, s'il vous plaît."
-    - "她有一{双}大眼睛。 | 本 张 件 辆 杯 | Elle a de grands yeux."
-    - "这{双}鞋多少钱？ | 本 张 件 辆 杯 | Combien coûte cette paire de chaussures ?"
+    - "她有一{双}大眼睛。 | 本 张 件 辆 杯 | Elle a de grands yeux. | alt=只:« un seul grand œil »"
+    - "这{双}鞋多少钱？ | 本 张 件 辆 杯 | Combien coûte cette paire de chaussures ? | alt=只:« cette chaussure » (une seule);种:« ce genre de chaussures »"
+    - "我的这{双}袜子是新买的。 | 本 张 件 辆 杯 | Cette paire de chaussettes, je viens de l'acheter. | extra=袜子 | alt=只:« cette chaussette » (une seule)"
 
 - hanzi: 张
   pinyin: zhāng
@@ -145,6 +151,7 @@
     - "这{张}照片是在北京照的。 | 本 条 件 辆 双 | Cette photo a été prise à Pékin."
     - "房间里只有一{张}床。 | 本 条 件 辆 双 | Il n'y a qu'un lit dans la chambre."
     - "我们要一{张}大桌子。 | 本 条 件 辆 双 | Nous voudrions une grande table."
+    - "我想买一{张}中国地图。 | 本 条 件 辆 双 | Je voudrais acheter une carte de la Chine."
 
 - hanzi: 种
   pinyin: zhǒng
@@ -160,10 +167,11 @@
   traps: >-
     一种鱼 = une espèce de poisson ; 一条鱼 = un poisson.
   sentences:
-    - "这{种}水果很好吃。 | 本 张 件 辆 双 | Ce type de fruit est délicieux."
+    - "这{种}水果很好吃。 | 本 张 件 辆 双 | Ce type de fruit est délicieux. | alt=个:« ce fruit-là » (un seul fruit, pas une variété)"
     - "我会说三{种}语言。 | 本 张 件 辆 双 | Je parle trois langues."
-    - "你喜欢哪{种}颜色？ | 本 张 件 辆 双 | Quelle couleur préfères-tu ?"
+    - "你喜欢哪{种}颜色？ | 本 张 件 辆 双 | Quelle couleur préfères-tu ? | ok=个"
     - "这{种}天气不能出去玩。 | 本 张 件 辆 双 | Avec ce temps, on ne peut pas sortir jouer."
+    - "我不喜欢这{种}颜色。 | 本 张 件 辆 双 | Je n'aime pas cette couleur. | ok=个"
 
 - hanzi: 起
   pinyin: qǐ
@@ -177,8 +185,8 @@
   examples:
     - ["这里发生了一起事故。", "Un accident s'est produit ici."]
   sentences:
-    - "这里发生了一{起}事故。 | 本 张 件 辆 双 | Un accident s'est produit ici."
-    - "这{起}事故是怎么发生的？ | 本 张 件 辆 双 | Comment cet accident s'est-il produit ?"
+    - "这里发生了一{起}事故。 | 本 张 件 辆 双 | Un accident s'est produit ici. | ok=次"
+    - "这{起}事故是怎么发生的？ | 本 张 件 辆 双 | Comment cet accident s'est-il produit ? | ok=次"
 
 - hanzi: 行
   pinyin: háng
@@ -213,7 +221,8 @@
   sentences:
     - "天上有一{架}飞机。 | 本 张 件 双 杯 | Il y a un avion dans le ciel."
     - "那{架}飞机飞得很高。 | 本 张 件 双 杯 | Cet avion vole très haut."
-    - "她家有一{架}钢琴。 | 本 张 件 双 杯 | Elle a un piano chez elle. | extra=钢琴"
+    - "她家有一{架}钢琴。 | 本 张 件 双 杯 | Elle a un piano chez elle. | extra=钢琴 | ok=台"
+    - "机场里有十几{架}飞机。 | 本 张 件 双 杯 | Il y a une dizaine d'avions à l'aéroport."
 
 - hanzi: 群
   pinyin: qún
@@ -226,9 +235,10 @@
   examples:
     - ["公园里有一群孩子在玩。", "Un groupe d'enfants joue dans le parc."]
   sentences:
-    - "公园里有一{群}孩子在玩。 | 本 张 件 辆 杯 | Un groupe d'enfants joue dans le parc."
-    - "一{群}鸟从天上飞过。 | 本 张 件 辆 杯 | Une volée d'oiseaux passe dans le ciel."
-    - "门口站着一{群}人。 | 本 张 件 辆 杯 | Un groupe de gens se tient à l'entrée."
+    - "公园里有一{群}孩子在玩。 | 本 张 件 辆 杯 | Un groupe d'enfants joue dans le parc. | alt=个:« un enfant » (un seul)"
+    - "一{群}鸟从天上飞过。 | 本 张 件 辆 杯 | Une volée d'oiseaux passe dans le ciel. | alt=只:« un oiseau » (un seul)"
+    - "门口站着一{群}人。 | 本 张 件 辆 杯 | Un groupe de gens se tient à l'entrée. | alt=个:« une personne » (une seule)"
+    - "一{群}学生在教室门口等老师。 | 本 张 件 辆 杯 | Un groupe d'élèves attend le professeur devant la salle. | alt=个:« un élève » (un seul)"
 
 - hanzi: 束
   pinyin: shù
@@ -242,8 +252,9 @@
   examples:
     - ["我送给妈妈一束花。", "J'ai offert un bouquet de fleurs à ma mère."]
   sentences:
-    - "我送给妈妈一{束}花。 | 本 张 件 辆 杯 | J'ai offert un bouquet de fleurs à ma mère."
-    - "这{束}花真漂亮！ | 本 张 件 辆 杯 | Ce bouquet est vraiment beau !"
+    - "我送给妈妈一{束}花。 | 本 张 件 辆 杯 | J'ai offert un bouquet de fleurs à ma mère. | ok=把"
+    - "这{束}花真漂亮！ | 本 张 件 辆 杯 | Ce bouquet est vraiment beau ! | ok=把"
+    - "生日那天，朋友送了我一{束}花。 | 本 张 件 辆 杯 | Le jour de mon anniversaire, un ami m'a offert un bouquet de fleurs. | ok=把"
 
 - hanzi: 台
   pinyin: tái
@@ -262,6 +273,7 @@
     - "家里有两{台}电视。 | 本 张 件 辆 双 | Il y a deux télévisions à la maison."
     - "这{台}空调太旧了。 | 本 张 件 辆 双 | Ce climatiseur est trop vieux."
     - "我们需要一{台}新冰箱。 | 本 张 件 辆 双 | Nous avons besoin d'un nouveau réfrigérateur."
+    - "这{台}电脑是我上个月买的。 | 本 张 件 辆 双 | J'ai acheté cet ordinateur le mois dernier."
 
 - hanzi: 支
   pinyin: zhī
@@ -278,8 +290,9 @@
     Ne pas confondre avec 只 zhī (animaux), qui se prononce pareil.
   sentences:
     - "我借你一{支}笔。 | 本 张 件 辆 双 | Je te prête un stylo."
-    - "他唱了一{支}歌。 | 本 张 件 辆 双 | Il a chanté une chanson."
+    - "他唱了一{支}歌。 | 本 张 件 辆 双 | Il a chanté une chanson. | ok=首"
     - "桌子上有三{支}铅笔。 | 本 张 件 辆 双 | Il y a trois crayons sur la table."
+    - "我的那{支}笔找不到了。 | 本 张 件 辆 双 | Je ne retrouve plus mon stylo."
 
 - hanzi: 顿
   pinyin: dùn
@@ -297,6 +310,7 @@
     - "今天我请你吃一{顿}饭。 | 本 张 件 辆 双 | Aujourd'hui, je t'invite à manger."
     - "这{顿}饭真好吃。 | 本 张 件 辆 双 | Ce repas était vraiment bon."
     - "他被妈妈说了一{顿}。 | 本 张 件 辆 双 | Il s'est fait gronder par sa mère."
+    - "我中午没吃饭，晚上要好好吃一{顿}。 | 本 张 件 辆 双 | Je n'ai pas déjeuné, ce soir je vais faire un bon repas."
 
 - hanzi: 眼
   pinyin: yǎn
@@ -310,6 +324,7 @@
   examples:
     - ["他看了我一眼。", "Il m'a jeté un regard."]
   sentences:
-    - "他看了我一{眼}。 | 本 张 件 辆 双 | Il m'a jeté un regard."
-    - "你帮我看一{眼}，我的手机在不在桌子上？ | 本 张 件 辆 双 | Jette un œil pour moi : mon téléphone est-il sur la table ?"
+    - "他看了我一{眼}。 | 本 张 件 辆 双 | Il m'a jeté un regard. | ok=下"
+    - "你帮我看一{眼}，我的手机在不在桌子上？ | 本 张 件 辆 双 | Jette un œil pour moi : mon téléphone est-il sur la table ? | ok=下"
     - "她看了那件衣服一{眼}就喜欢上了。 | 本 张 辆 双 杯 | Elle a jeté un regard à ce vêtement et l'a tout de suite adoré."
+    - "他回头看了一{眼}，什么也没看见。 | 本 张 件 辆 双 | Il s'est retourné pour jeter un coup d'œil, mais n'a rien vu. | ok=下"

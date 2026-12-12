@@ -50,13 +50,23 @@ def parse_sentence(line: str) -> dict:
     if len(fields) < 3:
         raise ValueError("il faut « phrase | distracteurs | traduction »")
     zh, wrong, fr, *opts = fields
-    out = {"zh": zh, "wrong": wrong.split(), "fr": fr, "lv": 1, "extra": set()}
+    out = {"zh": zh, "wrong": wrong.split(), "fr": fr, "lv": 1, "extra": set(), "ok": [], "alt": {}}
     for opt in opts:
         key, _, value = opt.partition("=")
         if key == "lv":
             out["lv"] = int(value)
         elif key == "extra":
             out["extra"] = {w for w in value.split(",") if w}
+        elif key == "ok":
+            # other classifiers just as correct, with the same meaning
+            out["ok"] = [w for w in value.split(",") if w]
+        elif key == "alt":
+            # classifiers that are correct Chinese but change the meaning: "种:une sorte de…;块:…"
+            for part in value.split(";"):
+                cl, _, note = part.partition(":")
+                if not cl.strip() or not note.strip():
+                    raise ValueError(f"alt mal formé : {part}")
+                out["alt"][cl.strip()] = note.strip()
         else:
             raise ValueError(f"option inconnue : {opt}")
     return out
@@ -132,6 +142,12 @@ def build(check_only: bool) -> int:
                 print(f"✗ {sid}: distracteurs invalides {s['wrong']}")
                 problems += 1
                 continue
+            # A classifier accepted (ok) or meaningful (alt) here must never be offered as a wrong option.
+            clash = [w for w in [*s["ok"], *s["alt"]] if w in s["wrong"] or w == hz]
+            if clash or set(s["ok"]) & set(s["alt"]):
+                print(f"✗ {sid}: {clash or sorted(set(s['ok']) & set(s['alt']))} à la fois accepté et distracteur")
+                problems += 1
+                continue
             plain = BLANK.sub(r"\1", s["zh"])
             sentence_levels = {}
             for v in VERSIONS:
@@ -153,7 +169,16 @@ def build(check_only: bool) -> int:
             if sentence_levels["3.0"] is None:
                 warnings[f"{sid} absente en 3.0 : {oov([plain], '3.0', 3, s['extra'] | PROPER | {hz})}"] += 1
             sentences.append(
-                {"id": sid, "zh": s["zh"], "answer": hz, "wrong": s["wrong"], "fr": s["fr"], "levels": sentence_levels}
+                {
+                    "id": sid,
+                    "zh": s["zh"],
+                    "answer": hz,
+                    "wrong": s["wrong"],
+                    "fr": s["fr"],
+                    "levels": sentence_levels,
+                    **({"ok": s["ok"]} if s["ok"] else {}),
+                    **({"alt": s["alt"]} if s["alt"] else {}),
+                }
             )
         if len(sentences) < 2:
             print(f"✗ {where}: il faut au moins 2 phrases utilisables")

@@ -34,7 +34,17 @@
 ```
 
 Une phrase = `phrase avec {réponse} | distracteurs | traduction`, plus en option `| lv=3` (niveau
-minimum) et `| extra=mot,mot` (mots hors liste acceptés). Les **distracteurs** (3 à 6, le quiz en
+minimum), `| extra=mot,mot` (mots hors liste acceptés), et :
+
+- `| ok=回,趟` : autres classificateurs **tout aussi corrects, avec le même sens**. En mode « écrire »
+  ils sont comptés justes ; après la réponse, le quiz dit « On peut aussi dire… ».
+- `| alt=块:« des morceaux de pomme »;种:« des sortes de pommes »` : classificateurs **corrects en
+  chinois mais qui changent le sens**. Écrits, ils restent faux, avec l'explication du sens qu'ils
+  donneraient.
+
+La **traduction** est montrée avant la réponse (« Sens visé ») : elle doit fixer le sens sans
+ambiguïté (« une pomme » ≠ « une sorte de pomme »). Le script refuse un classificateur `ok`/`alt`
+qui serait aussi dans les distracteurs. Les **distracteurs** (3 à 6, le quiz en
 tire 3) doivent être **faux sans ambiguïté** : ne pas y mettre un classificateur qui serait aussi
 correct (个 pour les personnes, 只/条 pour un chien, 次/遍/下 entre eux, 看了一张… avec un nom
 sous-entendu).

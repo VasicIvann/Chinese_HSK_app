@@ -58,8 +58,8 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
   const write = (text: string) => {
     if (done || picked !== undefined) return;
     setWritten((w) => ({ ...w, [index]: text }));
-    // Strict: only the expected character is right (-1 = wrong, no option to point at).
-    setGiven((g) => ({ ...g, [index]: text === current.classifier ? current.answer : -1 }));
+    // Right if it is one of the classifiers that fit with the same meaning (-1 = wrong).
+    setGiven((g) => ({ ...g, [index]: acceptedOf(current).includes(text) ? current.answer : -1 }));
   };
   const typing = typed && current?.mode === "fill";
 
@@ -168,6 +168,11 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
   );
 }
 
+/** Classifiers accepted for a question: the expected one, then the others with the same meaning. */
+function acceptedOf(q: ClassifierQuestion): string[] {
+  return q.mode === "fill" && q.accepted?.length ? q.accepted : [q.classifier];
+}
+
 function summary(q: ClassifierQuestion): string {
   if (q.mode === "fill") return q.sentence;
   if (q.kind === "noun_to_cl") return `一${q.classifier}${q.prompt}`;
@@ -189,6 +194,8 @@ function FillPrompt({
 }) {
   const filled = picked !== undefined;
   const wrongWritten = typed && filled && picked !== q.answer ? written : undefined;
+  // A right answer written differently from the usual classifier (回 for 次) stays in the blank.
+  const shown = typed && filled && picked === q.answer && written ? written : q.classifier;
   return (
     <div className="flex flex-col gap-1">
       <p className="text-sm text-muted-foreground">
@@ -202,13 +209,19 @@ function FillPrompt({
             !filled && "border-primary/60 text-transparent",
             filled && "border-solid border-emerald-500 bg-emerald-500/10"
           )}
-          aria-label={filled ? q.classifier : "trou à compléter"}
+          aria-label={filled ? shown : "trou à compléter"}
         >
           {wrongWritten && <span className="hanzi mr-1 text-destructive line-through decoration-2">{wrongWritten}</span>}
-          {filled ? <ZhText text={q.classifier} showPinyin={showPinyin} /> : "　"}
+          {filled ? <ZhText text={shown} showPinyin={showPinyin} /> : "　"}
         </span>
         <ZhText text={q.after} showPinyin={showPinyin} />
       </p>
+      {!filled && q.fr && (
+        // The meaning to express: « une pomme » and « une sorte de pomme » need different classifiers.
+        <p className="text-sm text-muted-foreground" data-testid="target-meaning">
+          <span className="font-medium">Sens visé :</span> <span className="italic">{q.fr}</span>
+        </p>
+      )}
     </div>
   );
 }
@@ -309,6 +322,10 @@ function Feedback({
   written?: string;
 }) {
   const ok = picked === q.answer;
+  const accepted = acceptedOf(q);
+  const otherMeaning = !ok && written && q.mode === "fill" ? q.other_meanings?.[written] : undefined;
+  // Other right answers, besides the one given (or the expected one when wrong).
+  const alsoRight = accepted.filter((c) => c !== (ok && written ? written : q.classifier));
   return (
     <div
       role="status"
@@ -320,10 +337,29 @@ function Feedback({
       <p className="font-semibold">
         {ok
           ? "Bonne réponse !"
-          : written
-            ? `Mauvaise réponse : tu as écrit « ${written} », c'était ${q.classifier}.`
-            : `Mauvaise réponse : c'était ${q.classifier}.`}
+          : otherMeaning
+            ? `« ${written} » se dit aussi, mais pas avec ce sens : il fallait ${q.classifier}.`
+            : written
+              ? `Mauvaise réponse : tu as écrit « ${written} », c'était ${q.classifier}.`
+              : `Mauvaise réponse : c'était ${q.classifier}.`}
       </p>
+      {otherMeaning && (
+        <p className="text-foreground" data-testid="other-meaning">
+          Avec <span className="hanzi font-medium">{written}</span>, la phrase voudrait dire {otherMeaning}.
+        </p>
+      )}
+      {alsoRight.length > 0 && (
+        <p className="text-foreground" data-testid="also-right">
+          {ok ? "On peut aussi dire " : "On accepte aussi "}
+          {alsoRight.map((c, i) => (
+            <span key={c}>
+              {i > 0 && (i === alsoRight.length - 1 ? " ou " : ", ")}
+              <span className="hanzi font-medium">{c}</span>
+            </span>
+          ))}
+          , avec le même sens.
+        </p>
+      )}
       {q.mode === "fill" && (
         <div className="flex items-start justify-between gap-2">
           <div>

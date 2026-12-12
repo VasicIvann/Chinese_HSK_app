@@ -155,6 +155,77 @@ describe("ClassifierQuiz, typed mode", () => {
       { id: "张-01", correct: true },
     ]);
   });
+  const times: ClassifierQuestion = {
+    ...(fill as Extract<ClassifierQuestion, { mode: "fill" }>),
+    id: "次-01",
+    before: "我来过中国两",
+    after: "。",
+    sentence: "我来过中国两次。",
+    options: ["本", "次", "张", "件"],
+    answer: 1,
+    fr: "Je suis venu en Chine deux fois.",
+    classifier: "次",
+    accepted: ["次", "回"],
+    other_meanings: {},
+  };
+  const apples: ClassifierQuestion = {
+    ...(fill as Extract<ClassifierQuestion, { mode: "fill" }>),
+    id: "个-03",
+    before: "你想吃几",
+    after: "苹果？",
+    sentence: "你想吃几个苹果？",
+    options: ["本", "个", "件", "杯"],
+    answer: 1,
+    fr: "Combien de pommes veux-tu manger ?",
+    classifier: "个",
+    accepted: ["个"],
+    other_meanings: { 块: "« combien de morceaux de pomme »", 种: "« combien de sortes de pommes »" },
+  };
+
+  const typeIn = (value: string) => {
+    fireEvent.change(screen.getByLabelText("Classificateur manquant"), { target: { value } });
+    fireEvent.click(screen.getByRole("button", { name: "Valider" }));
+  };
+
+  it("shows the meaning to express before answering, then hides it in the feedback only", () => {
+    wrap(<ClassifierQuiz title="Écrire" questions={[apples]} typed defaultPinyin={false} onExit={vi.fn()} onRestart={vi.fn()} />);
+    expect(screen.getByTestId("target-meaning")).toHaveTextContent("Sens visé : Combien de pommes veux-tu manger ?");
+    typeIn("个");
+    expect(screen.queryByTestId("target-meaning")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Bonne réponse !");
+  });
+
+  it("accepts every classifier with the same meaning", () => {
+    const onFinish = vi.fn();
+    wrap(<ClassifierQuiz title="Écrire" questions={[times]} typed defaultPinyin={false} onExit={vi.fn()} onRestart={vi.fn()} onFinish={onFinish} />);
+    typeIn("回");
+    expect(screen.getByRole("status")).toHaveTextContent("Bonne réponse !");
+    expect(screen.getByTestId("also-right")).toHaveTextContent("On peut aussi dire 次, avec le même sens.");
+    expect(screen.getByLabelText("回")).toBeInTheDocument(); // the blank keeps what was written
+    fireEvent.click(screen.getByRole("button", { name: /voir mon score/i }));
+    expect(onFinish).toHaveBeenCalledWith([{ id: "次-01", correct: true }]);
+  });
+
+  it("explains a classifier that is correct Chinese but changes the meaning", () => {
+    wrap(<ClassifierQuiz title="Écrire" questions={[apples]} typed defaultPinyin={false} onExit={vi.fn()} onRestart={vi.fn()} />);
+    typeIn("块");
+    expect(screen.getByRole("status")).toHaveTextContent("« 块 » se dit aussi, mais pas avec ce sens : il fallait 个.");
+    expect(screen.getByTestId("other-meaning")).toHaveTextContent("Avec 块, la phrase voudrait dire « combien de morceaux de pomme ».");
+  });
+
+  it("a plain wrong answer still lists the other right ones", () => {
+    wrap(<ClassifierQuiz title="Écrire" questions={[times]} typed defaultPinyin={false} onExit={vi.fn()} onRestart={vi.fn()} />);
+    typeIn("张");
+    expect(screen.getByRole("status")).toHaveTextContent("tu as écrit « 张 », c'était 次.");
+    expect(screen.getByTestId("also-right")).toHaveTextContent("On accepte aussi 回, avec le même sens.");
+  });
+
+  it("in the choice mode, says which other classifiers also fit", () => {
+    wrap(<ClassifierQuiz title="Choisir" questions={[times]} defaultPinyin={false} onExit={vi.fn()} onRestart={vi.fn()} />);
+    expect(screen.getByTestId("target-meaning")).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "2" });
+    expect(screen.getByTestId("also-right")).toHaveTextContent("On peut aussi dire 回, avec le même sens.");
+  });
 });
 
 describe("ClassifiersPage", () => {

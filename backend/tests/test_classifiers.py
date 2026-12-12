@@ -158,3 +158,37 @@ def test_generate_on_one_classifier(client: TestClient, fake_anthropic) -> None:
     assert res.status_code == 200
     assert [q["classifier"] for q in res.json()["questions"]] == ["杯"]
     assert "杯 comme réponse" in fake_anthropic.messages.create_calls[0]["messages"][0]["content"]
+
+
+def _sentence(zh: str) -> dict:
+    return next(s for c in cs.all_classifiers() for s in c["sentences"] if s["zh"] == zh)
+
+
+def test_several_right_answers_and_other_meanings_are_sent_with_the_question() -> None:
+    import random
+
+    q = cs.fill_question(_sentence("我来过中国两{次}。"), "3.0", 3, random.Random(1))
+    assert q["accepted"] == ["次", "回"]
+    assert q["other_meanings"] == {}
+    q = cs.fill_question(_sentence("你想吃几{个}苹果？"), "3.0", 3, random.Random(1))
+    assert q["accepted"] == ["个"]
+    assert set(q["other_meanings"]) == {"块", "种"}
+    assert "morceaux" in q["other_meanings"]["块"]
+
+
+def test_accepted_or_meaningful_classifiers_are_never_wrong_options() -> None:
+    annotated = 0
+    for c in cs.all_classifiers():
+        for s in c["sentences"]:
+            others = set(s.get("ok", [])) | set(s.get("alt", {}))
+            annotated += bool(others)
+            assert not others & set(s["wrong"]), s["id"]
+            assert s["answer"] not in others
+    assert annotated >= 70
+
+
+def test_generated_sentence_may_list_same_meaning_classifiers() -> None:
+    raw = {"zh": "我来过这儿两{次}。", "wrong": ["本", "张", "件"], "fr": "Je suis venu ici deux fois.", "ok": ["回"]}
+    assert cs.validate_generated(raw, "3.0", 3)["ok"] == ["回"]
+    assert cs.validate_generated({**raw, "ok": ["张"]}, "3.0", 3) is None  # also a wrong option
+    assert "ok" not in cs.validate_generated({**raw, "ok": []}, "3.0", 3)
