@@ -613,9 +613,10 @@ Pour chaque phrase, donne 3 distracteurs : d'autres classificateurs de la liste 
 - Jamais un distracteur qui serait aussi acceptable (ex. 个 pour des personnes ou à l'oral, 只/条 pour un chien, 次/回/遍/下 entre eux, 张/把 pour une chaise, un classificateur avec un nom sous-entendu comme « 看了一张 »).
 - Le classificateur à trouver et les distracteurs viennent UNIQUEMENT de la liste fournie.
 - N'utilise que le vocabulaire autorisé (des noms propres simples sont permis).
-- "fr" = traduction française naturelle de la phrase complète.
+- "fr" = traduction française naturelle de la phrase complète : elle est montrée AVANT la réponse pour fixer le sens visé (« une pomme » ≠ « une sorte de pomme »), elle doit donc rendre ce sens sans ambiguïté.
+- "ok" = les autres classificateurs tout aussi corrects ici AVEC LE MÊME SENS (ex. 回 pour 次, 条 pour un chien, 个 pour des personnes) ; liste vide s'il n'y en a pas. Ils ne sont jamais dans "wrong".
 
-Réponds UNIQUEMENT en JSON : {"items": [{"zh": "…{量词}…", "wrong": ["…", "…", "…"], "fr": "…"}]}"""
+Réponds UNIQUEMENT en JSON : {"items": [{"zh": "…{量词}…", "wrong": ["…", "…", "…"], "fr": "…", "ok": []}]}"""
 
 
 def generate_classifier_sentences(

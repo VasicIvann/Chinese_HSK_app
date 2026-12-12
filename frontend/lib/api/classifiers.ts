@@ -32,6 +32,10 @@ export type FillQuestion = {
   answer: number;
   fr: string;
   classifier: string;
+  /** Every classifier right here with the same meaning (the expected one first). */
+  accepted?: string[];
+  /** Correct Chinese but another meaning: classifier -> what the sentence would then say. */
+  other_meanings?: Record<string, string>;
   explain: string;
   /** Usage of the expected classifier with the classifier itself hidden (这～水果). */
   hint: string;

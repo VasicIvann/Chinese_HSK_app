@@ -15,10 +15,11 @@
   traps: >-
     一包茶 = un paquet de thé (à acheter) ; 一杯茶 = une tasse de thé (à boire).
   sentences:
-    - "我买了一{包}茶。 | 本 张 件 只 家 | J'ai acheté un paquet de thé."
+    - "我买了一{包}茶。 | 本 张 件 只 家 | J'ai acheté un paquet de thé. | alt=杯:« une tasse de thé »;种:« une sorte de thé »"
     - "这{包}东西是谁的？ | 本 张 杯 只 家 | À qui est ce paquet ?"
-    - "桌子上有两{包}糖。 | 本 张 件 只 家 | Il y a deux paquets de bonbons sur la table."
+    - "桌子上有两{包}糖。 | 本 张 件 只 家 | Il y a deux paquets de bonbons sur la table. | alt=块:« deux morceaux de sucre / bonbons »"
     - "我给你带了一{包}吃的。 | 本 张 只 件 家 | Je t'ai apporté un paquet de choses à manger."
+    - "这{包}茶是从中国带来的。 | 本 张 件 只 家 | Ce paquet de thé vient de Chine. | alt=种:« cette sorte de thé »"
 
 - hanzi: 笔
   pinyin: bǐ
@@ -53,9 +54,10 @@
   traps: >-
     Une table ou une feuille sont plates mais posées à plat : 一张桌子, 一张纸.
   sentences:
-    - "房间里有一{面}大镜子。 | 本 件 只 杯 家 | Il y a un grand miroir dans la chambre. | extra=镜子"
+    - "房间里有一{面}大镜子。 | 本 件 只 杯 家 | Il y a un grand miroir dans la chambre. | extra=镜子 | alt=个:se dit à l'oral, mais 面 est le classificateur à connaître ici"
     - "这{面}墙是白色的。 | 本 件 只 杯 家 | Ce mur est blanc. | extra=墙"
     - "学校门口有一{面}国旗。 | 本 件 只 杯 家 | Il y a un drapeau national devant l'école. | extra=国旗"
+    - "我买了一{面}小镜子。 | 本 件 只 杯 家 | J'ai acheté un petit miroir. | extra=镜子 | alt=个:se dit à l'oral, mais 面 est le classificateur à connaître ici"
 
 - hanzi: 名
   pinyin: míng
@@ -72,10 +74,11 @@
   traps: >-
     个 : neutre et courant. 位 : poli, respectueux (一位老师). 名 : formel, souvent pour une fonction.
   sentences:
-    - "我们班有三十{名}学生。 | 本 张 只 件 家 | Notre classe compte trente élèves."
-    - "他是一{名}医生。 | 本 件 张 只 家 | Il est médecin."
+    - "我们班有三十{名}学生。 | 本 张 只 件 家 | Notre classe compte trente élèves. | ok=个"
+    - "他是一{名}医生。 | 本 件 张 只 家 | Il est médecin. | ok=个,位"
     - "这次比赛他得了第一{名}。 | 本 件 张 只 家 | Il a fini premier à cette compétition."
-    - "公司里有一百多{名}工人。 | 本 件 只 张 杯 | L'entreprise compte plus de cent ouvriers."
+    - "公司里有一百多{名}工人。 | 本 件 只 张 杯 | L'entreprise compte plus de cent ouvriers. | ok=个"
+    - "她是一{名}老师。 | 本 件 张 只 家 | Elle est enseignante. | ok=位,个"
 
 - hanzi: 条
   pinyin: tiáo
@@ -92,12 +95,13 @@
   traps: >-
     Les vêtements du haut : 件 (一件衬衫). Pour une jupe, on entend aussi 一件裙子.
   sentences:
-    - "我买了两{条}鱼。 | 本 张 件 杯 家 | J'ai acheté deux poissons."
+    - "我买了两{条}鱼。 | 本 张 件 杯 家 | J'ai acheté deux poissons. | alt=种:« deux sortes de poissons »"
     - "这{条}路很长。 | 本 张 件 杯 只 | Cette rue est très longue."
-    - "她穿了一{条}红裙子。 | 本 张 杯 家 口 | Elle porte une jupe rouge."
+    - "她穿了一{条}红裙子。 | 本 张 杯 家 口 | Elle porte une jupe rouge. | ok=件"
     - "我家前面有一{条}河。 | 本 张 件 杯 只 | Il y a une rivière devant chez moi."
     - "这{条}裤子太长了。 | 本 张 杯 家 口 | Ce pantalon est trop long."
     - "我刚收到一{条}短信。 | 本 件 只 杯 家 | Je viens de recevoir un SMS."
+    - "我养了一{条}小狗。 | 本 张 件 杯 家 | J'ai un petit chien. | ok=只"
 
 - hanzi: 头
   pinyin: tóu
@@ -114,7 +118,7 @@
   sentences:
     - "他家有三{头}牛。 | 本 张 件 杯 家 | Sa famille a trois vaches."
     - "这{头}猪很大。 | 本 件 张 杯 家 | Ce cochon est très gros. | extra=猪"
-    - "动物园里有一{头}大象。 | 本 张 件 杯 家 | Il y a un éléphant au zoo. | extra=大象"
+    - "动物园里有一{头}大象。 | 本 张 件 杯 家 | Il y a un éléphant au zoo. | extra=大象 | ok=只"
 
 - hanzi: 位
   pinyin: wèi
@@ -133,8 +137,9 @@
   sentences:
     - "请问，您几{位}？ | 本 张 件 只 家 | Vous êtes combien, s'il vous plaît ?"
     - "这{位}是我们的新老师。 | 本 张 件 只 杯 | Voici notre nouveau professeur."
-    - "今天家里来了两{位}客人。 | 本 张 只 件 杯 | Deux invités sont venus à la maison aujourd'hui."
-    - "那{位}先生是谁？ | 本 件 张 只 杯 | Qui est ce monsieur ?"
+    - "今天家里来了两{位}客人。 | 本 张 只 件 杯 | Deux invités sont venus à la maison aujourd'hui. | ok=个"
+    - "那{位}先生是谁？ | 本 件 张 只 杯 | Qui est ce monsieur ? | ok=个"
+    - "这{位}老师教我们汉语。 | 本 张 件 只 杯 | Ce professeur nous enseigne le chinois. | ok=个"
 
 - hanzi: 班
   pinyin: bān
@@ -153,6 +158,7 @@
     - "我们坐下一{班}车吧。 | 本 张 件 只 杯 | Prenons le prochain bus."
     - "最后一{班}飞机是晚上十点。 | 本 张 件 只 杯 | Le dernier avion part à 22 heures."
     - "这{班}火车几点到？ | 本 张 件 只 杯 | À quelle heure arrive ce train ?"
+    - "你坐哪一{班}飞机？ | 本 张 件 只 杯 | Tu prends quel vol ?"
 
 - hanzi: 层
   pinyin: céng
@@ -169,10 +175,11 @@
   traps: >-
     En Chine, le rez-de-chaussée est le 一层 (一楼) : 三层 = notre « deuxième étage ».
   sentences:
-    - "我家住在五{层}。 | 本 张 件 只 杯 | J'habite au cinquième étage."
+    - "我家住在五{层}。 | 本 张 件 只 杯 | J'habite au cinquième étage. | ok=楼"
     - "这个楼有二十{层}。 | 本 张 件 只 杯 | Ce bâtiment a vingt étages."
     - "他的办公室在第三{层}。 | 本 件 只 张 杯 | Son bureau est au troisième étage."
     - "地上有一{层}雪。 | 本 件 只 杯 家 | Il y a une couche de neige par terre."
+    - "电梯坏了，我们走到十{层}吧。 | 本 张 件 只 杯 | L'ascenseur est en panne, montons à pied au dixième étage. | ok=楼"
 
 - hanzi: 封
   pinyin: fēng
@@ -187,8 +194,9 @@
     - ["我给妈妈写了一封信。", "J'ai écrit une lettre à ma mère."]
   sentences:
     - "我给妈妈写了一{封}信。 | 本 张 件 只 杯 | J'ai écrit une lettre à ma mère."
-    - "你收到我的那{封}邮件了吗？ | 本 张 件 只 杯 | As-tu reçu mon e-mail ?"
+    - "你收到我的那{封}邮件了吗？ | 本 张 件 只 杯 | As-tu reçu mon e-mail ? | alt=个:se dit à l'oral, mais 封 est le classificateur à connaître ici"
     - "桌子上有两{封}信。 | 本 张 只 件 杯 | Il y a deux lettres sur la table."
+    - "我每个星期给爷爷写一{封}信。 | 本 张 件 只 杯 | J'écris une lettre à mon grand-père chaque semaine."
 
 - hanzi: 次
   pinyin: cì
@@ -205,11 +213,12 @@
   traps: >-
     次 compte les fois ; 遍 insiste sur « du début à la fin » (再说一遍). Souvent les deux sont possibles.
   sentences:
-    - "我来过中国两{次}。 | 本 张 件 只 杯 | Je suis venu deux fois en Chine."
-    - "这是我第一{次}坐飞机。 | 本 张 件 只 杯 | C'est la première fois que je prends l'avion."
-    - "这{次}考试很难。 | 本 张 件 只 杯 | Cet examen-ci était difficile."
-    - "他每个星期去三{次}医院。 | 本 张 只 件 杯 | Il va à l'hôpital trois fois par semaine."
-    - "我给你打了好几{次}电话。 | 本 张 只 件 杯 | Je t'ai appelé plusieurs fois."
+    - "我来过中国两{次}。 | 本 张 件 只 杯 | Je suis venu deux fois en Chine. | ok=回"
+    - "这是我第一{次}坐飞机。 | 本 张 件 只 杯 | C'est la première fois que je prends l'avion. | ok=回"
+    - "这{次}考试很难。 | 本 张 件 只 杯 | Cet examen-ci était difficile. | ok=回"
+    - "他每个星期去三{次}医院。 | 本 张 只 件 杯 | Il va à l'hôpital trois fois par semaine. | ok=回,趟"
+    - "我给你打了好几{次}电话。 | 本 张 只 件 杯 | Je t'ai appelé plusieurs fois. | ok=回,个"
+    - "我一个月去一{次}超市。 | 本 张 件 只 杯 | Je vais au supermarché une fois par mois. | ok=回,趟"
 
 - hanzi: 遍
   pinyin: biàn
@@ -226,10 +235,11 @@
   traps: >-
     去过两次 (et non 两遍) : aller quelque part n'a pas de « début à la fin ».
   sentences:
-    - "请你再说一{遍}。 | 本 张 件 只 杯 | Répétez, s'il vous plaît."
-    - "这本书我看了三{遍}。 | 张 件 只 杯 家 | J'ai lu ce livre trois fois."
-    - "老师让我们把课文读两{遍}。 | 本 张 件 只 杯 | Le professeur nous a fait lire le texte deux fois."
-    - "这个电影太好看了，我想再看一{遍}。 | 本 张 件 只 杯 | Ce film est trop bien, je veux le revoir."
+    - "请你再说一{遍}。 | 本 张 件 只 杯 | Répétez, s'il vous plaît. | ok=次"
+    - "这本书我看了三{遍}。 | 张 件 只 杯 家 | J'ai lu ce livre trois fois. | ok=次"
+    - "老师让我们把课文读两{遍}。 | 本 张 件 只 杯 | Le professeur nous a fait lire le texte deux fois. | ok=次"
+    - "这个电影太好看了，我想再看一{遍}。 | 本 张 件 只 杯 | Ce film est trop bien, je veux le revoir. | ok=次"
+    - "这个字你写十{遍}。 | 本 张 件 只 杯 | Écris ce caractère dix fois. | ok=次"
 
 - hanzi: 场
   pinyin: chǎng
@@ -248,5 +258,6 @@
   sentences:
     - "昨天下了一{场}大雨。 | 本 张 件 只 杯 | Hier, il a plu à verse."
     - "我们一起去看一{场}电影吧。 | 本 张 件 只 杯 | Allons voir un film ensemble."
-    - "这{场}比赛非常好看。 | 本 张 件 只 杯 | Ce match était vraiment beau."
+    - "这{场}比赛非常好看。 | 本 张 件 只 杯 | Ce match était vraiment beau. | ok=次"
     - "他生了一{场}大病。 | 本 张 件 只 杯 | Il a eu une grave maladie."
+    - "明天有一{场}足球比赛。 | 本 张 件 只 杯 | Demain il y a un match de football. | ok=次"
