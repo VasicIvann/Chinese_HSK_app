@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from i18n_missing import CONTENT_FILES, missing  # noqa: E402
 
 from app.core.language import reset_current_language, set_current_language
-from app.services.content_i18n import localize
+from app.services.content_i18n import english, localize
 
 
 @pytest.mark.parametrize("name", CONTENT_FILES)
@@ -37,3 +37,28 @@ def test_localize_only_in_english() -> None:
         reset_current_language(token)
     finally:
         content_i18n.english = original  # type: ignore[assignment]
+
+
+def _token(client, email: str) -> str:
+    return client.post("/v1/auth/register", json={"email": email, "password": "supersecret"}).json()["access_token"]
+
+
+def test_content_endpoints_answer_in_the_request_language(client) -> None:
+    token = _token(client, "content-en@example.com")
+
+    def get(path: str, lang: str):
+        return client.get(path, headers={"Authorization": f"Bearer {token}", "X-Language": lang}).json()
+
+    en = get("/v1/exercises/catalog?section=listening&level=1", "en")
+    fr = get("/v1/exercises/catalog?section=listening&level=1", "fr")
+    assert en["parts"][0]["title"] != fr["parts"][0]["title"]
+    assert not any(c in en["parts"][0]["title"] for c in "éèàç")
+
+    points = get("/v1/grammar?level=1", "en")["points"]
+    assert points and all(not any(c in p["title"] for c in "éèàç") for p in points)
+
+    cards = get("/v1/classifiers?level=1", "en")["classifiers"]
+    assert cards[0]["usage"].startswith("The general measure word")
+
+    item = get("/v1/exercises/set?section=listening&level=1&part=L1", "en")["parts"][0]["items"][0]
+    assert item["fr"] in english().values()

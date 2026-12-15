@@ -31,11 +31,11 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] Admin
 - [x] 3. API error messages in both languages
 - [x] 4. Word meanings in English (migration + data), synonyms per language
-- [ ] 5. Content in English
+- [x] 5. Content in English
   - [x] exercise bank (listening / writing) + formats (titles, instructions)
   - [x] reading bank
   - [x] grammar structures (writing part 2)
-  - [ ] grammar points (210 cards)
+  - [x] grammar points (210 cards)
   - [x] classifier cards and sentences
   - [x] expression subjects
 - [ ] 6. Claude in the user's language (corrections, examples, subjects, generated series, sentence grading)
@@ -50,6 +50,11 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: step 5 done — grammar points translated (1,295 strings); all 3,655 content strings
+  have English versions (`data/i18n/en/`). Alignment spot-checked every ~80 entries; line breaks
+  preserved. API test checks catalog, grammar, measure words and sets in English. 164 backend tests.
+  Note for step 6: generated content stored in the DB (exercise pool, measure-word sentences,
+  examples) is in the language it was generated in.
 - 2026-12-15: step 5 mostly done — design: sources stay French, English in `data/i18n/en/*.json`
   ({French: English}), applied by `app/services/content_i18n.localize` on the content endpoints
   (catalog, sets, replacement item, dictation, grammar, measure words, topics).
