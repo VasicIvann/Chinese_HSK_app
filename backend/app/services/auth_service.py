@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.security import hash_password, verify_password
 from app.models import User
+from app.core.language import tr
 
 
 class EmailAlreadyRegisteredError(Exception):
@@ -30,7 +31,10 @@ def register_user(db: Session, *, email: str, password: str, locale: str = "fr")
     allowed = get_settings().allowed_registration_emails_set
     if allowed and normalized_email not in allowed:
         raise RegistrationNotAllowedError(
-            "Cet email n'est pas autorisé à créer un compte sur cette instance."
+            tr(
+                "This email is not allowed to create an account on this instance.",
+                "Cet email n'est pas autorisé à créer un compte sur cette instance.",
+            )
         )
 
     user = User(
@@ -43,7 +47,7 @@ def register_user(db: Session, *, email: str, password: str, locale: str = "fr")
         db.flush()
     except IntegrityError as exc:
         db.rollback()
-        raise EmailAlreadyRegisteredError("Email déjà enregistré.") from exc
+        raise EmailAlreadyRegisteredError(tr("This email is already registered.", "Email déjà enregistré.")) from exc
     return user
 
 
@@ -53,7 +57,7 @@ def authenticate_user(db: Session, *, email: str, password: str) -> User:
     stmt = select(User).where(User.email == normalized_email)
     user = db.execute(stmt).scalars().first()
     if user is None or not verify_password(password, user.password_hash):
-        raise InvalidCredentialsError("Identifiants incorrects.")
+        raise InvalidCredentialsError(tr("Wrong email or password.", "Identifiants incorrects."))
     return user
 
 

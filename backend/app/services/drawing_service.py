@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Entry, Quiz, QuizEntry, WordDrawing
 from app.services.version_service import DEFAULT_VERSION
+from app.core.language import tr
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 DATA_URL_PREFIX = "data:image/png;base64,"
@@ -28,19 +29,19 @@ class InvalidDrawingError(ValueError):
 def decode_png(data_url: str) -> tuple[bytes, int, int]:
     """Decode a canvas data URL and return (png bytes, width, height)."""
     if not data_url.startswith(DATA_URL_PREFIX):
-        raise InvalidDrawingError("Format attendu : image PNG.")
+        raise InvalidDrawingError(tr("Expected format: PNG image.", "Format attendu : image PNG."))
     try:
         raw = base64.b64decode(data_url[len(DATA_URL_PREFIX):], validate=True)
     except (binascii.Error, ValueError) as exc:
-        raise InvalidDrawingError("Image illisible.") from exc
+        raise InvalidDrawingError(tr("Unreadable image.", "Image illisible.")) from exc
     if len(raw) > MAX_IMAGE_BYTES:
-        raise InvalidDrawingError("Image trop lourde.")
+        raise InvalidDrawingError(tr("Image too large.", "Image trop lourde."))
     # PNG = signature, then the IHDR chunk (length, "IHDR", width, height, ...).
     if len(raw) < 24 or not raw.startswith(PNG_SIGNATURE) or raw[12:16] != b"IHDR":
-        raise InvalidDrawingError("Format attendu : image PNG.")
+        raise InvalidDrawingError(tr("Expected format: PNG image.", "Format attendu : image PNG."))
     width, height = struct.unpack(">II", raw[16:24])
     if not (0 < width <= MAX_WIDTH and 0 < height <= MAX_HEIGHT):
-        raise InvalidDrawingError("Dimensions d'image invalides.")
+        raise InvalidDrawingError(tr("Invalid image size.", "Dimensions d'image invalides."))
     return raw, width, height
 
 

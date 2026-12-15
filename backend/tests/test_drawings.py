@@ -139,4 +139,4 @@ def test_per_user_limit(client: TestClient, seed_quizzes, monkeypatch) -> None:
         assert client.post("/v1/drawings", headers=_auth(token), json={"entry_id": entry_id, "image": _png()}).status_code == 201
     res = client.post("/v1/drawings", headers=_auth(token), json={"entry_id": entry_id, "image": _png()})
     assert res.status_code == 409
-    assert "Limite" in res.json()["detail"]
+    assert "Limit of 2 drawings" in res.json()["detail"]

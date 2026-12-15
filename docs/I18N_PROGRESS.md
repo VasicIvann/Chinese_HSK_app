@@ -29,7 +29,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] Expression
   - [x] Account (dashboard, study stats, word lists, gallery, settings)
   - [x] Admin
-- [ ] 3. API error messages in both languages
+- [x] 3. API error messages in both languages
 - [ ] 4. Word meanings in English (migration + data), synonyms per language
 - [ ] 5. Content in English
   - [ ] exercise bank (listening / writing) + formats (titles, instructions)
@@ -50,6 +50,9 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: step 3 done — every HTTP error / stream error / service exception shown to users goes
+  through `tr(en, fr)` (auth, quotas, drawings, exercises, classifiers, expression, admin, SRS).
+  Internal validation messages of build scripts (exercise_schema) stay French. 155 backend tests.
 - 2026-12-15: step 2 finished — Account (dashboard, KPI, charts, study stats, mastery lists, drawings)
   and Admin translated; plural rules per language (FR: 0-1 singular, EN: only 1). A sweep found no
   French left outside the dictionaries. `tests/i18n-english.test.tsx` covers every area (21 tests).

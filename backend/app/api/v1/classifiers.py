@@ -15,6 +15,7 @@ from app.api.v1.exercises import _llm_ready, _version
 from app.db.session import get_db
 from app.models import User
 from app.services import classifier_service, exercise_service, expression_service, llm_service
+from app.core.language import tr
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/classifiers", tags=["classifiers"])
@@ -57,7 +58,7 @@ def get_quiz(
 ) -> dict[str, Any]:
     version = _version(db, user, version)
     if hanzi and hanzi not in classifier_service.by_hanzi(version, level):
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Classificateur hors du niveau : {hanzi}.")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, tr(f"Measure word outside the level: {hanzi}.", f"Classificateur hors du niveau : {hanzi}."))
     if mode == "fill":
         questions = classifier_service.fill_quiz(db, user.id, version, level, count=count, hanzi=hanzi)
     else:
@@ -74,7 +75,7 @@ def post_generate(
     version = _version(db, user, payload.version)
     known = classifier_service.by_hanzi(version, payload.level)
     if payload.hanzi and payload.hanzi not in known:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Classificateur hors du niveau : {payload.hanzi}.")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, tr(f"Measure word outside the level: {payload.hanzi}.", f"Classificateur hors du niveau : {payload.hanzi}."))
     _llm_ready()
     try:
         raw_items, usage = llm_service.generate_classifier_sentences(
@@ -102,7 +103,7 @@ def post_generate(
         seen.add(plain)
         valid.append(item)
     if not valid:
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "Les phrases générées n'étaient pas utilisables. Réessaie.")
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, tr("The generated sentences were not usable. Try again.", "Les phrases générées n'étaient pas utilisables. Réessaie."))
 
     saved = classifier_service.save_generated(
         db, user_id=user.id, version=version, level=payload.level, items=valid, model_id=llm_service.get_model_id()

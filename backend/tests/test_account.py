@@ -79,3 +79,14 @@ def test_language_setting_and_header(client) -> None:
     assert client.put("/v1/account/settings", headers=auth, json={"language": "de"}).status_code == 422
     assert parse_language("fr-FR") == "fr" and parse_language("de") == "en" and parse_language(None) == "en"
     assert current_language() == "en"
+
+
+def test_error_messages_follow_the_language_header(client):
+    for lang, expected in (("en", "Wrong email or password."), ("fr", "Identifiants incorrects.")):
+        res = client.post(
+            "/v1/auth/login",
+            json={"email": "nobody@example.com", "password": "wrong-password"},
+            headers={"X-Language": lang},
+        )
+        assert res.status_code == 401
+        assert res.json()["detail"] == expected

@@ -22,6 +22,7 @@ from app.services.version_service import (
     set_pinyin_locked,
     set_user_version,
 )
+from app.core.language import tr
 
 
 router = APIRouter(prefix="/account", tags=["account"])
@@ -63,7 +64,10 @@ def get_account_stats(
     tz: ZoneInfo = Depends(get_user_timezone),
 ) -> StudyStats:
     if days not in PERIODS:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Période possible : {', '.join(map(str, PERIODS))} jours.")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, tr(
+            f"Possible periods: {', '.join(map(str, PERIODS))} days.",
+            f"Période possible : {', '.join(map(str, PERIODS))} jours.",
+        ))
     version = version if version in ("2.0", "3.0") else get_user_version(db, user.id)
     return StudyStats.model_validate(study_stats(db, user.id, version=version, days=days, tz=tz))
 

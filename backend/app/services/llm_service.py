@@ -20,6 +20,7 @@ from typing import Any, Optional
 from anthropic import Anthropic, APIError
 
 from app.core.config import get_settings
+from app.core.language import tr
 
 
 LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
@@ -135,7 +136,10 @@ def _get_client() -> Anthropic:
     api_key = get_settings().ANTHROPIC_API_KEY.strip()
     if not api_key:
         raise LLMNotConfiguredError(
-            "Aucune clé API Anthropic configurée. Ajoutez ANTHROPIC_API_KEY dans l'environnement."
+            tr(
+                "No Anthropic API key configured. Add ANTHROPIC_API_KEY to the environment.",
+                "Aucune clé API Anthropic configurée. Ajoutez ANTHROPIC_API_KEY dans l'environnement.",
+            )
         )
     return Anthropic(api_key=api_key)
 
@@ -250,11 +254,11 @@ def generate_example(
     try:
         payload = _extract_json(raw_text)
     except json.JSONDecodeError as exc:
-        raise RuntimeError("Le modèle n'a pas renvoyé d'exemple exploitable.") from exc
+        raise RuntimeError(tr("The model did not return a usable example.", "Le modèle n'a pas renvoyé d'exemple exploitable.")) from exc
 
     example = {key: str(payload.get(key, "") or "").strip() for key in EXAMPLE_FIELDS}
     if not example["sentence"]:
-        raise RuntimeError("Le modèle n'a pas renvoyé d'exemple exploitable.")
+        raise RuntimeError(tr("The model did not return a usable example.", "Le modèle n'a pas renvoyé d'exemple exploitable."))
 
     usage = LLMUsage(
         input_tokens=int(getattr(message.usage, "input_tokens", 0) or 0),
@@ -311,7 +315,7 @@ def stream_correction(
         yield StreamEvent(type="error", data={"message": str(exc)})
         return
     except Exception as exc:  # pragma: no cover
-        yield StreamEvent(type="error", data={"message": f"Unexpected error: {exc}"})
+        yield StreamEvent(type="error", data={"message": tr(f"Unexpected error: {exc}", f"Erreur inattendue : {exc}")})
         return
 
     try:
@@ -497,10 +501,10 @@ def generate_exercises(
     try:
         payload = _extract_json(raw_text)
     except json.JSONDecodeError as exc:
-        raise RuntimeError("Le modèle n'a pas renvoyé de questions exploitables.") from exc
+        raise RuntimeError(tr("The model did not return usable questions.", "Le modèle n'a pas renvoyé de questions exploitables.")) from exc
     items = payload.get("items") if isinstance(payload, dict) else None
     if not isinstance(items, list):
-        raise RuntimeError("Le modèle n'a pas renvoyé de questions exploitables.")
+        raise RuntimeError(tr("The model did not return usable questions.", "Le modèle n'a pas renvoyé de questions exploitables."))
     usage = LLMUsage(
         input_tokens=int(getattr(message.usage, "input_tokens", 0) or 0),
         output_tokens=int(getattr(message.usage, "output_tokens", 0) or 0),
@@ -535,7 +539,7 @@ def check_sentence(*, word: str, sentence: str, level: int, meaning: str | None 
     try:
         payload = _extract_json(raw_text)
     except json.JSONDecodeError as exc:
-        raise RuntimeError("La correction a échoué.") from exc
+        raise RuntimeError(tr("The correction failed.", "La correction a échoué.")) from exc
     result = {
         "correct": bool(payload.get("correct")),
         "uses_word": bool(payload.get("uses_word", word in sentence)),
@@ -585,7 +589,7 @@ def check_structure(*, structure: str, sentence: str, level: int, meaning: str |
     try:
         payload = _extract_json(raw_text)
     except json.JSONDecodeError as exc:
-        raise RuntimeError("La correction a échoué.") from exc
+        raise RuntimeError(tr("The correction failed.", "La correction a échoué.")) from exc
     correct = bool(payload.get("correct"))
     model = str(payload.get("model") or "").strip() if not correct else ""
     result = {
@@ -657,10 +661,10 @@ def generate_classifier_sentences(
     try:
         payload = _extract_json(raw_text)
     except json.JSONDecodeError as exc:
-        raise RuntimeError("Le modèle n'a pas renvoyé de phrases exploitables.") from exc
+        raise RuntimeError(tr("The model did not return usable sentences.", "Le modèle n'a pas renvoyé de phrases exploitables.")) from exc
     items = payload.get("items") if isinstance(payload, dict) else None
     if not isinstance(items, list):
-        raise RuntimeError("Le modèle n'a pas renvoyé de phrases exploitables.")
+        raise RuntimeError(tr("The model did not return usable sentences.", "Le modèle n'a pas renvoyé de phrases exploitables."))
     usage = LLMUsage(
         input_tokens=int(getattr(message.usage, "input_tokens", 0) or 0),
         output_tokens=int(getattr(message.usage, "output_tokens", 0) or 0),

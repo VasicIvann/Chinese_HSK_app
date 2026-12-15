@@ -264,7 +264,7 @@ def test_skip_a_word_draws_another_one_and_changes_nothing(client: TestClient, w
         headers=_auth(token),
         json={"version": "3.0", "level": 3, "words": "seen", "skipped": everything[0], "exclude": everything},
     )
-    assert res.status_code == 404 and "Plus d'autre mot" in res.json()["detail"]
+    assert res.status_code == 404 and "No other word" in res.json()["detail"]
 
 
 def test_skip_a_structure_marks_it_mastered_without_scoring(client: TestClient, monkeypatch) -> None:

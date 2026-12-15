@@ -11,6 +11,7 @@ from app.models import Entry, User
 from app.schemas.drawing import DrawingCreateRequest, DrawingGalleryResponse, DrawingItem
 from app.services import drawing_service
 from app.services.version_service import get_user_version
+from app.core.language import tr
 
 router = APIRouter(prefix="/drawings", tags=["drawings"])
 
@@ -59,7 +60,7 @@ def create_drawing(
     user: User = Depends(get_current_user),
 ) -> DrawingItem:
     if db.get(Entry, payload.entry_id) is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mot introuvable.")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=tr("Word not found.", "Mot introuvable."))
     try:
         png, width, height = drawing_service.decode_png(payload.image)
     except drawing_service.InvalidDrawingError as exc:
@@ -67,9 +68,11 @@ def create_drawing(
     if drawing_service.count_for_user(db, user.id) >= drawing_service.MAX_DRAWINGS_PER_USER:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=(
+            detail=tr(
+                f"Limit of {drawing_service.MAX_DRAWINGS_PER_USER} drawings reached: "
+                "delete old drawings from the Account page.",
                 f"Limite de {drawing_service.MAX_DRAWINGS_PER_USER} dessins atteinte : "
-                "supprime d'anciens dessins depuis la page Compte."
+                "supprime d'anciens dessins depuis la page Compte.",
             ),
         )
     row = drawing_service.save_drawing(
@@ -89,5 +92,5 @@ def remove_drawing(
     user: User = Depends(get_current_user),
 ) -> Response:
     if not drawing_service.delete_drawing(db, user_id=user.id, drawing_id=drawing_id):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dessin introuvable.")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=tr("Drawing not found.", "Dessin introuvable."))
     return Response(status_code=status.HTTP_204_NO_CONTENT)

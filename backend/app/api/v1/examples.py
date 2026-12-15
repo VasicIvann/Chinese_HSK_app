@@ -11,6 +11,7 @@ from app.models import User
 from app.schemas import ExampleGenerateRequest, ExampleGenerateResponse, WordExampleItem
 from app.services import example_service, expression_service, llm_service
 from app.services.version_service import get_user_version
+from app.core.language import tr
 
 
 QUOTA_KIND = "example_generation"
@@ -45,13 +46,13 @@ def post_generate_example(
 ) -> ExampleGenerateResponse:
     found = example_service.get_entry_with_level(db, payload.entry_id, get_user_version(db, user.id))
     if found is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mot introuvable.")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=tr("Word not found.", "Mot introuvable."))
     entry, level = found
 
     if not llm_service.is_configured():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="API Anthropic non configurée côté serveur.",
+            detail=tr("Anthropic API not configured on the server.", tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur.")),
         )
 
     previous = example_service.list_examples(db, user_id=user.id, entry_id=entry.id, limit=10)
