@@ -15,6 +15,7 @@ import { getDueEntries, postRate } from "@/lib/api/endpoints";
 import type { DueEntry, MasterySnapshotResponse, RatingEnum } from "@/lib/api/types";
 import { useQuizSession } from "@/lib/hooks/use-quiz-session";
 import { quizLabel } from "@/lib/hsk-version";
+import { messages, useT } from "@/lib/i18n";
 
 type Phase = "setup" | "loading" | "running" | "summary";
 
@@ -28,18 +29,55 @@ type RateVars = {
   replacesLast?: boolean;
 };
 
-const RATING_LABEL: Record<RatingEnum, string> = {
-  again: "Faux",
-  hard: "Difficile",
-  good: "Juste",
-  easy: "Je connais",
-};
+const M = messages({
+  en: {
+    ratings: { again: "Wrong", hard: "Hard", good: "Right", easy: "I know it" },
+    network: "Network error",
+    notSaved: (d: string) => `Rating not saved: ${d}`,
+    retryLater: "It will be saved again automatically on your next action.",
+    noNew: "No new words in these levels: you have already seen them all.",
+    noSeen: "No words seen yet in these levels: start with new words.",
+    noCards: "No cards to study for these levels.",
+    loadFailed: (d: string) => `Could not load the session: ${d}`,
+    back: "Back to the previous word",
+    backTitle: "Back to the previous word to change your rating",
+    newTag: " · New",
+    reviewTag: " · Review",
+    question: "Question",
+    rateFirst: "Rate this word first",
+    stopHere: "Stop here: the words already rated are saved",
+    finish: "Finish",
+    quit: "Quit",
+    youHad: (r: string) => `You had chosen “${r}”. Pick the right rating.`,
+  },
+  fr: {
+    ratings: { again: "Faux", hard: "Difficile", good: "Juste", easy: "Je connais" },
+    network: "Erreur réseau",
+    notSaved: (d: string) => `Rating non sauvegardé : ${d}`,
+    retryLater: "L'enregistrement réessaiera automatiquement à la prochaine action.",
+    noNew: "Aucun nouveau mot dans ces niveaux : tu les as tous déjà vus.",
+    noSeen: "Aucun mot déjà vu dans ces niveaux : commence par de nouveaux mots.",
+    noCards: "Aucune carte à étudier pour ces niveaux.",
+    loadFailed: (d: string) => `Impossible de charger la session : ${d}`,
+    back: "Revenir au mot précédent",
+    backTitle: "Revenir au mot précédent pour changer ta note",
+    newTag: " · Nouveaux",
+    reviewTag: " · Révision",
+    question: "Question",
+    rateFirst: "Choisis d'abord la note de ce mot",
+    stopHere: "Arrêter ici : les mots déjà notés sont enregistrés",
+    finish: "Terminer",
+    quit: "Quitter",
+    youHad: (r: string) => `Tu avais mis « ${r} ». Choisis la bonne note.`,
+  },
+});
 
 export default function ComprehensionPage() {
   const [phase, setPhase] = useState<Phase>("setup");
   const [config, setConfig] = useState<SessionConfig | null>(null);
   const [questions, setQuestions] = useState<DueEntry[]>([]);
   const queryClient = useQueryClient();
+  const t = useT(M);
 
   const session = useQuizSession(questions);
 
@@ -77,10 +115,8 @@ export default function ComprehensionPage() {
       queryClient.invalidateQueries({ queryKey: ["account-overview"] });
     },
     onError: (error: unknown) => {
-      const detail = error instanceof ApiError ? error.detail : "Erreur réseau";
-      toast.error(`Rating non sauvegardé : ${detail}`, {
-        description: "L'enregistrement réessaiera automatiquement à la prochaine action.",
-      });
+      const detail = error instanceof ApiError ? error.detail : t.network;
+      toast.error(t.notSaved(detail), { description: t.retryLater });
     },
     retry: 2,
   });
@@ -96,10 +132,10 @@ export default function ComprehensionPage() {
         if (entries.length === 0) {
           toast.info(
             cfg.words === "new"
-              ? "Aucun nouveau mot dans ces niveaux : tu les as tous déjà vus."
+              ? t.noNew
               : cfg.words === "seen"
-                ? "Aucun mot déjà vu dans ces niveaux : commence par de nouveaux mots."
-                : "Aucune carte à étudier pour ces niveaux."
+                ? t.noSeen
+                : t.noCards
           );
           setPhase("setup");
           return;
@@ -109,12 +145,12 @@ export default function ComprehensionPage() {
         session.reset(entries);
         setPhase("running");
       } catch (error) {
-        const detail = error instanceof ApiError ? error.detail : "Erreur réseau";
-        toast.error(`Impossible de charger la session : ${detail}`);
+        const detail = error instanceof ApiError ? error.detail : t.network;
+        toast.error(t.loadFailed(detail));
         setPhase("setup");
       }
     },
-    [session]
+    [session, t]
   );
 
   // When the current card appeared, to record the time spent on it.
@@ -204,15 +240,15 @@ export default function ComprehensionPage() {
           size="icon"
           onClick={session.goBack}
           disabled={!session.canGoBack}
-          aria-label="Revenir au mot précédent"
-          title="Revenir au mot précédent pour changer ta note"
+          aria-label={t.back}
+          title={t.backTitle}
           className="h-8 w-8 shrink-0"
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <p className="flex-1 text-sm text-muted-foreground">
           {config?.quizzes.map(quizLabel).join(" + ")}
-          {config?.words === "new" ? " · Nouveaux" : config?.words === "seen" ? " · Révision" : ""} · Question {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
+          {config?.words === "new" ? t.newTag : config?.words === "seen" ? t.reviewTag : ""} · {t.question} {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
           {session.state.questions.length}
         </p>
         {session.state.history.length > 0 || session.state.correcting ? (
@@ -223,16 +259,16 @@ export default function ComprehensionPage() {
             disabled={session.state.correcting !== null}
             title={
               session.state.correcting
-                ? "Choisis d'abord la note de ce mot"
-                : "Arrêter ici : les mots déjà notés sont enregistrés"
+                ? t.rateFirst
+                : t.stopHere
             }
           >
             <Flag className="mr-1 h-4 w-4" />
-            Terminer
+            {t.finish}
           </Button>
         ) : (
           <Button variant="ghost" size="sm" onClick={handleRestart}>
-            Quitter
+            {t.quit}
           </Button>
         )}
       </div>
@@ -248,7 +284,7 @@ export default function ComprehensionPage() {
 
       {session.state.correcting && (
         <p className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-center text-sm" role="status">
-          Tu avais mis « {RATING_LABEL[session.state.correcting.previous]} ». Choisis la bonne note.
+          {t.youHad(t.ratings[session.state.correcting.previous])}
         </p>
       )}
 

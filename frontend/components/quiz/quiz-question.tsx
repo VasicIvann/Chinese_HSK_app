@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import type { DueEntry, RatingEnum } from "@/lib/api/types";
 import { usePinyinLock } from "@/lib/hsk-version";
 import type { QuizMode } from "@/lib/hooks/use-quiz-session";
+import { messages, useT } from "@/lib/i18n";
+import { COMMON } from "@/lib/i18n/common";
 import { hanziMatches, pinyinMatches } from "@/lib/pinyin";
 
 type Props = {
@@ -20,11 +22,48 @@ type Props = {
   onRate: (rating: RatingEnum, meta?: { userInput?: string; inputCorrect?: boolean }) => void;
 };
 
-const MODE_LABEL: Record<QuizMode, string> = {
-  "auto-assess": "Auto-évaluation",
-  "pinyin-input": "Tape le pinyin",
-  "hanzi-input": "Écris le mot en hanzi",
-};
+const M = messages({
+  en: {
+    modes: { "auto-assess": "Self-assessment", "pinyin-input": "Type the pinyin", "hanzi-input": "Write the word in hanzi" },
+    lockedTitle: "The pinyin stays visible on every card. Click to unlock it.",
+    locked: "Pinyin locked",
+    shown: "Pinyin shown",
+    hint: "Pinyin hint",
+    always: "Always show pinyin",
+    exHanzi: "E.g. 你好",
+    exPinyin: "E.g. ni hao",
+    answerHanzi: "Your answer in hanzi",
+    answerPinyin: "Your answer in pinyin",
+    synonym: (syn: string, hanzi: string, pinyin: string) =>
+      `Accepted: ${syn} has this meaning too. The word on the card was ${hanzi} (${pinyin}).`,
+    correct: "Correct!",
+    expectedWord: (w: string) => `Expected word: ${w}`,
+    expectedPinyin: (p: string) => `Expected pinyin: ${p}`,
+    hideSolution: "Hide the solution",
+    showSolution: "Show the solution",
+    howDidItGo: "How well did you know this word?",
+  },
+  fr: {
+    modes: { "auto-assess": "Auto-évaluation", "pinyin-input": "Tape le pinyin", "hanzi-input": "Écris le mot en hanzi" },
+    lockedTitle: "Le pinyin reste affiché sur toutes les cartes. Clique pour le déverrouiller.",
+    locked: "Pinyin verrouillé",
+    shown: "Pinyin affiché",
+    hint: "Indice pinyin",
+    always: "Toujours afficher le pinyin",
+    exHanzi: "Ex. : 你好",
+    exPinyin: "Ex. : ni hao",
+    answerHanzi: "Ta réponse en hanzi",
+    answerPinyin: "Ta réponse en pinyin",
+    synonym: (syn: string, hanzi: string, pinyin: string) =>
+      `Accepté : ${syn} a aussi ce sens. Le mot de la carte était ${hanzi} (${pinyin}).`,
+    correct: "Bonne réponse !",
+    expectedWord: (w: string) => `Mot attendu : ${w}`,
+    expectedPinyin: (p: string) => `Pinyin attendu : ${p}`,
+    hideSolution: "Masquer la solution",
+    showSolution: "Afficher la solution",
+    howDidItGo: "Comment t'as senti sur ce mot ?",
+  },
+});
 
 export function QuizQuestion({ entry, mode, onRate }: Props) {
   const [pinyinHintVisible, setPinyinHintVisible] = useState(false);
@@ -32,6 +71,8 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
   const [input, setInput] = useState("");
   const [checked, setChecked] = useState<null | { correct: boolean; value: string; synonym?: string }>(null);
   const pinyinLock = usePinyinLock();
+  const t = useT(M);
+  const c = useT(COMMON);
   const typing = mode !== "auto-assess";
   const hanziMode = mode === "hanzi-input";
   // The lock would give the answer away when the pinyin itself has to be typed.
@@ -77,11 +118,11 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
       size="sm"
       onClick={() => pinyinLock.setLocked(false)}
       aria-pressed
-      title="Le pinyin reste affiché sur toutes les cartes. Clique pour le déverrouiller."
+      title={t.lockedTitle}
       className="text-primary"
     >
       <Lock className="mr-1 h-4 w-4" />
-      Pinyin verrouillé
+      {t.locked}
     </Button>
   ) : (
     <>
@@ -94,7 +135,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
         className="text-muted-foreground"
       >
         <Lightbulb className="mr-1 h-4 w-4" />
-        {pinyinHintVisible || hintVisible ? "Pinyin affiché" : "Indice pinyin"}
+        {pinyinHintVisible || hintVisible ? t.shown : t.hint}
       </Button>
       <Button
         type="button"
@@ -102,8 +143,8 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
         size="icon"
         onClick={() => pinyinLock.setLocked(true)}
         aria-pressed={false}
-        aria-label="Toujours afficher le pinyin"
-        title="Toujours afficher le pinyin"
+        aria-label={t.always}
+        title={t.always}
         className="h-8 w-8 text-muted-foreground"
       >
         <LockOpen className="h-4 w-4" />
@@ -139,7 +180,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
               {entry.pinyin}
             </p>
           )}
-          <p className="text-sm text-muted-foreground">{MODE_LABEL[mode]}</p>
+          <p className="text-sm text-muted-foreground">{t.modes[mode]}</p>
         </div>
 
         {typing && (
@@ -148,8 +189,8 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={hanziMode ? "Ex. : 你好" : "Ex. : ni hao"}
-                aria-label={hanziMode ? "Ta réponse en hanzi" : "Ta réponse en pinyin"}
+                placeholder={hanziMode ? t.exHanzi : t.exPinyin}
+                aria-label={hanziMode ? t.answerHanzi : t.answerPinyin}
                 lang={hanziMode ? "zh-CN" : undefined}
                 className={hanziMode ? "hanzi text-lg" : undefined}
                 onKeyDown={(e) => {
@@ -167,7 +208,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
                 spellCheck={false}
               />
               <Button type="button" onClick={handleCheck} disabled={!input.trim() || !!checked}>
-                Vérifier
+                {c.check}
               </Button>
             </div>
             {checked && (
@@ -177,12 +218,12 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
                 }`}
               >
                 {checked.synonym
-                  ? `Accepté : ${checked.synonym} a aussi ce sens. Le mot de la carte était ${entry.hanzi} (${entry.pinyin}).`
+                  ? t.synonym(checked.synonym, entry.hanzi, entry.pinyin)
                   : checked.correct
-                  ? "Bonne réponse !"
-                  : hanziMode
-                    ? `Mot attendu : ${entry.hanzi}`
-                    : `Pinyin attendu : ${entry.pinyin}`}
+                    ? t.correct
+                    : hanziMode
+                      ? t.expectedWord(entry.hanzi)
+                      : t.expectedPinyin(entry.pinyin)}
               </p>
             )}
           </div>
@@ -190,7 +231,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
 
         <div className="flex flex-col items-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {hanziRevealed && <ListenButton text={entry.hanzi} label="Écouter" rate={0.8} />}
+            {hanziRevealed && <ListenButton text={entry.hanzi} label={c.listen} rate={0.8} />}
             {mode !== "pinyin-input" && pinyinHintButtons}
             <Button
               type="button"
@@ -200,7 +241,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
               className="text-muted-foreground"
             >
               {hintVisible ? <EyeOff className="mr-1 h-4 w-4" /> : <Eye className="mr-1 h-4 w-4" />}
-              {hintVisible ? "Masquer la solution" : "Afficher la solution"}
+              {hintVisible ? t.hideSolution : t.showSolution}
             </Button>
           </div>
 
@@ -231,7 +272,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
 
         <div className="w-full pt-2">
           <p className="mb-2 text-center text-sm text-muted-foreground">
-            Comment t&apos;as senti sur ce mot ?
+            {t.howDidItGo}
           </p>
           <RatingButtons onRate={handleAutoRate} />
         </div>

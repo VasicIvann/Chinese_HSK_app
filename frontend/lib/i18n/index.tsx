@@ -25,9 +25,18 @@ import { getLanguage, rememberLanguage, type Language } from "@/lib/i18n/languag
 
 export type { Language } from "@/lib/i18n/language";
 
-type Shape<T> = { [K in keyof T]: T[K] extends (...args: infer A) => string ? (...args: A) => string : string };
+/** Same keys as the English dictionary, at every depth; texts and text functions. */
+type Shape<T> = {
+  [K in keyof T]: T[K] extends (...args: infer A) => string
+    ? (...args: A) => string
+    : T[K] extends string
+      ? string
+      : Shape<T[K]>;
+};
 
-export function messages<T extends Record<string, string | ((...args: never[]) => string)>>(m: {
+type Dict = { [key: string]: string | ((...args: never[]) => string) | Dict };
+
+export function messages<T extends Dict>(m: {
   en: T;
   fr: Shape<T>;
 }): { en: T; fr: Shape<T> } {

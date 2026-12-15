@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { ApiError } from "@/lib/api/client";
 import { deleteWordDrawing } from "@/lib/api/endpoints";
 import type { DrawingItem } from "@/lib/api/types";
+import { useTr } from "@/lib/i18n";
+import { currentLocale, tr } from "@/lib/i18n/language";
 import { cn } from "@/lib/utils";
 
 export const wordDrawingsKey = (entryId: number) => ["word-drawings", entryId] as const;
@@ -23,10 +25,10 @@ export function useDeleteDrawing() {
         old?.filter((d) => d.id !== drawing.id)
       );
       queryClient.invalidateQueries({ queryKey: drawingGalleryKey });
-      toast.success("Dessin supprimé");
+      toast.success(tr("Drawing deleted", "Dessin supprimé"));
     },
     onError: (error) => {
-      toast.error(error instanceof ApiError && error.detail ? error.detail : "Suppression impossible.");
+      toast.error(error instanceof ApiError && error.detail ? error.detail : tr("Could not delete.", "Suppression impossible."));
     },
   });
 }
@@ -34,7 +36,7 @@ export function useDeleteDrawing() {
 function formatDate(iso: string) {
   // The API sends naive UTC timestamps.
   const date = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : `${iso}Z`);
-  return date.toLocaleDateString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return date.toLocaleDateString(currentLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
 /** A row of saved drawings (white "paper" thumbnails) with a delete button each. */
@@ -48,6 +50,7 @@ export function DrawingThumbs({
   className?: string;
 }) {
   const remove = useDeleteDrawing();
+  const t = useTr();
   const [enlarged, setEnlarged] = useState<number | null>(null);
 
   return (
@@ -57,7 +60,7 @@ export function DrawingThumbs({
           <button
             type="button"
             className="block max-w-full"
-            aria-label={enlarged === drawing.id ? "Réduire le dessin" : "Agrandir le dessin"}
+            aria-label={enlarged === drawing.id ? t("Shrink the drawing", "Réduire le dessin") : t("Enlarge the drawing", "Agrandir le dessin")}
             aria-expanded={enlarged === drawing.id}
             onClick={() => setEnlarged((id) => (id === drawing.id ? null : drawing.id))}
           >
@@ -78,7 +81,7 @@ export function DrawingThumbs({
             <button
               type="button"
               className="rounded p-1 hover:bg-accent hover:text-destructive disabled:opacity-50"
-              aria-label="Supprimer ce dessin"
+              aria-label={t("Delete this drawing", "Supprimer ce dessin")}
               disabled={remove.isPending}
               onClick={() => {
                 if (window.confirm("Supprimer ce dessin ?")) remove.mutate(drawing);

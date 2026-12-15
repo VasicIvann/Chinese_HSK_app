@@ -15,6 +15,7 @@ import {
   type Stroke,
   type Tool,
 } from "@/lib/handwriting";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -50,6 +51,7 @@ function GuideGrid() {
  * stylus, finger or mouse. Pen, eraser, undo, clear, then save as one PNG.
  */
 export function DrawingPad({ hanzi, saving = false, onSave, onClose }: Props) {
+  const t = useTr();
   const chars = practiceCharacters(hanzi);
   const cellCount = chars.length;
 
@@ -188,7 +190,7 @@ export function DrawingPad({ hanzi, saving = false, onSave, onClose }: Props) {
               ref={(el) => {
                 canvases.current[i] = el;
               }}
-              aria-label={`Case d'écriture ${i + 1} sur ${cellCount}`}
+              aria-label={t(`Writing box ${i + 1} of ${cellCount}`, `Case d'écriture ${i + 1} sur ${cellCount}`)}
               className={cn(
                 "absolute inset-0 h-full w-full touch-none text-foreground",
                 tool === "eraser" ? "cursor-cell" : "cursor-crosshair"
@@ -204,7 +206,7 @@ export function DrawingPad({ hanzi, saving = false, onSave, onClose }: Props) {
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <div className="inline-flex rounded-md border border-input p-0.5" role="group" aria-label="Outil">
+        <div className="inline-flex rounded-md border border-input p-0.5" role="group" aria-label={t("Tool", "Outil")}>
           <Button
             type="button"
             size="sm"
@@ -213,7 +215,7 @@ export function DrawingPad({ hanzi, saving = false, onSave, onClose }: Props) {
             onClick={() => setTool("pen")}
           >
             <PenLine className="h-4 w-4" />
-            Stylo
+            {t("Pen", "Stylo")}
           </Button>
           <Button
             type="button"
@@ -223,23 +225,23 @@ export function DrawingPad({ hanzi, saving = false, onSave, onClose }: Props) {
             onClick={() => setTool("eraser")}
           >
             <Eraser className="h-4 w-4" />
-            Gomme
+            {t("Eraser", "Gomme")}
           </Button>
         </div>
         <Button type="button" size="sm" variant="ghost" onClick={undo} disabled={!canUndo}>
           <Undo2 className="h-4 w-4" />
-          Annuler
+          {t("Undo", "Annuler")}
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={clear} disabled={!canUndo}>
           <Trash2 className="h-4 w-4" />
-          Effacer tout
+          {t("Clear all", "Effacer tout")}
         </Button>
         <Button type="button" size="sm" onClick={save} disabled={!canSave}>
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          {saving ? "Enregistrement…" : "Enregistrer"}
+          {saving ? t("Saving…", "Enregistrement…") : t("Save", "Enregistrer")}
         </Button>
         {onClose && (
-          <Button type="button" size="sm" variant="ghost" onClick={onClose} aria-label="Fermer la zone de dessin">
+          <Button type="button" size="sm" variant="ghost" onClick={onClose} aria-label={t("Close the drawing pad", "Fermer la zone de dessin")}>
             <X className="h-4 w-4" />
           </Button>
         )}

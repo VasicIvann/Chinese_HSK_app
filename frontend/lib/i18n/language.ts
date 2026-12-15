@@ -45,3 +45,8 @@ export function rememberLanguage(language: Language) {
 export function tr(en: string, fr: string): string {
   return getLanguage() === "fr" ? fr : en;
 }
+
+/** Locale for dates and numbers in the current language. */
+export function currentLocale(): string {
+  return getLanguage() === "fr" ? "fr-FR" : "en-GB";
+}
