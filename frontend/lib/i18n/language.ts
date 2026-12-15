@@ -40,3 +40,8 @@ export function rememberLanguage(language: Language) {
   }
   document.documentElement.lang = language;
 }
+
+/** Text in the current language, for code outside React (toasts, error messages). */
+export function tr(en: string, fr: string): string {
+  return getLanguage() === "fr" ? fr : en;
+}

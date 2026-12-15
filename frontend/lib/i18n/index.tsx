@@ -99,3 +99,9 @@ export function useT<T>(m: { en: T; fr: Shape<T> }): T {
 export function useLocale(): string {
   return useLanguage().language === "fr" ? "fr-FR" : "en-GB";
 }
+
+/** `tr(en, fr)` for a few inline texts; re-renders when the language changes. */
+export function useTr(): (en: string, fr: string) => string {
+  const { language } = useLanguage();
+  return useCallback((en: string, fr: string) => (language === "fr" ? fr : en), [language]);
+}

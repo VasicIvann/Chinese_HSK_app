@@ -20,7 +20,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
 - [x] 1. Foundations: backend `language` setting + `X-Language`; frontend i18n module,
       dictionaries, provider, FR/EN button in the top bar, saved on the account
 - [ ] 2. Interface strings, area by area (each checked in EN and FR)
-  - [~] top bar (done), layouts, banners, landing, sign in / sign up
+  - [x] top bar, layouts, banners, landing, sign in / sign up, shared buttons (rating, level, version, listen)
   - [ ] Comprehension (setup, question, rating, summary, study tools, drawing pad)
   - [ ] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
   - [ ] Grammar
@@ -44,9 +44,16 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
 ## How to translate a component
 `import { messages, useT } from "@/lib/i18n";` then a `const M = messages({ en: {...}, fr: {...} })`
 next to the component and `const t = useT(M)`. Functions for texts with values.
-Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add an English check per area.
+For one or two inline texts: `const tr = useTr(); tr("English", "Français")`.
+Outside React (toasts in hooks, error strings): `tr()` from `@/lib/i18n/language`.
+Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a block per area
+to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: step 2, first area done — landing, sign in / sign up (zod messages, locale sent at
+  sign-up = current language), server banner, session-expired toast, version hints and toasts,
+  voice errors, rating / level / version / listen buttons. `useTr()` hook added.
+  `tests/i18n-english.test.tsx` created. 122 tests pass.
 - 2026-12-15: step 1 done — `app/core/language.py` (+ middleware, `tr()`), `language` account
   setting, `lib/i18n` (provider, `messages`, `useT`, `useLocale`), `X-Language` sent by the API
   client and the SSE stream, FR/EN button (`components/language-toggle.tsx`), top bar and

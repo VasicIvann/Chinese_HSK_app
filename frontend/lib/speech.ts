@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { tr } from "@/lib/i18n/language";
 
 type VoiceLike = Pick<SpeechSynthesisVoice, "lang" | "localService" | "voiceURI" | "name">;
 
@@ -88,10 +89,13 @@ export function useChineseSpeech() {
   const speak = useCallback(
     (text: string, { key = text, rate = 0.85 }: SpeakOptions = {}): string | null => {
       if (!isSupported()) {
-        return "Ton navigateur ne sait pas lire l'audio. Essaie Chrome, Safari ou Edge.";
+        return tr("Your browser cannot play audio. Try Chrome, Safari or Edge.", "Ton navigateur ne sait pas lire l'audio. Essaie Chrome, Safari ou Edge.");
       }
       if (voiceUri === "none") {
-        return "Aucune voix chinoise sur cet appareil. Ajoute la langue chinoise dans les réglages du système.";
+        return tr(
+          "No Chinese voice on this device. Add the Chinese language in the system settings.",
+          "Aucune voix chinoise sur cet appareil. Ajoute la langue chinoise dans les réglages du système."
+        );
       }
       const synth = window.speechSynthesis;
       synth.cancel();
@@ -175,12 +179,15 @@ export function useScriptPlayer() {
 
   const play = useCallback(
     (lines: ScriptLine[], { times = 2, rate = 0.85, onEnd }: { times?: number; rate?: number; onEnd?: () => void } = {}): string | null => {
-      if (!isSupported()) return "Ton navigateur ne sait pas lire l'audio. Essaie Chrome, Safari ou Edge.";
+      if (!isSupported()) return tr("Your browser cannot play audio. Try Chrome, Safari or Edge.", "Ton navigateur ne sait pas lire l'audio. Essaie Chrome, Safari ou Edge.");
       const synth = window.speechSynthesis;
       const voices = synth.getVoices();
       const main = pickChineseVoice(voices);
       if (voices.length > 0 && !main) {
-        return "Aucune voix chinoise sur cet appareil. Ajoute la langue chinoise dans les réglages du système.";
+        return tr(
+          "No Chinese voice on this device. Add the Chinese language in the system settings.",
+          "Aucune voix chinoise sur cet appareil. Ajoute la langue chinoise dans les réglages du système."
+        );
       }
       const pair = pickDialogueVoices(voices);
       const distinct = pair.m && pair.f && pair.m.voiceURI !== pair.f.voiceURI;

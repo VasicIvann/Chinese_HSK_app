@@ -5,14 +5,25 @@ import { toast } from "sonner";
 
 import { getAccountSettings, putAccountSettings } from "@/lib/api/endpoints";
 import type { AccountSettings, HskVersion } from "@/lib/api/types";
+import { tr } from "@/lib/i18n/language";
 
 export const HSK_VERSIONS: HskVersion[] = ["2.0", "3.0"];
 export const DEFAULT_HSK_VERSION: HskVersion = "3.0";
 export const accountSettingsKey = ["account-settings"] as const;
 
 export const VERSION_INFO: Record<HskVersion, { label: string; hint: string }> = {
-  "2.0": { label: "HSK 2.0", hint: "Ancien format : examens jusqu'au 7 novembre 2026." },
-  "3.0": { label: "HSK 3.0", hint: "Nouveau format : examens à partir du 13 décembre 2026." },
+  "2.0": {
+    label: "HSK 2.0",
+    get hint() {
+      return tr("Previous format: exams until 7 November 2026.", "Ancien format : examens jusqu'au 7 novembre 2026.");
+    },
+  },
+  "3.0": {
+    label: "HSK 3.0",
+    get hint() {
+      return tr("New format: exams from 13 December 2026.", "Nouveau format : examens à partir du 13 décembre 2026.");
+    },
+  },
 };
 
 /** "HSK3" → "HSK 3", "HSK3-2.0" → "HSK 3" (the version is shown once, by the toggle). */
@@ -54,7 +65,7 @@ export function useHskVersion() {
     },
     onError: (_error, _version, context) => {
       if (context?.previous) queryClient.setQueryData(accountSettingsKey, context.previous);
-      toast.error("Impossible de changer de version. Vérifie ta connexion.");
+      toast.error(tr("Could not change the version. Check your connection.", "Impossible de changer de version. Vérifie ta connexion."));
     },
     onSettled: () => {
       for (const queryKey of VERSION_SCOPED_KEYS) queryClient.invalidateQueries({ queryKey });
@@ -90,7 +101,9 @@ export function usePinyinLock() {
     },
     onError: (_error, _locked, context) => {
       if (context?.previous) queryClient.setQueryData(accountSettingsKey, context.previous);
-      toast.error("Impossible d'enregistrer le réglage du pinyin. Vérifie ta connexion.");
+      toast.error(
+        tr("Could not save the pinyin setting. Check your connection.", "Impossible d'enregistrer le réglage du pinyin. Vérifie ta connexion.")
+      );
     },
     onSuccess: (settings) => queryClient.setQueryData(accountSettingsKey, settings),
   });

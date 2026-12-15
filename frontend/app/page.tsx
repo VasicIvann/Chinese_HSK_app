@@ -9,31 +9,46 @@ import { useEffect } from "react";
 import { TopNav } from "@/components/top-nav";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/auth-context";
+import { messages, useT } from "@/lib/i18n";
 
-const FEATURES = [
-  {
-    icon: BrainCircuit,
-    title: "Révisions SRS (FSRS)",
-    description:
-      "Algorithme moderne qui te montre chaque mot juste avant que tu l'oublies. Optimal pour ta préparation.",
+const M = messages({
+  en: {
+    title: "Make real progress in Chinese, beyond endless flashcards",
+    intro:
+      "HSK Trainer combines an FSRS review scheduler with exam-format practice and AI-corrected writing to transform your exam preparation.",
+    signUp: "Create a free account",
+    signIn: "I already have an account",
+    f1Title: "Spaced repetition (FSRS)",
+    f1Text: "A modern algorithm that shows you each word right before you would forget it. Optimal for exam prep.",
+    f2Title: "Corrected writing",
+    f2Text: "Write in Chinese: Claude analyses your text, points out your mistakes and sends back a corrected, annotated version.",
+    f3Title: "Topics at your level",
+    f3Text: "Curated topics plus on-demand ones, matched to the HSK vocabulary you already know.",
   },
-  {
-    icon: PencilLine,
-    title: "Expression écrite corrigée",
-    description:
-      "Rédige en chinois, Claude analyse, identifie tes erreurs et te renvoie une version corrigée commentée.",
+  fr: {
+    title: "Progresse en chinois, sans flashcards stériles",
+    intro:
+      "HSK Trainer combine un planificateur de révisions FSRS et une correction d'expression écrite par IA pour transformer ta préparation à l'examen.",
+    signUp: "Créer un compte gratuit",
+    signIn: "J'ai déjà un compte",
+    f1Title: "Révisions SRS (FSRS)",
+    f1Text: "Algorithme moderne qui te montre chaque mot juste avant que tu l'oublies. Optimal pour ta préparation.",
+    f2Title: "Expression écrite corrigée",
+    f2Text: "Rédige en chinois, Claude analyse, identifie tes erreurs et te renvoie une version corrigée commentée.",
+    f3Title: "Sujets adaptés à ton niveau",
+    f3Text: "Pool de sujets curatés + génération à la demande, calés sur le vocabulaire HSK que tu maîtrises.",
   },
-  {
-    icon: Sparkles,
-    title: "Sujets adaptés à ton niveau",
-    description:
-      "Pool de sujets curatés + génération à la demande, calés sur le vocabulaire HSK que tu maîtrises.",
-  },
-];
+});
 
 export default function LandingPage() {
   const router = useRouter();
   const { isAuthenticated, isHydrating } = useAuth();
+  const t = useT(M);
+  const features = [
+    { icon: BrainCircuit, title: t.f1Title, description: t.f1Text },
+    { icon: PencilLine, title: t.f2Title, description: t.f2Text },
+    { icon: Sparkles, title: t.f3Title, description: t.f3Text },
+  ];
 
   useEffect(() => {
     if (!isHydrating && isAuthenticated) {
@@ -54,22 +69,20 @@ export default function LandingPage() {
           >
             <p className="hanzi text-5xl text-primary">学习 中文</p>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
-              Progresse en chinois, sans flashcards stériles
+              {t.title}
             </h1>
             <p className="mt-5 text-lg text-muted-foreground">
-              HSK Trainer combine un planificateur de révisions FSRS et une
-              correction d'expression écrite par IA pour transformer ta
-              préparation à l'examen.
+              {t.intro}
             </p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button asChild size="lg">
                 <Link href="/signup">
-                  Créer un compte gratuit
+                  {t.signUp}
                   <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="/signin">J'ai déjà un compte</Link>
+                <Link href="/signin">{t.signIn}</Link>
               </Button>
             </div>
           </motion.div>
@@ -77,7 +90,7 @@ export default function LandingPage() {
 
         <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature, idx) => (
+            {features.map((feature, idx) => (
               <motion.article
                 key={feature.title}
                 initial={{ opacity: 0, y: 16 }}

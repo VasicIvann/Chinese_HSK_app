@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -16,23 +16,31 @@ import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/client";
 import { postRegister } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
+import { useLanguage, useT } from "@/lib/i18n";
+import { AUTH_M } from "@/lib/i18n/auth-messages";
 
-const schema = z
-  .object({
-    email: z.string().email("Email invalide"),
-    password: z.string().min(6, "Mot de passe trop court (min. 6 caractères)"),
-    confirm: z.string(),
-  })
-  .refine((data) => data.password === data.confirm, {
-    message: "Les mots de passe ne correspondent pas",
-    path: ["confirm"],
-  });
+type Texts = typeof AUTH_M.en;
 
-type FormData = z.infer<typeof schema>;
+const makeSchema = (t: Texts) =>
+  z
+    .object({
+      email: z.string().email(t.invalidEmail),
+      password: z.string().min(6, t.shortPassword),
+      confirm: z.string(),
+    })
+    .refine((data) => data.password === data.confirm, {
+      message: t.mismatch,
+      path: ["confirm"],
+    });
+
+type FormData = z.infer<ReturnType<typeof makeSchema>>;
 
 export default function SignUpPage() {
   const router = useRouter();
   const { isAuthenticated, isHydrating, setSession } = useAuth();
+  const t = useT(AUTH_M);
+  const { language } = useLanguage();
+  const schema = useMemo(() => makeSchema(t), [t]);
 
   useEffect(() => {
     if (!isHydrating && isAuthenticated) {
@@ -48,15 +56,15 @@ export default function SignUpPage() {
 
   const mutation = useMutation({
     mutationFn: (data: FormData) =>
-      postRegister({ email: data.email, password: data.password, locale: "fr" }),
+      postRegister({ email: data.email, password: data.password, locale: language }),
     onSuccess: (payload) => {
       setSession(payload);
-      toast.success("Compte créé. Bienvenue !");
+      toast.success(t.created);
       router.replace("/comprehension");
     },
     onError: (error: unknown) => {
-      const message = error instanceof ApiError ? error.detail : "Erreur inconnue";
-      toast.error(message || "Inscription impossible");
+      const message = error instanceof ApiError ? error.detail : t.unknownError;
+      toast.error(message || t.signUpFailed);
     },
   });
 
@@ -64,9 +72,9 @@ export default function SignUpPage() {
     <div className="flex min-h-full flex-1 items-center justify-center px-4 py-10">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Créer un compte</CardTitle>
+          <CardTitle>{t.signUpTitle}</CardTitle>
           <CardDescription>
-            Tes progrès et révisions seront synchronisés sur tous tes appareils.
+            {t.signUpIntro}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -75,7 +83,7 @@ export default function SignUpPage() {
             className="flex flex-col gap-4"
           >
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t.email}</Label>
               <Input
                 id="email"
                 type="email"
@@ -87,7 +95,7 @@ export default function SignUpPage() {
               )}
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password">{t.password}</Label>
               <Input
                 id="password"
                 type="password"
@@ -99,7 +107,7 @@ export default function SignUpPage() {
               )}
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="confirm">Confirmer le mot de passe</Label>
+              <Label htmlFor="confirm">{t.confirm}</Label>
               <Input
                 id="confirm"
                 type="password"
@@ -111,13 +119,13 @@ export default function SignUpPage() {
               )}
             </div>
             <Button type="submit" disabled={mutation.isPending} size="lg">
-              {mutation.isPending ? "Création…" : "Créer mon compte"}
+              {mutation.isPending ? t.creating : t.createMine}
             </Button>
           </form>
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Déjà inscrit ?{" "}
+            {t.already}{" "}
             <Link href="/signin" className="font-medium text-primary hover:underline">
-              Se connecter
+              {t.signIn}
             </Link>
           </p>
         </CardContent>
