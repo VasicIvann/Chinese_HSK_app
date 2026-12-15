@@ -7,6 +7,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.language import current_language
 from app.models import Entry, WordExample
 from app.services.version_service import DEFAULT_VERSION, entry_level
 
@@ -25,7 +26,11 @@ def list_examples(db: Session, *, user_id: int, entry_id: int, limit: int = 50) 
     """The user's examples for one entry, newest first."""
     stmt = (
         select(WordExample)
-        .where(WordExample.user_id == user_id, WordExample.entry_id == entry_id)
+        .where(
+            WordExample.user_id == user_id,
+            WordExample.entry_id == entry_id,
+            WordExample.language == current_language(),
+        )
         .order_by(WordExample.created_at.desc(), WordExample.id.desc())
         .limit(limit)
     )

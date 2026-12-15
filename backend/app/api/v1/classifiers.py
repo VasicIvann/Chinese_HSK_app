@@ -82,7 +82,7 @@ def post_generate(
         raw_items, usage = llm_service.generate_classifier_sentences(
             version=version,
             level=payload.level,
-            classifiers=[(hz, c["usage"]) for hz, c in known.items()],
+            classifiers=[(hz, localize(c["usage"])) for hz, c in known.items()],
             focus=payload.hanzi,
             count=GENERATED_PER_CALL,
             vocabulary=list(exercise_service.vocabulary(version, payload.level)),

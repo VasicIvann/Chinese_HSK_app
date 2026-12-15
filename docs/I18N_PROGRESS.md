@@ -38,7 +38,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] grammar points (210 cards)
   - [x] classifier cards and sentences
   - [x] expression subjects
-- [ ] 6. Claude in the user's language (corrections, examples, subjects, generated series, sentence grading)
+- [x] 6. Claude in the user's language (corrections, examples, subjects, generated series, sentence grading)
 - [ ] 7. Full verification (tests, build, browser EN + FR on desktop and phone), then merge / deploy
 
 ## How to translate a component
@@ -50,6 +50,13 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: step 6 done — every Claude prompt exists in English (`app/services/llm_prompts_en.py`)
+  and French (`llm_service.py`); the request's X-Language picks one (topics, correction + length
+  guidance + parse-failure advice, examples, generated series, measure-word sentences, sentence and
+  structure grading). Word meanings / classifier usages sent to Claude are the English ones.
+  Migration 0011: `language` column on `generated_exercises` and `word_examples` (old rows = fr);
+  pools, example lists and duplicate checks only use items of the current language.
+  `tests/test_llm_language.py` (8 tests); 172 backend tests. Next: step 7 (full verification, deploy).
 - 2026-12-15: step 5 done — grammar points translated (1,295 strings); all 3,655 content strings
   have English versions (`data/i18n/en/`). Alignment spot-checked every ~80 entries; line breaks
   preserved. API test checks catalog, grammar, measure words and sets in English. 164 backend tests.

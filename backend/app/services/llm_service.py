@@ -1,4 +1,7 @@
-"""Anthropic Claude integration for the Expression écrite endpoints.
+"""Anthropic Claude integration (free writing, examples, exercises, sentence grading).
+
+Every prompt exists in French (here) and English (llm_prompts_en): the language of the
+current request (X-Language) picks one, so Claude answers in the learner's language.
 
 Three operations:
 - `generate_subject`: one-shot, returns parsed JSON {subject, keywords}
@@ -15,13 +18,13 @@ import json
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any
 
 from anthropic import Anthropic, APIError
 
 from app.core.config import get_settings
-from app.core.language import tr
-
+from app.core.language import current_language, tr
+from app.services import llm_prompts_en as EN
 
 LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
     1: "1 à 2 phrases courtes (10 à 30 caractères chinois au total).",
@@ -144,6 +147,10 @@ def _get_client() -> Anthropic:
     return Anthropic(api_key=api_key)
 
 
+def _english() -> bool:
+    return current_language() == "en"
+
+
 def _extract_json(raw: str) -> dict[str, Any]:
     cleaned = raw.strip()
     if cleaned.startswith("```"):
@@ -158,13 +165,16 @@ def _extract_json(raw: str) -> dict[str, Any]:
         raise
 
 
-def generate_subject(level: int, theme: Optional[str] = None) -> tuple[dict[str, Any], LLMUsage]:
+def generate_subject(level: int, theme: str | None = None) -> tuple[dict[str, Any], LLMUsage]:
     """Ask Claude for one fresh writing subject. Sync, single-message."""
     client = _get_client()
-    user_msg = f"Niveau HSK : {level}."
-    if theme:
-        user_msg += f" Thème souhaité : {theme.strip()}."
-    user_msg += " Génère un sujet adapté."
+    if _english():
+        user_msg = EN.subject_user(level, theme)
+    else:
+        user_msg = f"Niveau HSK : {level}."
+        if theme:
+            user_msg += f" Thème souhaité : {theme.strip()}."
+        user_msg += " Génère un sujet adapté."
 
     try:
         message = client.messages.create(
@@ -173,7 +183,7 @@ def generate_subject(level: int, theme: Optional[str] = None) -> tuple[dict[str,
             system=[
                 {
                     "type": "text",
-                    "text": SUBJECT_SYSTEM_PROMPT,
+                    "text": EN.SUBJECT_SYSTEM_PROMPT if _english() else SUBJECT_SYSTEM_PROMPT,
                     "cache_control": {"type": "ephemeral"},
                 }
             ],
@@ -212,8 +222,8 @@ def generate_example(
     hanzi: str,
     pinyin: str,
     translation: str,
-    level: Optional[int],
-    avoid_sentences: Optional[list[str]] = None,
+    level: int | None,
+    avoid_sentences: list[str] | None = None,
 ) -> tuple[dict[str, str], LLMUsage]:
     """Ask Claude for one short example sentence using `hanzi`, with explanations.
 
@@ -221,16 +231,19 @@ def generate_example(
     Raises RuntimeError on API failure or when no usable sentence comes back.
     """
     client = _get_client()
-    level_text = f"HSK {level}" if level else "débutant"
-    user_msg = (
-        f"Mot : {hanzi} ({pinyin}) — traduction : {translation}\n"
-        f"Niveau de l'apprenant : {level_text}\n"
-    )
     previous = [s for s in (avoid_sentences or []) if s.strip()][:10]
-    if previous:
-        user_msg += "Phrases déjà utilisées (à ne pas répéter) :\n"
-        user_msg += "\n".join(f"- {s}" for s in previous) + "\n"
-    user_msg += "Génère un exemple."
+    if _english():
+        user_msg = EN.example_user(hanzi, pinyin, translation, level, previous)
+    else:
+        level_text = f"HSK {level}" if level else "débutant"
+        user_msg = (
+            f"Mot : {hanzi} ({pinyin}) — traduction : {translation}\n"
+            f"Niveau de l'apprenant : {level_text}\n"
+        )
+        if previous:
+            user_msg += "Phrases déjà utilisées (à ne pas répéter) :\n"
+            user_msg += "\n".join(f"- {s}" for s in previous) + "\n"
+        user_msg += "Génère un exemple."
 
     try:
         message = client.messages.create(
@@ -239,7 +252,7 @@ def generate_example(
             system=[
                 {
                     "type": "text",
-                    "text": EXAMPLE_SYSTEM_PROMPT,
+                    "text": EN.EXAMPLE_SYSTEM_PROMPT if _english() else EXAMPLE_SYSTEM_PROMPT,
                     "cache_control": {"type": "ephemeral"},
                 }
             ],
@@ -276,14 +289,19 @@ def stream_correction(
     """
     client = _get_client()
     trimmed = enforce_length(user_text, level)
-    length_hint = LEVEL_LENGTH_GUIDANCE.get(level, LEVEL_LENGTH_GUIDANCE[3])
-
-    user_payload = (
-        f"Niveau HSK : {level}\n"
-        f"Longueur attendue : {length_hint}\n"
-        f"Sujet imposé : {subject}\n\n"
-        f"Production de l'apprenant :\n{trimmed}\n"
-    )
+    english = _english()
+    if english:
+        user_payload = EN.correction_user(
+            level, EN.LEVEL_LENGTH_GUIDANCE.get(level, EN.LEVEL_LENGTH_GUIDANCE[3]), subject, trimmed
+        )
+    else:
+        length_hint = LEVEL_LENGTH_GUIDANCE.get(level, LEVEL_LENGTH_GUIDANCE[3])
+        user_payload = (
+            f"Niveau HSK : {level}\n"
+            f"Longueur attendue : {length_hint}\n"
+            f"Sujet imposé : {subject}\n\n"
+            f"Production de l'apprenant :\n{trimmed}\n"
+        )
 
     yield StreamEvent(type="start", data={"model": get_model_id()})
 
@@ -298,7 +316,7 @@ def stream_correction(
             system=[
                 {
                     "type": "text",
-                    "text": CORRECTION_SYSTEM_PROMPT,
+                    "text": EN.CORRECTION_SYSTEM_PROMPT if english else CORRECTION_SYSTEM_PROMPT,
                     "cache_control": {"type": "ephemeral"},
                 }
             ],
@@ -329,10 +347,9 @@ def stream_correction(
             "errors": [],
             "vocabulary_mistakes": [],
             "strengths": [],
-            "next_step_advice": (
-                "La correction renvoyée par le modèle n'a pas pu être analysée. "
-                "Réessayez la soumission."
-            ),
+            "next_step_advice": EN.CORRECTION_PARSE_FAILED
+            if english
+            else "La correction renvoyée par le modèle n'a pas pu être analysée. Réessayez la soumission.",
             "_raw": accumulated_text,
         }
 
@@ -477,20 +494,25 @@ def generate_exercises(
 ) -> tuple[list[dict[str, Any]], LLMUsage]:
     """Ask Claude for `count` new items of `item_type` (authoring JSON, not validated yet)."""
     client = _get_client()
-    user_msg = (
-        f"Examen : HSK {version}, niveau {level}.\n"
-        f"Partie : {EXERCISE_FORMAT_GUIDE[item_type]}\n"
-        f"Écris {count} item(s) différents.\n"
-    )
-    if avoid:
-        user_msg += "Déjà utilisés (ne pas répéter) :\n" + "\n".join(f"- {a}" for a in avoid[:30]) + "\n"
-    vocab_block = f"Vocabulaire autorisé (HSK {version}, niveaux 1 à {level}) :\n" + "、".join(vocabulary)
+    english = _english()
+    if english:
+        user_msg = EN.exercises_user(version, level, EN.EXERCISE_FORMAT_GUIDE[item_type], count, avoid)
+        vocab_block = EN.vocabulary_block(version, level, vocabulary)
+    else:
+        user_msg = (
+            f"Examen : HSK {version}, niveau {level}.\n"
+            f"Partie : {EXERCISE_FORMAT_GUIDE[item_type]}\n"
+            f"Écris {count} item(s) différents.\n"
+        )
+        if avoid:
+            user_msg += "Déjà utilisés (ne pas répéter) :\n" + "\n".join(f"- {a}" for a in avoid[:30]) + "\n"
+        vocab_block = f"Vocabulaire autorisé (HSK {version}, niveaux 1 à {level}) :\n" + "、".join(vocabulary)
     try:
         message = client.messages.create(
             model=get_model_id(),
             max_tokens=6000,
             system=[
-                {"type": "text", "text": EXERCISE_SYSTEM_PROMPT},
+                {"type": "text", "text": EN.EXERCISE_SYSTEM_PROMPT if english else EXERCISE_SYSTEM_PROMPT},
                 {"type": "text", "text": vocab_block, "cache_control": {"type": "ephemeral"}},
             ],
             messages=[{"role": "user", "content": user_msg}],
@@ -525,13 +547,17 @@ On te donne le niveau, le mot imposé et la phrase de l'apprenant. Réponds UNIQ
 
 def check_sentence(*, word: str, sentence: str, level: int, meaning: str | None = None) -> tuple[dict[str, Any], LLMUsage]:
     client = _get_client()
-    word_line = f"Mot imposé : {word}" + (f" (sens : {meaning})" if meaning else "")
+    if _english():
+        prompt, content = EN.SENTENCE_CHECK_PROMPT, EN.sentence_user(level, word, meaning, sentence)
+    else:
+        word_line = f"Mot imposé : {word}" + (f" (sens : {meaning})" if meaning else "")
+        prompt, content = SENTENCE_CHECK_PROMPT, f"Niveau : HSK {level}\n{word_line}\nPhrase : {sentence}"
     try:
         message = client.messages.create(
             model=get_model_id(),
             max_tokens=700,
-            system=[{"type": "text", "text": SENTENCE_CHECK_PROMPT, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": f"Niveau : HSK {level}\n{word_line}\nPhrase : {sentence}"}],
+            system=[{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": content}],
         )
     except APIError as exc:
         raise RuntimeError(f"Anthropic API error: {exc}") from exc
@@ -575,13 +601,17 @@ Réponds UNIQUEMENT en JSON :
 
 def check_structure(*, structure: str, sentence: str, level: int, meaning: str | None = None) -> tuple[dict[str, Any], LLMUsage]:
     client = _get_client()
-    line = f"Structure imposée : {structure}" + (f" (sens : {meaning})" if meaning else "")
+    if _english():
+        prompt, content = EN.STRUCTURE_CHECK_PROMPT, EN.structure_user(level, structure, meaning, sentence)
+    else:
+        line = f"Structure imposée : {structure}" + (f" (sens : {meaning})" if meaning else "")
+        prompt, content = STRUCTURE_CHECK_PROMPT, f"Examen visé : HSK {level}\n{line}\nPhrase : {sentence}"
     try:
         message = client.messages.create(
             model=get_model_id(),
             max_tokens=800,
-            system=[{"type": "text", "text": STRUCTURE_CHECK_PROMPT, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": f"Examen visé : HSK {level}\n{line}\nPhrase : {sentence}"}],
+            system=[{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": content}],
         )
     except APIError as exc:
         raise RuntimeError(f"Anthropic API error: {exc}") from exc
@@ -636,21 +666,26 @@ def generate_classifier_sentences(
     """Ask Claude for `count` fill-in sentences (authoring JSON, validated by the caller)."""
     client = _get_client()
     listing = "\n".join(f"- {hz} : {usage}" for hz, usage in classifiers)
-    user_msg = f"Examen : HSK {version}, niveau {level}.\nClassificateurs autorisés :\n{listing}\n"
-    if focus:
-        user_msg += f"Toutes les phrases doivent avoir {focus} comme réponse.\n"
+    english = _english()
+    if english:
+        user_msg = EN.classifier_user(version, level, listing, focus, count, avoid)
+        vocab_block = EN.vocabulary_block(version, level, vocabulary)
     else:
-        user_msg += "Varie les classificateurs à trouver (au moins 6 différents).\n"
-    user_msg += f"Écris {count} phrases différentes.\n"
-    if avoid:
-        user_msg += "Déjà utilisées (ne pas répéter) :\n" + "\n".join(f"- {a}" for a in avoid[:40]) + "\n"
-    vocab_block = f"Vocabulaire autorisé (HSK {version}, niveaux 1 à {level}) :\n" + "、".join(vocabulary)
+        user_msg = f"Examen : HSK {version}, niveau {level}.\nClassificateurs autorisés :\n{listing}\n"
+        if focus:
+            user_msg += f"Toutes les phrases doivent avoir {focus} comme réponse.\n"
+        else:
+            user_msg += "Varie les classificateurs à trouver (au moins 6 différents).\n"
+        user_msg += f"Écris {count} phrases différentes.\n"
+        if avoid:
+            user_msg += "Déjà utilisées (ne pas répéter) :\n" + "\n".join(f"- {a}" for a in avoid[:40]) + "\n"
+        vocab_block = f"Vocabulaire autorisé (HSK {version}, niveaux 1 à {level}) :\n" + "、".join(vocabulary)
     try:
         message = client.messages.create(
             model=get_model_id(),
             max_tokens=3000,
             system=[
-                {"type": "text", "text": CLASSIFIER_SYSTEM_PROMPT},
+                {"type": "text", "text": EN.CLASSIFIER_SYSTEM_PROMPT if english else CLASSIFIER_SYSTEM_PROMPT},
                 {"type": "text", "text": vocab_block, "cache_control": {"type": "ephemeral"}},
             ],
             messages=[{"role": "user", "content": user_msg}],

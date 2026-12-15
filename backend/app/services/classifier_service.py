@@ -22,6 +22,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.language import current_language
 from app.models import GeneratedExercise
 from app.services.exercise_service import known_chars
 
@@ -99,6 +100,7 @@ def _generated(db: Session, user_id: int, version: str, level: int) -> list[dict
             GeneratedExercise.version == version,
             GeneratedExercise.level <= level,
             GeneratedExercise.item_type == ITEM_TYPE,
+            GeneratedExercise.language == current_language(),
         )
     ).scalars()
     out = []

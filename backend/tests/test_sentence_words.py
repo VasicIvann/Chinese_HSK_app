@@ -152,7 +152,7 @@ def test_check_sentence_gives_a_model_only_when_wrong(client: TestClient, fake_a
     ok = client.post("/v1/exercises/check-sentence", headers=_auth(token), json=body).json()
     assert ok["correct"] is True and ok["model"] == "" and ok["model_translation"] == ""
     sent = fake_anthropic.messages.create_calls[-1]["messages"][0]["content"]
-    assert "Mot imposé : 认真 (sens : sérieux, consciencieux)" in sent
+    assert "Given word: 认真 (meaning: sérieux, consciencieux)" in sent
 
     fake_anthropic.messages.sentence_check_response = {
         "correct": False, "uses_word": True, "corrected": "他学习很认真。", "pinyin": "", "translation": "",
@@ -232,7 +232,7 @@ def test_check_structure(client: TestClient, fake_anthropic) -> None:
     out = res.json()
     assert out["correct"] is False and out["model"] == "虽然很累，但是我很高兴。"
     call = fake_anthropic.messages.create_calls[-1]
-    assert "Structure imposée : 虽然……，但是…… (sens : bien que…, pourtant…)" in call["messages"][0]["content"]
+    assert "Given structure: 虽然……，但是…… (meaning: bien que…, pourtant…)" in call["messages"][0]["content"]
     assert "HSK 3" in call["system"][0]["text"]
 
     fake_anthropic.messages.structure_check_response = {**fake_anthropic.messages.structure_check_response, "correct": True}
