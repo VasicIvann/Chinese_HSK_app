@@ -3,7 +3,7 @@
  * One block per area; add a block whenever an area is translated.
  */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageProvider } from "@/lib/i18n";
@@ -15,6 +15,17 @@ vi.mock("@/lib/auth/auth-context", () => ({
 vi.mock("@/lib/api/admin", () => ({ useIsAdmin: () => false }));
 vi.mock("@/lib/api/exercises", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/exercises")>()),
+  getGrammar: async () => ({
+    points: [
+      {
+        id: "g1", code: "一1", level: 1, no: 1, item: "词类", category: "代词", detail: "", content: "我",
+        title: "Personal pronouns", explanation: "I, you, he.", pattern: "我 / 你",
+        examples: [{ zh: "我是学生。", fr: "I am a student." }],
+        quiz: [{ q: "（ ）是学生。", options: ["我", "很"], answer: 0, why: "A pronoun is needed." }],
+        last: { score: 0, total: 1 },
+      },
+    ],
+  }),
   getCatalog: async (section: string) => ({
     version: "3.0",
     level: 3,
@@ -36,6 +47,19 @@ vi.mock("@/lib/api/exercises", async (importOriginal) => ({
     dictation: section === "listening" ? { available: 40, new: 30, attempts: 2, last: { score: 7, total: 10, at: "x" }, best: { score: 9, total: 10 } } : undefined,
   }),
 }));
+vi.mock("@/lib/api/classifiers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/classifiers")>()),
+  getClassifiers: async () => ({
+    version: "3.0", level: 1, sentences: 38,
+    classifiers: [
+      {
+        hanzi: "本", pinyin: "běn", kind: "nominal", level: 1, usage: "Books, notebooks.", explanation: "Bound things.",
+        traps: "A sheet: 张.", nouns: [{ zh: "书", fr: "book", in_level: false }],
+        examples: [{ zh: "这本书很好。", fr: "This book is good." }], sentence_count: 6,
+      },
+    ],
+  }),
+}));
 vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/endpoints")>()),
   getAccountSettings: async () => ({ hsk_version: "3.0", pinyin_locked: false, language: "en" }),
@@ -46,7 +70,32 @@ vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
 }));
 
 /** Words that only show up in French UI text. */
-const FRENCH = /[éèêàùç]|\b(le|la|les|des|du|une|ton|tes|mot de passe|compte|connexion)\b/i;
+const FRENCH_WORDS = /\b(le|la|les|des|du|une|ton|tes|mot de passe|compte|connexion)\b/i;
+const ACCENTED = /[A-Za-zÀ-ÿĀ-ž]*[éèêàùçâîôûëïÉÈÊÀÙÇÂÎÔÛ][A-Za-zÀ-ÿĀ-ž]*/g;
+
+// Pinyin syllables (tone marks removed): words made only of these are not French.
+const INITIALS = ["", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "zh", "ch", "sh", "r", "z", "c", "s", "y", "w"];
+const FINALS = "a o e i u v ai ei ao ou an en ang eng ong er ia ie iao iu ian in iang ing iong ua uo uai ui uan un uang ue van vn ve r".split(" ");
+const SYLLABLES = new Set(INITIALS.flatMap((i) => FINALS.map((f) => i + f)));
+function isPinyin(word: string): boolean {
+  const nfd = word.normalize("NFD");
+  const tones = (nfd.match(/[\u0300\u0301\u0304\u030c]/g) ?? []).length;
+  const w = nfd.replace(/u\u0308/g, "v").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // Fewest syllables the word splits into (Infinity: not pinyin at all).
+  const best: number[] = [0];
+  for (let end = 1; end <= w.length; end++) {
+    best[end] = Infinity;
+    for (let start = Math.max(0, end - 6); start < end; start++) {
+      if (SYLLABLES.has(w.slice(start, end))) best[end] = Math.min(best[end], best[start] + 1);
+    }
+  }
+  // Pinyin marks the tone of (almost) every syllable; French has one accent in a long word.
+  return best[w.length] !== Infinity && tones >= best[w.length] - 1;
+}
+function frenchIn(text: string): boolean {
+  if (FRENCH_WORDS.test(text)) return true;
+  return (text.match(ACCENTED) ?? []).some((word) => !isPinyin(word) || /[çêâîôûëïÇÊÂÎÔÛ]/.test(word));
+}
 
 export function renderEn(ui: React.ReactElement) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -58,18 +107,29 @@ export function renderEn(ui: React.ReactElement) {
 }
 
 export function expectNoFrench(container: HTMLElement) {
-  const texts = [container.textContent ?? ""];
+  const texts: string[] = [];
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement?.closest("rt")) continue; // pinyin over the characters
+    texts.push(node.textContent ?? "");
+  }
   container.querySelectorAll("[aria-label],[placeholder],[title]").forEach((el) => {
     // The language switch speaks the other language on purpose.
     if (el.closest("[data-testid=language-toggle]")) return;
     for (const a of ["aria-label", "placeholder", "title"]) texts.push(el.getAttribute(a) ?? "");
   });
-  const french = texts.filter((t) => FRENCH.test(t));
-  expect(french).toEqual([]);
+  expect(texts.filter(frenchIn)).toEqual([]);
 }
 
 beforeEach(() => {
   window.localStorage.setItem("hsk.language", "en");
+});
+
+describe("French detector", () => {
+  it("catches French, lets English and pinyin through", () => {
+    for (const fr of ["Mauvaise réponse", "Créer un compte", "le mot", "Leçon", "Écoute"]) expect(frenchIn(fr), fr).toBe(true);
+    for (const ok of ["Wrong answer", "běn", "xué shēng", "nǐ hǎo", "lǜ", "Listening…"]) expect(frenchIn(ok), ok).toBe(false);
+  });
 });
 
 describe("English: landing and sign in/up", () => {
@@ -190,5 +250,64 @@ describe("English: listening / reading / writing practice", () => {
     const { container } = renderEn(<ExerciseRunner set={set} onExit={() => undefined} onRestart={() => undefined} />);
     expect(screen.getByText(/Writing · part 1/)).toBeInTheDocument();
     expectNoFrench(container);
+  });
+});
+
+describe("English: grammar and measure words", () => {
+  it("grammar list, opened card and quiz", async () => {
+    const { GrammarPage } = await import("@/components/grammar/grammar-page");
+    const { container } = renderEn(<GrammarPage />);
+    fireEvent.click(await screen.findByText("Personal pronouns"));
+    fireEvent.click(screen.getByText("我", { selector: "button *" }));
+    expect(screen.getByText("Word classes")).toBeInTheDocument();
+    expectNoFrench(container);
+    fireEvent.click(screen.getByText("Mixed quiz (10 questions)"));
+    expectNoFrench(container);
+  });
+
+  it("measure-word tabs and an opened card", async () => {
+    const { ClassifiersPage } = await import("@/components/classifiers/classifiers-page");
+    const { container } = renderEn(<ClassifiersPage />);
+    fireEvent.click(await screen.findByText("Books, notebooks."));
+    expect(screen.getByText("Pitfalls")).toBeInTheDocument();
+    expectNoFrench(container);
+    for (const tab of ["Fill-in sentences", "Write the classifier", "Usage quiz"]) {
+      fireEvent.click(screen.getByRole("tab", { name: tab }));
+      expectNoFrench(container);
+    }
+  });
+
+  it("measure-word quiz: options, typed answer, feedback and score", async () => {
+    const { ClassifierQuiz } = await import("@/components/classifiers/classifier-quiz");
+    const fill = {
+      id: "f", mode: "fill", before: "我买了三", after: "书。", sentence: "我买了三本书。", options: ["张", "本", "件", "杯"],
+      answer: 1, fr: "I bought three books.", classifier: "本", explain: "Books.", hint: "Books.", accepted: ["本", "册"],
+      other_meanings: { 张: "three sheets" },
+    };
+    const usage = {
+      id: "u", mode: "usage", kind: "noun_to_cl", classifier: "辆", prompt: "车", prompt_fr: "car",
+      options: ["本", "辆", "件", "只"], answer: 1, explain: "Vehicles.",
+    };
+    for (const typed of [false, true]) {
+      const { container, unmount } = renderEn(
+        <ClassifierQuiz title="Quiz" questions={[fill, usage] as never} defaultPinyin={false} typed={typed} onExit={() => undefined} onRestart={() => undefined} />
+      );
+      expectNoFrench(container);
+      if (typed) {
+        fireEvent.click(screen.getByText("Hint"));
+        fireEvent.change(screen.getByLabelText("Missing measure word"), { target: { value: "张" } });
+        fireEvent.click(screen.getByText("Submit"));
+      } else {
+        fireEvent.click(screen.getByText("张"));
+      }
+      expectNoFrench(container);
+      fireEvent.click(screen.getByText("Next question"));
+      expectNoFrench(container);
+      fireEvent.click(screen.getByText("件"));
+      fireEvent.click(screen.getByText("See my score"));
+      expect(screen.getByText("Your score")).toBeInTheDocument();
+      expectNoFrench(container);
+      unmount();
+    }
   });
 });
