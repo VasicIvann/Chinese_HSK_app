@@ -12,7 +12,20 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ 
 vi.mock("@/lib/auth/auth-context", () => ({
   useAuth: () => ({ user: null, isAuthenticated: false, isHydrating: false, setSession: vi.fn(), signOut: vi.fn() }),
 }));
-vi.mock("@/lib/api/admin", () => ({ useIsAdmin: () => false }));
+vi.mock("@/lib/api/admin", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/admin")>()),
+  useIsAdmin: () => false,
+  getAdminUsers: async () => ({
+    summary: { users: 2, signups_7d: 1, signups_30d: 2, active_today: 1, active_7d: 1, active_30d: 2, reviews_7d: 120, claude_tokens: 4500 },
+    signups_per_week: [{ week: "2026-10-19", count: 2 }],
+    users: [ADMIN_USER],
+  }),
+  getAdminUserStats: async () => ({ stats: STATS }),
+}));
+vi.mock("@/lib/api/stats", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/stats")>()),
+  getStudyStats: async () => STATS,
+}));
 vi.mock("@/lib/api/exercises", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/exercises")>()),
   getGrammar: async () => ({
@@ -66,6 +79,17 @@ vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   getQuizzes: async () => [{ key: "HSK1", title: "HSK 1", count: 300, level: 1 }],
   getStats: async () => ({ due: 3, new: 10, upcoming: 5 }),
   getWordExamples: async () => [],
+  getAccountOverview: async () => OVERVIEW,
+  getMastery: async () => [
+    {
+      quiz_key: "HSK1", quiz_title: "HSK 1", entry_id: 1, hanzi: "好", pinyin: "hǎo", translation: "good", status: "review",
+      confidence_score: 0.95, review_count: 4, last_seen_at: "2026-12-01", next_review_at: "2027-01-10T00:00:00Z", stability_days: 20,
+    },
+  ],
+  getDrawingGallery: async () => ({
+    total_drawings: 3, total_words: 1, has_more: false,
+    words: [{ entry_id: 1, hanzi: "好", pinyin: "hǎo", translation: "good", hsk_level: 1, count: 3, latest_at: "2026-12-01", drawings: [] }],
+  }),
   getQuota: async () => ({
     correction: { kind: "correction", count: 1, limit: 15, remaining: 14 },
     subject_generation: { kind: "subject", count: 0, limit: 15, remaining: 15 },
@@ -80,6 +104,49 @@ vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   getQuizEntries: async () => [{ id: 7, hanzi: "你好", pinyin: "nǐ hǎo", translation: "hello" }],
   getWordDrawings: async () => [],
 }));
+
+const { STATS, OVERVIEW, ADMIN_USER } = vi.hoisted(() => {
+  const zero = { vocab: 0, listening: 0, reading: 0, writing: 0, grammar: 0, classifiers: 0, tones: 0, expression: 0, drawings: 0 };
+  const dates = ["2026-12-13", "2026-12-14", "2026-12-15"];
+  const STATS = {
+    days: 30, from_date: dates[0], to_date: dates[2], version: "3.0", active_days: 2,
+    totals: { ...zero, vocab: 120, listening: 30 },
+    activity: dates.map((date, i) => ({ date, ...zero, vocab: i * 40, listening: i === 2 ? 30 : 0 })),
+    words: {
+      per_day: dates.map((date, i) => ({ date, new: i * 5, seen: 300 + i * 5 })),
+      seen_before: 300, seen_total: 310, new_in_period: 10, reviewed_in_period: 90,
+      level_totals: [{ level: 1, total: 300 }, { level: 2, total: 500 }],
+    },
+    time: {
+      per_day: dates.map((date, i) => ({ date, minutes: i * 20, cards: i * 40 })),
+      total_minutes: 60,
+      by_hour: Array.from({ length: 24 }, (_, hour) => ({ hour, count: hour === 21 ? 100 : 0 })),
+      by_weekday: Array.from({ length: 7 }, (_, weekday) => ({ weekday, count: weekday === 6 ? 100 : 0 })),
+    },
+  };
+  const OVERVIEW = {
+    profile: { email: "a@b.c", joined_at: "2026-10-01T10:00:00", total_reviews: 1200, total_expressions: 3 },
+    mastery: { mastered: 10, learning: 20, new: 270, total_entries: 300 },
+    activity_heatmap: dates.map((date, i) => ({ date, count: i })),
+    quiz_progression: [{ date: dates[2], avg_rating: 3 }],
+    expression_progression: [{ date: dates[2], score: 80 }],
+    level_progress: [{ quiz_key: "HSK1", title: "HSK 1", total: 300, mastered: 10, learning: 20, new: 270 }],
+    streak: { current: 1, best: 4, studied_today: false },
+    success_rate: { last_7_days: 0.8, last_30_days: 0.7, reviews_7_days: 1, reviews_30_days: 40, daily: [{ date: dates[2], rate: 0.8 }], tracking_since: dates[0] },
+    upcoming: {
+      due_now: 1, due_today: 2, due_tomorrow: 3, due_next_7_days: 9,
+      forecast: Array.from({ length: 7 }, (_, i) => ({ date: `2026-12-${15 + i}`, count: i })),
+    },
+    hsk_version: "3.0",
+  };
+  const ADMIN_USER = {
+    id: 1, email: "fresh@example.com", created_at: "2026-10-01T10:00:00", hsk_version: "3.0", last_active_at: "2026-12-14T10:00:00",
+    active_days_30: 3, active_today: false, words_seen: 40, words_mastered: 2, reviews: 300, reviews_7d: 120,
+    questions: { listening: 10, reading: 0, writing: 0, grammar: 3, classifiers: 0, tones: 20 },
+    expressions: 1, drawings: 2, claude_calls: 4, claude_tokens: 900,
+  };
+  return { STATS, OVERVIEW, ADMIN_USER };
+});
 
 /** Words that only show up in French UI text. */
 const FRENCH_WORDS = /\b(le|la|les|des|du|une|ton|tes|mot de passe|compte|connexion)\b/i;
@@ -383,5 +450,29 @@ describe("English: free writing", () => {
     const b = renderEn(<CorrectionView isStreaming={false} tokensReceived={3} correction={correction} relearnedCount={2} />);
     expect(screen.getByText("spelling")).toBeInTheDocument();
     expectNoFrench(b.container);
+  });
+});
+
+describe("English: account and admin", () => {
+  it("dashboard with every widget", async () => {
+    const { default: AccountPage } = await import("@/app/(app)/account/page");
+    const { container } = renderEn(<AccountPage />);
+    expect(await screen.findByText("Dashboard")).toBeInTheDocument();
+    expect(await screen.findByText("Study statistics")).toBeInTheDocument();
+    expect(await screen.findByText("My drawings")).toBeInTheDocument();
+    expect(await screen.findByText("good", { selector: "td" })).toBeInTheDocument();
+    expect(screen.getByText("1 day")).toBeInTheDocument(); // current streak, singular
+    expectNoFrench(container);
+  });
+
+  it("admin list and one account", async () => {
+    const { AdminPage } = await import("@/components/admin/admin-page");
+    const { container } = renderEn(<AdminPage />);
+    expect(await screen.findByText("Sign-ups per week")).toBeInTheDocument();
+    expectNoFrench(container);
+    fireEvent.click(screen.getByRole("button", { name: "fresh@example.com" }));
+    expect(await screen.findByText("All accounts")).toBeInTheDocument();
+    expect(await screen.findByText("Study statistics")).toBeInTheDocument();
+    expectNoFrench(container);
   });
 });

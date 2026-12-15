@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { tr } from "@/lib/i18n/language";
 
 type TrendPoint = {
   date: string;
@@ -26,12 +27,12 @@ export function TrendChart({
   data,
   yDomain,
   unit = "",
-  emptyMessage = "Pas encore de données.",
+  emptyMessage,
 }: Props) {
   if (data.length === 0) {
     return (
       <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
-        {emptyMessage}
+        {emptyMessage ?? tr("No data yet.", "Pas encore de données.")}
       </div>
     );
   }

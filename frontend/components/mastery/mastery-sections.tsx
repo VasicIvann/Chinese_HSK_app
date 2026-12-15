@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { getMastery, getQuizzes } from "@/lib/api/endpoints";
 import type { MasteryItem } from "@/lib/api/types";
+import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Bucket = "mastered" | "known" | "review";
@@ -16,26 +17,48 @@ type Bucket = "mastered" | "known" | "review";
 const MASTERED_THRESHOLD = 0.9;
 const KNOWN_THRESHOLD = 0.5;
 
-const BUCKETS: { id: Bucket; label: string; icon: typeof BookOpenCheck; tone: string }[] = [
-  {
-    id: "mastered",
-    label: "Maîtrisés",
-    icon: BookOpenCheck,
-    tone: "text-emerald-600 dark:text-emerald-400",
-  },
-  {
-    id: "known",
-    label: "Connus",
-    icon: GraduationCap,
-    tone: "text-sky-600 dark:text-sky-400",
-  },
-  {
-    id: "review",
-    label: "À revoir",
-    icon: RotateCw,
-    tone: "text-destructive",
-  },
+const BUCKETS: { id: Bucket; icon: typeof BookOpenCheck; tone: string }[] = [
+  { id: "mastered", icon: BookOpenCheck, tone: "text-emerald-600 dark:text-emerald-400" },
+  { id: "known", icon: GraduationCap, tone: "text-sky-600 dark:text-sky-400" },
+  { id: "review", icon: RotateCw, tone: "text-destructive" },
 ];
+
+const M = messages({
+  en: {
+    buckets: { mastered: "Mastered", known: "Known", review: "To review" },
+    now: "Now",
+    days: (n: number) => `${n} d`,
+    months: (n: number) => `${n} mo`,
+    years: (n: number) => `${n} yr`,
+    title: "My words by mastery",
+    how: "Mastered: score > 0.9 · Known: between 0.5 and 0.9 · To review: under 0.5.",
+    filter: "Filter:",
+    all: "All",
+    empty: { mastered: "No word mastered yet. Keep reviewing.", known: "No word in the middle zone.", review: "No word in trouble. 🎉" },
+    quiz: "Quiz",
+    meaning: "Meaning",
+    score: "Score",
+    reviews: "Reviews",
+    next: "Next",
+  },
+  fr: {
+    buckets: { mastered: "Maîtrisés", known: "Connus", review: "À revoir" },
+    now: "Maintenant",
+    days: (n: number) => `${n} j`,
+    months: (n: number) => `${n} mois`,
+    years: (n: number) => `${n} an(s)`,
+    title: "Mes mots par niveau de maîtrise",
+    how: "Maîtrisés : score > 0,9 · Connus : entre 0,5 et 0,9 · À revoir : sous 0,5.",
+    filter: "Filtrer :",
+    all: "Tous",
+    empty: { mastered: "Aucun mot encore maîtrisé. Continue tes révisions.", known: "Aucun mot dans la zone intermédiaire.", review: "Aucun mot en difficulté. 🎉" },
+    quiz: "Quiz",
+    meaning: "Traduction",
+    score: "Score",
+    reviews: "Reviews",
+    next: "Prochaine",
+  },
+});
 
 function bucketOf(score: number): Bucket {
   if (score > MASTERED_THRESHOLD) return "mastered";
@@ -43,25 +66,24 @@ function bucketOf(score: number): Bucket {
   return "review";
 }
 
-function formatNextReview(iso: string | null): string {
+function formatNextReview(iso: string | null, t: typeof M.en): string {
   if (!iso) return "—";
-  const due = new Date(iso);
-  const now = new Date();
-  const ms = due.getTime() - now.getTime();
-  if (ms <= 0) return "Maintenant";
+  const ms = new Date(iso).getTime() - Date.now();
+  if (ms <= 0) return t.now;
   const minutes = Math.round(ms / 60_000);
   if (minutes < 60) return `${minutes} min`;
   const hours = Math.round(minutes / 60);
   if (hours < 24) return `${hours} h`;
   const days = Math.round(hours / 24);
-  if (days < 30) return `${days} j`;
+  if (days < 30) return t.days(days);
   const months = Math.round(days / 30);
-  if (months < 12) return `${months} mois`;
-  return `${Math.round(days / 365)} an(s)`;
+  if (months < 12) return t.months(months);
+  return t.years(Math.round(days / 365));
 }
 
 export function MasterySections() {
   const [activeBucket, setActiveBucket] = useState<Bucket>("mastered");
+  const t = useT(M);
   const [quizFilter, setQuizFilter] = useState<string>("ALL");
 
   const quizzesQuery = useQuery({ queryKey: ["quizzes"], queryFn: () => getQuizzes() });
@@ -86,21 +108,21 @@ export function MasterySections() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Mes mots par niveau de maîtrise</CardTitle>
+        <CardTitle>{t.title}</CardTitle>
         <CardDescription>
-          Maîtrisés : score &gt; 0,9 · Connus : entre 0,5 et 0,9 · À revoir : sous 0,5.
+          {t.how}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-muted-foreground">Filtrer :</span>
+          <span className="text-sm text-muted-foreground">{t.filter}</span>
           <Button
             type="button"
             size="sm"
             variant={quizFilter === "ALL" ? "default" : "outline"}
             onClick={() => setQuizFilter("ALL")}
           >
-            Tous
+            {t.all}
           </Button>
           {quizzesQuery.data?.map((quiz) => (
             <Button
@@ -133,7 +155,7 @@ export function MasterySections() {
                 )}
               >
                 <Icon className={cn("h-4 w-4", isActive ? bucket.tone : "")} />
-                <span>{bucket.label}</span>
+                <span>{t.buckets[bucket.id]}</span>
                 <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
                   {count}
                 </span>
@@ -150,22 +172,20 @@ export function MasterySections() {
           </div>
         ) : buckets[activeBucket].length === 0 ? (
           <p className="py-8 text-center text-sm text-muted-foreground">
-            {activeBucket === "mastered" && "Aucun mot encore maîtrisé. Continue tes révisions."}
-            {activeBucket === "known" && "Aucun mot dans la zone intermédiaire."}
-            {activeBucket === "review" && "Aucun mot en difficulté. 🎉"}
+            {t.empty[activeBucket]}
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="border-b border-border bg-muted/40 text-left text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Quiz</th>
+                  <th className="px-3 py-2 font-medium">{t.quiz}</th>
                   <th className="px-3 py-2 font-medium">Hanzi</th>
                   <th className="px-3 py-2 font-medium">Pinyin</th>
-                  <th className="px-3 py-2 font-medium">Traduction</th>
-                  <th className="px-3 py-2 text-right font-medium">Score</th>
-                  <th className="px-3 py-2 text-right font-medium">Reviews</th>
-                  <th className="px-3 py-2 font-medium">Prochaine</th>
+                  <th className="px-3 py-2 font-medium">{t.meaning}</th>
+                  <th className="px-3 py-2 text-right font-medium">{t.score}</th>
+                  <th className="px-3 py-2 text-right font-medium">{t.reviews}</th>
+                  <th className="px-3 py-2 font-medium">{t.next}</th>
                 </tr>
               </thead>
               <tbody>
@@ -185,7 +205,7 @@ export function MasterySections() {
                       {item.review_count}
                     </td>
                     <td className="px-3 py-2 text-muted-foreground">
-                      {formatNextReview(item.next_review_at)}
+                      {formatNextReview(item.next_review_at, t)}
                     </td>
                   </tr>
                 ))}

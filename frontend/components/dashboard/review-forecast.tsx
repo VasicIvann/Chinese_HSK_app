@@ -3,19 +3,21 @@
 import { useState } from "react";
 
 import type { UpcomingReviews } from "@/lib/api/types";
+import { useTr } from "@/lib/i18n";
+import { currentLocale, tr } from "@/lib/i18n/language";
 
 function dayLabel(iso: string, index: number) {
-  if (index === 0) return "Auj.";
-  if (index === 1) return "Dem.";
+  if (index === 0) return tr("Today", "Auj.");
+  if (index === 1) return tr("Tmrw", "Dem.");
   return new Date(`${iso}T00:00:00`)
-    .toLocaleDateString("fr-FR", { weekday: "short" })
+    .toLocaleDateString(currentLocale(), { weekday: "short" })
     .replace(".", "");
 }
 
 function fullDay(iso: string, index: number) {
-  if (index === 0) return "Aujourd'hui (retards compris)";
-  if (index === 1) return "Demain";
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("fr-FR", {
+  if (index === 0) return tr("Today (overdue included)", "Aujourd'hui (retards compris)");
+  if (index === 1) return tr("Tomorrow", "Demain");
+  return new Date(`${iso}T00:00:00`).toLocaleDateString(currentLocale(), {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -25,6 +27,7 @@ function fullDay(iso: string, index: number) {
 /** Words that FSRS will ask to review each of the next 7 days. */
 export function ReviewForecast({ upcoming }: { upcoming: UpcomingReviews }) {
   const [active, setActive] = useState<number | null>(null);
+  useTr(); // re-render when the language changes
   const max = Math.max(1, ...upcoming.forecast.map((d) => d.count));
   const activeDay = active !== null ? upcoming.forecast[active] : null;
 
@@ -32,8 +35,14 @@ export function ReviewForecast({ upcoming }: { upcoming: UpcomingReviews }) {
     <div className="flex flex-col gap-3">
       <p className="h-5 text-sm text-muted-foreground" aria-live="polite">
         {activeDay
-          ? `${fullDay(activeDay.date, active!)} : ${activeDay.count} mot${activeDay.count > 1 ? "s" : ""}`
-          : `${upcoming.due_next_7_days} mot${upcoming.due_next_7_days > 1 ? "s" : ""} à revoir sur 7 jours`}
+          ? tr(
+              `${fullDay(activeDay.date, active!)}: ${activeDay.count} word${activeDay.count === 1 ? "" : "s"}`,
+              `${fullDay(activeDay.date, active!)} : ${activeDay.count} mot${activeDay.count > 1 ? "s" : ""}`
+            )
+          : tr(
+              `${upcoming.due_next_7_days} word${upcoming.due_next_7_days === 1 ? "" : "s"} to review over 7 days`,
+              `${upcoming.due_next_7_days} mot${upcoming.due_next_7_days > 1 ? "s" : ""} à revoir sur 7 jours`
+            )}
       </p>
       <div className="flex h-36 items-end gap-2" onMouseLeave={() => setActive(null)}>
         {upcoming.forecast.map((day, i) => (
@@ -44,7 +53,7 @@ export function ReviewForecast({ upcoming }: { upcoming: UpcomingReviews }) {
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
             onClick={() => setActive((a) => (a === i ? null : i))}
-            aria-label={`${fullDay(day.date, i)} : ${day.count} mots`}
+            aria-label={tr(`${fullDay(day.date, i)}: ${day.count} words`, `${fullDay(day.date, i)} : ${day.count} mots`)}
           >
             <span className="text-xs tabular-nums text-muted-foreground">{day.count > 0 ? day.count : ""}</span>
             <span

@@ -3,6 +3,8 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import type { MasteryDistribution } from "@/lib/api/types";
+import { useT, useTr } from "@/lib/i18n";
+import { COMMON } from "@/lib/i18n/common";
 
 type Props = {
   data: MasteryDistribution;
@@ -17,16 +19,18 @@ export const MASTERY_COLORS = {
 const COLORS = MASTERY_COLORS;
 
 export function MasteryDonut({ data }: Props) {
+  const c = useT(COMMON);
+  const t = useTr();
   const chartData = [
-    { name: "Maîtrisés", value: data.mastered, color: COLORS.mastered },
-    { name: "En cours", value: data.learning, color: COLORS.learning },
-    { name: "Nouveaux", value: data.new, color: COLORS.new },
+    { name: c.mastery.mastered, value: data.mastered, color: COLORS.mastered },
+    { name: c.mastery.learning, value: data.learning, color: COLORS.learning },
+    { name: c.mastery.new, value: data.new, color: COLORS.new },
   ].filter((d) => d.value > 0);
 
   if (chartData.length === 0) {
     return (
       <div className="flex h-64 items-center justify-center text-sm text-muted-foreground">
-        Aucune donnée encore. Lance ta première session de quiz.
+        {t("No data yet. Start your first quiz session.", "Aucune donnée encore. Lance ta première session de quiz.")}
       </div>
     );
   }
@@ -76,7 +80,7 @@ export function MasteryDonut({ data }: Props) {
           </div>
         ))}
         <div className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">
-          {data.total_entries} mots HSK au total
+          {t(`${data.total_entries} HSK words in total`, `${data.total_entries} mots HSK au total`)}
         </div>
       </div>
     </div>

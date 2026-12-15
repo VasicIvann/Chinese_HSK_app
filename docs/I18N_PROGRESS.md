@@ -19,7 +19,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
 ## Steps
 - [x] 1. Foundations: backend `language` setting + `X-Language`; frontend i18n module,
       dictionaries, provider, FR/EN button in the top bar, saved on the account
-- [ ] 2. Interface strings, area by area (each checked in EN and FR)
+- [x] 2. Interface strings, area by area (each checked in EN and FR)
   - [x] top bar, layouts, banners, landing, sign in / sign up, shared buttons (rating, level, version, listen)
   - [x] Comprehension (setup, question, rating, summary, study tools, drawing pad)
   - [x] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
@@ -27,8 +27,8 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] Classifiers
   - [x] Tones
   - [x] Expression
-  - [ ] Account (dashboard, study stats, word lists, gallery, settings)
-  - [ ] Admin
+  - [x] Account (dashboard, study stats, word lists, gallery, settings)
+  - [x] Admin
 - [ ] 3. API error messages in both languages
 - [ ] 4. Word meanings in English (migration + data), synonyms per language
 - [ ] 5. Content in English
@@ -50,6 +50,10 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: step 2 finished — Account (dashboard, KPI, charts, study stats, mastery lists, drawings)
+  and Admin translated; plural rules per language (FR: 0-1 singular, EN: only 1). A sweep found no
+  French left outside the dictionaries. `tests/i18n-english.test.tsx` covers every area (21 tests).
+  Next: step 3 (API messages).
 - 2026-12-15: Free writing done (page, topic picker, correction, recent texts). Error types stay
   stored in French, label translated. Quota boxes now show the real limit (was hard-coded 20/50).
 - 2026-12-15: Tones done (page, both sessions, tone labels via `toneLabel()`, sandhi notes). 137 tests.
