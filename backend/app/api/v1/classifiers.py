@@ -15,6 +15,7 @@ from app.api.v1.exercises import _llm_ready, _version
 from app.db.session import get_db
 from app.models import User
 from app.services import classifier_service, exercise_service, expression_service, llm_service
+from app.services.content_i18n import localize
 from app.core.language import tr
 
 log = logging.getLogger(__name__)
@@ -41,7 +42,7 @@ def get_classifiers(
     return {
         "version": version,
         "level": level,
-        "classifiers": classifier_service.fiches(db, user.id, version, level),
+        "classifiers": localize(classifier_service.fiches(db, user.id, version, level)),
         "sentences": len(classifier_service.sentence_pool(db, user.id, version, level)),
     }
 
@@ -63,7 +64,7 @@ def get_quiz(
         questions = classifier_service.fill_quiz(db, user.id, version, level, count=count, hanzi=hanzi)
     else:
         questions = classifier_service.usage_quiz(version, level, count=count)
-    return {"mode": mode, "version": version, "level": level, "hanzi": hanzi, "questions": questions}
+    return {"mode": mode, "version": version, "level": level, "hanzi": hanzi, "questions": localize(questions)}
 
 
 @router.post("/generate", summary="Ask Claude for new fill-in sentences (kept for the user).")

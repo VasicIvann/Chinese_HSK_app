@@ -23,6 +23,7 @@ from app.schemas import (
 )
 from app.services import expression_service, llm_service, subject_service
 from app.services.srs_service import queue_entries_for_relearn
+from app.services.content_i18n import localize
 from app.core.language import tr
 
 
@@ -38,7 +39,7 @@ def get_subjects(
     level: int | None = Query(None, ge=1, le=6),
     _user: User = Depends(get_current_user),
 ) -> list[SubjectItem]:
-    return [SubjectItem(**item) for item in subject_service.list_subjects(level)]
+    return [SubjectItem(**item) for item in localize(subject_service.list_subjects(level))]
 
 
 @router.post(

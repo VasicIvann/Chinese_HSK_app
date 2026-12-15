@@ -16,6 +16,7 @@ from app.models import User
 from app.services import dictation_service, exercise_service, expression_service, grammar_service, llm_service
 from app.services.exercise_schema import GROUP_SIZES, InvalidItem, normalize
 from app.services.version_service import get_user_version
+from app.services.content_i18n import localize
 from app.core.language import tr
 
 log = logging.getLogger(__name__)
@@ -97,7 +98,7 @@ def get_catalog(
     }
     if section == "listening":
         out["dictation"] = dictation_service.summary(db, user.id, version, level)
-    return out
+    return localize(out)
 
 
 @router.get("/exercises/dictation", summary="A series of sentences to write down from the recording.")
@@ -107,7 +108,7 @@ def get_dictation(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    return dictation_service.build_set(db, user.id, _version(db, user, version), level)
+    return localize(dictation_service.build_set(db, user.id, _version(db, user, version), level))
 
 
 @router.get("/exercises/set", summary="A practice set for one part (or part=all for the whole section).")
@@ -126,7 +127,7 @@ def get_set(
 ) -> dict[str, Any]:
     version = _version(db, user, version)
     try:
-        return exercise_service.build_set(db, user.id, version, level, section, part, words=words)
+        return localize(exercise_service.build_set(db, user.id, version, level, section, part, words=words))
     except KeyError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, tr(f"Part not found: {part}.", f"Partie introuvable : {part}.")) from None
 
@@ -223,7 +224,7 @@ def post_generate(
         "level": payload.level,
         "section": payload.section,
         "part": payload.part,
-        "parts": [{**part, "items": items}],
+        "parts": [localize({**part, "items": items})],
         "quota_remaining": quota_remaining(user, "exercise_generation", updated.count),
     }
 
@@ -280,7 +281,7 @@ def post_skip(
                 f"Plus d'autre {'structure' if structures else 'mot'} disponible pour cette série.",
             ),
         )
-    return {"item": item}
+    return {"item": localize(item)}
 
 
 @router.post("/exercises/check-structure", summary="Claude grades a sentence written with an imposed grammar structure.")
@@ -317,5 +318,5 @@ def get_grammar(
     return {
         "level": level,
         "version": _version(db, user, version),
-        "points": grammar_service.points_with_progress(db, user.id, level),
+        "points": localize(grammar_service.points_with_progress(db, user.id, level)),
     }
