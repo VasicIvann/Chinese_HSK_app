@@ -63,3 +63,19 @@ def test_overview_reflects_ratings(client: TestClient, seed_quizzes: None) -> No
 
 def test_overview_requires_auth(client: TestClient) -> None:
     assert client.get("/v1/account/overview").status_code in (401, 403)
+
+
+def test_language_setting_and_header(client) -> None:
+    from app.core.language import current_language, parse_language
+
+    token = client.post("/v1/auth/register", json={"email": "lang@example.com", "password": "supersecret"}).json()[
+        "access_token"
+    ]
+    auth = {"Authorization": f"Bearer {token}"}
+    assert client.get("/v1/account/settings", headers=auth).json()["language"] is None
+    res = client.put("/v1/account/settings", headers=auth, json={"language": "fr"})
+    assert res.json()["language"] == "fr"
+    assert client.get("/v1/account/settings", headers=auth).json()["language"] == "fr"
+    assert client.put("/v1/account/settings", headers=auth, json={"language": "de"}).status_code == 422
+    assert parse_language("fr-FR") == "fr" and parse_language("de") == "en" and parse_language(None) == "en"
+    assert current_language() == "en"

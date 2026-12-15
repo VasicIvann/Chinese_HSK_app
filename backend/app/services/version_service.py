@@ -18,6 +18,7 @@ HSK_VERSIONS = ("2.0", "3.0")
 DEFAULT_VERSION = "3.0"
 SETTING_KEY = "hsk_version"
 PINYIN_LOCK_KEY = "pinyin_locked"
+LANGUAGE_KEY = "language"
 
 
 def get_user_version(db: Session, user_id: int) -> str:
@@ -45,6 +46,21 @@ def get_pinyin_locked(db: Session, user_id: int) -> bool:
 def set_pinyin_locked(db: Session, user_id: int, locked: bool) -> bool:
     _put_setting(db, user_id, PINYIN_LOCK_KEY, "1" if locked else "0")
     return locked
+
+
+def get_language(db: Session, user_id: int) -> str | None:
+    """Interface language chosen on the account ("en" / "fr"), None if never chosen."""
+    value = db.execute(
+        select(UserSetting.value).where(UserSetting.user_id == user_id, UserSetting.key == LANGUAGE_KEY)
+    ).scalar()
+    return value if value in ("en", "fr") else None
+
+
+def set_language(db: Session, user_id: int, language: str) -> str:
+    if language not in ("en", "fr"):
+        raise ValueError(f"Unknown language: {language}")
+    _put_setting(db, user_id, LANGUAGE_KEY, language)
+    return language
 
 
 def _put_setting(db: Session, user_id: int, key: str, value: str) -> None:

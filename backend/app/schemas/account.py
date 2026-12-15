@@ -101,6 +101,8 @@ class AccountSettings(BaseModel):
     hsk_version: Literal["2.0", "3.0"]
     # Vocabulary quiz (self-assessment mode): pinyin shown from the start of every card.
     pinyin_locked: bool = False
+    # Interface language; None until the user picks one (the browser language is used meanwhile).
+    language: Literal["en", "fr"] | None = None
 
 
 class AccountSettingsUpdate(BaseModel):
@@ -108,6 +110,7 @@ class AccountSettingsUpdate(BaseModel):
 
     hsk_version: Literal["2.0", "3.0"] | None = None
     pinyin_locked: bool | None = None
+    language: Literal["en", "fr"] | None = None
 
 
 # --------------------------------------------------------------------------- /account/stats

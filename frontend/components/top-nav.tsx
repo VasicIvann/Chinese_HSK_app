@@ -5,23 +5,60 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { LanguageToggle } from "@/components/language-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { useIsAdmin } from "@/lib/api/admin";
 import { useAuth } from "@/lib/auth/auth-context";
+import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+const M = messages({
+  en: {
+    comprehension: "Vocabulary",
+    listening: "Listening",
+    reading: "Reading",
+    writing: "HSK Writing",
+    grammar: "Grammar",
+    classifiers: "Measure words",
+    tones: "Tones",
+    expression: "Free writing",
+    account: "Account",
+    admin: "Admin",
+    signOut: "Sign out",
+    signIn: "Sign in",
+    signUp: "Create an account",
+    menu: "Menu",
+  },
+  fr: {
+    comprehension: "Compréhension",
+    listening: "Écoute",
+    reading: "Lecture",
+    writing: "Écriture HSK",
+    grammar: "Grammaire",
+    classifiers: "Classificateurs",
+    tones: "Tons",
+    expression: "Expression",
+    account: "Compte",
+    admin: "Admin",
+    signOut: "Se déconnecter",
+    signIn: "Se connecter",
+    signUp: "Créer un compte",
+    menu: "Menu",
+  },
+});
+
 const NAV_LINKS = [
-  { href: "/comprehension", label: "Compréhension" },
-  { href: "/listening", label: "Écoute" },
-  { href: "/reading", label: "Lecture" },
-  { href: "/writing", label: "Écriture HSK" },
-  { href: "/grammar", label: "Grammaire" },
-  { href: "/classifiers", label: "Classificateurs" },
-  { href: "/tones", label: "Tons" },
-  { href: "/expression", label: "Expression" },
-  { href: "/account", label: "Compte" },
-];
+  { href: "/comprehension", key: "comprehension" },
+  { href: "/listening", key: "listening" },
+  { href: "/reading", key: "reading" },
+  { href: "/writing", key: "writing" },
+  { href: "/grammar", key: "grammar" },
+  { href: "/classifiers", key: "classifiers" },
+  { href: "/tones", key: "tones" },
+  { href: "/expression", key: "expression" },
+  { href: "/account", key: "account" },
+] as const;
 
 export function TopNav() {
   const pathname = usePathname();
@@ -30,7 +67,11 @@ export function TopNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   // The Admin link only for accounts the server lists as admins (the API checks it again).
   const isAdmin = useIsAdmin();
-  const links = isAdmin ? [...NAV_LINKS, { href: "/admin", label: "Admin" }] : NAV_LINKS;
+  const t = useT(M);
+  const links = [...NAV_LINKS, ...(isAdmin ? [{ href: "/admin", key: "admin" } as const] : [])].map((l) => ({
+    href: l.href,
+    label: t[l.key],
+  }));
 
   const handleSignOut = () => {
     signOut();
@@ -73,6 +114,7 @@ export function TopNav() {
         )}
 
         <div className="flex items-center gap-1">
+          <LanguageToggle />
           <ThemeToggle />
           {isAuthenticated ? (
             <>
@@ -82,7 +124,7 @@ export function TopNav() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Se déconnecter"
+                aria-label={t.signOut}
                 onClick={handleSignOut}
                 className="hidden lg:inline-flex"
               >
@@ -91,7 +133,7 @@ export function TopNav() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Menu"
+                aria-label={t.menu}
                 onClick={() => setMobileOpen((v) => !v)}
                 className="lg:hidden"
               >
@@ -101,10 +143,10 @@ export function TopNav() {
           ) : (
             <div className="flex items-center gap-2">
               <Button asChild variant="ghost" size="sm">
-                <Link href="/signin">Se connecter</Link>
+                <Link href="/signin">{t.signIn}</Link>
               </Button>
               <Button asChild size="sm">
-                <Link href="/signup">Créer un compte</Link>
+                <Link href="/signup">{t.signUp}</Link>
               </Button>
             </div>
           )}
@@ -139,7 +181,7 @@ export function TopNav() {
                 className="flex w-full items-center gap-2 rounded-md px-4 py-3 text-left text-base font-medium text-destructive hover:bg-destructive/10"
               >
                 <LogOut className="h-5 w-5" />
-                Se déconnecter
+                {t.signOut}
               </button>
             </li>
           </ul>

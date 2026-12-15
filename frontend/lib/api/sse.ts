@@ -26,6 +26,7 @@ export type StreamHandlers<T> = {
 };
 
 import { notifyUnauthorized } from "@/lib/auth/session-events";
+import { getLanguage } from "@/lib/i18n/language";
 
 export async function streamSse<T = unknown>(
   url: string,
@@ -34,6 +35,7 @@ export async function streamSse<T = unknown>(
 ): Promise<void> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "text/event-stream");
+  headers.set("X-Language", getLanguage());
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }

@@ -14,6 +14,7 @@
 import { browserTimeZone, notifyUnauthorized } from "@/lib/auth/session-events";
 import { getStoredToken } from "@/lib/auth/storage";
 import { trackRequest } from "@/lib/api/server-status";
+import { getLanguage } from "@/lib/i18n/language";
 
 const DEFAULT_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -56,6 +57,8 @@ export async function apiRequest<TResponse>(
   if (timeZone) {
     headers["X-Timezone"] = timeZone;
   }
+  // The server answers (content, messages, Claude) in the interface language.
+  headers["X-Language"] = getLanguage();
   let sentToken = false;
   if (withAuth) {
     const bearer = token ?? (typeof window !== "undefined" ? getStoredToken() : null);

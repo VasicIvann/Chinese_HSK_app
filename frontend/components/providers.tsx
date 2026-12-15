@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes";
 
 import { ServerStatusBanner } from "@/components/server-status-banner";
 import { AuthProvider } from "@/lib/auth/auth-context";
+import { LanguageProvider } from "@/lib/i18n";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
@@ -35,8 +36,10 @@ export function Providers({ children }: { children: ReactNode }) {
       disableTransitionOnChange
     >
       <QueryClientProvider client={queryClient}>
-        <ServerStatusBanner />
-        <AuthProvider>{children}</AuthProvider>
+        <LanguageProvider>
+          <ServerStatusBanner />
+          <AuthProvider>{children}</AuthProvider>
+        </LanguageProvider>
       </QueryClientProvider>
     </ThemeProvider>
   );

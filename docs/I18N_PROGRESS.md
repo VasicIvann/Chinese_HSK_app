@@ -17,10 +17,10 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
 - Content sources (YAML) get `en` fields next to the French ones; build scripts check both.
 
 ## Steps
-- [ ] 1. Foundations: backend `language` setting + `X-Language`; frontend i18n module,
+- [x] 1. Foundations: backend `language` setting + `X-Language`; frontend i18n module,
       dictionaries, provider, FR/EN button in the top bar, saved on the account
 - [ ] 2. Interface strings, area by area (each checked in EN and FR)
-  - [ ] top bar, layouts, banners, landing, sign in / sign up
+  - [~] top bar (done), layouts, banners, landing, sign in / sign up
   - [ ] Comprehension (setup, question, rating, summary, study tools, drawing pad)
   - [ ] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
   - [ ] Grammar
@@ -41,5 +41,14 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
 - [ ] 6. Claude in the user's language (corrections, examples, subjects, generated series, sentence grading)
 - [ ] 7. Full verification (tests, build, browser EN + FR on desktop and phone), then merge / deploy
 
+## How to translate a component
+`import { messages, useT } from "@/lib/i18n";` then a `const M = messages({ en: {...}, fr: {...} })`
+next to the component and `const t = useT(M)`. Functions for texts with values.
+Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add an English check per area.
+
 ## Log
+- 2026-12-15: step 1 done — `app/core/language.py` (+ middleware, `tr()`), `language` account
+  setting, `lib/i18n` (provider, `messages`, `useT`, `useLocale`), `X-Language` sent by the API
+  client and the SSE stream, FR/EN button (`components/language-toggle.tsx`), top bar and
+  theme button translated, page language and site description in English.
 - 2026-12-15: plan written; English word-meaning source chosen.
