@@ -1,0 +1,45 @@
+# Phase 1 — English as the main language (FR kept)
+
+Goal: a FR / EN switch next to the theme button, saved on the account; **everything**
+follows it: interface, word meanings, exercise and reading content, grammar and
+classifier cards, Claude's answers and prompts. English is the default for new
+visitors (French if the browser is in French).
+
+Work happens on branch `feat/i18n`, pushed after each step so nothing is lost.
+Merge to `main` (= deploy) only when every box is ticked and verified.
+
+## Decisions
+- Language stored in `user_settings` (`language` = `en` | `fr`), localStorage before login.
+- The client sends `X-Language` on every request; the API answers in that language
+  (content fields keep their names, e.g. `fr` = "translation in the user's language").
+- English word meanings: <https://github.com/drkameleon/complete-hsk-vocabulary>
+  (MIT), matched on hanzi + pinyin (96 %); the rest translated by hand from French.
+- Content sources (YAML) get `en` fields next to the French ones; build scripts check both.
+
+## Steps
+- [ ] 1. Foundations: backend `language` setting + `X-Language`; frontend i18n module,
+      dictionaries, provider, FR/EN button in the top bar, saved on the account
+- [ ] 2. Interface strings, area by area (each checked in EN and FR)
+  - [ ] top bar, layouts, banners, landing, sign in / sign up
+  - [ ] Comprehension (setup, question, rating, summary, study tools, drawing pad)
+  - [ ] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
+  - [ ] Grammar
+  - [ ] Classifiers
+  - [ ] Tones
+  - [ ] Expression
+  - [ ] Account (dashboard, study stats, word lists, gallery, settings)
+  - [ ] Admin
+- [ ] 3. API error messages in both languages
+- [ ] 4. Word meanings in English (migration + data), synonyms per language
+- [ ] 5. Content in English
+  - [ ] exercise bank (listening / writing) + formats (titles, instructions)
+  - [ ] reading bank
+  - [ ] grammar structures (writing part 2)
+  - [ ] grammar points (210 cards)
+  - [ ] classifier cards and sentences
+  - [ ] expression subjects
+- [ ] 6. Claude in the user's language (corrections, examples, subjects, generated series, sentence grading)
+- [ ] 7. Full verification (tests, build, browser EN + FR on desktop and phone), then merge / deploy
+
+## Log
+- 2026-12-15: plan written; English word-meaning source chosen.
