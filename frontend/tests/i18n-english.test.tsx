@@ -66,6 +66,17 @@ vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   getQuizzes: async () => [{ key: "HSK1", title: "HSK 1", count: 300, level: 1 }],
   getStats: async () => ({ due: 3, new: 10, upcoming: 5 }),
   getWordExamples: async () => [],
+  getQuota: async () => ({
+    correction: { kind: "correction", count: 1, limit: 15, remaining: 14 },
+    subject_generation: { kind: "subject", count: 0, limit: 15, remaining: 15 },
+  }),
+  getSubjects: async () => [{ subject: "My weekend", keywords: ["周末"] }],
+  getAttempts: async () => [
+    {
+      id: 1, hsk_level: 2, score: 80, subject: "My weekend", user_text: "我周末很忙。", created_at: "2026-12-01T10:00:00",
+      tokens_input: 100, tokens_output: 50, correction: { corrected_version: "我周末很忙。", errors: [], strengths: [] },
+    },
+  ],
   getQuizEntries: async () => [{ id: 7, hanzi: "你好", pinyin: "nǐ hǎo", translation: "hello" }],
   getWordDrawings: async () => [],
 }));
@@ -345,5 +356,32 @@ describe("English: tones", () => {
       expectNoFrench(container);
       unmount();
     }
+  });
+});
+
+describe("English: free writing", () => {
+  it("page with topic, quota and recent texts", async () => {
+    const { default: ExpressionPage } = await import("@/app/(app)/expression/page");
+    const { container } = renderEn(<ExpressionPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "My weekend" }));
+    fireEvent.click(await screen.findByText("Recent texts"));
+    fireEvent.click(screen.getAllByText("My weekend").at(-1)!);
+    expect(screen.getByText("Chosen topic:")).toBeInTheDocument();
+    expectNoFrench(container);
+  });
+
+  it("correction, streaming and finished", async () => {
+    const { CorrectionView } = await import("@/components/expression/correction-view");
+    const correction = {
+      score: 70, corrected_version: "我很忙。", pinyin: "wǒ hěn máng", french_translation: "I am busy.",
+      errors: [{ type: "orthographe", segment: "忙", correction: "忙", explanation: "Typo." }],
+      strengths: ["Clear."], next_step_advice: "Use 因为.",
+    } as never;
+    const a = renderEn(<CorrectionView isStreaming tokensReceived={3} correction={null} relearnedCount={0} />);
+    expectNoFrench(a.container);
+    a.unmount();
+    const b = renderEn(<CorrectionView isStreaming={false} tokensReceived={3} correction={correction} relearnedCount={2} />);
+    expect(screen.getByText("spelling")).toBeInTheDocument();
+    expectNoFrench(b.container);
   });
 });

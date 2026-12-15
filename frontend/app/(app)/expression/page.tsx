@@ -15,19 +15,58 @@ import { expressionCorrectUrl, getQuota } from "@/lib/api/endpoints";
 import { streamSse } from "@/lib/api/sse";
 import type { CorrectionPayload } from "@/lib/api/types";
 import { getStoredToken } from "@/lib/auth/storage";
+import { messages, useT } from "@/lib/i18n";
 
 const HANZI_REGEX = /[一-鿿]/;
 
-const LEVEL_GUIDANCE = {
-  1: "1 à 2 phrases courtes",
-  2: "2 à 4 phrases",
-  3: "Petit paragraphe de 4 à 7 phrases",
-} as const;
+const M = messages({
+  en: {
+    guidance: { l1: "1 to 2 short sentences", l2: "2 to 4 sentences", l3: "A short paragraph of 4 to 7 sentences" },
+    pickTopic: "Choose a topic first.",
+    needHanzi: "The text must contain Chinese characters.",
+    quotaReached: "Daily limit reached. Try again tomorrow.",
+    signedOut: "You are no longer signed in. Please sign in again.",
+    claudeError: "Claude error",
+    streamCut: (m: string) => `Stream interrupted: ${m}`,
+    title: "Free writing",
+    intro: "Write in Chinese, Claude corrects it and feeds your SRS queue.",
+    corrections: "Corrections left:",
+    generations: "Topic generations left:",
+    yourText: "Your text",
+    howMuch: (g: string, max: number) => `${g} in Chinese (max ${max} characters).`,
+    count: (n: number, max: number) => `${n} / ${max} characters`,
+    detected: "✓ Chinese characters detected",
+    ime: "Type in pinyin, your system's input method turns it into hanzi.",
+    analysing: "Analysing…",
+    ask: "Ask for a correction",
+  },
+  fr: {
+    guidance: { l1: "1 à 2 phrases courtes", l2: "2 à 4 phrases", l3: "Petit paragraphe de 4 à 7 phrases" },
+    pickTopic: "Choisis un sujet d'abord.",
+    needHanzi: "Le texte doit contenir des caractères chinois.",
+    quotaReached: "Quota quotidien atteint. Réessaie demain.",
+    signedOut: "Tu n'es plus connecté. Reconnecte-toi.",
+    claudeError: "Erreur Claude",
+    streamCut: (m: string) => `Stream interrompu : ${m}`,
+    title: "Expression écrite",
+    intro: "Rédige en chinois, Claude corrige et alimente ta file SRS.",
+    corrections: "Quota corrections :",
+    generations: "Quota générations :",
+    yourText: "Ta production",
+    howMuch: (g: string, max: number) => `${g} en chinois (max ${max} caractères).`,
+    count: (n: number, max: number) => `${n} / ${max} caractères`,
+    detected: "✓ Caractères chinois détectés",
+    ime: "Tape en pinyin, l'IME du système convertira en hanzi.",
+    analysing: "Analyse en cours…",
+    ask: "Demander la correction",
+  },
+});
 
 type Phase = "idle" | "streaming" | "complete" | "error";
 
 export default function ExpressionPage() {
   const queryClient = useQueryClient();
+  const t = useT(M);
   const [level, setLevel] = useState<1 | 2 | 3>(2);
   const [subject, setSubject] = useState<{ subject: string; keywords: string[] } | null>(null);
   const [text, setText] = useState("");
@@ -46,21 +85,21 @@ export default function ExpressionPage() {
 
   const submit = useCallback(() => {
     if (!subject) {
-      toast.error("Choisis un sujet d'abord.");
+      toast.error(t.pickTopic);
       return;
     }
     if (!HANZI_REGEX.test(text)) {
-      toast.error("Le texte doit contenir des caractères chinois.");
+      toast.error(t.needHanzi);
       return;
     }
     if (remainingCorrections <= 0) {
-      toast.error("Quota quotidien atteint. Réessaie demain.");
+      toast.error(t.quotaReached);
       return;
     }
 
     const token = getStoredToken();
     if (!token) {
-      toast.error("Tu n'es plus connecté. Reconnecte-toi.");
+      toast.error(t.signedOut);
       return;
     }
 
@@ -97,17 +136,17 @@ export default function ExpressionPage() {
             queryClient.invalidateQueries({ queryKey: ["account-overview"] });
             queryClient.invalidateQueries({ queryKey: ["srs-stats"] });
           } else if (event === "error") {
-            toast.error(data.message ?? "Erreur Claude");
+            toast.error(data.message ?? t.claudeError);
             setPhase("error");
           }
         },
         onError: (err) => {
-          toast.error(`Stream interrompu : ${err.message}`);
+          toast.error(t.streamCut(err.message));
           setPhase("error");
         },
       }
     );
-  }, [subject, text, remainingCorrections, level, queryClient]);
+  }, [subject, text, remainingCorrections, level, queryClient, t]);
 
   const charCount = text.length;
   const maxChars = level === 1 ? 200 : level === 2 ? 400 : 700;
@@ -115,20 +154,22 @@ export default function ExpressionPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Expression écrite
-        </h1>
-        <p className="mt-1 text-muted-foreground">
-          Rédige en chinois, Claude corrige et alimente ta file SRS.
-        </p>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
+        <p className="mt-1 text-muted-foreground">{t.intro}</p>
       </div>
 
       <div className="flex flex-wrap gap-3 text-sm">
         <div className="rounded-lg border border-border bg-card px-3 py-2">
-          Quota corrections : <strong>{remainingCorrections}/20</strong>
+          {t.corrections}{" "}
+          <strong>
+            {remainingCorrections}/{quotaQuery.data?.correction.limit ?? 15}
+          </strong>
         </div>
         <div className="rounded-lg border border-border bg-card px-3 py-2">
-          Quota générations : <strong>{quotaQuery.data?.subject_generation.remaining ?? 50}/50</strong>
+          {t.generations}{" "}
+          <strong>
+            {quotaQuery.data?.subject_generation.remaining ?? 15}/{quotaQuery.data?.subject_generation.limit ?? 15}
+          </strong>
         </div>
       </div>
 
@@ -141,11 +182,11 @@ export default function ExpressionPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Ta production</CardTitle>
+          <CardTitle>{t.yourText}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <Label htmlFor="expression-text" className="text-sm text-muted-foreground">
-            {LEVEL_GUIDANCE[level]} en chinois (max {maxChars} caractères).
+            {t.howMuch(t.guidance[`l${level}`], maxChars)}
           </Label>
           <textarea
             id="expression-text"
@@ -162,12 +203,12 @@ export default function ExpressionPage() {
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>
-              {charCount} / {maxChars} caractères
+              {t.count(charCount, maxChars)}
             </span>
             {HANZI_REGEX.test(text) ? (
-              <span className="text-emerald-600 dark:text-emerald-400">✓ Caractères chinois détectés</span>
+              <span className="text-emerald-600 dark:text-emerald-400">{t.detected}</span>
             ) : (
-              <span>Tape en pinyin, l&apos;IME du système convertira en hanzi.</span>
+              <span>{t.ime}</span>
             )}
           </div>
           <Button
@@ -178,7 +219,7 @@ export default function ExpressionPage() {
             onClick={submit}
           >
             <Send className="h-4 w-4" />
-            {phase === "streaming" ? "Analyse en cours…" : "Demander la correction"}
+            {phase === "streaming" ? t.analysing : t.ask}
           </Button>
         </CardContent>
       </Card>

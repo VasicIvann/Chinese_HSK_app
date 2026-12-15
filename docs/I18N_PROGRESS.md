@@ -26,7 +26,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] Grammar
   - [x] Classifiers
   - [x] Tones
-  - [ ] Expression
+  - [x] Expression
   - [ ] Account (dashboard, study stats, word lists, gallery, settings)
   - [ ] Admin
 - [ ] 3. API error messages in both languages
@@ -50,6 +50,8 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: Free writing done (page, topic picker, correction, recent texts). Error types stay
+  stored in French, label translated. Quota boxes now show the real limit (was hard-coded 20/50).
 - 2026-12-15: Tones done (page, both sessions, tone labels via `toneLabel()`, sandhi notes). 137 tests.
 - 2026-12-15: Grammar and Measure words done (page, cards, quizzes, typed answers, feedback). The
   English checker now skips pinyin (tone-mark rule) and has its own self-test. 134 tests pass.

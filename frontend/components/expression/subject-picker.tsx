@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { getSubjects, postGenerateSubject } from "@/lib/api/endpoints";
 import type { SubjectItem } from "@/lib/api/types";
+import { useTr } from "@/lib/i18n";
 
 type Props = {
   level: 1 | 2 | 3;
@@ -25,6 +26,7 @@ type Props = {
 export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectSubject }: Props) {
   const queryClient = useQueryClient();
   const [customSubject, setCustomSubject] = useState("");
+  const t = useTr();
 
   const subjectsQuery = useQuery({
     queryKey: ["subjects", level],
@@ -35,14 +37,14 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
     mutationFn: () => postGenerateSubject(level),
     onSuccess: (payload) => {
       onSelectSubject({ subject: payload.subject, keywords: payload.keywords });
-      toast.success("Nouveau sujet généré", {
-        description: `Quota restant : ${payload.quota_remaining}`,
+      toast.success(t("New topic generated", "Nouveau sujet généré"), {
+        description: t(`Remaining today: ${payload.quota_remaining}`, `Quota restant : ${payload.quota_remaining}`),
       });
       queryClient.invalidateQueries({ queryKey: ["expression-quota"] });
     },
     onError: (error: unknown) => {
-      const detail = error instanceof ApiError ? error.detail : "Erreur réseau";
-      toast.error(`Génération impossible : ${detail}`);
+      const detail = error instanceof ApiError ? error.detail : t("Network error", "Erreur réseau");
+      toast.error(t(`Could not generate: ${detail}`, `Génération impossible : ${detail}`));
     },
   });
 
@@ -56,14 +58,14 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sujet</CardTitle>
+        <CardTitle>{t("Topic", "Sujet")}</CardTitle>
         <CardDescription>
-          Choisis un sujet curaté, fais-en générer un nouveau ou écris le tien.
+          {t("Pick a curated topic, have a new one generated or write your own.", "Choisis un sujet curaté, fais-en générer un nouveau ou écris le tien.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <div>
-          <Label className="mb-2 block">Niveau HSK</Label>
+          <Label className="mb-2 block">{t("HSK level", "Niveau HSK")}</Label>
           <div className="flex gap-2">
             {([1, 2, 3] as const).map((l) => (
               <Button
@@ -80,7 +82,7 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
         </div>
 
         <div>
-          <Label className="mb-2 block">Pool curaté</Label>
+          <Label className="mb-2 block">{t("Curated topics", "Pool curaté")}</Label>
           {subjectsQuery.isLoading ? (
             <div className="space-y-2">
               <Skeleton className="h-10 w-full" />
@@ -119,13 +121,13 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
             className="sm:flex-1"
           >
             <Sparkles className="h-4 w-4" />
-            {generateMutation.isPending ? "Génération…" : "Générer un nouveau sujet"}
+            {generateMutation.isPending ? t("Generating…", "Génération…") : t("Generate a new topic", "Générer un nouveau sujet")}
           </Button>
           <div className="flex flex-1 gap-2">
             <Input
               value={customSubject}
               onChange={(e) => setCustomSubject(e.target.value)}
-              placeholder="Ou tape ton propre sujet…"
+              placeholder={t("Or type your own topic…", "Ou tape ton propre sujet…")}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -150,11 +152,11 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
             animate={{ opacity: 1, y: 0 }}
             className="rounded-lg bg-accent/40 p-4"
           >
-            <p className="text-sm text-muted-foreground">Sujet retenu :</p>
+            <p className="text-sm text-muted-foreground">{t("Chosen topic:", "Sujet retenu :")}</p>
             <p className="mt-1 font-medium">{selectedSubject.subject}</p>
             {selectedSubject.keywords.length > 0 && (
               <p className="mt-2 text-sm text-muted-foreground">
-                Mots-clés HSK : {selectedSubject.keywords.join(", ")}
+                {t("HSK keywords:", "Mots-clés HSK :")} {selectedSubject.keywords.join(", ")}
               </p>
             )}
           </motion.div>
