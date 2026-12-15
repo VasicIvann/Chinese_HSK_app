@@ -10,9 +10,9 @@ from datetime import datetime
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
+from app.core.language import current_language, tr
 from app.models import Entry, Quiz, QuizEntry, WordDrawing
 from app.services.version_service import DEFAULT_VERSION
-from app.core.language import tr
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 DATA_URL_PREFIX = "data:image/png;base64,"
@@ -113,11 +113,12 @@ def gallery(db: Session, *, user_id: int, limit: int, offset: int, version: str 
             latest,
             Entry.hanzi,
             Entry.pinyin,
-            Entry.translation,
+            Entry.translation_fr,
+            Entry.translation_en,
         )
         .join(Entry, Entry.id == WordDrawing.entry_id)
         .where(WordDrawing.user_id == user_id)
-        .group_by(WordDrawing.entry_id, Entry.hanzi, Entry.pinyin, Entry.translation)
+        .group_by(WordDrawing.entry_id, Entry.hanzi, Entry.pinyin, Entry.translation_fr, Entry.translation_en)
         .order_by(latest.desc(), WordDrawing.entry_id.desc())
         .limit(limit + 1)
         .offset(offset)
@@ -168,7 +169,7 @@ def gallery(db: Session, *, user_id: int, limit: int, offset: int, version: str 
                 "entry_id": g.entry_id,
                 "hanzi": g.hanzi,
                 "pinyin": g.pinyin,
-                "translation": g.translation,
+                "translation": g.translation_en if current_language() == "en" and g.translation_en else g.translation_fr,
                 "hsk_level": levels.get(g.entry_id),
                 "count": int(g.count),
                 "latest_at": g.latest_at,

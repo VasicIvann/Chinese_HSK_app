@@ -6,6 +6,7 @@ from datetime import datetime
 
 from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String, Text
 
+from app.core.language import current_language
 from app.db.base import Base
 
 
@@ -52,9 +53,34 @@ class Entry(Base):
     quiz_id = Column(Integer, ForeignKey("quizzes.id", ondelete="CASCADE"), nullable=False)
     hanzi = Column(String(32), nullable=False)
     pinyin = Column(String(64), nullable=False)
-    translation = Column(String(255), nullable=False)
-    alt_translations = Column(Text, nullable=True)
+    # Meanings per language: French in the original columns, English next to them.
+    translation_fr = Column("translation", String(255), nullable=False)
+    alt_translations_fr = Column("alt_translations", Text, nullable=True)
+    translation_en = Column(String(255), nullable=True)
+    alt_translations_en = Column(Text, nullable=True)
     tags = Column(String(255), nullable=True)
     # False when the word is in no version any more (history kept, hidden everywhere).
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    # `translation` / `alt_translations`: the meaning in the language of the current
+    # request (X-Language), French when no English meaning exists. Setting them sets French.
+    @property
+    def translation(self) -> str:
+        if current_language() == "en" and self.translation_en:
+            return self.translation_en
+        return self.translation_fr
+
+    @translation.setter
+    def translation(self, value: str) -> None:
+        self.translation_fr = value
+
+    @property
+    def alt_translations(self) -> str | None:
+        if current_language() == "en" and self.translation_en:
+            return self.alt_translations_en
+        return self.alt_translations_fr
+
+    @alt_translations.setter
+    def alt_translations(self, value: str | None) -> None:
+        self.alt_translations_fr = value

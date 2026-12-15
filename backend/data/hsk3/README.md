@@ -31,3 +31,10 @@ sense), otherwise written for this project, guided by the part of speech.
 
 The database is synced from these files by Alembic migration
 `0005_hsk3_vocabulary` (idempotent).
+
+English meanings (`translation_en`, `alt_translations_en`): multi-character words
+come from <https://github.com/drkameleon/complete-hsk-vocabulary> (MIT, CC-CEDICT
+based), matched on hanzi + pinyin, tidied (first sense as the main meaning) and
+proofread against the French sense; every single character, homograph and missing
+word was written by hand from the French meaning, so the English sense is the one
+the syllabus teaches. Loaded by migration `0010_english_meanings`.

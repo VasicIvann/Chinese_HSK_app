@@ -30,7 +30,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] Account (dashboard, study stats, word lists, gallery, settings)
   - [x] Admin
 - [x] 3. API error messages in both languages
-- [ ] 4. Word meanings in English (migration + data), synonyms per language
+- [x] 4. Word meanings in English (migration + data), synonyms per language
 - [ ] 5. Content in English
   - [ ] exercise bank (listening / writing) + formats (titles, instructions)
   - [ ] reading bank
@@ -50,6 +50,13 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: step 4 done — `translation_en` / `alt_translations_en` in the 10 vocabulary CSVs
+  (6,096 rows): multi-character words from complete-hsk-vocabulary, tidied and proofread (≈330
+  corrections), all 880 single characters + 34 homograph rows + 75 missing words written by hand.
+  Migration `0010_english_meanings` (matches hanzi + pinyin + French meaning, idempotent; tested on
+  a fresh DB and on a copy with progress: 3,986/3,986 entries filled). `Entry.translation` /
+  `alt_translations` are now properties following X-Language (French fallback); synonyms indexed per
+  language. Working files kept out of the repo (/home/claude/work/en).
 - 2026-12-15: step 3 done — every HTTP error / stream error / service exception shown to users goes
   through `tr(en, fr)` (auth, quotas, drawings, exercises, classifiers, expression, admin, SRS).
   Internal validation messages of build scripts (exercise_schema) stay French. 155 backend tests.
