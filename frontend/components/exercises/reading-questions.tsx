@@ -4,6 +4,7 @@ import { PictureChoices, TextChoices } from "@/components/exercises/choices";
 import { Verdict, type QuestionResult } from "@/components/exercises/questions";
 import { ZhText } from "@/components/exercises/zh-text";
 import type { ReadingItem, ReadQuestion } from "@/lib/api/exercises";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -112,6 +113,7 @@ function StarQuestion({
 
 /** The reading parts of the paper (阅读): read, then answer. */
 export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer }: Props) {
+  const t = useTr();
   const choose = (given: number, answer: number) => onAnswer({ correct: given === answer, given });
 
   switch (item.type) {
@@ -136,7 +138,7 @@ export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer }: Pro
       const q = item.items[sub];
       return (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-muted-foreground">Quelle phrase va avec celle-ci ?</p>
+          <p className="text-sm text-muted-foreground">{t("Which sentence goes with this one?", "Quelle phrase va avec celle-ci ?")}</p>
           <div className="rounded-xl border border-border bg-card px-4 py-6 text-center text-2xl">
             <ZhText text={q.text} showPinyin={showPinyin} />
           </div>
@@ -194,7 +196,7 @@ export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer }: Pro
       return (
         <div className="flex flex-col gap-4">
           <p className="text-sm text-muted-foreground">
-            Question {sub + 1} / {item.items.length} sur ce texte
+            {t(`Question ${sub + 1} / ${item.items.length} on this text`, `Question ${sub + 1} / ${item.items.length} sur ce texte`)}
           </p>
           <div className="rounded-xl border border-border bg-card px-4 py-5 text-lg leading-relaxed">
             <ZhLines text={item.text} showPinyin={showPinyin} />

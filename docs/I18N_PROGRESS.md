@@ -22,7 +22,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
 - [ ] 2. Interface strings, area by area (each checked in EN and FR)
   - [x] top bar, layouts, banners, landing, sign in / sign up, shared buttons (rating, level, version, listen)
   - [x] Comprehension (setup, question, rating, summary, study tools, drawing pad)
-  - [ ] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
+  - [x] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
   - [ ] Grammar
   - [ ] Classifiers
   - [ ] Tones
@@ -50,6 +50,9 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: practice area done (catalog page, runner + score, every question type, audio panel,
+  true/false, reading, dictation). Part titles / instructions still come from the API in French
+  (step 5). 130 tests pass.
 - 2026-12-15: Comprehension area done (setup, page, question, summary, examples, drawing pad and
   thumbnails). `messages()` now accepts nested groups; shared texts in `lib/i18n/common.ts`;
   `currentLocale()` for dates outside React. 126 tests pass.

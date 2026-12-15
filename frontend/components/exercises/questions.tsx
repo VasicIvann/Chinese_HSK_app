@@ -24,6 +24,7 @@ import {
   type ReorderItem,
   type SentenceCheck,
 } from "@/lib/api/exercises";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export type Given = number | boolean | string;
@@ -40,11 +41,12 @@ type Props = {
 
 const SPEAKER = { m: "男", f: "女", n: "" } as const;
 
-/** What was said, shown after answering: speaker, characters + pinyin, French. */
+/** What was said, shown after answering: speaker, characters + pinyin, translation. */
 export function Transcript({ lines, fr, question, questionFr }: { lines: AudioLine[]; fr: string; question?: string; questionFr?: string }) {
+  const t = useTr();
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/40 p-4 text-left">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Enregistrement</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("Recording", "Enregistrement")}</p>
       {lines.map((line, i) => (
         <p key={i} className="flex gap-2">
           {line.s !== "n" && <span className="hanzi shrink-0 text-muted-foreground">{SPEAKER[line.s]}：</span>}
@@ -58,12 +60,13 @@ export function Transcript({ lines, fr, question, questionFr }: { lines: AudioLi
         </p>
       )}
       <p className="text-sm italic">{fr}</p>
-      {questionFr && <p className="text-sm italic text-muted-foreground">Question : {questionFr}</p>}
+      {questionFr && <p className="text-sm italic text-muted-foreground">{t("Question:", "Question :")} {questionFr}</p>}
     </div>
   );
 }
 
 export function Verdict({ correct, children }: { correct: boolean; children?: React.ReactNode }) {
+  const t = useTr();
   return (
     <div
       role="status"
@@ -73,7 +76,7 @@ export function Verdict({ correct, children }: { correct: boolean; children?: Re
       )}
     >
       {correct ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
-      {correct ? "Bonne réponse" : "Mauvaise réponse"}
+      {correct ? t("Correct", "Bonne réponse") : t("Wrong answer", "Mauvaise réponse")}
       {children}
     </div>
   );
@@ -195,6 +198,7 @@ function CharPinyinQuestion({
   result?: QuestionResult;
   onAnswer: (r: QuestionResult) => void;
 }) {
+  const t = useTr();
   const [value, setValue] = useState("");
   const submit = () => {
     const given = value.trim();
@@ -230,14 +234,14 @@ function CharPinyinQuestion({
           <Input
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder={`Écris le caractère (${item.pinyin})`}
+            placeholder={t(`Write the character (${item.pinyin})`, `Écris le caractère (${item.pinyin})`)}
             className="hanzi text-lg"
             autoComplete="off"
             lang="zh-CN"
-            aria-label="Caractère manquant"
+            aria-label={t("Missing character", "Caractère manquant")}
           />
           <Button type="submit" disabled={!value.trim()}>
-            Valider
+            {t("Submit", "Valider")}
           </Button>
         </form>
       ) : (
@@ -245,7 +249,7 @@ function CharPinyinQuestion({
           <Verdict correct={result.correct}>
             {!result.correct && (
               <span className="ml-1">
-                — il fallait <span className="hanzi text-lg">{item.answer}</span>
+                — {t("the answer was", "il fallait")} <span className="hanzi text-lg">{item.answer}</span>
               </span>
             )}
           </Verdict>
@@ -271,6 +275,7 @@ function ReorderQuestion({
   result?: QuestionResult;
   onAnswer: (r: QuestionResult) => void;
 }) {
+  const t = useTr();
   const [picked, setPicked] = useState<number[]>([]);
   const sentence = picked.map((i) => item.words[i]).join("");
   const submit = () => {
@@ -279,7 +284,7 @@ function ReorderQuestion({
   };
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted-foreground">Touche les mots dans l&apos;ordre pour écrire la phrase.</p>
+      <p className="text-sm text-muted-foreground">{t("Tap the words in order to write the sentence.", "Touche les mots dans l'ordre pour écrire la phrase.")}</p>
       <div className="flex flex-wrap justify-center gap-2 rounded-xl border border-border bg-card p-4">
         {item.words.map((w, i) => (
           <button
@@ -294,16 +299,16 @@ function ReorderQuestion({
         ))}
       </div>
       <div className="flex min-h-14 items-center gap-2 rounded-lg border-2 border-dashed border-primary/40 px-4 py-2">
-        <span className="hanzi flex-1 text-2xl">{sentence || <span className="text-base text-muted-foreground">Ta phrase…</span>}</span>
+        <span className="hanzi flex-1 text-2xl">{sentence || <span className="text-base text-muted-foreground">{t("Your sentence…", "Ta phrase…")}</span>}</span>
         {!result && picked.length > 0 && (
-          <Button type="button" variant="ghost" size="icon" onClick={() => setPicked((p) => p.slice(0, -1))} aria-label="Retirer le dernier mot">
+          <Button type="button" variant="ghost" size="icon" onClick={() => setPicked((p) => p.slice(0, -1))} aria-label={t("Remove the last word", "Retirer le dernier mot")}>
             <Delete className="h-4 w-4" />
           </Button>
         )}
       </div>
       {!result ? (
         <Button type="button" onClick={submit} disabled={picked.length !== item.words.length}>
-          Valider
+          {t("Submit", "Valider")}
         </Button>
       ) : (
         <>
@@ -312,7 +317,7 @@ function ReorderQuestion({
             <div>
               <ZhText text={item.answers[0]} showPinyin className="text-lg" />
               {item.answers.length > 1 && (
-                <p className="hanzi text-sm text-muted-foreground">Aussi correct : {item.answers.slice(1).join(" / ")}</p>
+                <p className="hanzi text-sm text-muted-foreground">{t("Also correct:", "Aussi correct :")} {item.answers.slice(1).join(" / ")}</p>
               )}
               <p className="text-sm italic">{item.fr}</p>
             </div>
@@ -337,6 +342,7 @@ function MakeSentenceQuestion({
   result?: QuestionResult;
   onAnswer: (r: QuestionResult) => void;
 }) {
+  const t = useTr();
   const [value, setValue] = useState("");
   const [check, setCheck] = useState<SentenceCheck | null>(null);
   const [selfCheck, setSelfCheck] = useState(false);
@@ -356,19 +362,21 @@ function MakeSentenceQuestion({
     onError: () => setSelfCheck(true),
   });
   const error =
-    grade.error instanceof ApiError ? grade.error.detail : grade.error ? "La correction a échoué." : null;
+    grade.error instanceof ApiError ? grade.error.detail : grade.error ? t("The correction failed.", "La correction a échoué.") : null;
   const meaning = structure ? item.meaning : item.translation;
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-card px-4 py-6 text-center">
         <p className="text-sm text-muted-foreground">
-          {structure ? "Écris une phrase avec la structure :" : "Écris une phrase avec :"}
+          {structure
+            ? t("Write a sentence with the structure:", "Écris une phrase avec la structure :")
+            : t("Write a sentence with:", "Écris une phrase avec :")}
         </p>
         <p className={cn("hanzi", structure ? "text-3xl sm:text-4xl" : "text-4xl")}>{item.word}</p>
         {structure && item.history && item.history !== "passed" && (
           <span className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
-            {item.history === "new" ? "Jamais travaillée" : "Ratée la dernière fois"}
+            {item.history === "new" ? t("Never practised", "Jamais travaillée") : t("Missed last time", "Ratée la dernière fois")}
           </span>
         )}
         {!structure && (showPinyin || hint || result) && <p className="text-sm text-muted-foreground">{wordPinyin}</p>}
@@ -376,7 +384,7 @@ function MakeSentenceQuestion({
         {!hint && !result && (
           <Button variant="ghost" size="sm" onClick={() => setHint(true)} className="mt-1 text-muted-foreground">
             <Lightbulb className="h-4 w-4" />
-            {structure ? "Indice : le sens" : "Indice : pinyin et sens"}
+            {structure ? t("Hint: the meaning", "Indice : le sens") : t("Hint: pinyin and meaning", "Indice : pinyin et sens")}
           </Button>
         )}
       </div>
@@ -387,21 +395,23 @@ function MakeSentenceQuestion({
         rows={2}
         lang="zh-CN"
         maxLength={120}
-        placeholder="Ta phrase en chinois…"
+        placeholder={t("Your sentence in Chinese…", "Ta phrase en chinois…")}
         className="hanzi w-full rounded-md border border-input bg-background px-3 py-2 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-80"
-        aria-label="Ta phrase"
+        aria-label={t("Your sentence", "Ta phrase")}
       />
       {!result && !selfCheck && (
         <Button type="button" onClick={() => grade.mutate()} disabled={!value.trim() || grade.isPending}>
           {grade.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-          {grade.isPending ? "Correction…" : "Faire corriger par Claude"}
+          {grade.isPending ? t("Correcting…", "Correction…") : t("Have Claude correct it", "Faire corriger par Claude")}
         </Button>
       )}
       {!result && selfCheck && (
         <div className="flex flex-col gap-3 rounded-lg border border-border bg-muted/40 p-4">
           {error && (
             <p className="text-sm text-destructive">
-              {error} {item.reference ? "Compare toi-même avec la phrase modèle :" : "Juge toi-même ta phrase :"}
+              {error} {item.reference
+                ? t("Compare it yourself with the model sentence:", "Compare toi-même avec la phrase modèle :")
+                : t("Judge your sentence yourself:", "Juge toi-même ta phrase :")}
             </p>
           )}
           {item.reference && (
@@ -412,10 +422,10 @@ function MakeSentenceQuestion({
           )}
           <div className="grid grid-cols-2 gap-2">
             <Button type="button" variant="outline" onClick={() => onAnswer({ correct: true, given: value.trim() })}>
-              Ma phrase est juste
+              {t("My sentence is right", "Ma phrase est juste")}
             </Button>
             <Button type="button" variant="outline" onClick={() => onAnswer({ correct: false, given: value.trim() })}>
-              Elle est fausse
+              {t("It is wrong", "Elle est fausse")}
             </Button>
           </div>
         </div>
@@ -427,7 +437,7 @@ function MakeSentenceQuestion({
             <div className="flex flex-col gap-1 rounded-lg border border-border bg-muted/40 p-4">
               {!check.correct && (
                 <>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Correction</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("Correction", "Correction")}</p>
                   <p className="hanzi text-lg">{check.corrected}</p>
                   {check.pinyin && <p className="text-sm text-muted-foreground">{check.pinyin}</p>}
                 </>
@@ -438,7 +448,7 @@ function MakeSentenceQuestion({
           )}
           {structure && !result.correct && item.pattern && (
             <div className="flex flex-col gap-1 rounded-lg border border-primary/30 bg-primary/5 p-4">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">La structure</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("The structure", "La structure")}</p>
               <p className="hanzi text-base">{item.pattern}</p>
               {item.example && (
                 <div className="mt-1 flex items-start justify-between gap-2">
@@ -454,7 +464,7 @@ function MakeSentenceQuestion({
           {check && !check.correct && check.model && (
             <div className="flex items-start justify-between gap-2 rounded-lg border border-border bg-card p-4">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Phrase modèle (Claude)</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("Model sentence (Claude)", "Phrase modèle (Claude)")}</p>
                 <p className="hanzi text-lg">{check.model}</p>
                 {check.model_pinyin && <p className="text-sm text-muted-foreground">{check.model_pinyin}</p>}
                 {check.model_translation && <p className="text-sm italic">{check.model_translation}</p>}
@@ -465,7 +475,7 @@ function MakeSentenceQuestion({
           {item.reference && (
             <div className="flex items-start justify-between gap-2 rounded-lg border border-border bg-card p-4">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Phrase modèle</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("Model sentence", "Phrase modèle")}</p>
                 <ZhText text={item.reference} showPinyin className="text-lg" />
                 <p className="text-sm italic">{item.fr}</p>
               </div>

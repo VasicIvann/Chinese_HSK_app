@@ -13,6 +13,29 @@ vi.mock("@/lib/auth/auth-context", () => ({
   useAuth: () => ({ user: null, isAuthenticated: false, isHydrating: false, setSession: vi.fn(), signOut: vi.fn() }),
 }));
 vi.mock("@/lib/api/admin", () => ({ useIsAdmin: () => false }));
+vi.mock("@/lib/api/exercises", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/exercises")>()),
+  getCatalog: async (section: string) => ({
+    version: "3.0",
+    level: 3,
+    section,
+    parts:
+      section === "writing"
+        ? [
+            { part: "W1", numbers: "1-5", type: "char_pinyin", count: 5, pinyin: false, title: "T", how: "H", available: 9, attempts: 0, last: null, best: null },
+            {
+              part: "W2", numbers: "6-10", type: "make_sentence", count: 5, pinyin: false, title: "T", how: "H", available: 9, attempts: 1,
+              last: { score: 3, total: 5, at: "2026-12-01" }, best: { score: 4, total: 5 },
+              word_counts: { seen: 30, weak: 2, structures: 40, structures_new: 12 },
+            },
+          ]
+        : [
+            { part: "L1", numbers: "1-5", type: "pic_choice", count: 5, pinyin: false, title: "T", how: "H", available: 20, attempts: 0, last: null, best: null },
+            { part: "L2", numbers: "6-10", type: "unavailable", count: 5, pinyin: false, title: "T", how: "H", available: 0, attempts: 0, last: null, best: null },
+          ],
+    dictation: section === "listening" ? { available: 40, new: 30, attempts: 2, last: { score: 7, total: 10, at: "x" }, best: { score: 9, total: 10 } } : undefined,
+  }),
+}));
 vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/endpoints")>()),
   getAccountSettings: async () => ({ hsk_version: "3.0", pinyin_locked: false, language: "en" }),
@@ -121,6 +144,51 @@ describe("English: vocabulary quiz", () => {
     const { DrawingPad } = await import("@/components/writing/drawing-pad");
     const { container } = renderEn(<DrawingPad hanzi="你好" onSave={async () => undefined} onClose={() => undefined} />);
     expect(screen.getByText("Eraser")).toBeInTheDocument();
+    expectNoFrench(container);
+  });
+});
+
+describe("English: listening / reading / writing practice", () => {
+  for (const section of ["listening", "writing"] as const) {
+    it(`${section} catalog`, async () => {
+      const { PracticePage } = await import("@/components/exercises/practice-page");
+      const { container } = renderEn(<PracticePage section={section} />);
+      expect(await screen.findByText("Part 1")).toBeInTheDocument();
+      if (section === "writing") expect(screen.getByText("Grammar structures")).toBeInTheDocument();
+      else expect(screen.getByText("Sentence dictation")).toBeInTheDocument();
+      expectNoFrench(container);
+    });
+  }
+
+  const items = [
+    { id: "a", type: "pic_judge", level: 2, audio: [{ s: "m", t: "你好" }], fr: "Hello", picture: "A cat", answer: true },
+    { id: "b", type: "char_pinyin", level: 2, before: "你", pinyin: "hǎo", after: "", answer: "好", fr: "Hello" },
+    { id: "c", type: "reorder", level: 2, words: ["你", "好"], answers: ["你好", "好你"], fr: "Hello" },
+    { id: "d", type: "make_sentence", level: 3, word: "虽然……，但是……", kind: "structure", meaning: "although", history: "failed" },
+    { id: "e", type: "dictation", level: 2, text: "你好。", fr: "Hello.", history: "failed" },
+  ] as unknown as import("@/lib/api/exercises").ExerciseItem[];
+
+  it("every question type, before and after answering", async () => {
+    const { QuestionView } = await import("@/components/exercises/questions");
+    for (const item of items) {
+      for (const result of [undefined, { correct: false, given: item.type === "pic_judge" ? false : "你" }]) {
+        const { container, unmount } = renderEn(
+          <QuestionView item={item} level={3} showPinyin={false} result={result} onAnswer={() => undefined} />
+        );
+        expectNoFrench(container);
+        unmount();
+      }
+    }
+  });
+
+  it("runner and score", async () => {
+    const { ExerciseRunner } = await import("@/components/exercises/runner");
+    const set = {
+      version: "3.0", level: 2, section: "writing", part: "all",
+      parts: [{ part: "W1", numbers: "1-1", type: "reorder", count: 1, pinyin: false, title: "T", how: "", items: [items[2]] }],
+    } as unknown as import("@/lib/api/exercises").ExerciseSet;
+    const { container } = renderEn(<ExerciseRunner set={set} onExit={() => undefined} onRestart={() => undefined} />);
+    expect(screen.getByText(/Writing · part 1/)).toBeInTheDocument();
     expectNoFrench(container);
   });
 });

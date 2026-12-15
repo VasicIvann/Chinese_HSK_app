@@ -3,6 +3,7 @@
 import { Check, ImageIcon, X } from "lucide-react";
 
 import { ZhText } from "@/components/exercises/zh-text";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const LETTERS = "ABCDEF";
@@ -114,6 +115,7 @@ export function TextChoices({
 
 /** ✓ / ✗ buttons of the "true or false" parts. */
 export function JudgeChoices({ state, onPick }: { state: { given: boolean | null; answer: boolean }; onPick: (v: boolean) => void }) {
+  const t = useTr();
   const cls = (v: boolean) => {
     if (state.given === null) return "border-input hover:border-primary/60 hover:bg-accent/50";
     if (v === state.answer) return "border-emerald-500 bg-emerald-500/10";
@@ -129,10 +131,10 @@ export function JudgeChoices({ state, onPick }: { state: { given: boolean | null
           disabled={state.given !== null}
           onClick={() => onPick(v)}
           className={cn("flex items-center justify-center gap-2 rounded-lg border-2 py-4 text-lg font-semibold", cls(v))}
-          aria-label={v ? "Vrai" : "Faux"}
+          aria-label={v ? t("True", "Vrai") : t("False", "Faux")}
         >
           {v ? <Check className="h-6 w-6" /> : <X className="h-6 w-6" />}
-          {v ? "Vrai" : "Faux"}
+          {v ? t("True", "Vrai") : t("False", "Faux")}
         </button>
       ))}
     </div>
