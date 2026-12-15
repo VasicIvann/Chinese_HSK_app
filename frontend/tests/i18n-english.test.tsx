@@ -63,9 +63,10 @@ vi.mock("@/lib/api/classifiers", async (importOriginal) => ({
 vi.mock("@/lib/api/endpoints", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/endpoints")>()),
   getAccountSettings: async () => ({ hsk_version: "3.0", pinyin_locked: false, language: "en" }),
-  getQuizzes: async () => [{ key: "HSK1", title: "HSK 1", count: 300 }],
+  getQuizzes: async () => [{ key: "HSK1", title: "HSK 1", count: 300, level: 1 }],
   getStats: async () => ({ due: 3, new: 10, upcoming: 5 }),
   getWordExamples: async () => [],
+  getQuizEntries: async () => [{ id: 7, hanzi: "你好", pinyin: "nǐ hǎo", translation: "hello" }],
   getWordDrawings: async () => [],
 }));
 
@@ -306,6 +307,41 @@ describe("English: grammar and measure words", () => {
       fireEvent.click(screen.getByText("件"));
       fireEvent.click(screen.getByText("See my score"));
       expect(screen.getByText("Your score")).toBeInTheDocument();
+      expectNoFrench(container);
+      unmount();
+    }
+  });
+});
+
+describe("English: tones", () => {
+  it("tones page", async () => {
+    const { TonesPage } = await import("@/components/tones/tones-page");
+    const { container } = renderEn(<TonesPage />);
+    expect(await screen.findByText("Find the tone")).toBeInTheDocument();
+    expect(await screen.findAllByText("1 word available")).toHaveLength(2);
+    expectNoFrench(container);
+  });
+
+  it("both sessions, wrong answers, sandhi note and score", async () => {
+    const { ToneSession } = await import("@/components/tones/tone-session");
+    const { toToneWord } = await import("@/lib/tones");
+    const word = toToneWord({ id: 7, hanzi: "你好", pinyin: "nǐ hǎo", translation: "hello" })!;
+    for (const mode of ["read", "listen"] as const) {
+      const { container, unmount } = renderEn(
+        <ToneSession mode={mode} words={[word]} title="Tones" onExit={() => undefined} onRestart={() => undefined} />
+      );
+      expectNoFrench(container);
+      if (mode === "read") {
+        fireEvent.click(screen.getByText("Show the pinyin (no tone)"));
+        fireEvent.click(screen.getByRole("button", { name: "1st tone" }));
+        fireEvent.click(screen.getByRole("button", { name: "1st tone" }));
+      } else {
+        fireEvent.change(screen.getByLabelText("Pinyin of syllable 1"), { target: { value: "na1" } });
+        fireEvent.change(screen.getByLabelText("Pinyin of syllable 2"), { target: { value: "hao1" } });
+        fireEvent.click(screen.getByText("Submit"));
+      }
+      expect(screen.getByText("Not quite.")).toBeInTheDocument();
+      expect(screen.getByText(/In speech, a 3rd tone/)).toBeInTheDocument();
       expectNoFrench(container);
       unmount();
     }

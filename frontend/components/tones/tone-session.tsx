@@ -14,13 +14,14 @@ import {
   normalizePlain,
   samePlain,
   sandhiNotes,
-  TONE_LABEL,
+  toneLabel,
   TONE_SIGN,
   TONES,
   typedTone,
   type Tone,
   type ToneWord,
 } from "@/lib/tones";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export type ToneMode = "read" | "listen";
@@ -42,6 +43,7 @@ type Props = {
 const RETRY_GAP = 3;
 
 export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }: Props) {
+  const tr = useTr();
   const [queue, setQueue] = useState<Turn[]>(() => words.map((word) => ({ word, retry: false })));
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
@@ -77,12 +79,12 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
             <span className="text-muted-foreground">
               {" "}
               · {index + 1} / {queue.length}
-              {turn.retry && " · à revoir"}
+              {turn.retry && tr(" · to review", " · à revoir")}
             </span>
           )}
         </p>
         <Button variant="ghost" size="sm" onClick={onExit}>
-          Quitter
+          {tr("Quit", "Quitter")}
         </Button>
       </div>
       {!done && (
@@ -94,7 +96,7 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
       {done ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
-            <p className="text-sm text-muted-foreground">Ton score (premier essai)</p>
+            <p className="text-sm text-muted-foreground">{tr("Your score (first try)", "Ton score (premier essai)")}</p>
             <p className="text-5xl font-semibold">
               {score}
               <span className="text-2xl text-muted-foreground"> / {firstTries.length}</span>
@@ -108,7 +110,9 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
                     <span>
                       <span className="hanzi font-medium text-foreground">{r.word.hanzi}</span>{" "}
                       <span className="text-foreground">{r.word.syllables.map((s) => s.pinyin).join(" ")}</span> · {r.word.translation}
-                      {second && <span className="text-muted-foreground">{second.correct ? " · réussi au 2e essai" : " · encore raté au 2e essai"}</span>}
+                      {second && <span className="text-muted-foreground">{second.correct
+                            ? tr(" · right on the 2nd try", " · réussi au 2e essai")
+                            : tr(" · missed again on the 2nd try", " · encore raté au 2e essai")}</span>}
                     </span>
                   </li>
                 );
@@ -117,10 +121,10 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
             <div className="flex flex-wrap justify-center gap-2">
               <Button onClick={onRestart}>
                 <RotateCcw className="h-4 w-4" />
-                Nouvelle série
+                {tr("New set", "Nouvelle série")}
               </Button>
               <Button variant="outline" onClick={onExit}>
-                Retour
+                {tr("Back", "Retour")}
               </Button>
             </div>
           </CardContent>
@@ -144,6 +148,7 @@ function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
   const [active, setActive] = useState(0);
   const [showPinyin, setShowPinyin] = useState(false);
   const [checked, setChecked] = useState(false);
+  const tr = useTr();
 
   const pickTone = useCallback(
     (tone: Tone) => {
@@ -180,7 +185,9 @@ function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
     <Card>
       <CardContent className="flex flex-col items-center gap-6 pt-6">
         <p className="text-sm text-muted-foreground">
-          {n > 1 ? "Donne le ton de chaque syllabe." : "Quel est le ton de ce caractère ?"}
+          {n > 1
+            ? tr("Give the tone of each syllable.", "Donne le ton de chaque syllabe.")
+            : tr("What is the tone of this character?", "Quel est le ton de ce caractère ?")}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {word.syllables.map((s, i) => {
@@ -192,7 +199,7 @@ function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
                 type="button"
                 disabled={checked}
                 onClick={() => setActive(i)}
-                aria-label={`Syllabe ${i + 1}${t ? ` : ${TONE_LABEL[t]}` : ""}`}
+                aria-label={`${tr("Syllable", "Syllabe")} ${i + 1}${t ? `${tr(": ", " : ")}${toneLabel(t)}` : ""}`}
                 aria-current={!checked && i === active}
                 className={cn(
                   "flex min-w-20 flex-col items-center gap-1 rounded-xl border-2 px-3 py-3 transition-colors",
@@ -206,7 +213,7 @@ function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
                 </span>
                 {checked && !ok && (
                   <span className="text-xs text-destructive">
-                    {t ? `tu as dit : ${TONE_LABEL[t]}` : ""}
+                    {t ? `${tr("you said:", "tu as dit :")} ${toneLabel(t)}` : ""}
                   </span>
                 )}
               </button>
@@ -218,10 +225,12 @@ function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
           <>
             <Button variant="ghost" size="sm" onClick={() => setShowPinyin((v) => !v)} className="text-muted-foreground">
               {showPinyin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              {showPinyin ? "Masquer le pinyin" : "Afficher le pinyin (sans ton)"}
+              {showPinyin ? tr("Hide the pinyin", "Masquer le pinyin") : tr("Show the pinyin (no tone)", "Afficher le pinyin (sans ton)")}
             </Button>
             <ToneButtons onPick={pickTone} syllable={showPinyin ? word.syllables[active].plain : undefined} />
-            <p className="text-xs text-muted-foreground">Clavier : 1 à 5 · Retour arrière pour corriger · P pour le pinyin</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("Keyboard: 1 to 5 · Backspace to fix · P for the pinyin", "Clavier : 1 à 5 · Retour arrière pour corriger · P pour le pinyin")}
+            </p>
           </>
         )}
 
@@ -232,19 +241,20 @@ function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
 }
 
 function ToneButtons({ onPick, syllable }: { onPick: (t: Tone) => void; syllable?: string }) {
+  const tr = useTr();
   return (
-    <div role="group" aria-label="Tons" className="grid w-full max-w-xl grid-cols-5 gap-2">
+    <div role="group" aria-label={tr("Tones", "Tons")} className="grid w-full max-w-xl grid-cols-5 gap-2">
       {TONES.map((t) => (
         <button
           key={t}
           type="button"
           onClick={() => onPick(t)}
-          aria-label={TONE_LABEL[t]}
+          aria-label={toneLabel(t)}
           className="flex flex-col items-center gap-0.5 rounded-lg border-2 border-input py-3 transition-colors hover:border-primary/60 hover:bg-accent/50"
         >
           <span className="text-2xl font-semibold leading-none">{t === 5 ? "∅" : t}</span>
           <span className="text-sm text-muted-foreground">{syllable ? markTone(syllable, t) : TONE_SIGN[t]}</span>
-          <span className="hidden text-[11px] text-muted-foreground sm:block">{t === 5 ? "neutre" : `${t}${t === 1 ? "er" : "e"} ton`}</span>
+          <span className="hidden text-[11px] text-muted-foreground sm:block">{t === 5 ? tr("neutral", "neutre") : toneLabel(t)}</span>
         </button>
       ))}
     </div>
@@ -260,6 +270,7 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
   const [checked, setChecked] = useState(false);
   const { speak, speakingKey } = useChineseSpeech();
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const tr = useTr();
 
   const play = useCallback(
     (rate: number) => {
@@ -298,16 +309,21 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
     <Card>
       <CardContent className="flex flex-col items-center gap-6 pt-6">
         <p className="text-sm text-muted-foreground">
-          Écoute, puis écris le pinyin de {n > 1 ? `chaque syllabe (${n} syllabes)` : "la syllabe"} et choisis son ton.
+          {n > 1
+            ? tr(
+                `Listen, then write the pinyin of each syllable (${n} syllables) and choose its tone.`,
+                `Écoute, puis écris le pinyin de chaque syllabe (${n} syllabes) et choisis son ton.`
+              )
+            : tr("Listen, then write the pinyin of the syllable and choose its tone.", "Écoute, puis écris le pinyin de la syllabe et choisis son ton.")}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button size="lg" onClick={() => play(0.8)}>
             {speakingKey === "tone-0.8" ? <Volume2 className="h-5 w-5 animate-pulse" /> : <Headphones className="h-5 w-5" />}
-            Réécouter
+            {tr("Play again", "Réécouter")}
           </Button>
           <Button size="lg" variant="outline" onClick={() => play(0.5)}>
             <Snail className="h-5 w-5" />
-            Lentement
+            {tr("Slowly", "Lentement")}
           </Button>
         </div>
 
@@ -321,15 +337,17 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
                 checked && (letterOk(i) && toneOk(i) ? "border-emerald-500 bg-emerald-500/10" : "border-destructive bg-destructive/5")
               )}
             >
-              <p className="text-xs font-medium text-muted-foreground">Syllabe {i + 1}</p>
+              <p className="text-xs font-medium text-muted-foreground">
+                {tr("Syllable", "Syllabe")} {i + 1}
+              </p>
               <Input
                 ref={(el) => {
                   inputs.current[i] = el;
                 }}
-                aria-label={`Pinyin de la syllabe ${i + 1}`}
+                aria-label={tr(`Pinyin of syllable ${i + 1}`, `Pinyin de la syllabe ${i + 1}`)}
                 value={texts[i]}
                 disabled={checked}
-                placeholder="ex. xue"
+                placeholder={tr("e.g. xue", "ex. xue")}
                 autoFocus={i === 0}
                 autoComplete="off"
                 autoCapitalize="none"
@@ -351,14 +369,14 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
                 }}
                 className="h-11 text-center text-lg"
               />
-              <div role="group" aria-label={`Ton de la syllabe ${i + 1}`} className="grid grid-cols-5 gap-1">
+              <div role="group" aria-label={tr(`Tone of syllable ${i + 1}`, `Ton de la syllabe ${i + 1}`)} className="grid grid-cols-5 gap-1">
                 {TONES.map((t) => (
                   <button
                     key={t}
                     type="button"
                     disabled={checked}
                     onClick={() => setTones((x) => x.map((v, k) => (k === i ? t : v)))}
-                    aria-label={`${TONE_LABEL[t]} pour la syllabe ${i + 1}`}
+                    aria-label={tr(`${toneLabel(t)} for syllable ${i + 1}`, `${toneLabel(t)} pour la syllabe ${i + 1}`)}
                     aria-pressed={tones[i] === t}
                     className={cn(
                       "rounded-md border py-1.5 text-sm font-semibold transition-colors",
@@ -376,9 +394,18 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
                   <span className="font-medium">{s.pinyin}</span>
                   {!(letterOk(i) && toneOk(i)) && (
                     <span className="block text-xs text-destructive">
-                      {!letterOk(i) && `lettres : « ${normalizePlain(texts[i])} » au lieu de « ${s.plain} »`}
+                      {!letterOk(i) &&
+                        tr(
+                          `letters: “${normalizePlain(texts[i])}” instead of “${s.plain}”`,
+                          `lettres : « ${normalizePlain(texts[i])} » au lieu de « ${s.plain} »`
+                        )}
                       {!letterOk(i) && !toneOk(i) && " · "}
-                      {!toneOk(i) && tones[i] && `ton : ${TONE_LABEL[tones[i]!]} au lieu du ${TONE_LABEL[s.tone]}`}
+                      {!toneOk(i) &&
+                        tones[i] &&
+                        tr(
+                          `tone: ${toneLabel(tones[i]!)} instead of the ${toneLabel(s.tone)}`,
+                          `ton : ${toneLabel(tones[i]!)} au lieu du ${toneLabel(s.tone)}`
+                        )}
                     </span>
                   )}
                 </p>
@@ -390,9 +417,11 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
         {!checked ? (
           <div className="flex flex-col items-center gap-1">
             <Button size="lg" onClick={check} disabled={!ready}>
-              Valider
+              {tr("Submit", "Valider")}
             </Button>
-            <p className="text-xs text-muted-foreground">∅ = ton neutre · tu peux aussi taper « xue2 » ou « xué »</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("∅ = neutral tone · you can also type “xue2” or “xué”", "∅ = ton neutre · tu peux aussi taper « xue2 » ou « xué »")}
+            </p>
           </div>
         ) : (
           <Feedback word={word} correct={word.syllables.every((_, i) => letterOk(i) && toneOk(i))} onNext={onNext} last={last} showWord />
@@ -406,6 +435,7 @@ function ListenQuestion({ word, onChecked, onNext, last }: QuestionProps) {
 
 function Feedback({ word, correct, onNext, last, showWord }: { word: ToneWord; correct: boolean; onNext: () => void; last: boolean; showWord?: boolean }) {
   const notes = sandhiNotes(word);
+  const tr = useTr();
   return (
     <div className="flex w-full flex-col gap-3">
       <div
@@ -415,7 +445,7 @@ function Feedback({ word, correct, onNext, last, showWord }: { word: ToneWord; c
           correct ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-100" : "bg-destructive/10 text-foreground"
         )}
       >
-        <p className="font-semibold">{correct ? "Bonne réponse !" : "Pas tout à fait."}</p>
+        <p className="font-semibold">{correct ? tr("Correct!", "Bonne réponse !") : tr("Not quite.", "Pas tout à fait.")}</p>
         <div className="flex items-center justify-between gap-2 text-foreground">
           <p>
             {showWord && <span className="hanzi mr-2 text-xl">{word.hanzi}</span>}
@@ -424,7 +454,7 @@ function Feedback({ word, correct, onNext, last, showWord }: { word: ToneWord; c
           </p>
           <ListenButton text={word.hanzi} rate={0.8} />
         </div>
-        <p className="text-xs text-muted-foreground">{word.syllables.map((s) => `${s.hanzi} : ${TONE_LABEL[s.tone]}`).join(" · ")}</p>
+        <p className="text-xs text-muted-foreground">{word.syllables.map((s) => `${s.hanzi}${tr(": ", " : ")}${toneLabel(s.tone)}`).join(" · ")}</p>
         {notes.map((note) => (
           <p key={note} className="text-foreground">
             💡 {note}
@@ -432,7 +462,7 @@ function Feedback({ word, correct, onNext, last, showWord }: { word: ToneWord; c
         ))}
       </div>
       <Button onClick={onNext} autoFocus>
-        {last ? "Voir mon score" : "Mot suivant"}
+        {last ? tr("See my score", "Voir mon score") : tr("Next word", "Mot suivant")}
       </Button>
     </div>
   );

@@ -25,7 +25,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] Listening / Reading / Writing practice (catalog, runner, all question types, dictation)
   - [x] Grammar
   - [x] Classifiers
-  - [ ] Tones
+  - [x] Tones
   - [ ] Expression
   - [ ] Account (dashboard, study stats, word lists, gallery, settings)
   - [ ] Admin
@@ -50,6 +50,7 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-15: Tones done (page, both sessions, tone labels via `toneLabel()`, sandhi notes). 137 tests.
 - 2026-12-15: Grammar and Measure words done (page, cards, quizzes, typed answers, feedback). The
   English checker now skips pinyin (tone-mark rule) and has its own self-test. 134 tests pass.
 - 2026-12-15: practice area done (catalog page, runner + score, every question type, audio panel,

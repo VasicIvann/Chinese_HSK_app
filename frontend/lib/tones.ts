@@ -7,6 +7,7 @@
  */
 
 import { pinyin } from "pinyin-pro";
+import { tr } from "@/lib/i18n/language";
 
 export type Tone = 1 | 2 | 3 | 4 | 5; // 5 = neutral tone (no mark)
 export const TONES: Tone[] = [1, 2, 3, 4, 5];
@@ -133,7 +134,10 @@ export function sandhiNotes(word: ToneWord): string[] {
   if (thirds) {
     const spoken = s.map((syl, i) => (syl.tone === 3 && i + 1 < s.length && s[i + 1].tone === 3 ? markTone(syl.plain, 2) : syl.pinyin));
     notes.push(
-      `À l'oral, un 3e ton suivi d'un autre 3e ton se prononce comme un 2e ton : on entend « ${spoken.join(" ")} », on écrit « ${s.map((x) => x.pinyin).join(" ")} ».`
+      tr(
+        `In speech, a 3rd tone followed by another 3rd tone is said as a 2nd tone: you hear “${spoken.join(" ")}”, you write “${s.map((x) => x.pinyin).join(" ")}”.`,
+        `À l'oral, un 3e ton suivi d'un autre 3e ton se prononce comme un 2e ton : on entend « ${spoken.join(" ")} », on écrit « ${s.map((x) => x.pinyin).join(" ")} ».`
+      )
     );
   }
   s.forEach((syl, i) => {
@@ -141,10 +145,18 @@ export function sandhiNotes(word: ToneWord): string[] {
     if (!nextTone) return;
     if (syl.hanzi === "一") {
       notes.push(
-        `一 change de ton selon la syllabe qui suit : yí devant un 4e ton (一个 yí gè), yì devant les autres (一些 yì xiē). La liste HSK écrit ici « ${syl.pinyin} ».`
+        tr(
+          `一 changes tone with the next syllable: yí before a 4th tone (一个 yí gè), yì before the others (一些 yì xiē). The HSK list writes “${syl.pinyin}” here.`,
+          `一 change de ton selon la syllabe qui suit : yí devant un 4e ton (一个 yí gè), yì devant les autres (一些 yì xiē). La liste HSK écrit ici « ${syl.pinyin} ».`
+        )
       );
     } else if (syl.hanzi === "不" && nextTone === 4) {
-      notes.push(`不 se prononce bú devant un 4e ton (不是 bú shì). La liste HSK écrit ici « ${syl.pinyin} ».`);
+      notes.push(
+        tr(
+          `不 is said bú before a 4th tone (不是 bú shì). The HSK list writes “${syl.pinyin}” here.`,
+          `不 se prononce bú devant un 4e ton (不是 bú shì). La liste HSK écrit ici « ${syl.pinyin} ».`
+        )
+      );
     }
   });
   return notes;
@@ -174,5 +186,12 @@ export function samePlain(answer: string, expected: string): boolean {
   return /^[jqxy]/.test(e) && a.replace(/ü/g, "u") === e.replace(/ü/g, "u");
 }
 
-export const TONE_LABEL: Record<Tone, string> = { 1: "1er ton", 2: "2e ton", 3: "3e ton", 4: "4e ton", 5: "ton neutre" };
+const TONE_LABELS = {
+  en: { 1: "1st tone", 2: "2nd tone", 3: "3rd tone", 4: "4th tone", 5: "neutral tone" },
+  fr: { 1: "1er ton", 2: "2e ton", 3: "3e ton", 4: "4e ton", 5: "ton neutre" },
+} as const;
+/** "2nd tone" / "2e ton", in the current language. */
+export function toneLabel(tone: Tone): string {
+  return tr(TONE_LABELS.en[tone], TONE_LABELS.fr[tone]);
+}
 export const TONE_SIGN: Record<Tone, string> = { 1: "ˉ", 2: "ˊ", 3: "ˇ", 4: "ˋ", 5: "·" };
