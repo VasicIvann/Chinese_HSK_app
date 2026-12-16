@@ -44,7 +44,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
        written answers (pic_sentence, essay), tests
 - [x] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
 - [x] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
-- [ ] 4. Claude generation guides for the new types (FR + EN prompts)
+- [x] 4. Claude generation guides for the new types (FR + EN prompts)
 - [ ] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
 - [ ] 6. Writing structures L4/L5 (make_sentence) FR + EN
 - [ ] 7. Measure words L4/L5 (fiches + sentences) FR + EN
@@ -81,3 +81,8 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   English complete (scripts/i18n_missing.py: 0 missing). Build coverage counts questions with
   `questions_in`. Tests: full papers of L4/L5 × both versions build with the right counts/kinds;
   options/orders shuffled. Next: step 4 (Claude generation guides for new types, FR + EN).
+- 2026-12-16: step 4 done — EXERCISE_FORMAT_GUIDE FR + EN for passage_group, cloze, order,
+  pic_sentence, essay; `part_note()` adds level/paper specifics (4 answers from HSK 4, 5 paragraphs
+  for 3.0 L5 order, 3 clauses for L4 cloze, essay kind + min_chars); generation passes the slot's
+  essay kind and drops items of another kind. Tests in test_hsk45_items.py (12 pass).
+  Next: step 5 grammar L4/L5 — find the official list (GF 0025-2021 中等 四级/五级) first.

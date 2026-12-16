@@ -159,7 +159,46 @@ EXERCISE_FORMAT_GUIDE: dict[str, str] = {
         'A given word to write a sentence with. JSON: {"word": "<word of the level>", "reference": "<model sentence that '
         'contains it>", "fr": "<English translation of the model sentence>"}.'
     ),
+    # HSK 4-5
+    "passage_group": (
+        'One recording (a text spoken by one person, or a dialogue "男：…\\n女：…" of 5 to 8 lines) then 2 or 3 questions. '
+        'JSON: {"audio": "<text or dialogue>", "fr": "<English translation>", "items": [{"q": "<question in Chinese>", '
+        '"qfr": "<English translation>", "options": ["<A>", "<B>", "<C>", "<D>"], "answer": "A-D"} × 2 or 3]}. The '
+        "questions are about different parts of the recording; the right answer paraphrases it."
+    ),
+    "cloze": (
+        'Reading. A text of 5 to 8 sentences with 3 or 4 numbered blanks （1）（2）（3）… in order. JSON: {"text": "<text '
+        'with （1）, （2）…>", "fr": "<English translation of the complete text>", "items": [{"options": ["<A>", "<B>", '
+        '"<C>", "<D>"], "answer": "A-D"} for each blank, in order]}. The options are words or parts of sentences (at '
+        "HSK 4: three clauses A, B, C); only one fits the meaning and the grammar."
+    ),
+    "order": (
+        'Reading. A short coherent text cut into pieces to put back in order. JSON: {"segments": ["<piece 1>", '
+        '"<piece 2>", …] IN THE RIGHT ORDER, "fr": "<English translation of the text>"}. The order must be the only '
+        "possible one (linking words, pronouns, chronology); no piece but the first can start the text."
+    ),
+    "pic_sentence": (
+        'Writing. A picture (described in English) and a word of the level: the learner writes a sentence with the word '
+        'about the picture. JSON: {"picture": "<concrete scene described in English, 8 to 15 words>", "word": "<word>", '
+        '"reference": "<model sentence containing the word and describing the picture>", "fr": "<English translation of '
+        'the model sentence>"}.'
+    ),
+    "essay": (
+        'Writing. An essay task. JSON: {"kind": "topic|words|pictures", "prompt": "<instruction in English, one sentence>", '
+        '"words": ["<word>", …] (5 words of the level if kind = words, otherwise []), "scenes": ["<picture described in '
+        'English>", …] (if kind = pictures: 4 pictures telling a story, or 1 picture; otherwise []), "min_chars": '
+        "<minimum number of characters>}. Everyday or opinion topics suited to the level."
+    ),
 }
+
+LEVEL45_NOTE = "Levels 4–5: four answers A, B, C, D (instead of three); longer, richer texts than at HSK 3."
+ORDER_FIVE = "Five paragraphs of 2 to 3 sentences (a short story or an article)."
+ORDER_THREE = "Three sentences (or parts of sentences) that make a short text."
+CLOZE_L4 = "HSK 4: three clauses A, B, C per blank (no D)."
+
+
+def essay_note(kind: str, min_chars: int) -> str:
+    return f"kind = {kind}, min_chars = {min_chars}."
 
 EXERCISE_SYSTEM_PROMPT = """You are an HSK (汉语水平考试) exam writer who writes practice questions for English-speaking learners.
 

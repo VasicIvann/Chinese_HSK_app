@@ -116,3 +116,74 @@ def test_bank_answers_are_shuffled_at_levels_4_5() -> None:
     assert {q["answer"] for i in items if i["type"] in ("passage_group", "cloze") for q in i["items"]} == {0, 1, 2, 3}
     orders = [i for i in items if i["type"] == "order"]
     assert orders and all(i["answer"] != list(range(len(i["segments"]))) for i in orders)
+
+
+@pytest.fixture()
+def fake_claude(monkeypatch):
+    from app.core import config
+    from app.services import llm_service
+    from tests.fake_anthropic import FakeAnthropic
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-fake-test-key")
+    config.get_settings.cache_clear()
+    fake = FakeAnthropic()
+    monkeypatch.setattr(llm_service, "_get_client", lambda: fake)
+    yield fake
+    config.get_settings.cache_clear()
+
+
+def _token(client, email: str) -> dict[str, str]:
+    res = client.post("/v1/auth/register", json={"email": email, "password": "supersecret"})
+    return {"Authorization": f"Bearer {res.json()['access_token']}"}
+
+
+def test_generate_a_new_order_series_at_level_5(client, seed_quizzes, fake_claude) -> None:
+    fake_claude.messages.exercise_response = {
+        "items": [
+            {"segments": [f"第{n}段。" for n in "一二三四五"], "fr": "Cinq paragraphes."},
+            {"segments": [f"第{n}部分。" for n in "一二三四五"], "fr": "Cinq parties."},
+        ]
+    }
+    headers = _token(client, "gen-order@example.com")
+    res = client.post(
+        "/v1/exercises/generate", headers=headers, json={"section": "reading", "level": 5, "part": "R2", "version": "3.0"}
+    )
+    assert res.status_code == 200, res.text
+    items = res.json()["parts"][0]["items"]
+    # Two texts of five paragraphs = ten questions, shown shuffled.
+    assert len(items) == 2 and all(i["answer"] != [0, 1, 2, 3, 4] for i in items)
+    user_msg = str(fake_claude.messages.create_calls[0]["messages"][0]["content"])
+    assert "Five paragraphs" in user_msg
+
+
+def test_generated_essay_must_be_of_the_kind_the_part_asks(client, seed_quizzes, fake_claude) -> None:
+    fake_claude.messages.exercise_response = {
+        "items": [
+            {"kind": "topic", "prompt": "Write about your hometown.", "words": [], "scenes": [], "min_chars": 200},
+        ]
+    }
+    headers = _token(client, "gen-essay@example.com")
+    body = {"section": "writing", "level": 5, "part": "W1", "version": "3.0"}  # W1 = picture story
+    res = client.post("/v1/exercises/generate", headers=headers, json=body)
+    assert res.status_code == 502  # a topic essay is not a picture story: dropped
+    assert "kind = pictures, min_chars = 100" in str(fake_claude.messages.create_calls[0]["messages"][0]["content"])
+
+
+def test_level_4_generation_asks_for_four_answers(client, seed_quizzes, fake_claude) -> None:
+    fake_claude.messages.exercise_response = {
+        "items": [
+            {
+                "audio": "我每天早上坐地铁上班，路上看看新闻。",
+                "fr": "I take the metro…",
+                "items": [
+                    {"q": "他怎么上班？", "qfr": "How?", "options": ["坐地铁", "开车", "走路", "骑车"], "answer": "A"},
+                    {"q": "他在路上做什么？", "qfr": "What?", "options": ["看新闻", "听音乐", "睡觉", "打电话"], "answer": "A"},
+                ],
+            }
+        ]
+    }
+    headers = _token(client, "gen-group@example.com")
+    body = {"section": "listening", "level": 4, "part": "L2", "version": "3.0"}
+    res = client.post("/v1/exercises/generate", headers=headers, json=body)
+    assert res.status_code == 200, res.text
+    assert any("four answers A, B, C, D" in str(c["messages"][0]["content"]) for c in fake_claude.messages.create_calls)

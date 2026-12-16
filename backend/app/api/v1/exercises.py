@@ -171,7 +171,7 @@ def post_generate(
 
     items: list[dict[str, Any]] = []
     tokens_in = tokens_out = 0
-    for item_type, count in exercise_service.part_slots(part):
+    for (item_type, count), kind in zip(exercise_service.part_slots(part), exercise_service.slot_kinds(part)):
         group = GROUP_SIZES.get(item_type)
         if item_type == "order":
             # Five paragraphs = five questions (HSK 3.0 level 5); three sentences = one.
@@ -187,6 +187,7 @@ def post_generate(
                 count=wanted,
                 vocabulary=list(exercise_service.vocabulary(version, payload.level)),
                 avoid=exercise_service.recent_texts(existing),
+                kind=kind,
             )
         except RuntimeError as exc:
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
@@ -202,6 +203,8 @@ def post_generate(
                 continue
             # At most one character outside the level's lists (a name, a rare word).
             if len(exercise_service.unknown_chars(item, version, payload.level)) > 1:
+                continue
+            if kind and item.get("kind") != kind:
                 continue
             valid.append(item)
         items += exercise_service.save_generated(
