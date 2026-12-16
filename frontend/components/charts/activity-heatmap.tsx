@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 
 import type { ActivityCell } from "@/lib/api/types";
+import { useTr } from "@/lib/i18n";
 
 type Props = {
   data: ActivityCell[];
@@ -13,6 +14,7 @@ type Props = {
  * week, columns = weeks). Cell intensity scales with the count.
  */
 export function ActivityHeatmap({ data }: Props) {
+  const t = useTr();
   const { weeks, maxCount } = useMemo(() => {
     if (data.length === 0) return { weeks: [], maxCount: 0 };
 
@@ -36,7 +38,7 @@ export function ActivityHeatmap({ data }: Props) {
   if (weeks.length === 0) {
     return (
       <div className="flex h-32 items-center justify-center text-sm text-muted-foreground">
-        Pas encore d&apos;activité.
+        {t("No activity yet.", "Pas encore d'activité.")}
       </div>
     );
   }
@@ -55,7 +57,10 @@ export function ActivityHeatmap({ data }: Props) {
               return (
                 <div
                   key={dayIdx}
-                  title={`${cell.date}: ${cell.count} mot${cell.count > 1 ? "s" : ""} revu${cell.count > 1 ? "s" : ""}`}
+                  title={t(
+                    `${cell.date}: ${cell.count} word${cell.count === 1 ? "" : "s"} reviewed`,
+                    `${cell.date}: ${cell.count} mot${cell.count > 1 ? "s" : ""} revu${cell.count > 1 ? "s" : ""}`
+                  )}
                   className="h-3 w-3 rounded-sm"
                   style={{
                     backgroundColor:
@@ -70,7 +75,7 @@ export function ActivityHeatmap({ data }: Props) {
         ))}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        {data.length} jours · max {maxCount} mots/jour
+        {t(`${data.length} days · max ${maxCount} words/day`, `${data.length} jours · max ${maxCount} mots/jour`)}
       </p>
     </div>
   );

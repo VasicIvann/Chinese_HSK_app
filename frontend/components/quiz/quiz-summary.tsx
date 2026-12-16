@@ -7,13 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { RatingEnum } from "@/lib/api/types";
 import type { HistoryItem } from "@/lib/hooks/use-quiz-session";
-
-const RATING_LABEL: Record<RatingEnum, string> = {
-  again: "Faux",
-  hard: "Difficile",
-  good: "Juste",
-  easy: "Je connais",
-};
+import { messages, useT } from "@/lib/i18n";
+import { COMMON } from "@/lib/i18n/common";
 
 const RATING_TONE: Record<RatingEnum, string> = {
   again: "text-destructive",
@@ -22,22 +17,66 @@ const RATING_TONE: Record<RatingEnum, string> = {
   easy: "text-sky-600 dark:text-sky-400",
 };
 
-function formatNextReview(iso: string | null | undefined): string {
+const M = messages({
+  en: {
+    now: "right away",
+    inMin: (n: number) => `in ${n} min`,
+    inHours: (n: number) => `in ${n} h`,
+    inDays: (n: number) => `in ${n} d`,
+    inMonths: (n: number) => `in ${n} mo`,
+    inYears: (n: number) => `in ${n} yr`,
+    stopped: "Session stopped",
+    done: "Session complete",
+    reviewedOf: (n: number, of: number) => `${n} word${n === 1 ? "" : "s"} reviewed out of ${of}. `,
+    mastered: (c: number, n: number, pct: number) => `${c} / ${n} mastered (${pct}%). `,
+    saving: "Saving your answers…",
+    savedEarly: "Your answers are saved, the next reviews are already scheduled.",
+    saved: "The next reviews are already scheduled.",
+    fixLast: "Fix the last word",
+    newSession: "New session",
+    details: "Words in this session",
+    word: "Word",
+    meaning: "Meaning",
+    rating: "Rating",
+    next: "Next",
+  },
+  fr: {
+    now: "tout de suite",
+    inMin: (n: number) => `dans ${n} min`,
+    inHours: (n: number) => `dans ${n} h`,
+    inDays: (n: number) => `dans ${n} j`,
+    inMonths: (n: number) => `dans ${n} mois`,
+    inYears: (n: number) => `dans ${n} an(s)`,
+    stopped: "Session arrêtée",
+    done: "Session terminée",
+    reviewedOf: (n: number, of: number) => `${n} mot${n > 1 ? "s" : ""} révisé${n > 1 ? "s" : ""} sur ${of}. `,
+    mastered: (c: number, n: number, pct: number) => `${c} / ${n} maîtrisés (${pct}%). `,
+    saving: "Enregistrement de tes réponses…",
+    savedEarly: "Tes réponses sont enregistrées, les prochaines révisions sont déjà planifiées.",
+    saved: "Les prochaines révisions sont déjà planifiées.",
+    fixLast: "Corriger le dernier mot",
+    newSession: "Nouvelle session",
+    details: "Détail des mots vus",
+    word: "Mot",
+    meaning: "Traduction",
+    rating: "Rating",
+    next: "Prochaine",
+  },
+});
+
+function formatNextReview(iso: string | null | undefined, t: typeof M.en): string {
   if (!iso) return "—";
-  const due = new Date(iso);
-  const now = new Date();
-  const ms = due.getTime() - now.getTime();
-  if (ms <= 0) return "tout de suite";
+  const ms = new Date(iso).getTime() - Date.now();
+  if (ms <= 0) return t.now;
   const minutes = Math.round(ms / 60_000);
-  if (minutes < 60) return `dans ${minutes} min`;
+  if (minutes < 60) return t.inMin(minutes);
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `dans ${hours} h`;
+  if (hours < 24) return t.inHours(hours);
   const days = Math.round(hours / 24);
-  if (days < 30) return `dans ${days} j`;
+  if (days < 30) return t.inDays(days);
   const months = Math.round(days / 30);
-  if (months < 12) return `dans ${months} mois`;
-  const years = Math.round(days / 365);
-  return `dans ${years} an(s)`;
+  if (months < 12) return t.inMonths(months);
+  return t.inYears(Math.round(days / 365));
 }
 
 export function QuizSummary({
@@ -56,6 +95,8 @@ export function QuizSummary({
   /** Ratings still being sent to the server. */
   saving?: boolean;
 }) {
+  const t = useT(M);
+  const c = useT(COMMON);
   const total = history.length;
   const correct = history.filter((h) => h.rating === "good" || h.rating === "easy").length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
@@ -72,22 +113,15 @@ export function QuizSummary({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            {endedEarly ? "Session arrêtée" : "Session terminée"}
+            {endedEarly ? t.stopped : t.done}
           </CardTitle>
           <CardDescription>
-            {endedEarly && (
-              <>
-                {total} mot{total > 1 ? "s" : ""} révisé{total > 1 ? "s" : ""} sur {plannedCount}.{" "}
-              </>
-            )}
-            {correct} / {total} maîtrisés ({pct}%).{" "}
+            {endedEarly && t.reviewedOf(total, plannedCount)}
+            {t.mastered(correct, total, pct)}
             {saving ? (
-              <span data-testid="saving">Enregistrement de tes réponses…</span>
+              <span data-testid="saving">{t.saving}</span>
             ) : (
-              <span data-testid="saved">
-                {endedEarly ? "Tes réponses sont enregistrées, l" : "L"}es prochaines révisions sont
-                déjà planifiées.
-              </span>
+              <span data-testid="saved">{endedEarly ? t.savedEarly : t.saved}</span>
             )}
           </CardDescription>
         </CardHeader>
@@ -95,29 +129,29 @@ export function QuizSummary({
           {onBack && (
             <Button onClick={onBack} size="lg" variant="outline" className="w-full sm:w-auto">
               <ArrowLeft className="mr-1 h-4 w-4" />
-              Corriger le dernier mot
+              {t.fixLast}
             </Button>
           )}
           <Button onClick={onRestart} size="lg" className="w-full sm:w-auto">
             <RotateCw className="mr-1 h-4 w-4" />
-            Nouvelle session
+            {t.newSession}
           </Button>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Détail des mots vus</CardTitle>
+          <CardTitle>{t.details}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           <table className="w-full text-sm">
             <thead className="border-b border-border bg-muted/50 text-muted-foreground">
               <tr>
-                <th className="px-4 py-2 text-left">Mot</th>
+                <th className="px-4 py-2 text-left">{t.word}</th>
                 <th className="px-4 py-2 text-left">Pinyin</th>
-                <th className="px-4 py-2 text-left">Traduction</th>
-                <th className="px-4 py-2 text-left">Rating</th>
-                <th className="px-4 py-2 text-left">Prochaine</th>
+                <th className="px-4 py-2 text-left">{t.meaning}</th>
+                <th className="px-4 py-2 text-left">{t.rating}</th>
+                <th className="px-4 py-2 text-left">{t.next}</th>
               </tr>
             </thead>
             <tbody>
@@ -127,10 +161,10 @@ export function QuizSummary({
                   <td className="px-4 py-3 text-muted-foreground">{item.entry.pinyin}</td>
                   <td className="px-4 py-3">{item.entry.translation}</td>
                   <td className={`px-4 py-3 font-medium ${RATING_TONE[item.rating]}`}>
-                    {RATING_LABEL[item.rating]}
+                    {c.ratings[item.rating]}
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">
-                    {formatNextReview(item.nextReviewAt)}
+                    {formatNextReview(item.nextReviewAt, t)}
                   </td>
                 </tr>
               ))}

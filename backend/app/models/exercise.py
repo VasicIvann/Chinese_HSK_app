@@ -6,6 +6,7 @@ from datetime import datetime
 
 from sqlalchemy import Column, DateTime, ForeignKey, Index, Integer, String, Text
 
+from app.core.language import current_language
 from app.db.base import Base
 
 
@@ -46,5 +47,8 @@ class GeneratedExercise(Base):
     level = Column(Integer, nullable=False)
     item_type = Column(String(32), nullable=False)
     payload = Column(Text, nullable=False)  # the item, same JSON shape as the bank's
+    # Language of the item's translations/explanations ("en" | "fr"): each user sees
+    # only the items written in the language they study in.
+    language = Column(String(2), nullable=False, default=current_language, server_default="fr")
     model_id = Column(String(64), nullable=False, default="")
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)

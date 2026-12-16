@@ -9,6 +9,32 @@ import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api/client";
 import { getWordExamples, postGenerateExample } from "@/lib/api/endpoints";
 import type { DueEntry, WordExampleItem } from "@/lib/api/types";
+import { messages, useT } from "@/lib/i18n";
+
+const M = messages({
+  en: {
+    inSentence: "In this sentence: ",
+    general: (level: string) => `In general${level}: `,
+    decomposition: "Breakdown: ",
+    failed: "Generation failed.",
+    failedNet: "Generation failed. Check your connection.",
+    generating: "Generating…",
+    generate: "Generate an example",
+    hidePrevious: "Hide previous examples",
+    showPrevious: (n: number) => `Show previous examples (${n})`,
+  },
+  fr: {
+    inSentence: "Dans cette phrase : ",
+    general: (level: string) => `En général${level} : `,
+    decomposition: "Décomposition : ",
+    failed: "La génération a échoué.",
+    failedNet: "La génération a échoué. Vérifie ta connexion.",
+    generating: "Génération…",
+    generate: "Générer un exemple",
+    hidePrevious: "Masquer les exemples précédents",
+    showPrevious: (n: number) => `Voir les exemples précédents (${n})`,
+  },
+});
 
 export const wordExamplesKey = (entryId: number) => ["word-examples", entryId] as const;
 
@@ -29,6 +55,7 @@ function HighlightedSentence({ sentence, word }: { sentence: string; word: strin
 }
 
 export function ExampleCard({ example, word }: { example: WordExampleItem; word: string }) {
+  const t = useT(M);
   return (
     <div className="rounded-lg border border-border bg-card p-4 text-left">
       <div className="flex items-start justify-between gap-2">
@@ -43,21 +70,19 @@ export function ExampleCard({ example, word }: { example: WordExampleItem; word:
         <div className="mt-3 space-y-1.5 border-t border-border pt-3 text-sm">
           {example.meaning_in_sentence && (
             <p>
-              <span className="font-medium">Dans cette phrase : </span>
+              <span className="font-medium">{t.inSentence}</span>
               {example.meaning_in_sentence}
             </p>
           )}
           {example.general_meaning && (
             <p>
-              <span className="font-medium">
-                En général{example.hsk_level ? ` (HSK ${example.hsk_level})` : ""} :{" "}
-              </span>
+              <span className="font-medium">{t.general(example.hsk_level ? ` (HSK ${example.hsk_level})` : "")}</span>
               {example.general_meaning}
             </p>
           )}
           {example.decomposition && (
             <p>
-              <span className="font-medium">Décomposition : </span>
+              <span className="font-medium">{t.decomposition}</span>
               {example.decomposition}
             </p>
           )}
@@ -85,6 +110,7 @@ export function WordExamples({
   /** Extra panels shown under the buttons (e.g. the writing pad). */
   children?: ReactNode;
 }) {
+  const t = useT(M);
   const queryClient = useQueryClient();
   const [latestId, setLatestId] = useState<number | null>(null);
   const [showHistory, setShowHistory] = useState(false);
@@ -113,9 +139,9 @@ export function WordExamples({
 
   const errorMessage =
     generate.error instanceof ApiError
-      ? generate.error.detail || "La génération a échoué."
+      ? generate.error.detail || t.failed
       : generate.error
-        ? "La génération a échoué. Vérifie ta connexion."
+        ? t.failedNet
         : null;
 
   return (
@@ -132,7 +158,7 @@ export function WordExamples({
           ) : (
             <Sparkles className="h-4 w-4" />
           )}
-          {generate.isPending ? "Génération…" : "Générer un exemple"}
+          {generate.isPending ? t.generating : t.generate}
         </Button>
         {actions}
         {previous.length > 0 && (
@@ -145,8 +171,8 @@ export function WordExamples({
           >
             <History className="h-4 w-4" />
             {showHistory
-              ? "Masquer les exemples précédents"
-              : `Voir les exemples précédents (${previous.length})`}
+              ? t.hidePrevious
+              : t.showPrevious(previous.length)}
           </Button>
         )}
         {secondaryActions}

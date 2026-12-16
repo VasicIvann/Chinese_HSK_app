@@ -12,6 +12,7 @@ from app.db.session import get_db
 from app.models import User
 from app.services.auth_service import get_user_by_id
 from app.services.expression_service import get_daily_usage
+from app.core.language import tr
 
 
 bearer_scheme = HTTPBearer(auto_error=True)
@@ -51,7 +52,7 @@ def get_current_user(
     except JWTError as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token invalide ou expiré.",
+            detail=tr("Invalid or expired token.", "Token invalide ou expiré."),
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
 
@@ -59,21 +60,21 @@ def get_current_user(
     if not subject:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token sans sujet.",
+            detail=tr("Token without subject.", "Token sans sujet."),
         )
     try:
         user_id = int(subject)
     except (TypeError, ValueError) as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Sujet du token invalide.",
+            detail=tr("Invalid token subject.", "Sujet du token invalide."),
         ) from exc
 
     user = get_user_by_id(db, user_id)
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Utilisateur introuvable.",
+            detail=tr("User not found.", "Utilisateur introuvable."),
         )
     return user
 
@@ -92,9 +93,9 @@ def enforce_quota(kind: str):
         if int(usage.count or 0) >= limit:
             raise HTTPException(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail=(
-                    f"Quota quotidien atteint pour '{kind}' "
-                    f"({usage.count}/{limit}). Réessayez demain."
+                detail=tr(
+                    f"Daily limit reached ({usage.count}/{limit}). Try again tomorrow.",
+                    f"Quota quotidien atteint ({usage.count}/{limit}). Réessaie demain.",
                 ),
             )
         return user
@@ -122,5 +123,5 @@ def is_admin(user: User) -> bool:
 def require_admin(user: User = Depends(get_current_user)) -> User:
     """Dependency for the read-only Admin endpoints: 403 for everybody else."""
     if not is_admin(user):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Accès réservé à l'administrateur.")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=tr("Administrator only.", "Accès réservé à l'administrateur."))
     return user

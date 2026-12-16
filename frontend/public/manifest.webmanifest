@@ -1,14 +1,14 @@
 {
   "name": "HSK Trainer",
   "short_name": "HSK Trainer",
-  "description": "Entraînement HSK avec SRS et correction d'expression écrite par IA.",
+  "description": "Prepare the HSK exam: spaced-repetition vocabulary and exam-format practice with AI corrections.",
   "start_url": "/comprehension",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1d1a18",
   "theme_color": "#c8362f",
-  "lang": "fr",
+  "lang": "en",
   "categories": ["education", "productivity"],
   "icons": [
     {

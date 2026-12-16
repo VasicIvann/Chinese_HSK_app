@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s — HSK Trainer",
   },
   description:
-    "Entraînement HSK personnel avec SRS et correction d'expression écrite par IA.",
+    "Prepare the HSK exam: spaced-repetition vocabulary, listening, reading and writing in the real exam format, with AI corrections.",
   applicationName: "HSK Trainer",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "HSK Trainer" },
   manifest: "/manifest.webmanifest",
@@ -55,7 +55,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="fr"
+      lang="en"
       suppressHydrationWarning
       className={cn(
         inter.variable,

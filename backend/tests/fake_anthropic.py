@@ -130,15 +130,21 @@ class FakeMessages:
     def create(self, **kwargs: Any) -> FakeMessage:
         self.create_calls.append(kwargs)
         system_text = "".join(block.get("text", "") for block in kwargs.get("system", []))
-        if "Structure imposée" in str(kwargs.get("messages")) or "EMPLOI DE LA STRUCTURE" in system_text:
+        # Each prompt exists in French and in English: recognise both.
+        messages = str(kwargs.get("messages"))
+        if (
+            "Structure imposée" in messages
+            or "Given structure" in messages
+            or "EMPLOI DE LA STRUCTURE" in system_text
+        ):
             response = self.structure_check_response
-        elif "classificateurs (量词)" in system_text:
+        elif "classificateurs (量词)" in system_text or "measure-word (量词)" in system_text:
             response = self.classifier_response
-        elif "concepteur d'épreuves" in system_text:
+        elif "concepteur d'épreuves" in system_text or "exam writer" in system_text:
             response = self.exercise_response
         elif "用词造句" in system_text:
             response = self.sentence_check_response
-        elif "phrase d'exemple" in system_text:
+        elif "phrase d'exemple" in system_text or "example sentence" in system_text:
             response = self.example_response
         else:
             response = self.subject_response

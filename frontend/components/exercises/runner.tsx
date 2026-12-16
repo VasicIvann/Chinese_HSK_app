@@ -17,14 +17,67 @@ import {
   type ExerciseSet,
   type PartInfo,
 } from "@/lib/api/exercises";
+import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Name of the paper section a part belongs to, from its key (L1, R2, W1, D). */
-export const PART_SECTION: Record<string, string> = { L: "Écoute", R: "Lecture", W: "Écriture", D: "Dictée" };
+const M = messages({
+  en: {
+    /** Name of the paper section a part belongs to, from its key (L1, R2, W1, D). */
+    sections: { L: "Listening", R: "Reading", W: "Writing", D: "Dictation" },
+    part: (n: string) => `part ${n}`,
+    question: "question",
+    cantChange: "Could not change.",
+    noQuestions: "No questions for this part yet. Try “New set”.",
+    back: "Back",
+    quit: "Quit",
+    skipStructureTitle: "You already know how to use it: it moves to last priority, without counting in the score.",
+    skipWordTitle: "Another word instead, without counting in the score.",
+    skipStructure: "Skip: I know it, another structure",
+    skipWord: "Skip: another word",
+    next: "Next question",
+    seeScore: "See my score",
+    generated: " · question written by Claude",
+    yourScore: "Your score",
+    above: "· above the 60 % to aim for in the exam",
+    aim: "· aim for at least 60 %",
+    saving: "Saving…",
+    saved: "Score saved.",
+    details: "Answer details",
+    questionN: (n: number) => `Question ${n}`,
+    newSet: "New set",
+    backToParts: "Back to the parts",
+  },
+  fr: {
+    sections: { L: "Écoute", R: "Lecture", W: "Écriture", D: "Dictée" },
+    part: (n: string) => `partie ${n}`,
+    question: "question",
+    cantChange: "Impossible de changer.",
+    noQuestions: "Pas encore de questions pour cette partie. Essaie « Nouvelle série ».",
+    back: "Retour",
+    quit: "Quitter",
+    skipStructureTitle: "Tu sais déjà l'utiliser : elle passe en dernière priorité, sans compter dans le score.",
+    skipWordTitle: "Un autre mot à la place, sans compter dans le score.",
+    skipStructure: "Passer : je connais, autre structure",
+    skipWord: "Passer : autre mot",
+    next: "Question suivante",
+    seeScore: "Voir mon score",
+    generated: " · question générée par Claude",
+    yourScore: "Ton score",
+    above: "· au-dessus des 60 % qu'il faut viser à l'examen",
+    aim: "· vise au moins 60 %",
+    saving: "Enregistrement…",
+    saved: "Score enregistré.",
+    details: "Détail des réponses",
+    questionN: (n: number) => `Question ${n}`,
+    newSet: "Nouvelle série",
+    backToParts: "Retour aux parties",
+  },
+});
 
-function partLabel(part: PartInfo): string {
-  if (part.part === "D") return "Dictée";
-  return `${PART_SECTION[part.part[0]] ?? ""} · partie ${part.part.slice(1)}`;
+function partLabel(part: PartInfo, t: typeof M.en): string {
+  if (part.part === "D") return t.sections.D;
+  const section = t.sections[part.part[0] as keyof typeof t.sections] ?? "";
+  return `${section} · ${t.part(part.part.slice(1))}`;
 }
 
 type Question = {
@@ -62,6 +115,7 @@ export function ExerciseRunner({
   onRestart?: () => void;
 }) {
   const queryClient = useQueryClient();
+  const t = useT(M);
   // Local copy: a skipped word / structure is replaced in place.
   const [set, setSet] = useState(initialSet);
   const [skipped, setSkipped] = useState<string[]>([]);
@@ -111,15 +165,15 @@ export function ExerciseRunner({
         parts: s.parts.map((p) => ({ ...p, items: p.items.map((i) => (i.id === old.id ? next : i)) })),
       }));
     },
-    onError: (error) => toast.error(error instanceof ApiError && error.detail ? error.detail : "Impossible de changer."),
+    onError: (error) => toast.error(error instanceof ApiError && error.detail ? error.detail : t.cantChange),
   });
   if (questions.length === 0) {
     return (
       <Card>
         <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
-          <p className="text-muted-foreground">Pas encore de questions pour cette partie. Essaie « Nouvelle série ».</p>
+          <p className="text-muted-foreground">{t.noQuestions}</p>
           <Button variant="outline" onClick={onExit}>
-            Retour
+            {t.back}
           </Button>
         </CardContent>
       </Card>
@@ -149,7 +203,7 @@ export function ExerciseRunner({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-medium">
-            {partLabel(part)} · question {question.number}
+            {partLabel(part, t)} · {t.question} {question.number}
           </p>
           <p className="text-sm text-muted-foreground">{part.title}</p>
         </div>
@@ -164,7 +218,7 @@ export function ExerciseRunner({
             Pinyin
           </label>
           <Button variant="ghost" size="sm" onClick={onExit}>
-            Quitter
+            {t.quit}
           </Button>
         </div>
       </div>
@@ -192,24 +246,24 @@ export function ExerciseRunner({
           disabled={skip.isPending}
           title={
             skippable.kind === "structure"
-              ? "Tu sais déjà l'utiliser : elle passe en dernière priorité, sans compter dans le score."
-              : "Un autre mot à la place, sans compter dans le score."
+              ? t.skipStructureTitle
+              : t.skipWordTitle
           }
         >
           {skip.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <SkipForward className="h-4 w-4" />}
-          {skippable.kind === "structure" ? "Passer : je connais, autre structure" : "Passer : autre mot"}
+          {skippable.kind === "structure" ? t.skipStructure : t.skipWord}
         </Button>
       )}
 
       {result && (
         <Button size="lg" onClick={() => (index + 1 < questions.length ? setIndex(index + 1) : finish())} autoFocus>
-          {index + 1 < questions.length ? "Question suivante" : "Voir mon score"}
+          {index + 1 < questions.length ? t.next : t.seeScore}
           <ArrowRight className="h-4 w-4" />
         </Button>
       )}
       <p className="text-center text-xs text-muted-foreground">
         {index + 1} / {questions.length}
-        {question.item.generated ? " · question générée par Claude" : ""}
+        {question.item.generated ? t.generated : ""}
       </p>
     </div>
   );
@@ -230,21 +284,22 @@ function Summary({
   onRestart?: () => void;
   saving: boolean;
 }) {
+  const t = useT(M);
   const score = questions.filter((q) => results[q.key]?.correct).length;
   const pct = Math.round((score / questions.length) * 100);
   return (
     <div className="flex flex-col gap-5">
       <Card>
         <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
-          <p className="text-sm text-muted-foreground">Ton score</p>
+          <p className="text-sm text-muted-foreground">{t.yourScore}</p>
           <p className="text-5xl font-semibold">
             {score}
             <span className="text-2xl text-muted-foreground"> / {questions.length}</span>
           </p>
           <p className={cn("text-sm font-medium", pct >= 60 ? "text-emerald-600 dark:text-emerald-400" : "text-primary")}>
-            {pct} % {pct >= 60 ? "· au-dessus des 60 % qu'il faut viser à l'examen" : "· vise au moins 60 %"}
+            {pct} % {pct >= 60 ? t.above : t.aim}
           </p>
-          <p className="text-xs text-muted-foreground">{saving ? "Enregistrement…" : "Score enregistré."}</p>
+          <p className="text-xs text-muted-foreground">{saving ? t.saving : t.saved}</p>
         </CardContent>
       </Card>
 
@@ -256,7 +311,7 @@ function Summary({
             return (
               <div key={part.part} className="flex items-center justify-between rounded-lg border border-border px-4 py-3 text-sm">
                 <span>
-                  {partLabel(part)} · {part.title}
+                  {partLabel(part, t)} · {part.title}
                 </span>
                 <span className="font-medium">
                   {ok} / {qs.length}
@@ -267,11 +322,11 @@ function Summary({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-1.5" aria-label="Détail des réponses">
+      <div className="flex flex-wrap gap-1.5" aria-label={t.details}>
         {questions.map((q) => (
           <span
             key={q.key}
-            title={`Question ${q.number}`}
+            title={t.questionN(q.number)}
             className={cn(
               "flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium",
               results[q.key]?.correct ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-destructive/15 text-destructive"
@@ -286,11 +341,11 @@ function Summary({
         {onRestart && (
           <Button onClick={onRestart}>
             <RotateCcw className="h-4 w-4" />
-            Nouvelle série
+            {t.newSet}
           </Button>
         )}
         <Button variant="outline" onClick={onExit}>
-          Retour aux parties
+          {t.backToParts}
         </Button>
       </div>
     </div>

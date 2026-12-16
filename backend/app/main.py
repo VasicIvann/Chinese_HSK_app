@@ -8,8 +8,27 @@ from sqlalchemy import text
 
 from app.api.v1 import api_router
 from app.core.config import get_settings
+from app.core.language import parse_language, reset_current_language, set_current_language
 from app.db.base import register_models
 from app.db.session import engine
+
+
+class LanguageMiddleware:
+    """Reads `X-Language` and makes it the request's language, streamed responses included."""
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        header = dict(scope.get("headers") or []).get(b"x-language", b"").decode("latin-1")
+        token = set_current_language(parse_language(header))
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            reset_current_language(token)
 
 
 def create_app() -> FastAPI:
@@ -28,6 +47,7 @@ def create_app() -> FastAPI:
         redoc_url="/redoc",
     )
 
+    app.add_middleware(LanguageMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,

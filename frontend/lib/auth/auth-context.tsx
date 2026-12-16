@@ -20,6 +20,7 @@ import {
   setStoredToken,
   setStoredUser,
 } from "@/lib/auth/storage";
+import { tr } from "@/lib/i18n/language";
 
 type AuthState = {
   user: UserPublic | null;
@@ -63,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       onUnauthorized(() => {
         if (!getStoredToken()) return; // already signed out (several calls may 401 at once)
         signOut();
-        toast.info("Ta session a expiré, reconnecte-toi.");
+        toast.info(tr("Your session has expired, please sign in again.", "Ta session a expiré, reconnecte-toi."));
       }),
     [signOut]
   );

@@ -136,7 +136,7 @@ def test_new_reading_series_by_claude(client: TestClient, fake_anthropic) -> Non
     assert res.status_code == 200, res.text
     item = res.json()["parts"][0]["items"][0]
     assert item["type"] == "read_mcq" and item["generated"]
-    assert "Lecture" in fake_anthropic.messages.create_calls[0]["messages"][0]["content"]
+    assert "Reading" in fake_anthropic.messages.create_calls[0]["messages"][0]["content"]
     catalog = client.get("/v1/exercises/catalog?section=reading&level=1&version=3.0", headers=auth).json()
     r4 = next(p for p in catalog["parts"] if p["part"] == "R4")
     assert r4["available"] == sum(1 for i in es.bank() if i["type"] == "read_mcq" and i["level"] == 1) + 1

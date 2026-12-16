@@ -20,6 +20,70 @@ import { DrawingsGallery } from "@/components/writing/drawings-gallery";
 import { getAccountOverview } from "@/lib/api/endpoints";
 import { getStudyStats } from "@/lib/api/stats";
 import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
+import { messages, useLocale, useT } from "@/lib/i18n";
+
+const M = messages({
+  en: {
+    loadFailed: "Could not load the dashboard.",
+    title: "Dashboard",
+    intro: (label: string) => `Overview of your HSK progress. Levels and words follow ${label}.`,
+    levels: "Progress by level",
+    levelsHow: "Share of the words of each HSK level mastered, in progress and new.",
+    upcoming: "Upcoming reviews",
+    upcomingHow: "Words the algorithm will show you again each day.",
+    profile: "Profile",
+    email: "Email",
+    since: "Member since",
+    reviews: "Total reviews",
+    expressions: "Texts corrected",
+    mastery: "Your mastery",
+    masteryHow: "Current state of each HSK word.",
+    activity: "Activity (last 90 days)",
+    activityHow: "Intensity = number of words reviewed each day.",
+    success: "Success rate",
+    successHow: "Share of “Right” or “I know it” answers, per day (last 30 days).",
+    successEmpty: "Take a quiz: your success rate will show here.",
+    quizzes: "Quiz progress",
+    quizzesHow: "Average rating per day (1 = Wrong, 4 = I know it).",
+    quizzesEmpty: "No quiz session yet.",
+    writing: "Free-writing progress",
+    writingHow: "Claude scores (out of 100) over the last 30 days.",
+    writingEmpty: "No text written yet.",
+    newWords: "New words per day",
+    newWordsHow: (label: string) =>
+      `Words seen for the first time each day (last 30 days, ${label} list). The dotted line is your average: to keep a steady pace, neither too much nor too little.`,
+  },
+  fr: {
+    loadFailed: "Impossible de charger le tableau de bord.",
+    title: "Tableau de bord",
+    intro: (label: string) => `Vue d'ensemble de ta progression HSK. Niveaux et mots selon le ${label}.`,
+    levels: "Progression par niveau",
+    levelsHow: "Part des mots de chaque niveau HSK maîtrisés, en cours et nouveaux.",
+    upcoming: "Révisions à venir",
+    upcomingHow: "Mots que l'algorithme te redonnera chaque jour.",
+    profile: "Profil",
+    email: "Email",
+    since: "Membre depuis",
+    reviews: "Reviews totales",
+    expressions: "Expressions corrigées",
+    mastery: "Répartition de ta maîtrise",
+    masteryHow: "État actuel de chaque mot HSK.",
+    activity: "Activité (90 derniers jours)",
+    activityHow: "Intensité = nombre de mots revus chaque jour.",
+    success: "Taux de réussite",
+    successHow: "Part de réponses « Juste » ou « Je connais », par jour (30 derniers jours).",
+    successEmpty: "Fais un quiz : ton taux de réussite s'affichera ici.",
+    quizzes: "Progression des quiz",
+    quizzesHow: "Note moyenne par jour (1 = Faux, 4 = Je connais).",
+    quizzesEmpty: "Pas encore de session de quiz.",
+    writing: "Progression de l'expression écrite",
+    writingHow: "Scores Claude (sur 100) sur les 30 derniers jours.",
+    writingEmpty: "Pas encore de production écrite.",
+    newWords: "Nouveaux mots par jour",
+    newWordsHow: (label: string) =>
+      `Mots vus pour la première fois chaque jour (30 derniers jours, liste ${label}). Le pointillé est ta moyenne : pour garder un rythme régulier, ni trop ni trop peu.`,
+  },
+});
 
 export default function AccountPage() {
   const overviewQuery = useQuery({
@@ -27,6 +91,8 @@ export default function AccountPage() {
     queryFn: getAccountOverview,
   });
   const { version } = useHskVersion();
+  const t = useT(M);
+  const locale = useLocale();
   // Same key as the 30-day view of the study statistics below: fetched once.
   const stats30 = useQuery({ queryKey: ["study-stats", version, 30], queryFn: () => getStudyStats(30, version) });
 
@@ -46,7 +112,7 @@ export default function AccountPage() {
     return (
       <Card>
         <CardContent className="py-12 text-center text-muted-foreground">
-          Impossible de charger le tableau de bord.
+          {t.loadFailed}
         </CardContent>
       </Card>
     );
@@ -74,7 +140,7 @@ export default function AccountPage() {
     value: p.score,
   }));
 
-  const joined = new Date(profile.joined_at).toLocaleDateString("fr-FR", {
+  const joined = new Date(profile.joined_at).toLocaleDateString(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -84,10 +150,8 @@ export default function AccountPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Tableau de bord</h1>
-          <p className="mt-1 text-muted-foreground">
-            Vue d&apos;ensemble de ta progression HSK. Niveaux et mots selon le {VERSION_INFO[overviewQuery.data.hsk_version ?? "3.0"].label}.
-          </p>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
+          <p className="mt-1 text-muted-foreground">{t.intro(VERSION_INFO[overviewQuery.data.hsk_version ?? "3.0"].label)}</p>
         </div>
         <HskVersionToggle />
       </div>
@@ -99,9 +163,9 @@ export default function AccountPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-primary" />
-              Progression par niveau
+              {t.levels}
             </CardTitle>
-            <CardDescription>Part des mots de chaque niveau HSK maîtrisés, en cours et nouveaux.</CardDescription>
+            <CardDescription>{t.levelsHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <LevelProgress levels={level_progress} />
@@ -112,9 +176,9 @@ export default function AccountPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CalendarRange className="h-5 w-5 text-primary" />
-              Révisions à venir
+              {t.upcoming}
             </CardTitle>
-            <CardDescription>Mots que l&apos;algorithme te redonnera chaque jour.</CardDescription>
+            <CardDescription>{t.upcomingHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <ReviewForecast upcoming={upcoming} />
@@ -126,21 +190,21 @@ export default function AccountPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UserCircle className="h-5 w-5 text-primary" />
-            Profil
+            {t.profile}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Tile icon={<Mail className="h-4 w-4" />} label="Email" value={profile.email} />
-          <Tile icon={<Calendar className="h-4 w-4" />} label="Membre depuis" value={joined} />
+          <Tile icon={<Mail className="h-4 w-4" />} label={t.email} value={profile.email} />
+          <Tile icon={<Calendar className="h-4 w-4" />} label={t.since} value={joined} />
           <Tile
             icon={<BookOpen className="h-4 w-4" />}
-            label="Reviews totales"
-            value={profile.total_reviews.toLocaleString("fr-FR")}
+            label={t.reviews}
+            value={profile.total_reviews.toLocaleString(locale)}
           />
           <Tile
             icon={<Sparkles className="h-4 w-4" />}
-            label="Expressions corrigées"
-            value={profile.total_expressions.toLocaleString("fr-FR")}
+            label={t.expressions}
+            value={profile.total_expressions.toLocaleString(locale)}
           />
         </CardContent>
       </Card>
@@ -148,8 +212,8 @@ export default function AccountPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Répartition de ta maîtrise</CardTitle>
-            <CardDescription>État actuel de chaque mot HSK.</CardDescription>
+            <CardTitle>{t.mastery}</CardTitle>
+            <CardDescription>{t.masteryHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <MasteryDonut data={mastery} />
@@ -160,11 +224,9 @@ export default function AccountPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-primary" />
-              Activité (90 derniers jours)
+              {t.activity}
             </CardTitle>
-            <CardDescription>
-              Intensité = nombre de mots revus chaque jour.
-            </CardDescription>
+            <CardDescription>{t.activityHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <ActivityHeatmap data={activity_heatmap} />
@@ -177,61 +239,52 @@ export default function AccountPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
-              Taux de réussite
+              {t.success}
             </CardTitle>
-            <CardDescription>
-              Part de réponses « Juste » ou « Je connais », par jour (30 derniers jours).
-            </CardDescription>
+            <CardDescription>{t.successHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <TrendChart
               data={successTrend}
               yDomain={[0, 100]}
               unit="%"
-              emptyMessage="Fais un quiz : ton taux de réussite s'affichera ici."
+              emptyMessage={t.successEmpty}
             />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Progression des quiz</CardTitle>
-            <CardDescription>
-              Note moyenne par jour (1 = Faux, 4 = Je connais).
-            </CardDescription>
+            <CardTitle>{t.quizzes}</CardTitle>
+            <CardDescription>{t.quizzesHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <TrendChart
               data={quizTrend}
               yDomain={[1, 4]}
-              emptyMessage="Pas encore de session de quiz."
+              emptyMessage={t.quizzesEmpty}
             />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Progression de l&apos;expression écrite</CardTitle>
-            <CardDescription>
-              Scores Claude (sur 100) sur les 30 derniers jours.
-            </CardDescription>
+            <CardTitle>{t.writing}</CardTitle>
+            <CardDescription>{t.writingHow}</CardDescription>
           </CardHeader>
           <CardContent>
             <TrendChart
               data={exprTrend}
               yDomain={[0, 100]}
-              emptyMessage="Pas encore de production écrite."
+              emptyMessage={t.writingEmpty}
             />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Nouveaux mots par jour</CardTitle>
-            <CardDescription>
-              Mots vus pour la première fois chaque jour (30 derniers jours, liste {VERSION_INFO[version].label}). Le pointillé
-              est ta moyenne : pour garder un rythme régulier, ni trop ni trop peu.
-            </CardDescription>
+            <CardTitle>{t.newWords}</CardTitle>
+            <CardDescription>{t.newWordsHow(VERSION_INFO[version].label)}</CardDescription>
           </CardHeader>
           <CardContent>
             {stats30.data ? (

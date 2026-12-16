@@ -188,7 +188,7 @@ def test_generate_keeps_valid_items_and_adds_them_to_the_pool(client: TestClient
 
     # The prompt names the part, the level and carries the level's vocabulary.
     call = fake_anthropic.messages.create_calls[0]
-    assert "niveau 1" in call["messages"][0]["content"]
+    assert "level 1" in call["messages"][0]["content"]
     assert "爸爸" in "".join(block["text"] for block in call["system"])
 
     catalog = client.get("/v1/exercises/catalog?section=listening&level=1", headers=_auth(token)).json()

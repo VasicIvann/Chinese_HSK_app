@@ -24,6 +24,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.language import current_language
 from app.models import Entry, ExerciseResult, GeneratedExercise, UserVocabMastery
 from app.services.exercise_schema import GROUP_SIZES, chinese_texts
 from app.services.version_service import version_entries
@@ -84,6 +85,7 @@ def _generated(db: Session, user_id: int, version: str, level: int, item_type: s
             GeneratedExercise.version == version,
             GeneratedExercise.level == level,
             GeneratedExercise.item_type == item_type,
+            GeneratedExercise.language == current_language(),
         )
     ).scalars()
     items = []

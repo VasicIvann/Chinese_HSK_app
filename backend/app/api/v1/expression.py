@@ -23,6 +23,8 @@ from app.schemas import (
 )
 from app.services import expression_service, llm_service, subject_service
 from app.services.srs_service import queue_entries_for_relearn
+from app.services.content_i18n import localize
+from app.core.language import tr
 
 
 router = APIRouter(prefix="/expression", tags=["expression"])
@@ -37,7 +39,7 @@ def get_subjects(
     level: int | None = Query(None, ge=1, le=6),
     _user: User = Depends(get_current_user),
 ) -> list[SubjectItem]:
-    return [SubjectItem(**item) for item in subject_service.list_subjects(level)]
+    return [SubjectItem(**item) for item in localize(subject_service.list_subjects(level))]
 
 
 @router.post(
@@ -53,7 +55,7 @@ def post_generate_subject(
     if not llm_service.is_configured():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="API Anthropic non configurée côté serveur.",
+            detail=tr("Anthropic API not configured on the server.", tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur.")),
         )
 
     try:
@@ -72,7 +74,7 @@ def post_generate_subject(
     if not subject_text:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Le modèle n'a pas renvoyé de sujet exploitable.",
+            detail=tr("The model did not return a usable topic.", "Le modèle n'a pas renvoyé de sujet exploitable."),
         )
 
     updated = expression_service.increment_daily_usage(
@@ -153,7 +155,7 @@ def _stream_correction_response(
         # protects against concurrent requests slipping past the same window.
         usage = expression_service.get_daily_usage(db, user_id, "expression_correction")
         if int(usage.count or 0) >= limit:
-            yield _sse("error", {"message": "Quota quotidien atteint."})
+            yield _sse("error", {"message": tr("Daily limit reached.", "Quota quotidien atteint.")})
             db.commit()
             return
 
@@ -222,7 +224,7 @@ def _stream_correction_response(
         )
     except Exception as exc:  # pragma: no cover - defensive
         db.rollback()
-        yield _sse("error", {"message": f"Erreur serveur: {exc}"})
+        yield _sse("error", {"message": tr(f"Server error: {exc}", f"Erreur serveur : {exc}")})
     finally:
         db.close()
 
@@ -252,12 +254,12 @@ def post_correct(
     if not llm_service.contains_chinese(payload.user_text):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Le texte doit contenir des caractères chinois.",
+            detail=tr("The text must contain Chinese characters.", "Le texte doit contenir des caractères chinois."),
         )
     if not llm_service.is_configured():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="API Anthropic non configurée côté serveur.",
+            detail=tr("Anthropic API not configured on the server.", tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur.")),
         )
 
     return StreamingResponse(

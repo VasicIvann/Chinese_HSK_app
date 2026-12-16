@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -16,17 +16,24 @@ import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/client";
 import { postLogin } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
+import { useLanguage, useT } from "@/lib/i18n";
+import { AUTH_M } from "@/lib/i18n/auth-messages";
 
-const schema = z.object({
-  email: z.string().email("Email invalide"),
-  password: z.string().min(6, "Mot de passe trop court (min. 6 caractères)"),
-});
+type Texts = typeof AUTH_M.en;
 
-type FormData = z.infer<typeof schema>;
+const makeSchema = (t: Texts) =>
+  z.object({
+    email: z.string().email(t.invalidEmail),
+    password: z.string().min(6, t.shortPassword),
+  });
+
+type FormData = z.infer<ReturnType<typeof makeSchema>>;
 
 export default function SignInPage() {
   const router = useRouter();
   const { isAuthenticated, isHydrating, setSession } = useAuth();
+  const t = useT(AUTH_M);
+  const schema = useMemo(() => makeSchema(t), [t]);
 
   useEffect(() => {
     if (!isHydrating && isAuthenticated) {
@@ -44,12 +51,12 @@ export default function SignInPage() {
     mutationFn: (data: FormData) => postLogin(data),
     onSuccess: (payload) => {
       setSession(payload);
-      toast.success("Connexion réussie");
+      toast.success(t.signedIn);
       router.replace("/comprehension");
     },
     onError: (error: unknown) => {
-      const message = error instanceof ApiError ? error.detail : "Erreur inconnue";
-      toast.error(message || "Identifiants incorrects");
+      const message = error instanceof ApiError ? error.detail : t.unknownError;
+      toast.error(message || t.badCredentials);
     },
   });
 
@@ -57,8 +64,8 @@ export default function SignInPage() {
     <div className="flex min-h-full flex-1 items-center justify-center px-4 py-10">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Se connecter</CardTitle>
-          <CardDescription>Reprends tes révisions là où tu t&apos;étais arrêté.</CardDescription>
+          <CardTitle>{t.signInTitle}</CardTitle>
+          <CardDescription>{t.signInIntro}</CardDescription>
         </CardHeader>
         <CardContent>
           <form
@@ -66,7 +73,7 @@ export default function SignInPage() {
             className="flex flex-col gap-4"
           >
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t.email}</Label>
               <Input
                 id="email"
                 type="email"
@@ -78,7 +85,7 @@ export default function SignInPage() {
               )}
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password">{t.password}</Label>
               <Input
                 id="password"
                 type="password"
@@ -90,13 +97,13 @@ export default function SignInPage() {
               )}
             </div>
             <Button type="submit" disabled={mutation.isPending} size="lg">
-              {mutation.isPending ? "Connexion…" : "Se connecter"}
+              {mutation.isPending ? t.signingIn : t.signInTitle}
             </Button>
           </form>
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Pas encore de compte ?{" "}
+            {t.noAccount}{" "}
             <Link href="/signup" className="font-medium text-primary hover:underline">
-              Créer un compte
+              {t.createAccount}
             </Link>
           </p>
         </CardContent>

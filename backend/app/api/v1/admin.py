@@ -20,6 +20,7 @@ from app.schemas.account import StudyStats
 from app.services.admin_service import users_overview
 from app.services.stats_service import PERIODS, study_stats
 from app.services.version_service import get_user_version
+from app.core.language import tr
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -42,10 +43,13 @@ def get_user_stats(
     tz: ZoneInfo = Depends(get_user_timezone),
 ) -> dict[str, Any]:
     if days not in PERIODS:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Période possible : {', '.join(map(str, PERIODS))} jours.")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, tr(
+            f"Possible periods: {', '.join(map(str, PERIODS))} days.",
+            f"Période possible : {', '.join(map(str, PERIODS))} jours.",
+        ))
     user = db.get(User, user_id)
     if user is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Compte introuvable.")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, tr("Account not found.", "Compte introuvable."))
     version = get_user_version(db, user.id)
     stats = StudyStats.model_validate(study_stats(db, user.id, version=version, days=days, tz=tz))
     return {

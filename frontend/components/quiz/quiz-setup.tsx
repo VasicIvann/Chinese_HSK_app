@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getQuizzes, getStats, MAX_SESSION_SIZE } from "@/lib/api/endpoints";
 import type { QuizMode } from "@/lib/hooks/use-quiz-session";
 import { quizLabel, useHskVersion, usePinyinLock, VERSION_INFO } from "@/lib/hsk-version";
+import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /** Which words a session may use: everything, never-seen words only, or already-seen words only. */
@@ -25,25 +26,89 @@ export type QuizStartParams = {
   words: WordSet;
 };
 
-const WORD_SETS: { value: WordSet; label: string; description: string; icon: typeof Layers }[] = [
-  {
-    value: "all",
-    label: "Tous les mots",
-    description: "Les mots à réviser en priorité, avec quelques nouveaux mots.",
-    icon: Layers,
+const M = messages({
+  en: {
+    words: {
+      all: { label: "All words", description: "Words due for review first, with a few new words." },
+      new: { label: "New only", description: "Only words you have never seen in your quizzes." },
+      seen: { label: "Review only", description: "No new words: words already seen, the due ones first." },
+    },
+    modes: {
+      "auto-assess": { label: "Self-assessment", description: "You judge whether you know it. The fastest, great on a phone." },
+      "pinyin-input": { label: "Type the pinyin", description: "You type the pinyin before judging. Forces active recall." },
+      "hanzi-input": { label: "Type the hanzi", description: "You see the meaning and write the word in characters. The other way round." },
+    },
+    title: "Vocabulary",
+    intro: "Set up your session. The FSRS algorithm picks which words to show first.",
+    due: "Due",
+    newWords: "New",
+    upcoming: "Upcoming",
+    levelsTitle: "Choose your levels",
+    levelsIntro: "One or more HSK levels: the words are mixed in the same session.",
+    wordsTitle: "Words",
+    wordsAria: "Session words",
+    nWords: (n: number) => `${n} word${n === 1 ? "" : "s"}`,
+    dueNow: (n: number) => ` · ${n} due now`,
+    allSeen: "You have already seen every word of these levels. Pick another option or add a level.",
+    noneSeen: "You have not seen any word of these levels yet: start with “All words” or “New only”.",
+    mode: "Mode",
+    pinyinShown: "Always show pinyin",
+    pinyinUnderMeaning: "The pinyin shows under the meaning from the start of the card. Saved on your account.",
+    pinyinUnderWord: "The pinyin shows under each word from the start of the card. Saved on your account.",
+    pinyinUnavailable: "Not available when typing the pinyin: showing it would give the answer away.",
+    countTitle: "Number of questions",
+    available: (n: number, words: WordSet, levels: string, version: string) =>
+      `${n} ${words === "new" ? "never-seen " : words === "seen" ? "already-seen " : ""}word${n === 1 ? "" : "s"} available in ${levels} (${version}).`,
+    otherNumber: "Other number (e.g. 27)",
+    customAria: "Custom number of questions",
+    onlyN: (n: number) => `Only ${n} words available: the session will have ${n}.`,
+    preparing: "Preparing…",
+    start: "Start the session",
   },
-  {
-    value: "new",
-    label: "Nouveaux uniquement",
-    description: "Seulement des mots que tu n'as jamais vus dans tes quiz.",
-    icon: Sparkles,
+  fr: {
+    words: {
+      all: { label: "Tous les mots", description: "Les mots à réviser en priorité, avec quelques nouveaux mots." },
+      new: { label: "Nouveaux uniquement", description: "Seulement des mots que tu n'as jamais vus dans tes quiz." },
+      seen: { label: "Révision uniquement", description: "Aucun nouveau mot : les mots déjà vus, ceux à réviser d'abord." },
+    },
+    modes: {
+      "auto-assess": { label: "Auto-évaluation", description: "Tu juges si tu connais ou pas. Le plus rapide, parfait sur mobile." },
+      "pinyin-input": { label: "Saisie pinyin", description: "Tu tapes le pinyin avant de juger. Force la production active." },
+      "hanzi-input": { label: "Saisie hanzi", description: "Tu vois la traduction et tu écris le mot en caractères. Le sens inverse." },
+    },
+    title: "Compréhension écrite",
+    intro: "Configure ta session. L'algorithme FSRS choisit les mots à voir en priorité.",
+    due: "À réviser",
+    newWords: "Nouveaux",
+    upcoming: "À venir",
+    levelsTitle: "Choisis tes niveaux",
+    levelsIntro: "Un ou plusieurs niveaux HSK : les mots sont mélangés dans la même session.",
+    wordsTitle: "Mots",
+    wordsAria: "Mots de la session",
+    nWords: (n: number) => `${n} mot${n > 1 ? "s" : ""}`,
+    dueNow: (n: number) => ` · ${n} à réviser maintenant`,
+    allSeen: "Tu as déjà vu tous les mots de ces niveaux. Choisis un autre mode ou ajoute un niveau.",
+    noneSeen: "Tu n'as encore vu aucun mot de ces niveaux : commence par « Tous les mots » ou « Nouveaux uniquement ».",
+    mode: "Mode",
+    pinyinShown: "Pinyin toujours affiché",
+    pinyinUnderMeaning: "Le pinyin apparaît sous la traduction dès le début de la carte. Réglage gardé sur ton compte.",
+    pinyinUnderWord: "Le pinyin apparaît sous chaque mot dès le début de la carte. Réglage gardé sur ton compte.",
+    pinyinUnavailable: "Indisponible en saisie pinyin : le pinyin affiché donnerait la réponse.",
+    countTitle: "Nombre de questions",
+    available: (n: number, words: WordSet, levels: string, version: string) =>
+      `${n} mot${n > 1 ? "s" : ""} disponible${n > 1 ? "s" : ""}${words === "new" ? " jamais vus" : words === "seen" ? " déjà vus" : ""} dans ${levels} (${version}).`,
+    otherNumber: "Autre nombre (ex. 27)",
+    customAria: "Nombre de questions personnalisé",
+    onlyN: (n: number) => `Seulement ${n} mots disponibles : la session en aura ${n}.`,
+    preparing: "Préparation…",
+    start: "Lancer la session",
   },
-  {
-    value: "seen",
-    label: "Révision uniquement",
-    description: "Aucun nouveau mot : les mots déjà vus, ceux à réviser d'abord.",
-    icon: History,
-  },
+});
+
+const WORD_SETS: { value: WordSet; icon: typeof Layers }[] = [
+  { value: "all", icon: Layers },
+  { value: "new", icon: Sparkles },
+  { value: "seen", icon: History },
 ];
 
 type Props = {
@@ -55,26 +120,11 @@ const COUNT_OPTIONS = [10, 20, 50];
 
 type CountChoice = number | "max" | "custom";
 
-const MODES: { value: QuizMode; label: string; description: string }[] = [
-  {
-    value: "auto-assess",
-    label: "Auto-évaluation",
-    description: "Tu juges si tu connais ou pas. Le plus rapide, parfait sur mobile.",
-  },
-  {
-    value: "pinyin-input",
-    label: "Saisie pinyin",
-    description: "Tu tapes le pinyin avant de juger. Force la production active.",
-  },
-  {
-    value: "hanzi-input",
-    label: "Saisie hanzi",
-    description: "Tu vois la traduction et tu écris le mot en caractères. Le sens inverse.",
-  },
-];
+const MODES: QuizMode[] = ["auto-assess", "pinyin-input", "hanzi-input"];
 
 export function QuizSetup({ onStart, isLoading }: Props) {
   const { version } = useHskVersion();
+  const t = useT(M);
   // Selection kept per version: switching back restores it.
   const [selectionByVersion, setSelectionByVersion] = useState<Record<string, string[]>>({});
   const selectedQuizzes = selectionByVersion[version] ?? [];
@@ -141,28 +191,24 @@ export function QuizSetup({ onStart, isLoading }: Props) {
       className="flex flex-col gap-6"
     >
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Compréhension écrite
-        </h1>
-        <p className="mt-1 text-muted-foreground">
-          Configure ta session. L&apos;algorithme FSRS choisit les mots à voir en priorité.
-        </p>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
+        <p className="mt-1 text-muted-foreground">{t.intro}</p>
       </div>
 
       {statsQuery.data && (
         <div className="grid grid-cols-3 gap-3 sm:max-w-md">
-          <StatTile label="À réviser" value={statsQuery.data.due} tone="text-primary" />
-          <StatTile label="Nouveaux" value={statsQuery.data.new} tone="text-emerald-600 dark:text-emerald-400" />
-          <StatTile label="À venir" value={statsQuery.data.upcoming} tone="text-muted-foreground" />
+          <StatTile label={t.due} value={statsQuery.data.due} tone="text-primary" />
+          <StatTile label={t.newWords} value={statsQuery.data.new} tone="text-emerald-600 dark:text-emerald-400" />
+          <StatTile label={t.upcoming} value={statsQuery.data.upcoming} tone="text-muted-foreground" />
         </div>
       )}
 
       <Card>
         <CardHeader className="flex-row flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <div className="flex min-w-0 flex-col gap-1.5">
-            <CardTitle>Choisis tes niveaux</CardTitle>
+            <CardTitle>{t.levelsTitle}</CardTitle>
             <CardDescription>
-              Un ou plusieurs niveaux HSK : les mots sont mélangés dans la même session.
+              {t.levelsIntro}
               <span className="block">{VERSION_INFO[version].hint}</span>
             </CardDescription>
           </div>
@@ -198,10 +244,10 @@ export function QuizSetup({ onStart, isLoading }: Props) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Mots</CardTitle>
+          <CardTitle>{t.wordsTitle}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div role="radiogroup" aria-label="Mots de la session" className="flex flex-col gap-2 sm:flex-row sm:gap-3">
+          <div role="radiogroup" aria-label={t.wordsAria} className="flex flex-col gap-2 sm:flex-row sm:gap-3">
             {WORD_SETS.map((w) => {
               const Icon = w.icon;
               const count = stats ? (w.value === "new" ? stats.new : w.value === "seen" ? stats.due + stats.upcoming : null) : null;
@@ -219,13 +265,13 @@ export function QuizSetup({ onStart, isLoading }: Props) {
                 >
                   <span className="flex items-center gap-2 font-semibold">
                     <Icon className="h-4 w-4 text-primary" />
-                    {w.label}
+                    {t.words[w.value].label}
                   </span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{w.description}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{t.words[w.value].description}</span>
                   {hasSelection && count !== null && (
                     <span className="mt-1 block text-xs text-muted-foreground">
-                      {count} mot{count > 1 ? "s" : ""}
-                      {w.value === "seen" && stats ? ` · ${stats.due} à réviser maintenant` : ""}
+                      {t.nWords(count)}
+                      {w.value === "seen" && stats ? t.dueNow(stats.due) : ""}
                     </span>
                   )}
                 </button>
@@ -234,12 +280,12 @@ export function QuizSetup({ onStart, isLoading }: Props) {
           </div>
           {words === "new" && hasSelection && nothingLeft && (
             <p className="mt-3 text-sm text-destructive">
-              Tu as déjà vu tous les mots de ces niveaux. Choisis un autre mode ou ajoute un niveau.
+              {t.allSeen}
             </p>
           )}
           {words === "seen" && hasSelection && nothingLeft && (
             <p className="mt-3 text-sm text-destructive">
-              Tu n&apos;as encore vu aucun mot de ces niveaux : commence par « Tous les mots » ou « Nouveaux uniquement ».
+              {t.noneSeen}
             </p>
           )}
         </CardContent>
@@ -247,23 +293,23 @@ export function QuizSetup({ onStart, isLoading }: Props) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Mode</CardTitle>
+          <CardTitle>{t.mode}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-2 sm:flex-row sm:gap-3">
           {MODES.map((m) => (
             <button
-              key={m.value}
+              key={m}
               type="button"
-              onClick={() => setMode(m.value)}
+              onClick={() => setMode(m)}
               className={cn(
                 "flex-1 rounded-lg border-2 p-4 text-left transition-colors",
-                mode === m.value
+                mode === m
                   ? "border-primary bg-accent/50"
                   : "border-border hover:border-primary/50"
               )}
             >
-              <p className="font-semibold">{m.label}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{m.description}</p>
+              <p className="font-semibold">{t.modes[m].label}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t.modes[m].description}</p>
             </button>
           ))}
         </CardContent>
@@ -279,14 +325,14 @@ export function QuizSetup({ onStart, isLoading }: Props) {
             <span>
               <span className="flex items-center gap-2 font-semibold">
                 <Lock className="h-4 w-4 text-primary" />
-                Pinyin toujours affiché
+                {t.pinyinShown}
               </span>
               <span className="mt-1 block text-sm text-muted-foreground">
                 {lockApplies
                   ? mode === "hanzi-input"
-                    ? "Le pinyin apparaît sous la traduction dès le début de la carte. Réglage gardé sur ton compte."
-                    : "Le pinyin apparaît sous chaque mot dès le début de la carte. Réglage gardé sur ton compte."
-                  : "Indisponible en saisie pinyin : le pinyin affiché donnerait la réponse."}
+                    ? t.pinyinUnderMeaning
+                    : t.pinyinUnderWord
+                  : t.pinyinUnavailable}
               </span>
             </span>
             <SwitchTrack on={lockApplies && pinyinLock.locked} />
@@ -296,11 +342,10 @@ export function QuizSetup({ onStart, isLoading }: Props) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Nombre de questions</CardTitle>
+          <CardTitle>{t.countTitle}</CardTitle>
           {available !== null && (
             <CardDescription>
-              {available} mot{available > 1 ? "s" : ""} disponible{available > 1 ? "s" : ""}
-              {words === "new" ? " jamais vus" : words === "seen" ? " déjà vus" : ""} dans {selectedQuizzes.map(quizLabel).join(" + ")} ({VERSION_INFO[version].label}).
+              {t.available(available, words, selectedQuizzes.map(quizLabel).join(" + "), VERSION_INFO[version].label)}
             </CardDescription>
           )}
         </CardHeader>
@@ -332,8 +377,8 @@ export function QuizSetup({ onStart, isLoading }: Props) {
               type="text"
               inputMode="numeric"
               pattern="[0-9]*"
-              placeholder="Autre nombre (ex. 27)"
-              aria-label="Nombre de questions personnalisé"
+              placeholder={t.otherNumber}
+              aria-label={t.customAria}
               value={customCount}
               onFocus={() => setCountChoice("custom")}
               onChange={(e) => {
@@ -352,7 +397,7 @@ export function QuizSetup({ onStart, isLoading }: Props) {
             maxCount !== null &&
             requested > maxCount && (
               <p className="text-sm text-muted-foreground">
-                Seulement {maxCount} mots disponibles : la session en aura {maxCount}.
+                {t.onlyN(maxCount)}
               </p>
             )}
         </CardContent>
@@ -371,10 +416,10 @@ export function QuizSetup({ onStart, isLoading }: Props) {
         >
           <Play className="h-5 w-5" />
           {isLoading
-            ? "Préparation…"
+            ? t.preparing
             : finalCount !== null && hasSelection
-              ? `Lancer la session (${finalCount})`
-              : "Lancer la session"}
+              ? `${t.start} (${finalCount})`
+              : t.start}
         </Button>
       </div>
     </motion.div>

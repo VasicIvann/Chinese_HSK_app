@@ -18,6 +18,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.models import Entry, Quiz, QuizEntry, ReviewLog, UserVocabMastery
+from app.core.language import tr
 
 
 class RatingEnum(str, Enum):
@@ -151,7 +152,7 @@ def undo_last_rating(db: Session, *, user_id: int, entry_id: int) -> None:
         )
     ).scalars().first()
     if last is None or last.entry_id != entry_id or record is None or not record.previous_state:
-        raise CannotReplaceError("Seule la note du dernier mot peut être corrigée.")
+        raise CannotReplaceError(tr("Only the last word's rating can be changed.", "Seule la note du dernier mot peut être corrigée."))
     db.execute(delete(ReviewLog).where(ReviewLog.id == last.id))
     if _restore_state(record, record.previous_state):
         record.previous_state = None

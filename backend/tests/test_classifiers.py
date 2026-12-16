@@ -157,7 +157,7 @@ def test_generate_on_one_classifier(client: TestClient, fake_anthropic) -> None:
     res = client.post("/v1/classifiers/generate", headers=_auth(token), json={"level": 1, "hanzi": "杯"})
     assert res.status_code == 200
     assert [q["classifier"] for q in res.json()["questions"]] == ["杯"]
-    assert "杯 comme réponse" in fake_anthropic.messages.create_calls[0]["messages"][0]["content"]
+    assert "杯 as its answer" in fake_anthropic.messages.create_calls[0]["messages"][0]["content"]
 
 
 def _sentence(zh: str) -> dict:

@@ -2,6 +2,7 @@
 
 import { HSK_VERSIONS, VERSION_INFO, useHskVersion } from "@/lib/hsk-version";
 import { cn } from "@/lib/utils";
+import { useTr } from "@/lib/i18n";
 
 /**
  * HSK 2.0 / HSK 3.0 switch. Saved on the account; it only changes which level
@@ -9,11 +10,12 @@ import { cn } from "@/lib/utils";
  */
 export function HskVersionToggle({ className }: { className?: string }) {
   const { version, setVersion, isLoading } = useHskVersion();
+  const tr = useTr();
 
   return (
     <div
       role="radiogroup"
-      aria-label="Version du test HSK"
+      aria-label={tr("HSK test version", "Version du test HSK")}
       className={cn("inline-flex shrink-0 rounded-lg border border-input bg-background p-1", className)}
     >
       {HSK_VERSIONS.map((v) => {

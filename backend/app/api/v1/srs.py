@@ -19,6 +19,7 @@ from app.services.srs_service import (
 )
 from app.services.synonym_service import synonyms_for
 from app.services.version_service import get_user_version
+from app.core.language import tr
 
 
 router = APIRouter(prefix="/srs", tags=["srs"])
@@ -70,7 +71,7 @@ def _quiz_keys_or_404(db: Session, raw: list[str]) -> list[str]:
     if missing:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Quiz introuvable : {', '.join(missing)}.",
+            detail=tr(f"Quiz not found: {', '.join(missing)}.", f"Quiz introuvable : {', '.join(missing)}."),
         )
     return keys
 
@@ -94,13 +95,16 @@ def get_due(
     if only_new and only_seen:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Choisis « nouveaux uniquement » ou « révision uniquement », pas les deux.",
+            detail=tr(
+                "Choose “new only” or “review only”, not both.",
+                "Choisis « nouveaux uniquement » ou « révision uniquement », pas les deux.",
+            ),
         )
     keys = _quiz_keys_or_404(db, quiz)
     if not keys:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Sélectionne au moins un quiz.",
+            detail=tr("Select at least one quiz.", "Sélectionne au moins un quiz."),
         )
     picked = select_due_entries(
         db,

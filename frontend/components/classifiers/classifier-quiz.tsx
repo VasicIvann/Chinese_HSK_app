@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import type { ClassifierQuestion, FillQuestion, UsageQuestion } from "@/lib/api/classifiers";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -29,6 +30,7 @@ const HANZI_ONLY = /^[\u3400-\u9fff\uf900-\ufaff]+$/;
 
 /** Runs a set of classifier questions: one at a time, checked on the spot, score at the end. */
 export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRestart, restarting, onFinish, typed = false }: Props) {
+  const t = useTr();
   const [index, setIndex] = useState(0);
   const [given, setGiven] = useState<Record<number, number>>({});
   const [showPinyin, setShowPinyin] = useState(defaultPinyin);
@@ -89,7 +91,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
             Pinyin
           </label>
           <Button variant="ghost" size="sm" onClick={onExit}>
-            Quitter
+            {t("Quit", "Quitter")}
           </Button>
         </div>
       </div>
@@ -102,7 +104,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
       {done ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
-            <p className="text-sm text-muted-foreground">Ton score</p>
+            <p className="text-sm text-muted-foreground">{t("Your score", "Ton score")}</p>
             <p className="text-5xl font-semibold">
               {score}
               <span className="text-2xl text-muted-foreground"> / {questions.length}</span>
@@ -114,9 +116,12 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
                   <span>
                     <span className="hanzi font-medium text-foreground">{q.classifier}</span> · {summary(q)}
                     {typed && given[i] !== q.answer && written[i] && (
-                      <span className="text-muted-foreground"> (tu as écrit <span className="hanzi">{written[i]}</span>)</span>
+                      <span className="text-muted-foreground">
+                        {" "}
+                        ({t("you wrote", "tu as écrit")} <span className="hanzi">{written[i]}</span>)
+                      </span>
                     )}
-                    {hinted[i] && <span className="text-muted-foreground"> · avec indice</span>}
+                    {hinted[i] && <span className="text-muted-foreground"> · {t("with hint", "avec indice")}</span>}
                   </span>
                 </li>
               ))}
@@ -124,10 +129,10 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
             <div className="flex flex-wrap justify-center gap-2">
               <Button onClick={onRestart} disabled={restarting}>
                 <RotateCcw className="h-4 w-4" />
-                Nouvelle série
+                {t("New set", "Nouvelle série")}
               </Button>
               <Button variant="outline" onClick={onExit}>
-                Retour
+                {t("Back", "Retour")}
               </Button>
             </div>
           </CardContent>
@@ -157,7 +162,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
               <div className="flex flex-col gap-3">
                 <Feedback q={current} picked={picked} showPinyin={showPinyin} written={typing ? written[index] : undefined} />
                 <Button onClick={next} autoFocus>
-                  {index + 1 === questions.length ? "Voir mon score" : "Question suivante"}
+                  {index + 1 === questions.length ? t("See my score", "Voir mon score") : t("Next question", "Question suivante")}
                 </Button>
               </div>
             )}
@@ -192,6 +197,7 @@ function FillPrompt({
   typed: boolean;
   written?: string;
 }) {
+  const t = useTr();
   const filled = picked !== undefined;
   const wrongWritten = typed && filled && picked !== q.answer ? written : undefined;
   // A right answer written differently from the usual classifier (回 for 次) stays in the blank.
@@ -199,7 +205,9 @@ function FillPrompt({
   return (
     <div className="flex flex-col gap-1">
       <p className="text-sm text-muted-foreground">
-        {typed ? "Écris le classificateur manquant (en caractère chinois)." : "Choisis le bon classificateur."}
+        {typed
+          ? t("Write the missing measure word (as a Chinese character).", "Écris le classificateur manquant (en caractère chinois).")
+          : t("Choose the right measure word.", "Choisis le bon classificateur.")}
       </p>
       <p className="text-2xl sm:text-3xl">
         <ZhText text={q.before} showPinyin={showPinyin} />
@@ -209,7 +217,7 @@ function FillPrompt({
             !filled && "border-primary/60 text-transparent",
             filled && "border-solid border-emerald-500 bg-emerald-500/10"
           )}
-          aria-label={filled ? shown : "trou à compléter"}
+          aria-label={filled ? shown : t("gap to fill", "trou à compléter")}
         >
           {wrongWritten && <span className="hanzi mr-1 text-destructive line-through decoration-2">{wrongWritten}</span>}
           {filled ? <ZhText text={shown} showPinyin={showPinyin} /> : "　"}
@@ -219,7 +227,7 @@ function FillPrompt({
       {!filled && q.fr && (
         // The meaning to express: « une pomme » and « une sorte de pomme » need different classifiers.
         <p className="text-sm text-muted-foreground" data-testid="target-meaning">
-          <span className="font-medium">Sens visé :</span> <span className="italic">{q.fr}</span>
+          <span className="font-medium">{t("Meaning to express:", "Sens visé :")}</span> <span className="italic">{q.fr}</span>
         </p>
       )}
     </div>
@@ -227,10 +235,11 @@ function FillPrompt({
 }
 
 function UsagePrompt({ q, showPinyin }: { q: UsageQuestion; showPinyin: boolean }) {
+  const t = useTr();
   if (q.kind === "cl_to_usage") {
     return (
       <div className="flex flex-col items-center gap-1 text-center">
-        <p className="text-sm text-muted-foreground">À quoi sert ce classificateur ?</p>
+        <p className="text-sm text-muted-foreground">{t("What is this measure word for?", "À quoi sert ce classificateur ?")}</p>
         <p className="hanzi text-6xl">{q.prompt}</p>
         {showPinyin && <p className="text-lg text-muted-foreground">{q.pinyin}</p>}
       </div>
@@ -239,7 +248,7 @@ function UsagePrompt({ q, showPinyin }: { q: UsageQuestion; showPinyin: boolean 
   if (q.kind === "noun_to_cl") {
     return (
       <div className="flex flex-col items-center gap-1 text-center">
-        <p className="text-sm text-muted-foreground">Quel classificateur va avec ce nom ?</p>
+        <p className="text-sm text-muted-foreground">{t("Which measure word goes with this noun?", "Quel classificateur va avec ce nom ?")}</p>
         <p className="text-4xl">
           <span className="hanzi">一</span>
           <span className="hanzi mx-1 inline-block min-w-[1.6em] rounded-md border-2 border-dashed border-primary/60 align-middle text-transparent">
@@ -253,7 +262,7 @@ function UsagePrompt({ q, showPinyin }: { q: UsageQuestion; showPinyin: boolean 
   }
   return (
     <div className="flex flex-col gap-1">
-      <p className="text-sm text-muted-foreground">Quel classificateur utilise-t-on pour…</p>
+      <p className="text-sm text-muted-foreground">{t("Which measure word is used for…", "Quel classificateur utilise-t-on pour…")}</p>
       <p className="text-lg font-medium">{q.prompt}</p>
     </div>
   );
@@ -321,6 +330,7 @@ function Feedback({
   showPinyin: boolean;
   written?: string;
 }) {
+  const t = useTr();
   const ok = picked === q.answer;
   const accepted = acceptedOf(q);
   const otherMeaning = !ok && written && q.mode === "fill" ? q.other_meanings?.[written] : undefined;
@@ -336,28 +346,36 @@ function Feedback({
     >
       <p className="font-semibold">
         {ok
-          ? "Bonne réponse !"
+          ? t("Correct!", "Bonne réponse !")
           : otherMeaning
-            ? `« ${written} » se dit aussi, mais pas avec ce sens : il fallait ${q.classifier}.`
+            ? t(
+                `“${written}” exists too, but not with this meaning: the answer was ${q.classifier}.`,
+                `« ${written} » se dit aussi, mais pas avec ce sens : il fallait ${q.classifier}.`
+              )
             : written
-              ? `Mauvaise réponse : tu as écrit « ${written} », c'était ${q.classifier}.`
-              : `Mauvaise réponse : c'était ${q.classifier}.`}
+              ? t(
+                  `Wrong answer: you wrote “${written}”, it was ${q.classifier}.`,
+                  `Mauvaise réponse : tu as écrit « ${written} », c'était ${q.classifier}.`
+                )
+              : t(`Wrong answer: it was ${q.classifier}.`, `Mauvaise réponse : c'était ${q.classifier}.`)}
       </p>
       {otherMeaning && (
         <p className="text-foreground" data-testid="other-meaning">
-          Avec <span className="hanzi font-medium">{written}</span>, la phrase voudrait dire {otherMeaning}.
+          {t("With", "Avec")} <span className="hanzi font-medium">{written}</span>
+          {t(", the sentence would mean ", ", la phrase voudrait dire ")}
+          {otherMeaning}.
         </p>
       )}
       {alsoRight.length > 0 && (
         <p className="text-foreground" data-testid="also-right">
-          {ok ? "On peut aussi dire " : "On accepte aussi "}
+          {ok ? t("You can also say ", "On peut aussi dire ") : t("Also accepted: ", "On accepte aussi ")}
           {alsoRight.map((c, i) => (
             <span key={c}>
-              {i > 0 && (i === alsoRight.length - 1 ? " ou " : ", ")}
+              {i > 0 && (i === alsoRight.length - 1 ? t(" or ", " ou ") : ", ")}
               <span className="hanzi font-medium">{c}</span>
             </span>
           ))}
-          , avec le même sens.
+          {t(", with the same meaning.", ", avec le même sens.")}
         </p>
       )}
       {q.mode === "fill" && (
@@ -372,7 +390,9 @@ function Feedback({
       <p className="text-foreground">
         {q.mode === "fill" ? (
           <>
-            <span className="hanzi font-medium">{q.classifier}</span> : {q.explain}
+            <span className="hanzi font-medium">{q.classifier}</span>
+            {t(": ", " : ")}
+            {q.explain}
           </>
         ) : (
           q.explain
@@ -393,13 +413,19 @@ function TypedAnswer({
   hintShown: boolean;
   onHint: () => void;
 }) {
+  const t = useTr();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
   const submit = () => {
     const text = value.replace(/\s+/g, "");
     if (!text) return;
     if (!HANZI_ONLY.test(text)) {
-      setError("Écris le caractère chinois (clavier chinois / saisie pinyin de ton appareil).");
+      setError(
+        t(
+          "Write the Chinese character (your device's Chinese keyboard / pinyin input).",
+          "Écris le caractère chinois (clavier chinois / saisie pinyin de ton appareil)."
+        )
+      );
       return;
     }
     onSubmit(text);
@@ -408,7 +434,7 @@ function TypedAnswer({
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <Input
-          aria-label="Classificateur manquant"
+          aria-label={t("Missing measure word", "Classificateur manquant")}
           lang="zh-CN"
           value={value}
           onChange={(e) => {
@@ -431,12 +457,12 @@ function TypedAnswer({
           className="hanzi h-14 w-28 text-center text-3xl"
         />
         <Button size="lg" onClick={submit} disabled={!value.trim()}>
-          Valider
+          {t("Submit", "Valider")}
         </Button>
         {!hintShown && (
           <Button variant="ghost" size="sm" onClick={onHint} className="text-muted-foreground">
             <Lightbulb className="h-4 w-4" />
-            Indice
+            {t("Hint", "Indice")}
           </Button>
         )}
       </div>
@@ -449,7 +475,7 @@ function TypedAnswer({
         <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm">
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <span>
-            <span className="font-medium">Indice :</span> {q.hint}
+            <span className="font-medium">{t("Hint:", "Indice :")}</span> {q.hint}
           </span>
         </p>
       )}

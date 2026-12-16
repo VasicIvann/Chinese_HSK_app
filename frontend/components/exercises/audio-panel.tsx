@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { AudioLine } from "@/lib/api/exercises";
 import { useScriptPlayer } from "@/lib/speech";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
 export function AudioPanel({ script, autoPlay = true, className }: { script: AudioLine[]; autoPlay?: boolean; className?: string }) {
   const { play, stop, playing, supported } = useScriptPlayer();
   const started = useRef(false);
+  const t = useTr();
 
   useEffect(() => {
     if (!autoPlay || started.current) return;
@@ -45,17 +47,21 @@ export function AudioPanel({ script, autoPlay = true, className }: { script: Aud
         <Headphones className="h-7 w-7" />
       </div>
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        {!supported ? "Audio indisponible dans ce navigateur." : playing ? "Écoute…" : "Écoute l'enregistrement (lu deux fois)."}
+        {!supported
+          ? t("Audio is not available in this browser.", "Audio indisponible dans ce navigateur.")
+          : playing
+            ? t("Listening…", "Écoute…")
+            : t("Listen to the recording (played twice).", "Écoute l'enregistrement (lu deux fois).")}
       </p>
       {playing ? (
         <Button type="button" variant="outline" size="sm" onClick={stop}>
           <Square className="h-4 w-4" />
-          Arrêter
+          {t("Stop", "Arrêter")}
         </Button>
       ) : (
         <Button type="button" variant="outline" size="sm" onClick={replay} disabled={!supported}>
           <RotateCcw className="h-4 w-4" />
-          Réécouter
+          {t("Play again", "Réécouter")}
         </Button>
       )}
     </div>

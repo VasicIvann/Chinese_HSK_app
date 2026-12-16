@@ -4,13 +4,14 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { RatingEnum } from "@/lib/api/types";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const RATING_BUTTONS: { rating: RatingEnum; label: string; key: string; tone: string }[] = [
-  { rating: "again", label: "Faux", key: "1", tone: "border-destructive/40 hover:bg-destructive/10 text-destructive" },
-  { rating: "hard", label: "Difficile", key: "2", tone: "border-amber-500/40 hover:bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-  { rating: "good", label: "Juste", key: "3", tone: "border-emerald-500/40 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
-  { rating: "easy", label: "Je connais", key: "4", tone: "border-sky-500/40 hover:bg-sky-500/10 text-sky-600 dark:text-sky-400" },
+const RATING_BUTTONS: { rating: RatingEnum; label: { en: string; fr: string }; key: string; tone: string }[] = [
+  { rating: "again", label: { en: "Wrong", fr: "Faux" }, key: "1", tone: "border-destructive/40 hover:bg-destructive/10 text-destructive" },
+  { rating: "hard", label: { en: "Hard", fr: "Difficile" }, key: "2", tone: "border-amber-500/40 hover:bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  { rating: "good", label: { en: "Right", fr: "Juste" }, key: "3", tone: "border-emerald-500/40 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  { rating: "easy", label: { en: "I know it", fr: "Je connais" }, key: "4", tone: "border-sky-500/40 hover:bg-sky-500/10 text-sky-600 dark:text-sky-400" },
 ];
 
 export function RatingButtons({
@@ -22,6 +23,7 @@ export function RatingButtons({
   disabled?: boolean;
   enableShortcuts?: boolean;
 }) {
+  const tr = useTr();
   useEffect(() => {
     if (!enableShortcuts || disabled) return;
     const handler = (event: KeyboardEvent) => {
@@ -54,7 +56,7 @@ export function RatingButtons({
             btn.tone
           )}
         >
-          <span>{btn.label}</span>
+          <span>{tr(btn.label.en, btn.label.fr)}</span>
           {enableShortcuts && (
             <span className="text-xs font-normal opacity-60">[{btn.key}]</span>
           )}

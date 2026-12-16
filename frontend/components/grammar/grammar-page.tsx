@@ -15,22 +15,82 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getGrammar, postExerciseResult, type ExerciseLevel, type GrammarPoint, type GrammarQuiz } from "@/lib/api/exercises";
 import { useHskVersion } from "@/lib/hsk-version";
+import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** French names of the official headings (语法项目). */
-const ITEM_FR: Record<string, string> = {
-  语素: "Préfixes et suffixes",
-  词类: "Catégories de mots",
-  短语: "Groupes de mots",
-  固定格式: "Structures figées",
-  句子成分: "Fonctions dans la phrase",
-  句子的类型: "Types de phrases",
-  动作的态: "Aspects de l'action",
-  特殊表达法: "Expressions particulières",
-  强调的方法: "Mettre en relief",
-  提问的方法: "Poser des questions",
-  口语格式: "Tournures de l'oral",
-};
+const M = messages({
+  en: {
+    /** Names of the official headings (语法项目). */
+    items: {
+      语素: "Prefixes and suffixes",
+      词类: "Word classes",
+      短语: "Phrases",
+      固定格式: "Set patterns",
+      句子成分: "Sentence elements",
+      句子的类型: "Sentence types",
+      动作的态: "Aspects of the action",
+      特殊表达法: "Special expressions",
+      强调的方法: "Emphasis",
+      提问的方法: "Asking questions",
+      口语格式: "Spoken patterns",
+    } as Record<string, string>,
+    title: "Grammar",
+    intro:
+      "The official grammar points of the level (语法等级大纲 of the HSK syllabus), explained in English, with examples and a mini-quiz for each.",
+    old: "The old HSK 2.0 has no official grammar list per level: here is the 3.0 syllabus list, which covers the same basic structures.",
+    loadFailed: "Could not load the grammar.",
+    passed: "Points passed (quiz without a mistake)",
+    mixed: "Mixed quiz (10 questions)",
+    filters: { all: "All", todo: "Not done yet", review: "To review" },
+    search: "Search (把, comparison…)",
+    noMatch: "No point matches.",
+    ok: "Passed",
+    review: "To review",
+    syllabus: "Syllabus:",
+    examples: "Examples",
+    check: "Check you understood",
+    mixedQuiz: "Mixed quiz",
+    quit: "Quit",
+    backToPoints: "Back to the points",
+    seeScore: "See my score",
+    next: "Next question",
+  },
+  fr: {
+    items: {
+      语素: "Préfixes et suffixes",
+      词类: "Catégories de mots",
+      短语: "Groupes de mots",
+      固定格式: "Structures figées",
+      句子成分: "Fonctions dans la phrase",
+      句子的类型: "Types de phrases",
+      动作的态: "Aspects de l'action",
+      特殊表达法: "Expressions particulières",
+      强调的方法: "Mettre en relief",
+      提问的方法: "Poser des questions",
+      口语格式: "Tournures de l'oral",
+    } as Record<string, string>,
+    title: "Grammaire",
+    intro:
+      "Les points de grammaire officiels du niveau (语法等级大纲 du syllabus HSK), expliqués en français, avec des exemples et un mini-quiz pour chacun.",
+    old: "L'ancien HSK 2.0 n'a pas de liste de grammaire officielle par niveau : voici celle du syllabus 3.0, qui couvre les mêmes structures de base.",
+    loadFailed: "Impossible de charger la grammaire.",
+    passed: "Points réussis (quiz sans faute)",
+    mixed: "Quiz mélangé (10 questions)",
+    filters: { all: "Tous", todo: "Pas encore faits", review: "À revoir" },
+    search: "Chercher (把, comparaison…)",
+    noMatch: "Aucun point ne correspond.",
+    ok: "Réussi",
+    review: "À revoir",
+    syllabus: "Syllabus :",
+    examples: "Exemples",
+    check: "Vérifie que tu as compris",
+    mixedQuiz: "Quiz mélangé",
+    quit: "Quitter",
+    backToPoints: "Retour aux points",
+    seeScore: "Voir mon score",
+    next: "Question suivante",
+  },
+});
 
 type Filter = "all" | "todo" | "review";
 
@@ -39,6 +99,7 @@ const isDone = (p: GrammarPoint) => !!p.last && p.last.score === p.last.total;
 export function GrammarPage() {
   const { version } = useHskVersion();
   const [level, setLevel] = useExerciseLevel();
+  const t = useT(M);
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const [mixed, setMixed] = useState<{ point: GrammarPoint; quiz: GrammarQuiz; index: number }[] | null>(null);
@@ -53,7 +114,7 @@ export function GrammarPage() {
       if (filter === "todo" && p.last) return false;
       if (filter === "review" && (!p.last || isDone(p))) return false;
       if (!term) return true;
-      return [p.title, p.content, p.detail, p.category, p.code].some((t) => t.toLowerCase().includes(term));
+      return [p.title, p.content, p.detail, p.category, p.code].some((v) => v.toLowerCase().includes(term));
     });
   }, [points, filter, search]);
 
@@ -82,19 +143,15 @@ export function GrammarPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Grammaire</h1>
-          <p className="mt-1 text-muted-foreground">
-            Les points de grammaire officiels du niveau (语法等级大纲 du syllabus HSK), expliqués en français, avec des exemples et
-            un mini-quiz pour chacun.
-          </p>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
+          <p className="mt-1 text-muted-foreground">{t.intro}</p>
         </div>
         <HskVersionToggle />
       </div>
       <LevelPicker level={level} onChange={setLevel} />
       {version === "2.0" && (
         <p className="-mt-3 text-sm text-muted-foreground">
-          L&apos;ancien HSK 2.0 n&apos;a pas de liste de grammaire officielle par niveau : voici celle du syllabus 3.0, qui
-          couvre les mêmes structures de base.
+          {t.old}
         </p>
       )}
 
@@ -102,14 +159,14 @@ export function GrammarPage() {
         <Skeleton className="h-64 w-full" />
       ) : query.isError ? (
         <Card>
-          <CardContent className="py-10 text-center text-muted-foreground">Impossible de charger la grammaire.</CardContent>
+          <CardContent className="py-10 text-center text-muted-foreground">{t.loadFailed}</CardContent>
         </Card>
       ) : (
         <>
           <Card>
             <CardContent className="flex flex-wrap items-center justify-between gap-4 pt-6">
               <div>
-                <p className="text-sm text-muted-foreground">Points réussis (quiz sans faute)</p>
+                <p className="text-sm text-muted-foreground">{t.passed}</p>
                 <p className="text-2xl font-semibold">
                   {done} <span className="text-base text-muted-foreground">/ {points.length}</span>
                 </p>
@@ -119,34 +176,28 @@ export function GrammarPage() {
               </div>
               <Button onClick={startMixed} disabled={points.length === 0}>
                 <Shuffle className="h-4 w-4" />
-                Quiz mélangé (10 questions)
+                {t.mixed}
               </Button>
             </CardContent>
           </Card>
 
           <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                ["all", "Tous"],
-                ["todo", "Pas encore faits"],
-                ["review", "À revoir"],
-              ] as [Filter, string][]
-            ).map(([value, label]) => (
+            {(["all", "todo", "review"] as Filter[]).map((value) => (
               <Button key={value} size="sm" variant={filter === value ? "default" : "outline"} onClick={() => setFilter(value)}>
-                {label}
+                {t.filters[value]}
               </Button>
             ))}
             <div className="relative ml-auto w-full sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Chercher (把, comparaison…)" className="pl-9" />
+              <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t.search} className="pl-9" />
             </div>
           </div>
 
-          {groups.length === 0 && <p className="text-center text-sm text-muted-foreground">Aucun point ne correspond.</p>}
+          {groups.length === 0 && <p className="text-center text-sm text-muted-foreground">{t.noMatch}</p>}
           {groups.map((group, gi) => (
             <section key={`${group.item}-${gi}`} className="flex flex-col gap-2">
               <h2 className="flex items-baseline gap-2 text-lg font-semibold">
-                {ITEM_FR[group.item] ?? group.item}
+                {t.items[group.item] ?? group.item}
                 <span className="hanzi text-sm font-normal text-muted-foreground">{group.item}</span>
               </h2>
               {group.points.map((point) => (
@@ -161,6 +212,7 @@ export function GrammarPage() {
 }
 
 function PointCard({ point, level }: { point: GrammarPoint; level: ExerciseLevel }) {
+  const t = useT(M);
   const [open, setOpen] = useState(false);
   const [showPinyin, setShowPinyin] = useState(level < 3);
   const status = !point.last ? null : isDone(point) ? "ok" : "ko";
@@ -180,21 +232,21 @@ function PointCard({ point, level }: { point: GrammarPoint; level: ExerciseLevel
             {point.content ? ` — ${point.content}` : ""}
           </span>
         </span>
-        {status === "ok" && <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label="Réussi" />}
-        {status === "ko" && <X className="mt-1 h-4 w-4 shrink-0 text-primary" aria-label="À revoir" />}
+        {status === "ok" && <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label={t.ok} />}
+        {status === "ko" && <X className="mt-1 h-4 w-4 shrink-0 text-primary" aria-label={t.review} />}
         <ChevronDown className={cn("mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
           <p className="hanzi text-sm text-muted-foreground">
-            Syllabus : {point.content || point.detail}
+            {t.syllabus} {point.content || point.detail}
           </p>
           <p className="whitespace-pre-line leading-relaxed">{point.explanation}</p>
           {point.pattern && (
             <pre className="hanzi whitespace-pre-wrap rounded-md bg-muted px-3 py-2 text-sm">{point.pattern}</pre>
           )}
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium">Exemples</p>
+            <p className="text-sm font-medium">{t.examples}</p>
             <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
               <input type="checkbox" className="h-4 w-4" checked={showPinyin} onChange={(e) => setShowPinyin(e.target.checked)} />
               Pinyin
@@ -220,6 +272,7 @@ function PointCard({ point, level }: { point: GrammarPoint; level: ExerciseLevel
 
 function PointQuiz({ point, level, showPinyin }: { point: GrammarPoint; level: ExerciseLevel; showPinyin: boolean }) {
   const queryClient = useQueryClient();
+  const t = useT(M);
   const [given, setGiven] = useState<Record<number, number>>({});
   const save = useMutation({
     mutationFn: (answers: { id: string; correct: boolean }[]) =>
@@ -238,7 +291,7 @@ function PointQuiz({ point, level, showPinyin }: { point: GrammarPoint; level: E
   return (
     <div className="flex flex-col gap-3 rounded-lg bg-muted/40 p-4">
       <p className="flex items-center gap-2 text-sm font-medium">
-        <BookOpenCheck className="h-4 w-4 text-primary" /> Vérifie que tu as compris
+        <BookOpenCheck className="h-4 w-4 text-primary" /> {t.check}
       </p>
       {point.quiz.map((q, qi) => (
         <QuizQuestion key={qi} quiz={q} given={given[qi] ?? null} onPick={(i) => pick(qi, i)} showPinyin={showPinyin} />
@@ -282,6 +335,7 @@ function MixedQuiz({
   onExit: () => void;
 }) {
   const queryClient = useQueryClient();
+  const t = useT(M);
   const [index, setIndex] = useState(0);
   const [given, setGiven] = useState<Record<number, number>>({});
   const [showPinyin, setShowPinyin] = useState(level < 3);
@@ -308,7 +362,7 @@ function MixedQuiz({
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
         <p className="text-sm font-medium">
-          Quiz mélangé · HSK {level} {done ? "" : `· ${index + 1} / ${questions.length}`}
+          {t.mixedQuiz} · HSK {level} {done ? "" : `· ${index + 1} / ${questions.length}`}
         </p>
         <div className="flex items-center gap-2">
           <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
@@ -316,7 +370,7 @@ function MixedQuiz({
             Pinyin
           </label>
           <Button variant="ghost" size="sm" onClick={onExit}>
-            Quitter
+            {t.quit}
           </Button>
         </div>
       </div>
@@ -335,7 +389,7 @@ function MixedQuiz({
               ))}
             </ul>
             <Button variant="outline" onClick={onExit}>
-              Retour aux points
+              {t.backToPoints}
             </Button>
           </CardContent>
         </Card>
@@ -359,7 +413,7 @@ function MixedQuiz({
                   setIndex(index + 1);
                 }}
               >
-                {index + 1 === questions.length ? "Voir mon score" : "Question suivante"}
+                {index + 1 === questions.length ? t.seeScore : t.next}
               </Button>
             )}
           </CardContent>

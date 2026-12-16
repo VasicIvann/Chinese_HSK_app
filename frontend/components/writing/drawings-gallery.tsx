@@ -10,11 +10,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DrawingThumbs, drawingGalleryKey, wordDrawingsKey } from "@/components/writing/drawing-thumbs";
 import { getDrawingGallery, getWordDrawings } from "@/lib/api/endpoints";
 import type { DrawingWordGroup } from "@/lib/api/types";
+import { useTr } from "@/lib/i18n";
 
 const PAGE_SIZE = 12;
 
 function WordRow({ word }: { word: DrawingWordGroup }) {
   const [expanded, setExpanded] = useState(false);
+  const t = useTr();
   const hasMore = word.count > word.drawings.length;
   const allQuery = useQuery({
     queryKey: wordDrawingsKey(word.entry_id),
@@ -51,7 +53,7 @@ function WordRow({ word }: { word: DrawingWordGroup }) {
             ) : (
               <ChevronDown className="h-4 w-4" />
             )}
-            {expanded ? "Afficher moins" : `Voir les ${word.count} dessins`}
+            {expanded ? t("Show less", "Afficher moins") : t(`See all ${word.count} drawings`, `Voir les ${word.count} dessins`)}
           </Button>
         )}
       </div>
@@ -59,8 +61,9 @@ function WordRow({ word }: { word: DrawingWordGroup }) {
   );
 }
 
-/** "Mes dessins" on the account page: handwriting practice grouped by word. */
+/** "My drawings" on the account page: handwriting practice grouped by word. */
 export function DrawingsGallery() {
+  const t = useTr();
   const query = useInfiniteQuery({
     queryKey: drawingGalleryKey,
     queryFn: ({ pageParam }) => getDrawingGallery(pageParam, PAGE_SIZE),
@@ -76,23 +79,28 @@ export function DrawingsGallery() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <PenLine className="h-5 w-5 text-primary" />
-          Mes dessins
+          {t("My drawings", "Mes dessins")}
         </CardTitle>
         <CardDescription>
           {first && first.total_drawings > 0
-            ? `${first.total_drawings} dessin${first.total_drawings > 1 ? "s" : ""} sur ${first.total_words} mot${first.total_words > 1 ? "s" : ""}, du plus récent au plus ancien.`
-            : "Tes entraînements d'écriture, regroupés par mot."}
+            ? t(
+                `${first.total_drawings} drawing${first.total_drawings === 1 ? "" : "s"} of ${first.total_words} word${first.total_words === 1 ? "" : "s"}, newest first.`,
+                `${first.total_drawings} dessin${first.total_drawings > 1 ? "s" : ""} sur ${first.total_words} mot${first.total_words > 1 ? "s" : ""}, du plus récent au plus ancien.`
+              )
+            : t("Your handwriting practice, grouped by word.", "Tes entraînements d'écriture, regroupés par mot.")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         {query.isLoading ? (
           <Skeleton className="h-28 w-full" />
         ) : query.isError ? (
-          <p className="text-sm text-muted-foreground">Impossible de charger tes dessins.</p>
+          <p className="text-sm text-muted-foreground">{t("Could not load your drawings.", "Impossible de charger tes dessins.")}</p>
         ) : words.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Aucun dessin pour l&apos;instant. Pendant un quiz, clique sur « S&apos;entraîner à écrire », écris le mot
-            puis « Enregistrer ».
+            {t(
+              "No drawings yet. During a quiz, click “Practise writing”, write the word, then “Save”.",
+              "Aucun dessin pour l'instant. Pendant un quiz, clique sur « S'entraîner à écrire », écris le mot puis « Enregistrer »."
+            )}
           </p>
         ) : (
           <div className="flex flex-col gap-4">
@@ -110,7 +118,7 @@ export function DrawingsGallery() {
                 disabled={query.isFetchingNextPage}
               >
                 {query.isFetchingNextPage && <Loader2 className="h-4 w-4 animate-spin" />}
-                Charger plus de mots
+                {t("Load more words", "Charger plus de mots")}
               </Button>
             )}
           </div>

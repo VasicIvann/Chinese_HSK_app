@@ -2,11 +2,14 @@
 
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { useLocale, useTr } from "@/lib/i18n";
+import { currentLocale } from "@/lib/i18n/language";
+
 type Day = { date: string; new: number };
 
 const longDate = (iso: unknown) =>
   typeof iso === "string"
-    ? new Date(`${iso}T12:00:00`).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })
+    ? new Date(`${iso}T12:00:00`).toLocaleDateString(currentLocale(), { weekday: "short", day: "numeric", month: "short" })
     : "";
 
 /**
@@ -22,11 +25,13 @@ export function averagePerDay(days: Day[]): { average: number; days: number } {
 
 /** Words seen for the first time each day, with the period's average as a dashed line. */
 export function NewWordsChart({ days }: { days: Day[] }) {
+  const t = useTr();
+  const locale = useLocale();
   const total = days.reduce((n, d) => n + d.new, 0);
   if (total === 0) {
     return (
       <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
-        Pas encore de nouveau mot sur cette période.
+        {t("No new words in this period yet.", "Pas encore de nouveau mot sur cette période.")}
       </div>
     );
   }
@@ -38,11 +43,17 @@ export function NewWordsChart({ days }: { days: Day[] }) {
     <div className="flex flex-col gap-2">
       <p className="text-sm">
         <span className="font-semibold tabular-nums">{today?.new ?? 0}</span>{" "}
-        <span className="text-muted-foreground">aujourd&apos;hui · moyenne</span>{" "}
-        <span className="font-semibold tabular-nums">{rounded.toLocaleString("fr-FR")}</span>{" "}
+        <span className="text-muted-foreground">{t("today · average", "aujourd'hui · moyenne")}</span>{" "}
+        <span className="font-semibold tabular-nums">{rounded.toLocaleString(locale)}</span>{" "}
         <span className="text-muted-foreground">
-          par jour{counted < days.length ? ` (sur ${counted} jour${counted > 1 ? "s" : ""}, depuis ton premier nouveau mot)` : ""} ·{" "}
-          {total.toLocaleString("fr-FR")} en {days.length} jours
+          {t("per day", "par jour")}
+          {counted < days.length
+            ? t(
+                ` (over ${counted} day${counted === 1 ? "" : "s"}, since your first new word)`,
+                ` (sur ${counted} jour${counted > 1 ? "s" : ""}, depuis ton premier nouveau mot)`
+              )
+            : ""}{" "}
+          · {t(`${total.toLocaleString(locale)} in ${days.length} days`, `${total.toLocaleString(locale)} en ${days.length} jours`)}
         </span>
       </p>
       <div className="h-48 w-full">
@@ -69,7 +80,13 @@ export function NewWordsChart({ days }: { days: Day[] }) {
               itemStyle={{ color: "var(--color-popover-foreground)" }}
               cursor={{ fill: "var(--color-muted)", opacity: 0.6 }}
               labelFormatter={longDate}
-              formatter={(value) => [`${value} nouveau${Number(value) > 1 ? "x" : ""} mot${Number(value) > 1 ? "s" : ""}`, "Ce jour-là"]}
+              formatter={(value) => [
+                t(
+                  `${value} new word${Number(value) === 1 ? "" : "s"}`,
+                  `${value} nouveau${Number(value) > 1 ? "x" : ""} mot${Number(value) > 1 ? "s" : ""}`
+                ),
+                t("That day", "Ce jour-là"),
+              ]}
             />
             <ReferenceLine
               y={avg}
@@ -80,7 +97,7 @@ export function NewWordsChart({ days }: { days: Day[] }) {
               label={
                 avg >= peak * 0.12
                   ? {
-                      value: `moyenne ${rounded.toLocaleString("fr-FR")}`,
+                      value: `${t("average", "moyenne")} ${rounded.toLocaleString(locale)}`,
                       position: "insideTopRight",
                       fontSize: 11,
                       fill: "var(--color-muted-foreground)",

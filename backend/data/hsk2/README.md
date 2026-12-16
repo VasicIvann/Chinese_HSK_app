@@ -21,8 +21,10 @@ another use (过, 还, 长, 得, 等), which are kept once, at their first level
 - French translations: reused from the HSK 3.0 lists (`../hsk3`) or the previous
   lists when the word is there; the 376 remaining words were translated for this
   app.
-- Columns: `hanzi, pinyin, translation, alt_translations`. When a character has
+- English meanings: same source and method as `../hsk3` (see there).
+- Columns: `hanzi, pinyin, translation, alt_translations, translation_en, alt_translations_en`. When a character has
   several readings, `pinyin` keeps the first one.
 
 Migration `0007_hsk_versions` loads these files. A word present in both versions
 is one single entry in the database, so its progress is shared.
+Migration `0010_english_meanings` loads the English columns.

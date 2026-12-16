@@ -52,3 +52,33 @@ def test_due_cards_carry_their_synonyms(client: TestClient, seed_quizzes) -> Non
     # Alternative translations do not count: 喜欢 is not a synonym of 爱 « aimer ».
     assert by_hanzi["爱"] == []
     assert by_hanzi["贵"] == []
+
+
+def test_english_meanings_and_synonyms_follow_the_language(client: TestClient, seed_quizzes) -> None:
+    now = datetime.utcnow()
+    with SessionLocal() as s:
+        quiz = s.execute(select(Quiz).where(Quiz.key == "HSK1")).scalars().one()
+        for hanzi, fr, en in [("帮助", "aider", "to help"), ("帮忙", "rendre service", "to help"), ("帮", "aider", None)]:
+            s.add(Entry(quiz_id=quiz.id, hanzi=hanzi, pinyin="x", translation=fr, translation_en=en,
+                        alt_translations_en="assistance" if en else None, is_active=True, created_at=now))
+        s.flush()
+        link_entries_to_home_quiz(s)
+        s.commit()
+    token = client.post("/v1/auth/register", json={"email": "en@example.com", "password": "supersecret"}).json()[
+        "access_token"
+    ]
+
+    def cards(lang: str) -> dict:
+        res = client.get(
+            "/v1/srs/due?quiz=HSK1&count=50", headers={"Authorization": f"Bearer {token}", "X-Language": lang}
+        )
+        return {c["hanzi"]: c for c in res.json()}
+
+    en, fr = cards("en"), cards("fr")
+    assert en["帮助"]["translation"] == "to help" and en["帮助"]["alt_translations"] == "assistance"
+    assert fr["帮助"]["translation"] == "aider"
+    # No English meaning: the French one is shown.
+    assert en["帮"]["translation"] == "aider"
+    # Synonyms compare meanings in the request's language.
+    assert en["帮助"]["synonyms"] == ["帮忙"]
+    assert fr["帮助"]["synonyms"] == ["帮"]

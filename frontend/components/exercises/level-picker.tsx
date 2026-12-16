@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import type { ExerciseLevel } from "@/lib/api/exercises";
+import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const KEY = "hsk.exercise-level";
@@ -32,8 +33,9 @@ export function useExerciseLevel(): [ExerciseLevel, (level: ExerciseLevel) => vo
 }
 
 export function LevelPicker({ level, onChange }: { level: ExerciseLevel; onChange: (level: ExerciseLevel) => void }) {
+  const tr = useTr();
   return (
-    <div role="radiogroup" aria-label="Niveau HSK" className="flex gap-2">
+    <div role="radiogroup" aria-label={tr("HSK level", "Niveau HSK")} className="flex gap-2">
       {LEVELS.map((lv) => (
         <button
           key={lv}

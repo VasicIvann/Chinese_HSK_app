@@ -12,6 +12,24 @@ import { DrawingThumbs, drawingGalleryKey, wordDrawingsKey } from "@/components/
 import { ApiError } from "@/lib/api/client";
 import { getWordDrawings, postWordDrawing } from "@/lib/api/endpoints";
 import type { DrawingItem, DueEntry } from "@/lib/api/types";
+import { messages, useT } from "@/lib/i18n";
+
+const M = messages({
+  en: {
+    saved: "Drawing saved",
+    failed: "Could not save. Check your connection.",
+    practise: "Practise writing",
+    hide: "Hide my drawings",
+    show: (n: number) => `See my drawings (${n})`,
+  },
+  fr: {
+    saved: "Dessin enregistré",
+    failed: "Enregistrement impossible. Vérifie ta connexion.",
+    practise: "S'entraîner à écrire",
+    hide: "Masquer mes dessins",
+    show: (n: number) => `Voir mes dessins (${n})`,
+  },
+});
 
 /**
  * Everything under a quiz card: example sentences plus handwriting practice
@@ -19,6 +37,7 @@ import type { DrawingItem, DueEntry } from "@/lib/api/types";
  */
 export function WordStudyTools({ entry }: { entry: DueEntry }) {
   const queryClient = useQueryClient();
+  const t = useT(M);
   const [padOpen, setPadOpen] = useState(false);
   const [showDrawings, setShowDrawings] = useState(false);
 
@@ -34,11 +53,11 @@ export function WordStudyTools({ entry }: { entry: DueEntry }) {
     onSuccess: (drawing) => {
       queryClient.setQueryData<DrawingItem[]>(wordDrawingsKey(entry.id), (old) => [drawing, ...(old ?? [])]);
       queryClient.invalidateQueries({ queryKey: drawingGalleryKey });
-      toast.success("Dessin enregistré");
+      toast.success(t.saved);
     },
     onError: (error) => {
       toast.error(
-        error instanceof ApiError && error.detail ? error.detail : "Enregistrement impossible. Vérifie ta connexion."
+        error instanceof ApiError && error.detail ? error.detail : t.failed
       );
     },
   });
@@ -54,7 +73,7 @@ export function WordStudyTools({ entry }: { entry: DueEntry }) {
           aria-expanded={padOpen}
         >
           <PenLine className="h-4 w-4" />
-          S&apos;entraîner à écrire
+          {t.practise}
         </Button>
       }
       secondaryActions={
@@ -67,7 +86,7 @@ export function WordStudyTools({ entry }: { entry: DueEntry }) {
             className="text-muted-foreground"
           >
             <Images className="h-4 w-4" />
-            {showDrawings ? "Masquer mes dessins" : `Voir mes dessins (${drawings.length})`}
+            {showDrawings ? t.hide : t.show(drawings.length)}
           </Button>
         )
       }

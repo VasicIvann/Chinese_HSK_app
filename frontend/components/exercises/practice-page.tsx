@@ -23,6 +23,8 @@ import {
   type Section,
   type SentenceWords,
 } from "@/lib/api/exercises";
+import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
+import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const WORDS_KEY = "hsk.sentence-words";
@@ -48,53 +50,154 @@ function useSentenceWords(): [SentenceWords, (w: SentenceWords) => void] {
   return [words, setWords];
 }
 
-const WORD_SOURCES: { value: SentenceWords; label: string; description: string; icon: typeof History }[] = [
-  { value: "seen", label: "Mots déjà vus", description: "Un mot au hasard parmi ceux que tu as déjà vus (HSK 1 à 3).", icon: History },
-  {
-    value: "weak",
-    label: "Mots à revoir",
-    description: "Un mot au hasard parmi tes 50 mots « À revoir » au score le plus bas.",
-    icon: TriangleAlert,
+const M = messages({
+  en: {
+    sources: {
+      seen: { label: "Words already seen", description: "A random word among those you have already seen (HSK 1 to 3).", short: "words already seen" },
+      weak: { label: "Words to review", description: "A random word among your 50 lowest-scoring “To review” words.", short: "words to review" },
+      structures: {
+        label: "Grammar structures",
+        description: "A HSK 2–3 structure (e.g. 虽然……，但是……): write a sentence that uses it.",
+        short: "grammar structures",
+      },
+    },
+    sections: {
+      listening: {
+        title: "Listening",
+        intro: "The parts of the real HSK listening test, in the same order and format. Each recording is played twice, as in the exam.",
+        noun: "listening test",
+      },
+      reading: {
+        title: "Reading",
+        intro: "The parts of the new HSK reading test (阅读): match sentences, fill in the right word, read a short text and answer the questions ★.",
+        noun: "reading test",
+      },
+      writing: {
+        title: "HSK Writing",
+        intro: "The parts of the real HSK writing test (书写): character from pinyin, sentence to put in order or to write with a given word.",
+        noun: "writing test",
+      },
+    },
+    noQuestions: "No questions available for this choice.",
+    newSet: (n: number) => `New set ready (${n} left today).`,
+    onlyFew: (n: number, weak: boolean, part: string) =>
+      `Only ${n} ${weak ? "word" : "seen word"}${n === 1 ? "" : "s"}${weak ? " to review" : ""}: part ${part} will have ${n} question${n === 1 ? "" : "s"}.`,
+    loadSetFailed: "Could not load the set.",
+    format: (label: string, hint: string) => `${label} format — ${hint}`,
+    loadFailed: "Could not load the exercises.",
+    readingOnly: (label: string) => `Reading is only offered in the ${label} format. Switch format at the top right to practise.`,
+    noWriting: (level: number, label: string) =>
+      `HSK ${level} (${label}) has no writing test: it starts at HSK 2 in the new format and at HSK 3 in the old one.`,
+    doAll: (noun: string) => `Take the whole ${noun}`,
+    allParts: (n: number) => `${n} questions, all parts in a row, as on exam day.`,
+    part2: (source: string) => ` Part 2: ${source}.`,
+    start: "Start",
+    part: (n: string) => `Part ${n}`,
+    questionsRange: (r: string) => `Questions ${r}`,
+    nQuestions: (n: number) => `${n} questions`,
+    best: "Best:",
+    last: "Last:",
+    notReproduced: "Not reproduced",
+    imposedWords: "Given words",
+    structuresCount: (n: number, fresh: number) => `${n} structures · ${fresh} never practised`,
+    wordsCount: (n: number, setOf: boolean) => `${n} word${n === 1 ? "" : "s"}${setOf ? ` · set of ${n}` : ""}`,
+    noWeak: "No “To review” words (score under 0.5) among your HSK 1 to 3 words. Choose “Words already seen”.",
+    noSeen: "You have not seen any HSK 1 to 3 word yet: do a few quizzes in Vocabulary first.",
+    practise: "Practise",
+    structuresNote: "Never-practised structures first, then those missed last time. Claude corrects each sentence.",
+    claudeCorrects: "Claude corrects each sentence.",
+    claudeWriting: "Claude is writing the set…",
+    newClaudeSet: "New set (Claude)",
+    inBank: (n: number) => `${n} questions in the bank`,
+    extra: "Beyond the exam",
+    setsOf10: "Sets of 10 sentences",
+    dictation: "Sentence dictation",
+    dictationHow:
+      "A whole sentence played twice: write it in characters, then see each character corrected, with the pinyin and the translation. Sentences never done come first, then the missed ones.",
+    startDictation: "Start a dictation",
+    dictationCounts: (n: number, fresh: number) => `${n} sentences at this level · ${fresh} never done`,
   },
-  {
-    value: "structures",
-    label: "Structures de grammaire",
-    description: "Une structure du HSK 2–3 (ex. 虽然……，但是……) : écris une phrase qui l'emploie.",
-    icon: BookOpen,
+  fr: {
+    sources: {
+      seen: { label: "Mots déjà vus", description: "Un mot au hasard parmi ceux que tu as déjà vus (HSK 1 à 3).", short: "mots déjà vus" },
+      weak: { label: "Mots à revoir", description: "Un mot au hasard parmi tes 50 mots « À revoir » au score le plus bas.", short: "mots à revoir" },
+      structures: {
+        label: "Structures de grammaire",
+        description: "Une structure du HSK 2–3 (ex. 虽然……，但是……) : écris une phrase qui l'emploie.",
+        short: "structures de grammaire",
+      },
+    },
+    sections: {
+      listening: {
+        title: "Écoute",
+        intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois, comme à l'examen.",
+        noun: "l'épreuve d'écoute",
+      },
+      reading: {
+        title: "Lecture",
+        intro: "Les parties de l'épreuve de compréhension écrite (阅读) du nouveau HSK : associer des phrases, compléter avec le bon mot, lire un petit texte et répondre aux questions ★.",
+        noun: "l'épreuve de lecture",
+      },
+      writing: {
+        title: "Écriture HSK",
+        intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractère d'après le pinyin, phrase à remettre dans l'ordre ou à écrire avec un mot imposé.",
+        noun: "l'épreuve d'écriture",
+      },
+    },
+    noQuestions: "Aucune question disponible pour ce choix.",
+    newSet: (n: number) => `Nouvelle série prête (encore ${n} aujourd'hui).`,
+    onlyFew: (n: number, weak: boolean, part: string) =>
+      `Seulement ${n} mot${n > 1 ? "s" : ""} ${weak ? "à revoir" : "déjà vu" + (n > 1 ? "s" : "")} : la partie ${part} aura ${n} question${n > 1 ? "s" : ""}.`,
+    loadSetFailed: "Impossible de charger la série.",
+    format: (label: string, hint: string) => `Format ${label} — ${hint}`,
+    loadFailed: "Impossible de charger les exercices.",
+    readingOnly: (label: string) => `La lecture n'est proposée qu'au format ${label}. Change de format en haut à droite pour t'entraîner.`,
+    noWriting: (level: number, label: string) =>
+      `Le HSK ${level} (${label}) n'a pas d'épreuve d'écriture : elle commence au HSK 2 dans le nouveau format et au HSK 3 dans l'ancien.`,
+    doAll: (noun: string) => `Faire toute ${noun}`,
+    allParts: (n: number) => `${n} questions, toutes les parties à la suite, comme le jour de l'examen.`,
+    part2: (source: string) => ` Partie 2 : ${source}.`,
+    start: "Commencer",
+    part: (n: string) => `Partie ${n}`,
+    questionsRange: (r: string) => `Questions ${r}`,
+    nQuestions: (n: number) => `${n} questions`,
+    best: "Meilleur :",
+    last: "Dernier :",
+    notReproduced: "Non reproduite",
+    imposedWords: "Mots imposés",
+    structuresCount: (n: number, fresh: number) => `${n} structures · ${fresh} jamais travaillée${fresh > 1 ? "s" : ""}`,
+    wordsCount: (n: number, setOf: boolean) => `${n} mot${n > 1 ? "s" : ""}${setOf ? ` · série de ${n}` : ""}`,
+    noWeak: "Aucun mot « À revoir » (score sous 0,5) dans tes mots des HSK 1 à 3. Choisis « Mots déjà vus ».",
+    noSeen: "Tu n'as encore vu aucun mot des HSK 1 à 3 : fais d'abord quelques quiz dans Compréhension.",
+    practise: "S'entraîner",
+    structuresNote: "D'abord les structures jamais travaillées, puis celles ratées la dernière fois. Claude corrige chaque phrase.",
+    claudeCorrects: "Claude corrige chaque phrase.",
+    claudeWriting: "Claude écrit la série…",
+    newClaudeSet: "Nouvelle série (Claude)",
+    inBank: (n: number) => `${n} questions dans la banque`,
+    extra: "En plus de l'examen",
+    setsOf10: "Séries de 10 phrases",
+    dictation: "Dictée de phrases",
+    dictationHow:
+      "Une phrase entière lue deux fois : écris-la en caractères, puis vois chaque caractère corrigé, avec le pinyin et la traduction. Les phrases jamais faites passent d'abord, puis celles ratées.",
+    startDictation: "Commencer une dictée",
+    dictationCounts: (n: number, fresh: number) => `${n} phrases à ce niveau · ${fresh} jamais faite${fresh > 1 ? "s" : ""}`,
   },
+});
+
+const WORD_SOURCES: { value: SentenceWords; icon: typeof History }[] = [
+  { value: "seen", icon: History },
+  { value: "weak", icon: TriangleAlert },
+  { value: "structures", icon: BookOpen },
 ];
-
-const SOURCE_LABEL: Record<SentenceWords, string> = {
-  seen: "mots déjà vus",
-  weak: "mots à revoir",
-  structures: "structures de grammaire",
-};
-import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
-
-const COPY: Record<Section, { title: string; intro: string; noun: string }> = {
-  listening: {
-    title: "Écoute",
-    intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois, comme à l'examen.",
-    noun: "l'épreuve d'écoute",
-  },
-  reading: {
-    title: "Lecture",
-    intro: "Les parties de l'épreuve de compréhension écrite (阅读) du nouveau HSK : associer des phrases, compléter avec le bon mot, lire un petit texte et répondre aux questions ★.",
-    noun: "l'épreuve de lecture",
-  },
-  writing: {
-    title: "Écriture HSK",
-    intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractère d'après le pinyin, phrase à remettre dans l'ordre ou à écrire avec un mot imposé.",
-    noun: "l'épreuve d'écriture",
-  },
-};
 
 export function PracticePage({ section }: { section: Section }) {
   const { version } = useHskVersion();
   const [level, setLevel] = useExerciseLevel();
   const [active, setActive] = useState<{ set: ExerciseSet; part: string } | null>(null);
   const [words, setWords] = useSentenceWords();
-  const copy = COPY[section];
+  const t = useT(M);
+  const copy = t.sections[section];
 
   const catalog = useQuery({
     queryKey: ["exercise-catalog", section, level, version],
@@ -111,20 +214,18 @@ export function PracticePage({ section }: { section: Section }) {
     retry: 0,
     onSuccess: (set, { part }) => {
       if (set.parts.length === 0) {
-        toast.error("Aucune question disponible pour ce choix.");
+        toast.error(t.noQuestions);
         return;
       }
       setActive({ set, part });
-      if (set.quota_remaining !== undefined) toast.success(`Nouvelle série prête (encore ${set.quota_remaining} aujourd'hui).`);
+      if (set.quota_remaining !== undefined) toast.success(t.newSet(set.quota_remaining));
       const short = set.parts.find((p) => p.word_source && p.word_source !== "structures" && p.items.length < p.count);
       if (short) {
-        toast.info(
-          `Seulement ${short.items.length} mot${short.items.length > 1 ? "s" : ""} ${short.word_source === "weak" ? "à revoir" : "déjà vu" + (short.items.length > 1 ? "s" : "")} : la partie ${short.part.slice(1)} aura ${short.items.length} question${short.items.length > 1 ? "s" : ""}.`
-        );
+        toast.info(t.onlyFew(short.items.length, short.word_source === "weak", short.part.slice(1)));
       }
     },
     onError: (error) =>
-      toast.error(error instanceof ApiError && error.detail ? error.detail : "Impossible de charger la série."),
+      toast.error(error instanceof ApiError && error.detail ? error.detail : t.loadSetFailed),
   });
 
   if (active) {
@@ -156,7 +257,7 @@ export function PracticePage({ section }: { section: Section }) {
 
       <LevelPicker level={level} onChange={setLevel} />
       <p className="-mt-3 text-sm text-muted-foreground">
-        Format {VERSION_INFO[version].label} — {VERSION_INFO[version].hint}
+        {t.format(VERSION_INFO[version].label, VERSION_INFO[version].hint)}
       </p>
 
       {catalog.isLoading ? (
@@ -166,21 +267,15 @@ export function PracticePage({ section }: { section: Section }) {
         </div>
       ) : catalog.isError ? (
         <Card>
-          <CardContent className="py-10 text-center text-muted-foreground">Impossible de charger les exercices.</CardContent>
+          <CardContent className="py-10 text-center text-muted-foreground">{t.loadFailed}</CardContent>
         </Card>
       ) : parts.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-muted-foreground">
             {section === "reading" ? (
-              <>
-                La lecture n&apos;est proposée qu&apos;au format {VERSION_INFO["3.0"].label}. Change de format en haut à droite
-                pour t&apos;entraîner.
-              </>
+              t.readingOnly(VERSION_INFO["3.0"].label)
             ) : (
-              <>
-                Le HSK {level} ({VERSION_INFO[version].label}) n&apos;a pas d&apos;épreuve d&apos;écriture : elle commence au HSK 2
-                dans le nouveau format et au HSK 3 dans l&apos;ancien.
-              </>
+              t.noWriting(level, VERSION_INFO[version].label)
             )}
           </CardContent>
         </Card>
@@ -190,16 +285,15 @@ export function PracticePage({ section }: { section: Section }) {
             <Card className="border-primary/40">
               <CardHeader className="flex-row flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <CardTitle>Faire toute {copy.noun}</CardTitle>
+                  <CardTitle>{t.doAll(copy.noun)}</CardTitle>
                   <CardDescription>
-                    {`${totalQuestions} questions, toutes les parties à la suite, comme le jour de l'examen.`}
-                    {parts.some((p) => p.word_counts) &&
-                      ` Partie 2 : ${SOURCE_LABEL[words]}.`}
+                    {t.allParts(totalQuestions)}
+                    {parts.some((p) => p.word_counts) && t.part2(t.sources[words].short)}
                   </CardDescription>
                 </div>
                 <Button onClick={() => start.mutate({ part: "all", fresh: false })} disabled={start.isPending}>
                   {start.isPending && start.variables?.part === "all" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-                  Commencer
+                  {t.start}
                 </Button>
               </CardHeader>
             </Card>
@@ -243,6 +337,7 @@ function PartCard({
   words: SentenceWords;
   onWords: (w: SentenceWords) => void;
 }) {
+  const t = useT(M);
   const unavailable = part.type === "unavailable";
   const counts = part.word_counts;
   const loading = (fresh: boolean) => busy?.part === part.part && busy.fresh === fresh;
@@ -250,19 +345,19 @@ function PartCard({
     <Card>
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Partie {part.part.slice(1)}</span>
-          <span>Questions {part.numbers.replace("-", "–")}</span>
-          <span>{part.count} questions</span>
+          <span className="font-medium text-foreground">{t.part(part.part.slice(1))}</span>
+          <span>{t.questionsRange(part.numbers.replace("-", "–"))}</span>
+          <span>{t.nQuestions(part.count)}</span>
           {part.best && (
             <span className="inline-flex items-center gap-1">
               <Trophy className="h-3.5 w-3.5" />
-              Meilleur : {part.best.score}/{part.best.total}
+              {t.best} {part.best.score}/{part.best.total}
             </span>
           )}
           {part.last && (
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" />
-              Dernier : {part.last.score}/{part.last.total}
+              {t.last} {part.last.score}/{part.last.total}
             </span>
           )}
         </div>
@@ -272,11 +367,11 @@ function PartCard({
       <CardContent className="flex flex-wrap items-center gap-2">
         {unavailable ? (
           <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <Ban className="h-4 w-4" /> Non reproduite
+            <Ban className="h-4 w-4" /> {t.notReproduced}
           </p>
         ) : counts ? (
           <div className="flex w-full flex-col gap-3">
-            <div role="radiogroup" aria-label="Mots imposés" className="grid gap-2 sm:grid-cols-3">
+            <div role="radiogroup" aria-label={t.imposedWords} className="grid gap-2 sm:grid-cols-3">
               {WORD_SOURCES.map((s) => {
                 const Icon = s.icon;
                 const n = counts[s.value];
@@ -294,13 +389,13 @@ function PartCard({
                   >
                     <span className="flex items-center gap-2 font-semibold">
                       <Icon className="h-4 w-4 text-primary" />
-                      {s.label}
+                      {t.sources[s.value].label}
                     </span>
-                    <span className="mt-1 block text-sm text-muted-foreground">{s.description}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{t.sources[s.value].description}</span>
                     <span className="mt-1 block text-xs text-muted-foreground">
                       {s.value === "structures"
-                        ? `${n} structures · ${counts.structures_new ?? n} jamais travaillée${(counts.structures_new ?? n) > 1 ? "s" : ""}`
-                        : `${n} mot${n > 1 ? "s" : ""}${s.value === "weak" && n > 0 && n < part.count ? ` · série de ${n}` : ""}`}
+                        ? t.structuresCount(n, counts.structures_new ?? n)
+                        : t.wordsCount(n, s.value === "weak" && n > 0 && n < part.count)}
                     </span>
                   </button>
                 );
@@ -309,19 +404,19 @@ function PartCard({
             {counts[words] === 0 && (
               <p className="text-sm text-destructive">
                 {words === "weak"
-                  ? "Aucun mot « À revoir » (score sous 0,5) dans tes mots des HSK 1 à 3. Choisis « Mots déjà vus »."
-                  : "Tu n'as encore vu aucun mot des HSK 1 à 3 : fais d'abord quelques quiz dans Compréhension."}
+                  ? t.noWeak
+                  : t.noSeen}
               </p>
             )}
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => onStart(false)} disabled={!!busy || counts[words] === 0}>
                 {loading(false) ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-                S&apos;entraîner
+                {t.practise}
               </Button>
               <span className="text-xs text-muted-foreground">
                 {words === "structures"
-                  ? "D'abord les structures jamais travaillées, puis celles ratées la dernière fois. Claude corrige chaque phrase."
-                  : "Claude corrige chaque phrase."}
+                  ? t.structuresNote
+                  : t.claudeCorrects}
               </span>
             </div>
           </div>
@@ -329,13 +424,13 @@ function PartCard({
           <>
             <Button onClick={() => onStart(false)} disabled={!!busy || part.available === 0}>
               {loading(false) ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-              S&apos;entraîner
+              {t.practise}
             </Button>
             <Button variant="outline" onClick={() => onStart(true)} disabled={!!busy}>
               {loading(true) ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              {loading(true) ? "Claude écrit la série…" : "Nouvelle série (Claude)"}
+              {loading(true) ? t.claudeWriting : t.newClaudeSet}
             </Button>
-            <span className="text-xs text-muted-foreground">{part.available} questions dans la banque</span>
+            <span className="text-xs text-muted-foreground">{t.inBank(part.available)}</span>
           </>
         )}
       </CardContent>
@@ -354,41 +449,41 @@ function DictationCard({
   loading: boolean;
   onStart: () => void;
 }) {
+  const t = useT(M);
   return (
     <Card className="border-dashed">
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">En plus de l&apos;examen</span>
-          <span>Séries de 10 phrases</span>
+          <span className="font-medium text-foreground">{t.extra}</span>
+          <span>{t.setsOf10}</span>
           {info.best && (
             <span className="inline-flex items-center gap-1">
               <Trophy className="h-3.5 w-3.5" />
-              Meilleur : {info.best.score}/{info.best.total}
+              {t.best} {info.best.score}/{info.best.total}
             </span>
           )}
           {info.last && (
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" />
-              Dernier : {info.last.score}/{info.last.total}
+              {t.last} {info.last.score}/{info.last.total}
             </span>
           )}
         </div>
         <CardTitle className="flex items-center gap-2 text-lg">
           <PenLine className="h-5 w-5 text-primary" />
-          Dictée de phrases
+          {t.dictation}
         </CardTitle>
         <CardDescription>
-          Une phrase entière lue deux fois : écris-la en caractères, puis vois chaque caractère corrigé, avec le pinyin et la
-          traduction. Les phrases jamais faites passent d&apos;abord, puis celles ratées.
+          {t.dictationHow}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap items-center gap-2">
         <Button onClick={onStart} disabled={busy || info.available === 0}>
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-          Commencer une dictée
+          {t.startDictation}
         </Button>
         <span className="text-xs text-muted-foreground">
-          {info.available} phrases à ce niveau · {info.new} jamais faite{info.new > 1 ? "s" : ""}
+          {t.dictationCounts(info.available, info.new)}
         </span>
       </CardContent>
     </Card>

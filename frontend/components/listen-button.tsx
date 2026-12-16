@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useChineseSpeech } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { useTr } from "@/lib/i18n";
 
 type Props = {
   /** Chinese text to read (hanzi). */
@@ -20,6 +21,7 @@ type Props = {
 /** "Écouter" button: reads Chinese text with the device's voice. Click again to stop. */
 export function ListenButton({ text, label, rate, className }: Props) {
   const { speak, stop, speakingKey } = useChineseSpeech();
+  const tr = useTr();
   const playing = speakingKey === text;
 
   const onClick = () => {
@@ -37,7 +39,7 @@ export function ListenButton({ text, label, rate, className }: Props) {
       variant="ghost"
       size={label ? "sm" : "icon"}
       onClick={onClick}
-      aria-label={label ? undefined : `Écouter ${text}`}
+      aria-label={label ? undefined : `${tr("Listen to", "Écouter")} ${text}`}
       aria-pressed={playing}
       className={cn("text-muted-foreground", playing && "text-primary", className)}
     >

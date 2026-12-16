@@ -51,6 +51,8 @@ export type AccountSettings = {
   hsk_version: HskVersion;
   /** Vocabulary quiz (self-assessment): pinyin shown from the start of every card. */
   pinyin_locked: boolean;
+  /** Interface language; null until the user picks one. */
+  language?: "en" | "fr" | null;
 };
 
 export type EntryPublic = {

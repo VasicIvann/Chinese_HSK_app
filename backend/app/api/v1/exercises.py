@@ -16,6 +16,8 @@ from app.models import User
 from app.services import dictation_service, exercise_service, expression_service, grammar_service, llm_service
 from app.services.exercise_schema import GROUP_SIZES, InvalidItem, normalize
 from app.services.version_service import get_user_version
+from app.services.content_i18n import localize
+from app.core.language import tr
 
 log = logging.getLogger(__name__)
 router = APIRouter(tags=["exercises"])
@@ -76,7 +78,7 @@ class StructureCheckRequest(BaseModel):
 
 def _llm_ready() -> None:
     if not llm_service.is_configured():
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "API Anthropic non configurée côté serveur.")
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur."))
 
 
 @router.get("/exercises/catalog", summary="Parts of the paper (user's HSK version) with availability and scores.")
@@ -96,7 +98,7 @@ def get_catalog(
     }
     if section == "listening":
         out["dictation"] = dictation_service.summary(db, user.id, version, level)
-    return out
+    return localize(out)
 
 
 @router.get("/exercises/dictation", summary="A series of sentences to write down from the recording.")
@@ -106,7 +108,7 @@ def get_dictation(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    return dictation_service.build_set(db, user.id, _version(db, user, version), level)
+    return localize(dictation_service.build_set(db, user.id, _version(db, user, version), level))
 
 
 @router.get("/exercises/set", summary="A practice set for one part (or part=all for the whole section).")
@@ -125,9 +127,9 @@ def get_set(
 ) -> dict[str, Any]:
     version = _version(db, user, version)
     try:
-        return exercise_service.build_set(db, user.id, version, level, section, part, words=words)
+        return localize(exercise_service.build_set(db, user.id, version, level, section, part, words=words))
     except KeyError:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Partie introuvable : {part}.") from None
+        raise HTTPException(status.HTTP_404_NOT_FOUND, tr(f"Part not found: {part}.", f"Partie introuvable : {part}.")) from None
 
 
 @router.post("/exercises/results", status_code=status.HTTP_201_CREATED, summary="Save a finished set.")
@@ -157,10 +159,13 @@ def post_generate(
     version = _version(db, user, payload.version)
     part = exercise_service.find_part(version, payload.level, payload.section, payload.part)
     if part is None or not exercise_service.part_slots(part):
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Partie introuvable.")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, tr("Part not found.", "Partie introuvable."))
     if any(t == exercise_service.SENTENCE_TYPE for t, _ in exercise_service.part_slots(part)):
         raise HTTPException(
-            status.HTTP_400_BAD_REQUEST, "Pour cette partie, les mots viennent de ton vocabulaire : rien à générer."
+            status.HTTP_400_BAD_REQUEST, tr(
+                "For this part, the words come from your vocabulary: nothing to generate.",
+                "Pour cette partie, les mots viennent de ton vocabulaire : rien à générer.",
+            )
         )
     _llm_ready()
 
@@ -204,7 +209,7 @@ def post_generate(
             model_id=llm_service.get_model_id(),
         )
     if not items:
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "Les questions générées n'étaient pas utilisables. Réessaie.")
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, tr("The generated questions were not usable. Try again.", "Les questions générées n'étaient pas utilisables. Réessaie."))
 
     updated = expression_service.increment_daily_usage(
         db,
@@ -219,7 +224,7 @@ def post_generate(
         "level": payload.level,
         "section": payload.section,
         "part": payload.part,
-        "parts": [{**part, "items": items}],
+        "parts": [localize({**part, "items": items})],
         "quota_remaining": quota_remaining(user, "exercise_generation", updated.count),
     }
 
@@ -261,16 +266,22 @@ def post_skip(
     if payload.words == "structures":
         known = {f"{exercise_service.STRUCTURE_PREFIX}{s['id']}" for s in exercise_service.structures()}
         if payload.skipped not in known:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, "Structure inconnue.")
+            raise HTTPException(status.HTTP_404_NOT_FOUND, tr("Unknown structure.", "Structure inconnue."))
         # Skipped because it is already mastered: last priority from now on.
         exercise_service.mark_structure_known(db, user.id, version, payload.level, payload.skipped)
     item = exercise_service.replacement_item(
         db, user.id, version, payload.level, payload.words, {payload.skipped, *payload.exclude}, random.Random()
     )
     if item is None:
-        what = "structure" if payload.words == "structures" else "mot"
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Plus d'autre {what} disponible pour cette série.")
-    return {"item": item}
+        structures = payload.words == "structures"
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            tr(
+                f"No other {'structure' if structures else 'word'} left for this set.",
+                f"Plus d'autre {'structure' if structures else 'mot'} disponible pour cette série.",
+            ),
+        )
+    return {"item": localize(item)}
 
 
 @router.post("/exercises/check-structure", summary="Claude grades a sentence written with an imposed grammar structure.")
@@ -307,5 +318,5 @@ def get_grammar(
     return {
         "level": level,
         "version": _version(db, user, version),
-        "points": grammar_service.points_with_progress(db, user.id, level),
+        "points": localize(grammar_service.points_with_progress(db, user.id, level)),
     }
