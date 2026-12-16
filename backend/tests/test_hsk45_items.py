@@ -227,3 +227,12 @@ def test_measure_words_of_levels_4_and_5_in_both_languages(client, seed_quizzes)
         assert len(quiz["questions"]) >= 10
     # HSK 2.0 has measure words at levels 4 and 5 too.
     assert len(client.get("/v1/classifiers?level=5&version=2.0", headers=headers).json()["classifiers"]) > 47
+
+
+def test_writing_topics_for_levels_4_and_5(client, seed_quizzes) -> None:
+    headers = _token(client, "topics45@example.com")
+    for level in (4, 5):
+        fr = client.get(f"/v1/expression/subjects?level={level}", headers={**headers, "X-Language": "fr"}).json()
+        en = client.get(f"/v1/expression/subjects?level={level}", headers={**headers, "X-Language": "en"}).json()
+        assert len(fr) == len(en) == 12
+        assert fr[0]["subject"] != en[0]["subject"] and fr[0]["keywords"] == en[0]["keywords"]
