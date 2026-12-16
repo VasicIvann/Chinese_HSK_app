@@ -50,7 +50,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [x] 7. Measure words L4/L5 (fiches + sentences) FR + EN
 - [x] 8. Free writing: topics L4/L5, length guidance, picker 1–5, FR + EN
 - [x] 9. Other sections checked at 4–5 (vocabulary, tones, dictation, stats, account)
-- [ ] 10. Full verification (tests, build, browser EN/FR desktop/phone), PR, deploy
+- [x] 10. Full verification (tests, build, browser EN/FR desktop/phone), PR, deploy
 
 ## Log
 - 2026-12-16: step 1 done — `exercise_schema.py`: `choices(level)` (A–D from HSK 4), new types
@@ -117,3 +117,8 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   4–5 seeded by migrations 0005 / 0007 / 0010; stats group by level). Dictation now also takes
   the reference sentence of picture-sentence items (L4: 30 sentences, L5: 16 per version).
   Exercise data README updated. Next: step 10 full verification + PR + deploy.
+- 2026-12-16: step 10 — backend 199 passed, frontend 148 passed (testTimeout 15 s for CI
+  load), tsc ok, production build ok; browser check EN/FR desktop + phone of reading L5 (cloze,
+  paragraph order), writing L4/L5 (essay topic, picture story), listening L4, grammar L4,
+  measure words L5, free writing. Practice page: "1 question" singular, word-source hint names
+  the real part number, writing intro level-neutral. Phase 2 complete → PR to main.

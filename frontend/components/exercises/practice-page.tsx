@@ -74,7 +74,7 @@ const M = messages({
       },
       writing: {
         title: "HSK Writing",
-        intro: "The parts of the real HSK writing test (书写): character from pinyin, sentence to put in order or to write with a given word.",
+        intro: "The parts of the real HSK writing test (书写): characters from pinyin and sentences up to HSK 3, then sentences to build, pictures to describe and texts to write, corrected by Claude.",
         noun: "writing test",
       },
     },
@@ -90,11 +90,11 @@ const M = messages({
       `HSK ${level} (${label}) has no writing test: it starts at HSK 2 in the new format and at HSK 3 in the old one.`,
     doAll: (noun: string) => `Take the whole ${noun}`,
     allParts: (n: number) => `${n} questions, all parts in a row, as on exam day.`,
-    part2: (source: string) => ` Part 2: ${source}.`,
+    part2: (n: string, source: string) => ` Part ${n}: ${source}.`,
     start: "Start",
     part: (n: string) => `Part ${n}`,
-    questionsRange: (r: string) => `Questions ${r}`,
-    nQuestions: (n: number) => `${n} questions`,
+    questionsRange: (r: string) => (/[-–]/.test(r) ? `Questions ${r}` : `Question ${r}`),
+    nQuestions: (n: number) => (n === 1 ? "1 question" : `${n} questions`),
     best: "Best:",
     last: "Last:",
     notReproduced: "Not reproduced",
@@ -109,7 +109,7 @@ const M = messages({
     claudeCorrects: "Claude corrects each sentence.",
     claudeWriting: "Claude is writing the set…",
     newClaudeSet: "New set (Claude)",
-    inBank: (n: number) => `${n} questions in the bank`,
+    inBank: (n: number) => (n === 1 ? "1 question in the bank" : `${n} questions in the bank`),
     extra: "Beyond the exam",
     setsOf10: "Sets of 10 sentences",
     dictation: "Sentence dictation",
@@ -141,7 +141,7 @@ const M = messages({
       },
       writing: {
         title: "Écriture HSK",
-        intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractère d'après le pinyin, phrase à remettre dans l'ordre ou à écrire avec un mot imposé.",
+        intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractères d'après le pinyin et phrases jusqu'au HSK 3, puis phrases à construire, images à décrire et textes à rédiger, corrigés par Claude.",
         noun: "l'épreuve d'écriture",
       },
     },
@@ -157,11 +157,11 @@ const M = messages({
       `Le HSK ${level} (${label}) n'a pas d'épreuve d'écriture : elle commence au HSK 2 dans le nouveau format et au HSK 3 dans l'ancien.`,
     doAll: (noun: string) => `Faire toute ${noun}`,
     allParts: (n: number) => `${n} questions, toutes les parties à la suite, comme le jour de l'examen.`,
-    part2: (source: string) => ` Partie 2 : ${source}.`,
+    part2: (n: string, source: string) => ` Partie ${n} : ${source}.`,
     start: "Commencer",
     part: (n: string) => `Partie ${n}`,
-    questionsRange: (r: string) => `Questions ${r}`,
-    nQuestions: (n: number) => `${n} questions`,
+    questionsRange: (r: string) => (/[-–]/.test(r) ? `Questions ${r}` : `Question ${r}`),
+    nQuestions: (n: number) => (n === 1 ? "1 question" : `${n} questions`),
     best: "Meilleur :",
     last: "Dernier :",
     notReproduced: "Non reproduite",
@@ -176,7 +176,7 @@ const M = messages({
     claudeCorrects: "Claude corrige chaque phrase.",
     claudeWriting: "Claude écrit la série…",
     newClaudeSet: "Nouvelle série (Claude)",
-    inBank: (n: number) => `${n} questions dans la banque`,
+    inBank: (n: number) => (n === 1 ? "1 question dans la banque" : `${n} questions dans la banque`),
     extra: "En plus de l'examen",
     setsOf10: "Séries de 10 phrases",
     dictation: "Dictée de phrases",
@@ -246,6 +246,7 @@ export function PracticePage({ section }: { section: Section }) {
   const playable = parts.filter(
     (p) => !p.extra && p.type !== "unavailable" && (p.word_counts ? p.word_counts[words] > 0 : p.available > 0)
   );
+  const wordsPart = playable.find((p) => p.word_counts);
   const totalQuestions = playable.reduce((n, p) => n + p.count, 0);
 
   return (
@@ -291,7 +292,7 @@ export function PracticePage({ section }: { section: Section }) {
                   <CardTitle>{t.doAll(copy.noun)}</CardTitle>
                   <CardDescription>
                     {t.allParts(totalQuestions)}
-                    {parts.some((p) => p.word_counts) && t.part2(t.sources[words].short)}
+                    {wordsPart && t.part2(wordsPart.part.replace(/\D/g, ""), t.sources[words].short)}
                   </CardDescription>
                 </div>
                 <Button onClick={() => start.mutate({ part: "all", fresh: false })} disabled={start.isPending}>
