@@ -32,7 +32,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from app.services.exercise_schema import InvalidItem, chinese_texts, normalize, shuffle_item  # noqa: E402
-from app.services.exercise_service import GROUP_TYPES, part_slots  # noqa: E402
+from app.services.exercise_service import part_slots, questions_in  # noqa: E402
 
 DATA = BACKEND / "data"
 SRC = DATA / "exercises" / "src"
@@ -203,7 +203,7 @@ def build(check_only: bool) -> int:
                 for part in plist:
                     for item_type, count in part_slots(part):
                         have = sum(
-                            len(i["items"]) if i["type"] in GROUP_TYPES else 1
+                            questions_in(i)
                             for i in items
                             if i["type"] == item_type and i["level"] == int(level) and version in i["versions"]
                         )

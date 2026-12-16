@@ -82,12 +82,18 @@ def test_read_passage_has_two_questions_with_translations() -> None:
 
 
 def test_reading_bank_is_hsk3_format_and_answers_are_spread() -> None:
-    reading = [i for i in es.bank() if i["type"] in ("read_pic_match", "read_match", "word_fill", "read_mcq", "read_passage")]
+    # Levels 1-3: HSK 3.0 only (levels 4-5 have reading in both versions).
+    reading = [
+        i for i in es.bank()
+        if i["type"] in ("read_pic_match", "read_match", "word_fill", "read_mcq", "read_passage") and i["level"] <= 3
+    ]
     assert len(reading) >= 70
     assert all("3.0" in i["versions"] for i in reading)
     # The sources write the right answer first: the build must have shuffled it.
     mcq_answers = {i["answer"] for i in reading if i["type"] == "read_mcq"}
     assert mcq_answers == {0, 1, 2}
+    upper = {i["answer"] for i in es.bank() if i["type"] == "read_mcq" and i["level"] >= 4}
+    assert upper == {0, 1, 2, 3}
 
 
 def test_reading_catalog_and_full_paper(client: TestClient) -> None:

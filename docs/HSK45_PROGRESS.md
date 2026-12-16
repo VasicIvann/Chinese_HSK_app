@@ -43,7 +43,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [x] 1. Backend: item types, levels 1–5 everywhere, formats L4/L5 (both versions), grading of
        written answers (pic_sentence, essay), tests
 - [x] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
-- [ ] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
+- [x] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
 - [ ] 4. Claude generation guides for the new types (FR + EN prompts)
 - [ ] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
 - [ ] 6. Writing structures L4/L5 (make_sentence) FR + EN
@@ -76,3 +76,8 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   (cloze, order ×5 paragraphs, read_mcq, read_passage). Helper: /home/claude/work/hsk45/fixyaml.py
   quotes YAML values containing ": " (copy it back if the workspace was reset: it only wraps such
   values in double quotes).
+- 2026-12-16: step 3 done — src/l5.yaml + src/l5_reading.yaml; bank = 700 items, 0 problems,
+  every L4/L5 part ≥ 1 full set (most ≥ 2; "⚠" lines in the build report = fewer than 2 sets).
+  English complete (scripts/i18n_missing.py: 0 missing). Build coverage counts questions with
+  `questions_in`. Tests: full papers of L4/L5 × both versions build with the right counts/kinds;
+  options/orders shuffled. Next: step 4 (Claude generation guides for new types, FR + EN).

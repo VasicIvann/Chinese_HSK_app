@@ -45,9 +45,13 @@
   "L4 reorder": 20,
   "L4 short_mcq": 30,
   "L4 word_fill": 4,
+  "L5 cloze": 6,
   "L5 essay": 8,
   "L5 long_mcq": 10,
+  "L5 order": 4,
   "L5 passage_group": 12,
+  "L5 read_mcq": 14,
+  "L5 read_passage": 8,
   "L5 reorder": 16,
   "L5 short_mcq": 24
  },
@@ -19424,6 +19428,1110 @@
    "id": "5-essay-008",
    "versions": [
     "2.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "在高速行驶的火车上，有一位老人不小心把刚买的新鞋从窗口掉下去一只，周围的人都觉得很{1}。没想到老人马上把另一只鞋也从窗口扔了出去。大家都很{2}，老人解释说：\"这一只鞋无论多么贵，对我来说都没有用了。如果有人捡到那一双鞋，说不定他还能穿呢！\"这个故事告诉我们，{3}，不如把它变成对别人有用的东西。",
+   "fr": "Dans un train lancé à grande vitesse, un vieil homme laissa tomber par la fenêtre une des chaussures neuves qu'il venait d'acheter ; autour de lui, tout le monde trouva ça bien dommage. À leur surprise, il jeta aussitôt l'autre chaussure par la fenêtre. Tous furent étonnés ; il expliqua : « Aussi chère soit-elle, cette chaussure seule ne me sert plus à rien. Si quelqu'un trouve la paire, il pourra peut-être la porter ! » Cette histoire nous apprend que, plutôt que de regretter ce qu'on a perdu, mieux vaut en faire quelque chose d'utile aux autres.",
+   "items": [
+    {
+     "options": [
+      "可笑",
+      "可爱",
+      "可怕",
+      "可惜"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "感动",
+      "生气",
+      "吃惊",
+      "害羞"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "买东西的时候要小心",
+      "老人的鞋太贵了",
+      "与其为失去的东西难过",
+      "坐火车要注意安全"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "5-cloze-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "现在越来越多的人喜欢骑电动自行车出门。这是因为它{1}，价格也比汽车便宜很多。而且在交通拥挤的城市里，骑电动车往往比开车还快，{2}。不过，电动车的速度比普通自行车快，如果不注意安全，很容易{3}。所以，骑车的时候一定要戴头盔，{4}。",
+   "fr": "De plus en plus de gens circulent en vélo électrique. C'est qu'il est léger et pratique, et bien moins cher qu'une voiture. En plus, dans les villes embouteillées, il est souvent plus rapide que la voiture, et pas besoin de chercher une place de stationnement. Mais il va plus vite qu'un vélo ordinaire : sans prudence, on a vite fait d'avoir un accident. Il faut donc toujours porter un casque et respecter le code de la route.",
+   "items": [
+    {
+     "options": [
+      "又轻又方便",
+      "只能在晚上骑",
+      "又重又慢",
+      "很难骑"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "所以路上的车越来越多",
+      "也不用找停车的地方",
+      "而且很容易坏",
+      "但是要花很多钱"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "出事故",
+      "感冒",
+      "迟到",
+      "迷路"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "遵守交通规则",
+      "骑得越快越好",
+      "最好晚上出门",
+      "少带东西"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "5-cloze-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "一天晚上，大老鼠带着一群小老鼠出去找东西吃。在一家人的厨房里，它们发现了很多好吃的东西，{1}。正在这时，突然传来了一阵猫叫声，小老鼠们吓得{2}。大老鼠却一点儿也不害怕，它对着猫大声地学了几声狗叫，猫一听，{3}。大老鼠回过头对小老鼠们说：\"看到了吧，{4}。\"",
+   "fr": "Un soir, une grosse souris emmena une bande de souriceaux chercher à manger. Dans la cuisine d'une maison, elles trouvèrent plein de bonnes choses et se mirent à manger joyeusement. Soudain, on entendit un miaulement : les souriceaux, terrifiés, s'enfuirent dans tous les sens. Mais la grosse souris n'eut pas peur du tout : elle imita bruyamment quelques aboiements, et le chat, en les entendant, s'enfuit aussitôt. La grosse souris se retourna vers les petits : « Vous voyez ? Savoir une langue étrangère de plus, c'est très utile ! »",
+   "items": [
+    {
+     "options": [
+      "于是马上回家了",
+      "可是它们都不饿",
+      "就高兴地吃了起来",
+      "但是门关着"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "一动也不动",
+      "哈哈大笑",
+      "四处逃跑",
+      "继续吃东西"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "睡着了",
+      "跳了过来",
+      "马上逃走了",
+      "也学起了狗叫"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "晚上不要出门",
+      "多会一门外语是很有用的",
+      "猫一点儿也不可怕",
+      "狗比猫厉害"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "5-cloze-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "很多人认为，早上空腹锻炼效果最好。其实，这种做法{1}。经过一夜的睡眠，人的血糖比较低，如果不吃东西就去跑步，{2}，严重的甚至会晕倒。医生建议，锻炼前半个小时最好吃一点儿东西，比如一片面包或者一个鸡蛋，{3}。另外，运动以后也不要马上吃大量的东西，{4}。",
+   "fr": "Beaucoup pensent que faire du sport le matin à jeun est le plus efficace. En réalité, cette pratique n'est pas forcément bonne pour la santé. Après une nuit de sommeil, la glycémie est assez basse ; si on va courir sans manger, on risque d'avoir des vertiges, voire de s'évanouir dans les cas graves. Les médecins conseillent de manger un peu une demi-heure avant, une tranche de pain ou un œuf par exemple, pour avoir assez d'énergie. Et après l'effort, il ne faut pas non plus manger beaucoup tout de suite : mieux vaut se reposer un moment.",
+   "items": [
+    {
+     "options": [
+      "是医生推荐的",
+      "对身体不一定好",
+      "已经很流行了",
+      "只适合年轻人"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "跑得会更快",
+      "会觉得很饿",
+      "很容易头晕",
+      "身体会更健康"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "这样可以减肥",
+      "这样跑得更远",
+      "这样才有足够的力气",
+      "这样会更饿"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "应该多喝咖啡",
+      "最好马上睡觉",
+      "最好先休息一会儿",
+      "应该继续运动"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "5-cloze-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "中国人喝茶的历史已经有几千年了。在古代，茶{1}，后来才慢慢变成了人们日常生活中的饮料。不同地方的人喝的茶也不一样：南方人喜欢喝绿茶，北方人更喜欢喝花茶。喝茶不仅能解渴，{2}。在中国，客人来了，主人一般会先{3}，这是一种基本的礼貌。现在，茶文化{4}，越来越多的外国人也开始喜欢上了中国茶。",
+   "fr": "Les Chinois boivent du thé depuis des milliers d'années. Dans l'Antiquité, le thé servait d'abord de médicament, puis il est peu à peu devenu une boisson de tous les jours. Selon les régions, on ne boit pas le même thé : le Sud préfère le thé vert, le Nord le thé aux fleurs. Le thé ne fait pas que désaltérer : il aide aussi à se détendre. En Chine, quand un invité arrive, l'hôte commence généralement par lui servir une tasse de thé : c'est une politesse de base. Aujourd'hui, la culture du thé s'est répandue dans le monde entier, et de plus en plus d'étrangers se mettent à aimer le thé chinois.",
+   "items": [
+    {
+     "options": [
+      "最早是被当作药用的",
+      "是从外国传来的",
+      "只有皇帝能喝",
+      "非常便宜"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "所以很少有人喝",
+      "还能当饭吃",
+      "但是很难买到",
+      "还能让人放松"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "请客人吃饭",
+      "给客人倒一杯茶",
+      "让客人自己做饭",
+      "送客人一个礼物"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "已经传到了世界各地",
+      "只在南方流行",
+      "越来越不受欢迎",
+      "已经消失了"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "5-cloze-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "小王刚到一家公司工作的时候，总觉得自己的能力比别人强，{1}。有一次，经理让他和同事一起完成一个项目，他坚持按照自己的想法做，结果{2}。经理没有批评他，只是对他说：\"一个人走得快，一群人走得远。\"从那以后，小王改变了很多，{3}，工作也越来越顺利了。",
+   "fr": "Quand Xiao Wang est arrivé dans son entreprise, il se croyait toujours plus capable que les autres et n'aimait pas écouter leurs avis. Un jour, le directeur lui a confié un projet à mener avec des collègues ; il a tenu à tout faire à sa façon, et le projet a échoué. Le directeur ne l'a pas réprimandé, il lui a seulement dit : « Seul, on va plus vite ; ensemble, on va plus loin. » Depuis, Xiao Wang a beaucoup changé : il apprend à collaborer avec les autres, et son travail se passe de mieux en mieux.",
+   "items": [
+    {
+     "options": [
+      "不喜欢听别人的意见",
+      "跟同事关系很好",
+      "所以每天都加班",
+      "常常帮助别人"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "他得到了奖金",
+      "同事们都很高兴",
+      "经理很满意",
+      "项目失败了"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "不再说话了",
+      "决定换一个工作",
+      "学会了和别人合作",
+      "变得更骄傲了"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "5-cloze-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 5,
+   "segments": [
+    "后来，他到一所寺庙里学习。冬天特别冷，他就用冷水洗脸，让自己清醒。",
+    "就这样，他坚持学习了很多年，终于成了一个很有学问的人。",
+    "范仲淹小时候家里很穷，父亲去世得早，母亲带着他生活。",
+    "他每天只煮一锅粥，等粥凉了以后分成四块，早晚各吃两块。",
+    "他从小就很爱读书，可是家里买不起书，他只好到别人家去借。"
+   ],
+   "answer": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "fr": "Enfant, Fan Zhongyan était très pauvre ; son père était mort tôt et sa mère l'élevait seule. Il adorait lire depuis tout petit, mais la famille ne pouvait pas acheter de livres, il devait les emprunter. Plus tard, il étudia dans un temple. L'hiver était glacial ; il se lavait le visage à l'eau froide pour rester éveillé. Chaque jour, il ne cuisait qu'une marmite de bouillie de riz qu'il découpait, une fois refroidie, en quatre parts : deux le matin, deux le soir. Il persévéra ainsi pendant des années et devint un homme très savant.",
+   "id": "5-order-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 5,
+   "segments": [
+    "毕业后，她又回到中国，走遍了很多有名的产茶地区，向茶农学习种茶和做茶。",
+    "在杭州，她第一次喝到了龙井茶，从此对中国茶产生了浓厚的兴趣。",
+    "桑国亚是一位来自法国的姑娘，十年前第一次来中国旅游。",
+    "回国以后，她开始学习汉语，还专门去大学读了茶文化专业。",
+    "现在，她在法国开了一家茶馆，经常给当地人介绍中国的茶文化。"
+   ],
+   "answer": [
+    2,
+    1,
+    3,
+    0,
+    4
+   ],
+   "fr": "Sang Guoya est une jeune Française venue pour la première fois en Chine il y a dix ans, en voyage. À Hangzhou, elle a bu pour la première fois du thé Longjing et s'est dès lors passionnée pour le thé chinois. De retour chez elle, elle s'est mise au chinois et a même étudié la culture du thé à l'université. Diplômée, elle est revenue en Chine, a parcouru de nombreuses régions productrices et appris auprès des cultivateurs à planter et préparer le thé. Aujourd'hui, elle a ouvert une maison de thé en France et fait souvent découvrir la culture chinoise du thé aux habitants.",
+   "id": "5-order-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 5,
+   "segments": [
+    "老人笑着说：\"生活中的痛苦就像这些盐，如果你的心像杯子一样小，就会觉得很苦；如果像湖一样大，就不会觉得那么苦了。\"",
+    "年轻人喝了一口，说：\"一点儿也不咸。\"",
+    "有一个年轻人，总觉得自己的生活不顺利，于是去请教一位老人。",
+    "老人没有说话，只是拿来一杯水，往里面放了一勺盐，让他喝。年轻人喝了一口，说：\"太咸了。\"",
+    "老人又带他来到湖边，把同样多的盐撒进湖里，让他再尝一尝湖水。"
+   ],
+   "answer": [
+    2,
+    3,
+    4,
+    1,
+    0
+   ],
+   "fr": "Un jeune homme, trouvant que sa vie allait mal, alla demander conseil à un vieil homme. Sans un mot, le vieil homme apporta un verre d'eau, y mit une cuillerée de sel et le lui fit boire. Le jeune homme en but une gorgée : « C'est trop salé. » Le vieil homme l'emmena alors au bord d'un lac, y jeta la même quantité de sel et lui fit goûter l'eau du lac. Le jeune homme en but : « Ce n'est pas salé du tout. » Le vieil homme sourit : « Les peines de la vie sont comme ce sel : si ton cœur est petit comme un verre, tu les trouves très amères ; s'il est grand comme un lac, elles le sont beaucoup moins. »",
+   "id": "5-order-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 5,
+   "segments": [
+    "熊猫最爱吃的食物是竹子，一只成年熊猫每天要吃十几公斤竹子，大部分时间都在吃和睡。",
+    "熊猫是中国特有的动物，主要生活在四川、陕西等地的山区。",
+    "它们的样子很可爱，身体是黑白两色，眼睛周围有两个黑圈，看起来像戴了一副眼镜。",
+    "经过多年的保护，现在熊猫的数量已经慢慢增加了，越来越多的人也开始关心它们。",
+    "由于生活环境被破坏，野生熊猫的数量曾经很少，一度面临灭绝的危险。"
+   ],
+   "answer": [
+    1,
+    2,
+    0,
+    4,
+    3
+   ],
+   "fr": "Le panda est un animal propre à la Chine, qui vit surtout dans les régions montagneuses du Sichuan, du Shaanxi, etc. Il est très mignon : son corps est noir et blanc, et ses yeux sont entourés de deux cercles noirs, comme s'il portait des lunettes. Sa nourriture préférée est le bambou : un panda adulte en mange plus de dix kilos par jour et passe le plus clair de son temps à manger et dormir. À cause de la destruction de son habitat, les pandas sauvages ont été très peu nombreux, au point d'être un temps menacés d'extinction. Après des années de protection, leur nombre augmente peu à peu, et de plus en plus de gens s'intéressent à eux.",
+   "id": "5-order-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "研究发现，人在心情好的时候，往往更愿意帮助别人；而在心情不好的时候，对别人的需要也不太注意。所以，如果你想请别人帮忙，最好选择对方心情好的时候。",
+   "question": "根据这段话，可以知道：",
+   "fr": "Des recherches montrent que lorsqu'on est de bonne humeur, on est souvent plus disposé à aider les autres ; quand on est de mauvaise humeur, on fait peu attention aux besoins d'autrui. Donc, si vous voulez demander un service, choisissez plutôt un moment où l'autre est de bonne humeur.",
+   "question_fr": "★ D'après ce passage, on sait que :",
+   "options": [
+    "心情不好的人更愿意帮忙",
+    "帮助别人会让人生气",
+    "心情好的人更愿意帮忙",
+    "请人帮忙要送礼物"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "一个人的穿着能反映出他的性格和生活态度。但是只根据穿着来判断一个人，常常会出错。有的人虽然穿得很普通，却很有学问；有的人穿得很漂亮，却不一定靠得住。",
+   "question": "这段话主要告诉我们：",
+   "fr": "La tenue d'une personne peut refléter son caractère et son attitude face à la vie. Mais juger quelqu'un uniquement sur sa tenue mène souvent à l'erreur : certains, habillés très simplement, sont très savants ; d'autres, très élégants, ne sont pas forcément fiables.",
+   "question_fr": "★ Ce passage nous dit surtout :",
+   "options": [
+    "不能只根据穿着判断人",
+    "要多买好看的衣服",
+    "穿得漂亮的人更可靠",
+    "性格比学问重要"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-read_mcq-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "很多城市都有\"共享单车\"。人们用手机就能找到附近的自行车，骑到目的地以后停在路边就可以了，非常方便。不过，也有一些人用完车以后随便乱放，影响了别人走路。",
+   "question": "关于共享单车，下面哪个正确？",
+   "fr": "Beaucoup de villes ont des « vélos partagés ». Avec son téléphone, on trouve un vélo à proximité, et une fois arrivé on le laisse au bord de la route : c'est très pratique. Mais certains, après usage, les laissent n'importe où, ce qui gêne les piétons.",
+   "question_fr": "★ À propos des vélos en libre-service, laquelle est vraie ?",
+   "options": [
+    "用手机就能找车",
+    "必须停在家里",
+    "只能骑一个小时",
+    "价格很贵"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-read_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "有些父母喜欢替孩子做所有的事情，生怕孩子吃苦。其实，这样做反而不利于孩子成长。孩子只有自己去经历、去尝试，才能慢慢学会独立。",
+   "question": "作者认为父母应该：",
+   "fr": "Certains parents aiment tout faire à la place de leurs enfants, de peur qu'ils ne souffrent. En réalité, cela nuit à leur développement : ce n'est qu'en vivant et en essayant les choses par eux-mêmes que les enfants apprennent peu à peu l'autonomie.",
+   "question_fr": "★ Selon l'auteur, les parents devraient :",
+   "options": [
+    "让孩子自己去尝试",
+    "替孩子做所有的事",
+    "不让孩子吃苦",
+    "多给孩子买东西"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-read_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "植物也需要\"休息\"。很多植物白天进行光合作用，到了晚上就会把叶子合起来。科学家发现，如果晚上一直开着灯照植物，它们反而会长得不好。",
+   "question": "根据这段话，可以知道：",
+   "fr": "Les plantes aussi ont besoin de « repos ». Beaucoup font la photosynthèse le jour et referment leurs feuilles le soir. Les scientifiques ont découvert que si on les éclaire toute la nuit, elles poussent au contraire moins bien.",
+   "question_fr": "★ D'après ce passage, on sait que :",
+   "options": [
+    "植物不需要休息",
+    "灯光能让植物长得更好",
+    "植物晚上长得最快",
+    "晚上一直照灯对植物不好"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-read_mcq-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "小刘性格内向，平时不爱说话。但是一说到电脑，他就像变了一个人，能说上好几个小时。同事们的电脑出了问题，都会第一个想到找他。",
+   "question": "关于小刘，可以知道：",
+   "fr": "Xiao Liu est introverti et parle peu d'habitude. Mais dès qu'on parle d'informatique, il devient un autre homme et peut en parler des heures. Quand l'ordinateur d'un collègue tombe en panne, c'est à lui que tout le monde pense d'abord.",
+   "question_fr": "★ À propos de Xiao Liu, on sait que :",
+   "options": [
+    "不喜欢同事",
+    "很爱说话",
+    "很懂电脑",
+    "刚学电脑"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "每年的春节前后，是中国人回家的高峰。几亿人在差不多同一个时间回家过年，火车票、飞机票都非常难买。这就是有名的\"春运\"。",
+   "question": "\"春运\"是指：",
+   "fr": "Chaque année, autour du Nouvel An chinois, a lieu le pic des retours au pays. Des centaines de millions de personnes rentrent chez elles presque en même temps pour les fêtes, et les billets de train et d'avion sont très difficiles à obtenir : c'est le célèbre « chunyun ».",
+   "question_fr": "★ « Chunyun » désigne :",
+   "options": [
+    "春节前后大量的人回家",
+    "春天去旅游",
+    "春节的晚会",
+    "春天的运动会"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-read_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "有调查显示，现在年轻人平均每天看手机的时间超过五个小时。很多人睡觉前也要看一会儿手机，结果越看越精神，常常很晚才睡着。",
+   "question": "睡觉前看手机会：",
+   "fr": "Une enquête montre que les jeunes passent en moyenne plus de cinq heures par jour sur leur téléphone. Beaucoup le regardent encore un moment avant de dormir ; résultat, plus ils regardent, plus ils sont réveillés, et ils s'endorment souvent très tard.",
+   "question_fr": "★ Regarder son téléphone avant de dormir :",
+   "options": [
+    "让人更累",
+    "让人睡得更晚",
+    "对眼睛有好处",
+    "让人睡得更好"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "5-read_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "第一次见面时，人们往往会在几秒钟之内就对对方形成一个印象，这就是\"第一印象\"。第一印象虽然不一定准确，但是很难改变，所以去面试的时候，一定要注意自己的穿着和态度。",
+   "question": "关于第一印象，可以知道：",
+   "fr": "Lors d'une première rencontre, on se fait souvent une idée de l'autre en quelques secondes : c'est la « première impression ». Elle n'est pas forcément juste, mais elle est difficile à changer ; à un entretien, il faut donc soigner sa tenue et son attitude.",
+   "question_fr": "★ À propos de la première impression, on sait que :",
+   "options": [
+    "一定准确",
+    "需要很长时间形成",
+    "不重要",
+    "很难改变"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-read_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "黄山位于中国安徽省，以奇松、怪石、云海和温泉闻名。每年都有大量游客来这里看日出。不过，山上的天气变化很快，去之前最好查一下天气预报。",
+   "question": "去黄山之前最好：",
+   "fr": "Les monts Huangshan, dans la province de l'Anhui, sont célèbres pour leurs pins étranges, leurs rochers bizarres, leur mer de nuages et leurs sources chaudes. Chaque année, de nombreux visiteurs viennent y voir le lever du soleil. Mais le temps change vite en montagne : mieux vaut consulter la météo avant d'y aller.",
+   "question_fr": "★ Avant d'aller aux Huangshan, mieux vaut :",
+   "options": [
+    "多带一些钱",
+    "早上五点出发",
+    "查一下天气预报",
+    "买好温泉的票"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "很多人买东西时喜欢\"货比三家\"，也就是在买之前多去几家商店比较一下价格和质量。这样虽然要多花一些时间，但是可以买到更满意的东西。",
+   "question": "\"货比三家\"的好处是：",
+   "fr": "Beaucoup aiment « comparer trois boutiques » quand ils achètent quelque chose, c'est-à-dire faire plusieurs magasins pour comparer prix et qualité. Cela prend un peu plus de temps, mais on achète des choses dont on est plus satisfait.",
+   "question_fr": "★ L'avantage de « comparer trois boutiques » est :",
+   "options": [
+    "东西都会打折",
+    "可以多买东西",
+    "能买到更满意的东西",
+    "能节省时间"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "小周是一名快递员，每天要送一百多个包裹。虽然工作很辛苦，但是他总是笑着把包裹交给顾客。他说，看到顾客收到东西时高兴的样子，自己也觉得很开心。",
+   "question": "小周为什么觉得工作开心？",
+   "fr": "Xiao Zhou est livreur et distribue plus de cent colis par jour. Le travail est dur, mais il remet toujours les colis avec le sourire. Il dit que voir la joie des clients quand ils reçoivent leurs affaires le rend heureux lui aussi.",
+   "question_fr": "★ Pourquoi Xiao Zhou est-il heureux dans son travail ?",
+   "options": [
+    "工资很高",
+    "工作很轻松",
+    "看到顾客高兴",
+    "可以到处旅游"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "京剧是中国的传统艺术，已经有两百多年的历史了。京剧演员的脸上常常画着不同颜色的脸谱，不同的颜色代表不同的性格，比如红色代表忠诚，白色代表奸诈。",
+   "question": "根据这段话，京剧的脸谱：",
+   "fr": "L'opéra de Pékin est un art traditionnel chinois vieux de plus de deux cents ans. Les acteurs ont souvent le visage peint de maquillages de différentes couleurs, chaque couleur représentant un caractère : le rouge la loyauté, le blanc la fourberie, par exemple.",
+   "question_fr": "★ D'après ce passage, les maquillages de l'opéra de Pékin :",
+   "options": [
+    "没有什么意思",
+    "颜色代表性格",
+    "都是红色的",
+    "只有女演员画"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "5-read_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "刘教授退休以后并没有闲下来，他在社区开了一个免费的书法班，每周给附近的孩子们上两次课。他说，能把自己会的东西教给别人，是一件很幸福的事。",
+   "question": "刘教授退休以后：",
+   "fr": "Le professeur Liu ne s'est pas reposé après sa retraite : il a ouvert un cours de calligraphie gratuit dans son quartier et donne deux leçons par semaine aux enfants du voisinage. Il dit que transmettre ce qu'il sait aux autres est un grand bonheur.",
+   "question_fr": "★ Après sa retraite, le professeur Liu :",
+   "options": [
+    "去国外旅游",
+    "每天在家休息",
+    "又去大学上课",
+    "免费教孩子书法"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-read_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "桑国亚来自法国，是一位研究中国茶文化的年轻学者。十年前，她第一次来中国旅游，在杭州喝到了一杯龙井茶，从此就爱上了中国茶。为了更好地了解茶文化，她回国以后开始学习汉语，后来又专门到中国读了茶文化专业。毕业以后，她走遍了中国很多有名的产茶地区，跟茶农一起采茶、做茶，记录了大量的资料。现在，她在法国开了一家茶馆，经常举办茶文化讲座。她说：\"茶不只是一种饮料，更是一种生活态度。我希望让更多的人了解中国茶背后的故事。\"",
+   "fr": "Sang Guoya, Française, est une jeune chercheuse spécialiste de la culture chinoise du thé. Il y a dix ans, lors de son premier voyage en Chine, elle a bu une tasse de thé Longjing à Hangzhou et s'est dès lors éprise du thé chinois. Pour mieux comprendre cette culture, elle s'est mise au chinois à son retour, puis est venue en Chine étudier la culture du thé. Diplômée, elle a parcouru de nombreuses régions productrices, cueilli et préparé le thé avec les cultivateurs, et rassemblé une grande quantité de documents. Aujourd'hui, elle a ouvert une maison de thé en France et organise souvent des conférences. Elle dit : « Le thé n'est pas qu'une boisson, c'est aussi un art de vivre. J'aimerais que plus de gens connaissent les histoires qui se cachent derrière le thé chinois. »",
+   "items": [
+    {
+     "question": "桑国亚是怎么爱上中国茶的？",
+     "question_fr": "★ Comment Sang Guoya s'est-elle éprise du thé chinois ?",
+     "options": [
+      "在杭州喝了龙井茶",
+      "在法国上了茶文化课",
+      "看了一本关于茶的书",
+      "朋友送了她茶叶"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "毕业以后，桑国亚做了什么？",
+     "question_fr": "★ Qu'a fait Sang Guoya après son diplôme ?",
+     "options": [
+      "开了一家饭馆",
+      "在大学当老师",
+      "回法国找工作",
+      "去产茶地区学习"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "桑国亚认为茶是：",
+     "question_fr": "★ Pour Sang Guoya, le thé est :",
+     "options": [
+      "很难了解的东西",
+      "一种生活态度",
+      "只是一种饮料",
+      "很贵的东西"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "这段话主要介绍了：",
+     "question_fr": "★ Ce passage présente surtout :",
+     "options": [
+      "杭州的风景",
+      "一位爱中国茶的法国人",
+      "怎么做茶",
+      "中国茶的种类"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "5-read_passage-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "朋友买了一辆新车。周末，我和他一起去试车。车开得很顺利，我们一路上有说有笑。可是到了一个路口，前面突然冲出来一个骑自行车的孩子，朋友赶快踩了刹车，车停住了，孩子也没事。孩子的父亲跑过来，不停地道歉。朋友却笑着说：\"没关系，孩子没事就好。\"回家的路上，我问他为什么一点儿也不生气。他说：\"生气不能解决任何问题，反而会让大家都不开心。重要的是以后大家都要更小心。\"",
+   "fr": "Un ami a acheté une voiture neuve. Le week-end, je suis allé l'essayer avec lui. Tout se passait bien, on bavardait et riait en route. Mais à un carrefour, un enfant à vélo a soudain surgi devant nous ; mon ami a freiné à fond, la voiture s'est arrêtée et l'enfant n'a rien eu. Le père de l'enfant est accouru en s'excusant sans arrêt. Mais mon ami a dit en souriant : « Ce n'est rien, l'important c'est que l'enfant n'ait rien. » Sur le chemin du retour, je lui ai demandé pourquoi il ne s'était pas fâché du tout. Il a répondu : « La colère ne résout rien, elle rend juste tout le monde malheureux. L'important, c'est que tout le monde soit plus prudent à l'avenir. »",
+   "items": [
+    {
+     "question": "他们周末去做什么？",
+     "question_fr": "★ Que font-ils le week-end ?",
+     "options": [
+      "去看比赛",
+      "去修车",
+      "试新车",
+      "去接孩子"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "在路口发生了什么？",
+     "question_fr": "★ Que s'est-il passé au carrefour ?",
+     "options": [
+      "车坏了",
+      "他们迷路了",
+      "突然冲出来一个孩子",
+      "朋友生气了"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "朋友为什么不生气？",
+     "question_fr": "★ Pourquoi l'ami ne s'est-il pas fâché ?",
+     "options": [
+      "孩子的父亲给了钱",
+      "他不认识那个孩子",
+      "生气不能解决问题",
+      "车没有坏"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "5-read_passage-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "很多人都有过这样的经历：在网上看到一件很便宜的衣服，觉得很划算，就马上买了下来，可是收到以后才发现，衣服的质量很差，根本不能穿。这是因为人们在看到\"便宜\"、\"打折\"这些词的时候，往往会冲动消费，来不及认真思考自己是不是真的需要。专家建议，买东西之前，最好先问问自己三个问题：我真的需要它吗？我已经有类似的东西了吗？如果不打折，我还会买吗？",
+   "fr": "Beaucoup ont vécu ça : on voit en ligne un vêtement très bon marché, on trouve que c'est une affaire et on l'achète aussitôt ; mais à la réception, on découvre qu'il est de mauvaise qualité, impossible à porter. C'est que devant les mots « pas cher » ou « soldes », on achète souvent sur un coup de tête, sans prendre le temps de se demander si on en a vraiment besoin. Les experts conseillent de se poser trois questions avant d'acheter : en ai-je vraiment besoin ? Ai-je déjà quelque chose de semblable ? L'achèterais-je s'il n'était pas soldé ?",
+   "items": [
+    {
+     "question": "人们为什么会买到质量差的衣服？",
+     "question_fr": "★ Pourquoi achète-t-on des vêtements de mauvaise qualité ?",
+     "options": [
+      "商店不让退",
+      "看到便宜就马上买",
+      "不会在网上买东西",
+      "衣服太贵了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "根据这段话，\"冲动消费\"是指：",
+     "question_fr": "★ D'après ce passage, l'« achat impulsif » c'est :",
+     "options": [
+      "只买贵的东西",
+      "在网上买东西",
+      "买很多同样的东西",
+      "没有认真想就买东西"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "专家建议买东西以前：",
+     "question_fr": "★ Avant d'acheter, les experts conseillent :",
+     "options": [
+      "先问自己几个问题",
+      "等到打折再买",
+      "先去商店看看",
+      "先问问朋友"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "5-read_passage-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "苏洵是中国古代有名的文学家，可是他年轻的时候并不爱读书，直到二十七岁才开始努力学习。他有两个儿子，苏轼和苏辙，小时候也非常贪玩儿。苏洵没有批评他们，而是想了一个办法：孩子们玩儿的时候，他就躲在角落里读书；孩子们一走过来，他就把书藏起来。孩子们越来越好奇，就趁父亲出门时偷偷把书找出来读。时间长了，他们都爱上了读书，后来和父亲一起被人们称为\"三苏\"。",
+   "fr": "Su Xun est un célèbre homme de lettres de la Chine ancienne, mais jeune il n'aimait pas étudier, et ce n'est qu'à vingt-sept ans qu'il s'y est mis sérieusement. Ses deux fils, Su Shi et Su Zhe, ne pensaient eux aussi qu'à jouer. Su Xun ne les a pas grondés, il a eu une idée : quand les enfants jouaient, il se cachait dans un coin pour lire, et dès qu'ils approchaient, il cachait le livre. De plus en plus curieux, les enfants profitaient des absences de leur père pour chercher les livres en cachette et les lire. Avec le temps, ils ont pris goût à la lecture, et on les a appelés, avec leur père, « les trois Su ».",
+   "items": [
+    {
+     "question": "苏洵年轻的时候：",
+     "question_fr": "★ Dans sa jeunesse, Su Xun :",
+     "options": [
+      "非常努力",
+      "已经很有名",
+      "不爱读书",
+      "喜欢教孩子"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "孩子们为什么开始读书？",
+     "question_fr": "★ Pourquoi les enfants se sont-ils mis à lire ?",
+     "options": [
+      "他们不想玩儿了",
+      "对父亲藏的书很好奇",
+      "老师让他们读",
+      "父亲批评了他们"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "\"三苏\"指的是：",
+     "question_fr": "★ « Les trois Su » désigne :",
+     "options": [
+      "三个老师",
+      "苏洵的三个朋友",
+      "苏洵和他的两个儿子",
+      "三本书"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "5-read_passage-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "你知道吗？人的大脑在睡觉的时候并没有休息。科学家发现，睡眠的时候，大脑会把白天学到的东西重新整理一遍，把重要的信息保存下来，把没用的信息删除。所以，如果晚上睡得不好，第二天就会觉得记忆力下降、反应变慢。研究还发现，学习新知识以后马上睡一觉，比一直学习效果更好。因此，考试前熬夜复习，其实并不是一个好办法。",
+   "fr": "Le saviez-vous ? Le cerveau ne se repose pas pendant le sommeil. Les scientifiques ont découvert qu'en dormant, le cerveau réorganise ce qu'on a appris dans la journée : il conserve les informations importantes et efface les inutiles. C'est pourquoi, après une mauvaise nuit, on a l'impression le lendemain que la mémoire baisse et que les réflexes ralentissent. La recherche montre aussi que dormir juste après avoir appris quelque chose est plus efficace que de continuer à étudier. Réviser toute la nuit avant un examen n'est donc pas une bonne méthode.",
+   "items": [
+    {
+     "question": "睡觉的时候，大脑在做什么？",
+     "question_fr": "★ Que fait le cerveau pendant le sommeil ?",
+     "options": [
+      "整理白天学的东西",
+      "做梦",
+      "学习新知识",
+      "完全休息"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "晚上睡得不好会怎么样？",
+     "question_fr": "★ Que se passe-t-il quand on dort mal ?",
+     "options": [
+      "身体更好",
+      "记忆力下降",
+      "反应更快",
+      "更想学习"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "作者对考试前熬夜复习的看法是：",
+     "question_fr": "★ Que pense l'auteur des révisions toute la nuit avant un examen ?",
+     "options": [
+      "应该经常做",
+      "没有影响",
+      "很有效",
+      "不是好办法"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-read_passage-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "一位年轻人去应聘一家大公司的经理。面试结束后，经理把他送到门口，年轻人看到地上有一张废纸，就顺手捡起来扔进了垃圾桶。第二天，他接到了公司的录用通知。后来他才知道，那张废纸是公司故意放的，前面好几个应聘的人都看到了，却没有一个人捡。经理说：\"能力可以培养，但一个人的习惯和态度，更能说明他是一个什么样的人。\"",
+   "fr": "Un jeune homme postulait comme directeur dans une grande entreprise. Après l'entretien, le recruteur le raccompagna à la porte ; voyant un papier par terre, le jeune homme le ramassa machinalement et le jeta à la poubelle. Le lendemain, il reçut sa lettre d'embauche. Il apprit plus tard que le papier avait été posé là exprès : plusieurs candidats avant lui l'avaient vu, mais aucun ne l'avait ramassé. Le recruteur expliqua : « Les compétences, ça se développe ; mais les habitudes et l'attitude en disent plus long sur la personne. »",
+   "items": [
+    {
+     "question": "面试结束后，年轻人做了什么？",
+     "question_fr": "★ Qu'a fait le jeune homme après l'entretien ?",
+     "options": [
+      "跟经理吃了饭",
+      "捡起了地上的废纸",
+      "给经理打了电话",
+      "马上回家了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "关于那张废纸，可以知道：",
+     "question_fr": "★ À propos du papier, on sait que :",
+     "options": [
+      "是年轻人丢的",
+      "是公司故意放的",
+      "是经理写的",
+      "上面写着答案"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "经理认为什么更能说明一个人？",
+     "question_fr": "★ D'après le recruteur, qu'est-ce qui en dit le plus sur une personne ?",
+     "options": [
+      "学历",
+      "长相",
+      "能力",
+      "习惯和态度"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "这个故事告诉我们：",
+     "question_fr": "★ Cette histoire nous apprend que :",
+     "options": [
+      "大公司很少招人",
+      "面试很难",
+      "要多准备面试问题",
+      "小事也很重要"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-read_passage-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "现在越来越多的城市开始提倡\"绿色出行\"，也就是多坐公共交通、多骑自行车或者走路，少开私家车。这样做不但可以减少空气污染，还能缓解交通拥堵。为了鼓励大家绿色出行，有的城市修建了专门的自行车道，有的城市还推出了优惠的公交卡。不过，也有人认为，公共交通还不够方便，如果不解决这个问题，很难让大家放弃开车。",
+   "fr": "De plus en plus de villes encouragent la « mobilité verte » : prendre davantage les transports en commun, le vélo ou la marche, et moins la voiture particulière. Cela réduit la pollution de l'air et soulage aussi les embouteillages. Pour encourager ce mode de déplacement, certaines villes ont construit des pistes cyclables, d'autres ont lancé des cartes de transport à prix réduit. Mais certains estiment que les transports publics ne sont pas encore assez pratiques ; tant que ce problème n'est pas réglé, il sera difficile de faire renoncer les gens à la voiture.",
+   "items": [
+    {
+     "question": "\"绿色出行\"是指：",
+     "question_fr": "★ La « mobilité verte » désigne :",
+     "options": [
+      "多种树",
+      "少开私家车",
+      "穿绿色的衣服",
+      "多去公园"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "为了鼓励绿色出行，有的城市：",
+     "question_fr": "★ Pour encourager la mobilité verte, certaines villes :",
+     "options": [
+      "不让开车",
+      "免费送自行车",
+      "修了自行车道",
+      "关了地铁"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "有人认为让大家放弃开车很难，是因为：",
+     "question_fr": "★ Certains pensent qu'il est difficile de renoncer à la voiture parce que :",
+     "options": [
+      "自行车太贵",
+      "天气不好",
+      "走路太累",
+      "公共交通还不够方便"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-read_passage-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "小时候，我最怕的就是写作文。每次老师布置作文，我都要在桌子前坐好几个小时，却写不出几行字。后来，妈妈给我买了一个漂亮的日记本，让我每天把有意思的事情记下来，不管写多少都行。一开始我只写一两句，慢慢地，我发现身边有很多值得写的东西：路上看到的一只小猫、同学讲的一个笑话、第一次自己做饭……一年以后，我写满了三个日记本，写作文也不再是一件难事了。",
+   "fr": "Enfant, ce que je redoutais le plus, c'était la rédaction. Chaque fois que le professeur en donnait une, je restais des heures à mon bureau sans parvenir à écrire quelques lignes. Puis ma mère m'a acheté un joli journal intime et m'a demandé d'y noter chaque jour quelque chose d'intéressant, peu importe la longueur. Au début je n'écrivais qu'une ou deux phrases ; peu à peu, j'ai découvert autour de moi beaucoup de choses qui méritaient d'être racontées : un chaton vu dans la rue, une blague d'un camarade, mon premier repas préparé seul… Un an plus tard, j'avais rempli trois carnets, et la rédaction n'était plus une épreuve.",
+   "items": [
+    {
+     "question": "作者小时候：",
+     "question_fr": "★ Enfant, l'auteur :",
+     "options": [
+      "很喜欢写作文",
+      "常常写日记",
+      "很怕写作文",
+      "想当作家"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "妈妈让作者做什么？",
+     "question_fr": "★ Que demande la mère à l'auteur ?",
+     "options": [
+      "多跟同学玩儿",
+      "每天写日记",
+      "每天读书",
+      "学做饭"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "这段话主要想告诉我们：",
+     "question_fr": "★ Ce passage veut surtout nous dire :",
+     "options": [
+      "日记本要买漂亮的",
+      "写作文很难",
+      "坚持练习能让难事变容易",
+      "小猫很可爱"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "5-read_passage-008",
+   "versions": [
+    "2.0",
+    "3.0"
    ]
   }
  ]

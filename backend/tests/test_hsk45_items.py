@@ -90,3 +90,29 @@ def test_level_5_catalog_and_set(client, seed_quizzes) -> None:
     catalog = client.get("/v1/exercises/catalog?section=reading&level=5&version=3.0", headers=headers)
     assert catalog.status_code == 200, catalog.text
     assert [p["part"] for p in catalog.json()["parts"]] == ["R1", "R2", "R3"]
+
+
+def test_every_level_4_5_paper_can_be_built_from_the_bank(client, seed_quizzes) -> None:
+    """A full paper of each section, both versions: the right number of questions per part."""
+    res = client.post("/v1/auth/register", json={"email": "papers45@example.com", "password": "supersecret"})
+    headers = {"Authorization": f"Bearer {res.json()['access_token']}"}
+    for version in ("3.0", "2.0"):
+        for level in (4, 5):
+            for section in ("listening", "reading", "writing"):
+                url = f"/v1/exercises/set?section={section}&level={level}&part=all&version={version}"
+                paper = client.get(url, headers=headers)
+                assert paper.status_code == 200, (version, level, section, paper.text)
+                for part in paper.json()["parts"]:
+                    got = sum(exercise_service.questions_in(i) for i in part["items"])
+                    assert got >= part["count"], (version, level, section, part["part"], got)
+                    if part["type"] == "essay" or any(m["type"] == "essay" for m in part.get("mix", [])):
+                        kinds = [m.get("kind") for m in part.get("mix", [])] or [part.get("kind")]
+                        assert [i["kind"] for i in part["items"]] == kinds
+
+
+def test_bank_answers_are_shuffled_at_levels_4_5() -> None:
+    items = [i for i in exercise_service.bank() if i["level"] >= 4]
+    assert {i["answer"] for i in items if i["type"] in ("short_mcq", "long_mcq")} == {0, 1, 2, 3}
+    assert {q["answer"] for i in items if i["type"] in ("passage_group", "cloze") for q in i["items"]} == {0, 1, 2, 3}
+    orders = [i for i in items if i["type"] == "order"]
+    assert orders and all(i["answer"] != list(range(len(i["segments"]))) for i in orders)
