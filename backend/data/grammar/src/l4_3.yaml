@@ -1,0 +1,455 @@
+# HSK 4 grammar points (official numbers 262-286), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+262:
+  title: "万一……，（就）…… : au cas où"
+  title_en: "万一……，（就）……: in case, if by any chance"
+  explanation: |-
+    万一 = au cas où, si par malheur : une éventualité peu probable et souvent fâcheuse. 万一下雨，就改到明天.
+  explanation_en: |-
+    万一 = in case, if by any chance: an unlikely and usually unwelcome possibility. 万一下雨，就改到明天.
+  pattern: "万一 + éventualité，(就) + mesure"
+  pattern_en: "万一 + possibility，(就) + measure"
+  examples:
+    - ["带上雨伞吧，万一下雨呢？", "Prends un parapluie, au cas où il pleuvrait.", "Take an umbrella, just in case it rains."]
+    - ["万一迷路了，就给我打电话。", "Si jamais tu te perds, appelle-moi.", "If by any chance you get lost, call me."]
+  quiz:
+    - q: 多带点儿钱，（　）不够怎么办？
+      options: ["万一", "既然", "然而"]
+      why: Une éventualité fâcheuse → 万一.
+      why_en: An unwelcome possibility → 万一.
+
+263:
+  title: "不管……，都 / 也…… : quel que soit…"
+  title_en: "不管……，都 / 也……: no matter…"
+  explanation: |-
+    不管 + question (疑问词, A不A, A还是B) + 都 / 也 : le résultat ne change pas, quelle que soit la condition. 不管多忙，他都去跑步.
+  explanation_en: |-
+    不管 + an open question (question word, A不A, A还是B) + 都 / 也: the result stays the same whatever the condition. 不管多忙，他都去跑步.
+  pattern: "不管 + 谁 / 什么 / 多… / A不A，都 / 也 + résultat"
+  pattern_en: "不管 + 谁 / 什么 / 多… / A不A，都 / 也 + result"
+  examples:
+    - ["不管天气怎么样，他每天都去跑步。", "Quel que soit le temps, il va courir tous les jours.", "Whatever the weather, he goes running every day."]
+    - ["不管你去不去，我都要去。", "Que tu y ailles ou non, moi j'y vais.", "Whether you go or not, I'm going."]
+  quiz:
+    - q: 不管遇到什么困难，他（　）不放弃。
+      options: ["都", "就", "才"]
+      why: Après 不管, on utilise 都 / 也.
+      why_en: After 不管, use 都 / 也.
+
+264:
+  title: "无论……，都 / 也…… : quel que soit (écrit)"
+  title_en: "无论……，都 / 也……: no matter (formal)"
+  explanation: |-
+    Même sens que 不管, plus écrit. 无论 + question + 都 / 也 : 无论结果怎么样，我们都尽力了.
+  explanation_en: |-
+    Same meaning as 不管, more formal. 无论 + open question + 都 / 也: 无论结果怎么样，我们都尽力了.
+  pattern: "无论 + question，都 / 也 + résultat"
+  pattern_en: "无论 + open question，都 / 也 + result"
+  examples:
+    - ["无论谁来，都要先登记。", "Qui que ce soit, il faut d'abord s'enregistrer.", "Whoever comes has to register first."]
+    - ["无论多晚，妈妈都会等我回家。", "Peu importe l'heure, maman attend que je rentre.", "However late it is, Mum waits for me to come home."]
+  quiz:
+    - q: （　）做什么工作，都要认真。
+      options: ["无论", "万一", "既然"]
+      why: Quel que soit… → 无论……都…….
+      why_en: No matter what… → 无论……都…….
+
+265:
+  title: "既然……，就…… : puisque…, alors…"
+  title_en: "既然……，就……: since…, then…"
+  explanation: |-
+    既然 pose un fait déjà admis, 就 en tire la conséquence : 既然你不舒服，就早点儿休息吧.
+  explanation_en: |-
+    既然 states an accepted fact and 就 draws the conclusion: 既然你不舒服，就早点儿休息吧.
+  pattern: "既然 + fait admis，(sujet +) 就 + conséquence"
+  pattern_en: "既然 + accepted fact，(subject +) 就 + conclusion"
+  examples:
+    - ["既然来了，就多住几天吧。", "Puisque tu es venu, reste quelques jours.", "Since you're here, stay a few more days."]
+    - ["既然你已经决定了，我就不说什么了。", "Puisque tu as décidé, je ne dis plus rien.", "Since you've decided, I won't say anything."]
+  quiz:
+    - q: 既然大家都同意，我们（　）这么办吧。
+      options: ["就", "才", "都"]
+      why: La conséquence après 既然 → 就.
+      why_en: The conclusion after 既然 → 就.
+
+266:
+  title: "……，可见…… : on voit bien que"
+  title_en: "……，可见……: this shows that"
+  explanation: |-
+    可见 tire une conclusion des faits qui précèdent : 他连周末都在工作，可见有多忙.
+  explanation_en: |-
+    可见 draws a conclusion from the facts before it: 他连周末都在工作，可见有多忙.
+  pattern: "faits，可见 + conclusion"
+  pattern_en: "facts，可见 + conclusion"
+  examples:
+    - ["这么多人排队，可见这家店很受欢迎。", "Tant de monde fait la queue : on voit que cette boutique a du succès.", "So many people are queuing; this shows the shop is very popular."]
+    - ["他三次都考了第一，可见学得很好。", "Il a été premier trois fois : c'est qu'il travaille bien.", "He came first three times, which shows he studies well."]
+  quiz:
+    - q: 他一句话也没说，（　）他很不高兴。
+      options: ["可见", "否则", "万一"]
+      why: Une conclusion tirée d'un fait → 可见.
+      why_en: A conclusion drawn from a fact → 可见.
+
+267:
+  title: "哪怕……，也 / 还…… : même si"
+  title_en: "哪怕……，也 / 还……: even if"
+  explanation: |-
+    哪怕 = même si (concession sur une hypothèse, souvent extrême) ; suivi de 也 ou 还 : 哪怕再累，我也要做完.
+  explanation_en: |-
+    哪怕 = even if (conceding a hypothesis, often an extreme one); followed by 也 or 还: 哪怕再累，我也要做完.
+  pattern: "哪怕 + hypothèse，也 / 还 + résultat"
+  pattern_en: "哪怕 + hypothesis，也 / 还 + result"
+  examples:
+    - ["哪怕只有一点儿希望，我们也要试试。", "Même s'il n'y a qu'un petit espoir, il faut essayer.", "Even if there's only a little hope, we must try."]
+    - ["哪怕下大雨，比赛还是照常进行。", "Même sous une grosse pluie, le match aura lieu.", "Even if it pours, the match will go ahead."]
+  quiz:
+    - q: 哪怕再忙，他（　）每天给妈妈打电话。
+      options: ["也", "就", "才"]
+      why: Après 哪怕, on utilise 也 / 还.
+      why_en: After 哪怕, use 也 / 还.
+
+268:
+  title: "……，好…… : pour que, afin de (oral)"
+  title_en: "……，好……: so that (spoken)"
+  explanation: |-
+    好 + verbe dans la seconde proposition = pour pouvoir, afin de : 留个电话，好联系 (laisse ton numéro, qu'on puisse te joindre).
+  explanation_en: |-
+    好 + verb in the second clause = so that one can: 留个电话，好联系 ("leave your number so we can get in touch").
+  pattern: "action，好 + but"
+  pattern_en: "action，好 + purpose"
+  examples:
+    - ["你早点儿睡，明天好早起。", "Couche-toi tôt, pour pouvoir te lever tôt demain.", "Go to bed early so you can get up early tomorrow."]
+    - ["把地址写下来，好找。", "Note l'adresse, pour trouver facilement.", "Write the address down so it's easy to find."]
+  quiz:
+    - q: 你把作业带上，到时候（　）给老师看。
+      options: ["好", "却", "就是"]
+      why: But oral → 好 + verbe.
+      why_en: A spoken purpose → 好 + verb.
+
+269:
+  title: "Phrases complexes condensées (sans connecteur)"
+  title_en: "Condensed complex sentences (no connective)"
+  explanation: |-
+    À l'oral, deux propositions se collent sans virgule ni connecteur : 有问题问老师 (si tu as une question, demande au professeur) ; 吃完饭去散步. Le lien (condition, succession) se comprend par le sens.
+  explanation_en: |-
+    In speech, two clauses can run together with no comma or connective: 有问题问老师 ("if you have a question, ask the teacher"); 吃完饭去散步. The link (condition, sequence) is understood from the meaning.
+  pattern: "proposition 1 + proposition 2"
+  pattern_en: "clause 1 + clause 2"
+  examples:
+    - ["不懂就问。", "Si tu ne comprends pas, demande.", "If you don't understand, ask."]
+    - ["下了课去吃饭吧。", "Après le cours, allons manger.", "Let's go and eat after class."]
+  quiz:
+    - q: Quelle phrase est une phrase condensée ?
+      q_en: Which is a condensed sentence?
+      options: ["有事给我打电话。", "因为下雨，所以没去。", "虽然很累，但是很开心。"]
+      why: Deux propositions sans connecteur → 有事给我打电话.
+      why_en: Two clauses without a connective → 有事给我打电话.
+
+270:
+  title: "不……也…… : même sans…, …quand même"
+  title_en: "不……也……: even without…, still…"
+  explanation: |-
+    Phrase condensée : 不 A 也 B = même si on ne fait pas A, B reste vrai : 不说也知道 (même sans le dire, on le sait).
+  explanation_en: |-
+    Condensed sentence: 不 A 也 B = even without A, B is still true: 不说也知道 ("you know without being told").
+  pattern: "不 + A + 也 + B"
+  pattern_en: "不 + A + 也 + B"
+  examples:
+    - ["这么简单的事，不问也知道。", "Une chose aussi simple, on la sait sans demander.", "Something this simple, you know without asking."]
+    - ["你不去也得去。", "Que tu veuilles ou non, tu dois y aller.", "You have to go whether you like it or not."]
+  quiz:
+    - q: 这个菜看起来就好吃，不尝（　）知道。
+      options: ["也", "就", "才"]
+      why: La structure est 不……也…….
+      why_en: The pattern is 不……也…….
+
+271:
+  title: "Nombre approximatif : nombre + 来 + classificateur"
+  title_en: "Approximate numbers: number + 来 + measure word"
+  explanation: |-
+    来 après un nombre rond (10, 20, 100…) = « environ, un peu plus de » : 十来个人 (une dizaine), 三十来岁 (la trentaine).
+  explanation_en: |-
+    来 after a round number (10, 20, 100…) = "about, a few more than": 十来个人 (ten or so), 三十来岁 (about thirty).
+  pattern: "nombre rond + 来 + CL + nom"
+  pattern_en: "round number + 来 + MW + noun"
+  examples:
+    - ["会议室里坐着二十来个人。", "Une vingtaine de personnes sont assises dans la salle.", "There are about twenty people in the meeting room."]
+    - ["他看起来四十来岁。", "Il a l'air d'avoir la quarantaine.", "He looks about forty."]
+  quiz:
+    - q: 从这儿到车站，走路要十（　）分钟。
+      options: ["来", "多么", "左"]
+      why: Nombre rond + 来 = environ.
+      why_en: Round number + 来 = about.
+
+272:
+  title: "Décimaux, fractions, pourcentages, multiples"
+  title_en: "Decimals, fractions, percentages, multiples"
+  explanation: |-
+    Décimal : 3.5 = 三点五 · Fraction : 三分之一 (un tiers ; le dénominateur d'abord) · Pourcentage : 百分之二十 (20 %) · Multiple : 两倍 (le double), 增加了一倍 (a doublé).
+  explanation_en: |-
+    Decimal: 3.5 = 三点五 · Fraction: 三分之一 (one third; denominator first) · Percentage: 百分之二十 (20%) · Multiple: 两倍 (twice), 增加了一倍 (has doubled).
+  pattern: "X点Y · A分之B · 百分之N · N倍"
+  pattern_en: "X点Y · A分之B · 百分之N · N倍"
+  examples:
+    - ["全班三分之二的同学都去了。", "Les deux tiers de la classe y sont allés.", "Two thirds of the class went."]
+    - ["今年的收入比去年增加了百分之十。", "Les revenus de cette année ont augmenté de 10 % par rapport à l'an dernier.", "This year's income rose by ten percent compared with last year."]
+  quiz:
+    - q: "« Un quart » se dit :"
+      q_en: "\"A quarter\" is:"
+      options: ["四分之一", "一分之四", "百分之四"]
+      why: Dénominateur + 分之 + numérateur.
+      why_en: Denominator + 分之 + numerator.
+
+273:
+  title: "Question rhétorique avec un mot interrogatif"
+  title_en: "Rhetorical questions with a question word"
+  explanation: |-
+    Une question avec 谁、什么、哪儿、怎么 peut affirmer l'inverse : 谁不想休息？ = tout le monde veut se reposer ; 我哪儿知道？ = je n'en sais rien.
+  explanation_en: |-
+    A question with 谁、什么、哪儿、怎么 can assert the opposite: 谁不想休息？ = everyone wants a rest; 我哪儿知道？ = I have no idea.
+  pattern: "谁 / 什么 / 哪儿 / 怎么 + … ？ (= affirmation)"
+  pattern_en: "谁 / 什么 / 哪儿 / 怎么 + …? (= statement)"
+  examples:
+    - ["这么好的机会，谁不想要？", "Une si belle occasion, qui n'en voudrait pas ?", "Who wouldn't want such a good chance?"]
+    - ["他都走了，我怎么知道他去哪儿了？", "Il est parti, comment veux-tu que je sache où ?", "He's gone; how would I know where?"]
+  quiz:
+    - q: "« 我哪儿有时间？ » veut dire :"
+      q_en: "\"我哪儿有时间？\" means:"
+      options: ["Je n'ai pas le temps.", "Où est mon temps ?", "J'ai beaucoup de temps."]
+      why: Question rhétorique = « je n'ai pas le temps ».
+      why_en: A rhetorical question = "I don't have time."
+
+274:
+  title: "Double négation pour insister"
+  title_en: "Double negation for emphasis"
+  explanation: |-
+    Deux négations = une affirmation renforcée : 不能不去 (on est obligé d'y aller), 没有人不知道 (tout le monde sait), 不得不 (être contraint de).
+  explanation_en: |-
+    Two negatives = a stronger positive: 不能不去 (you have to go), 没有人不知道 (everyone knows), 不得不 (be forced to).
+  pattern: "不能不 / 不得不 / 没有……不……"
+  pattern_en: "不能不 / 不得不 / 没有……不……"
+  examples:
+    - ["这件事太重要了，我不能不管。", "C'est trop important, je ne peux pas ne pas m'en occuper.", "This is too important; I can't ignore it."]
+    - ["没有一个人不喜欢她。", "Il n'y a personne qui ne l'aime pas.", "There's nobody who doesn't like her."]
+  quiz:
+    - q: 雨太大了，我们（　）取消比赛。
+      options: ["不得不", "不一定", "不用"]
+      why: Être contraint → 不得不.
+      why_en: Being forced to → 不得不.
+
+275:
+  title: "一 + classificateur + 也 / 都 + négation : pas un seul"
+  title_en: "一 + measure word + 也 / 都 + negative: not a single"
+  explanation: |-
+    一 + CL (+ nom) + 也 / 都 + 不 / 没 = pas un seul : 一个人也没来 · 一分钱都没有 · 一点儿也不累.
+  explanation_en: |-
+    一 + MW (+ noun) + 也 / 都 + 不 / 没 = not a single one: 一个人也没来 · 一分钱都没有 · 一点儿也不累.
+  pattern: "一 + CL (+ nom) + 也 / 都 + 不 / 没 + verbe"
+  pattern_en: "一 + MW (+ noun) + 也 / 都 + 不 / 没 + verb"
+  examples:
+    - ["我一个字也看不懂。", "Je ne comprends pas un seul caractère.", "I can't understand a single character."]
+    - ["他一口饭都没吃就走了。", "Il est parti sans manger une bouchée.", "He left without eating a single mouthful."]
+  quiz:
+    - q: 教室里一个人（　）没有。
+      options: ["也", "就", "才"]
+      why: 一 + CL + 也 + négation.
+      why_en: 一 + MW + 也 + negative.
+
+276:
+  title: "连……也 / 都…… : même"
+  title_en: "连……也 / 都……: even"
+  explanation: |-
+    连 + élément extrême + 也 / 都 + verbe : 连孩子都知道 (même les enfants le savent) · 他连饭也没吃.
+  explanation_en: |-
+    连 + extreme element + 也 / 都 + verb: 连孩子都知道 (even children know) · 他连饭也没吃.
+  pattern: "连 + X + 也 / 都 + verbe"
+  pattern_en: "连 + X + 也 / 都 + verb"
+  examples:
+    - ["这个问题连老师都回答不出来。", "Même le professeur ne sait pas répondre à cette question.", "Even the teacher can't answer this question."]
+    - ["他忙得连周末也不休息。", "Il est si occupé qu'il ne se repose même pas le week-end.", "He's so busy he doesn't even rest at weekends."]
+  quiz:
+    - q: 他太累了，连话（　）不想说。
+      options: ["都", "就", "才"]
+      why: La structure est 连……都 / 也…….
+      why_en: The pattern is 连……都 / 也…….
+
+277:
+  title: "不X白不X : autant en profiter"
+  title_en: "不X白不X: might as well"
+  explanation: |-
+    不 + X + 白不 + X = si on ne le fait pas, c'est du gâchis ; autant en profiter (souvent pour ce qui est gratuit) : 不吃白不吃.
+  explanation_en: |-
+    不 + X + 白不 + X = not doing it would be a waste, so you might as well (often for something free): 不吃白不吃.
+  pattern: "不 + verbe + 白不 + verbe"
+  pattern_en: "不 + verb + 白不 + verb"
+  examples:
+    - ["票是免费的，不看白不看。", "Les billets sont gratuits, autant en profiter.", "The tickets are free; we might as well go."]
+    - ["公司请客，不吃白不吃。", "C'est l'entreprise qui invite, autant manger.", "The company's paying, so we might as well eat."]
+  quiz:
+    - q: 这些水果是送的，不拿（　）不拿。
+      options: ["白", "也", "就"]
+      why: La structure est 不X白不X.
+      why_en: The pattern is 不X白不X.
+
+278:
+  title: "verbe + 一X是一X : autant que possible"
+  title_en: "verb + 一X是一X: as much as one can"
+  explanation: |-
+    V + 一 + CL + 是 + 一 + CL = faire autant que possible, chaque unité compte : 能省一分是一分 (chaque centime économisé compte), 能学一点儿是一点儿.
+  explanation_en: |-
+    V + 一 + MW + 是 + 一 + MW = do as much as you can, every bit counts: 能省一分是一分 (every cent saved counts), 能学一点儿是一点儿.
+  pattern: "(能) + verbe + 一 + CL + 是 + 一 + CL"
+  pattern_en: "(能) + verb + 一 + MW + 是 + 一 + MW"
+  examples:
+    - ["时间不多了，能做一点儿是一点儿。", "Il reste peu de temps, chaque petit bout fait compte.", "There's not much time left; every little bit we do counts."]
+    - ["钱不多，能省一块是一块。", "On n'a pas beaucoup d'argent, chaque yuan économisé compte.", "We don't have much money; every yuan saved counts."]
+  quiz:
+    - q: 复习时间不够，能看一页（　）一页。
+      options: ["是", "也", "就"]
+      why: La structure est V + 一X是一X.
+      why_en: The pattern is V + 一X是一X.
+
+279:
+  title: "（没）有什么（好）X的 : il n'y a pas de quoi X"
+  title_en: "（没）有什么（好）X的: there's nothing to X about"
+  explanation: |-
+    有什么 (好) + verbe + 的 ? ou 没什么 (好) + verbe + 的 = il n'y a pas de raison de : 有什么好怕的？ (de quoi avoir peur ?), 没什么好说的.
+  explanation_en: |-
+    有什么 (好) + verb + 的? or 没什么 (好) + verb + 的 = there's no reason to: 有什么好怕的？ ("what's there to be afraid of?"), 没什么好说的.
+  pattern: "有什么(好) + verbe + 的？ · 没什么(好) + verbe + 的"
+  pattern_en: "有什么(好) + verb + 的? · 没什么(好) + verb + 的"
+  examples:
+    - ["只是一次小考试，有什么好紧张的？", "Ce n'est qu'un petit contrôle, pourquoi être stressé ?", "It's only a small test; what's there to be nervous about?"]
+    - ["这部电影没什么好看的。", "Ce film n'a rien d'intéressant.", "There's nothing worth watching in this film."]
+  quiz:
+    - q: 不就是迟到五分钟吗？有什么好生气（　）？
+      options: ["的", "了", "着"]
+      why: La structure se termine par 的.
+      why_en: The pattern ends with 的.
+
+280:
+  title: "X是X，Y是Y : chaque chose à sa place"
+  title_en: "X是X，Y是Y: keep them apart"
+  explanation: |-
+    X是X，Y是Y insiste sur le fait que deux choses sont différentes et ne doivent pas être mélangées : 工作是工作，生活是生活.
+  explanation_en: |-
+    X是X，Y是Y stresses that two things are different and shouldn't be mixed: 工作是工作，生活是生活 ("work is work and life is life").
+  pattern: "X 是 X，Y 是 Y"
+  pattern_en: "X 是 X，Y 是 Y"
+  examples:
+    - ["朋友是朋友，生意是生意。", "L'amitié c'est l'amitié, les affaires ce sont les affaires.", "Friends are friends and business is business."]
+    - ["我是我，他是他，你别把我们比来比去。", "Moi c'est moi, lui c'est lui, arrête de nous comparer.", "I'm me and he's him; stop comparing us."]
+  quiz:
+    - q: 你是你，我（　）我，我们的想法不一样。
+      options: ["是", "就", "也"]
+      why: La structure est X是X，Y是Y.
+      why_en: The pattern is X是X，Y是Y.
+
+281:
+  title: "X也得X，不X也得X : qu'on veuille ou non"
+  title_en: "X也得X，不X也得X: like it or not"
+  explanation: |-
+    X 也得 X，不 X 也得 X = qu'on le veuille ou non, on doit le faire : 这药苦也得吃，不苦也得吃.
+  explanation_en: |-
+    X 也得 X，不 X 也得 X = whether you want to or not, you have to do it: 这药苦也得吃，不苦也得吃.
+  pattern: "X 也得 X，不 X 也得 X"
+  pattern_en: "X 也得 X，不 X 也得 X"
+  examples:
+    - ["这个会你想去也得去，不想去也得去。", "Cette réunion, que tu le veuilles ou non, tu dois y aller.", "Whether you want to or not, you have to go to this meeting."]
+    - ["作业多也得写，不多也得写。", "Beaucoup de devoirs ou pas, il faut les faire.", "Lots of homework or not, it has to be done."]
+  quiz:
+    - q: 这件事你愿意也得做，不愿意也（　）做。
+      options: ["得", "会", "要不"]
+      why: La structure répète 也得.
+      why_en: The pattern repeats 也得.
+
+282:
+  title: "X就是了 : il suffit de, voilà tout"
+  title_en: "X就是了: just do X, that's all"
+  explanation: |-
+    En fin de phrase, 就是了 rassure ou tranche : « il n'y a qu'à… », « c'est tout » : 你放心，我去就是了.
+  explanation_en: |-
+    At the end of a sentence, 就是了 reassures or settles things: "just…, that's all": 你放心，我去就是了.
+  pattern: "verbe… + 就是了"
+  pattern_en: "verb… + 就是了"
+  examples:
+    - ["别担心，我明天还给你就是了。", "Ne t'inquiète pas, je te le rendrai demain, voilà tout.", "Don't worry, I'll just give it back to you tomorrow."]
+    - ["不会就问老师就是了。", "Si tu ne sais pas, il suffit de demander au professeur.", "If you don't know, just ask the teacher."]
+  quiz:
+    - q: 你不想去就别去（　）。
+      options: ["就是了", "似的", "以来"]
+      why: Clore avec « voilà tout » → 就是了.
+      why_en: Settling it with "that's all" → 就是了.
+
+283:
+  title: "还X呢 : et tu prétends être X !"
+  title_en: "还X呢: and you call yourself X!"
+  explanation: |-
+    还 + nom / verbe + 呢 exprime un reproche : la personne n'est pas à la hauteur de ce qu'elle est censée être : 还大学生呢，这个字都不认识！
+  explanation_en: |-
+    还 + noun / verb + 呢 expresses reproach: the person doesn't live up to what they're supposed to be: 还大学生呢，这个字都不认识！("And you're a university student — you can't even read this character!")
+  pattern: "还 + X + 呢，…"
+  pattern_en: "还 + X + 呢, …"
+  examples:
+    - ["还老师呢，这么简单的题都做错了。", "Et tu es professeur ! Tu t'es trompé sur un exercice si facile.", "And you call yourself a teacher — you got such an easy question wrong."]
+    - ["还哥哥呢，一点儿也不让着妹妹。", "Et tu es le grand frère ! Tu ne cèdes jamais à ta sœur.", "Some big brother you are — you never let your sister have her way."]
+  quiz:
+    - q: 还司机（　），连路都不认识。
+      options: ["呢", "了", "吗"]
+      why: La structure est 还X呢.
+      why_en: The pattern is 还X呢.
+
+284:
+  title: "你X你的吧 : continue, ne t'occupe pas de moi"
+  title_en: "你X你的吧: carry on with your X"
+  explanation: |-
+    你 + verbe + 你的 + 吧 = continue ce que tu fais, ne t'en fais pas pour moi : 你忙你的吧.
+  explanation_en: |-
+    你 + verb + 你的 + 吧 = carry on with what you're doing, don't mind me: 你忙你的吧.
+  pattern: "你 + verbe + 你的 (吧)"
+  pattern_en: "你 + verb + 你的 (吧)"
+  examples:
+    - ["我自己看看，你忙你的吧。", "Je regarde tout seul, continue ton travail.", "I'll just have a look myself; you carry on."]
+    - ["别管我，你吃你的。", "Ne t'occupe pas de moi, continue à manger.", "Don't mind me; go on eating."]
+  quiz:
+    - q: 我没事，你看（　）书吧。
+      options: ["你的", "我的", "他的"]
+      why: La structure est 你X你的吧.
+      why_en: The pattern is 你X你的吧.
+
+285:
+  title: "让 / 叫你X你就X : fais ce qu'on te dit"
+  title_en: "让 / 叫你X你就X: do as you're told"
+  explanation: |-
+    让 / 叫 + 你 + X + 你就 + X = fais ce qu'on te demande, sans discuter : 让你去你就去.
+  explanation_en: |-
+    让 / 叫 + 你 + X + 你就 + X = do what you're asked, without arguing: 让你去你就去.
+  pattern: "让 / 叫 + 你 + verbe，你就 + verbe"
+  pattern_en: "让 / 叫 + 你 + verb，你就 + verb"
+  examples:
+    - ["医生让你休息你就休息，别再工作了。", "Le médecin te dit de te reposer, alors repose-toi, arrête de travailler.", "The doctor told you to rest, so rest; stop working."]
+    - ["叫你吃你就吃，别客气。", "Je te dis de manger, alors mange, ne fais pas de manières.", "When I tell you to eat, eat; don't be polite."]
+  quiz:
+    - q: 老师让你回答你（　）回答。
+      options: ["就", "才", "都"]
+      why: La structure est 让你X你就X.
+      why_en: The pattern is 让你X你就X.
+
+286:
+  title: "说什么 / 怎么（着）也得X : coûte que coûte"
+  title_en: "说什么 / 怎么（着）也得X: no matter what"
+  explanation: |-
+    说什么也得 / 怎么也得 + verbe = quoi qu'il arrive, il faut absolument : 今天说什么也得做完.
+  explanation_en: |-
+    说什么也得 / 怎么也得 + verb = whatever happens, it must be done: 今天说什么也得做完.
+  pattern: "说什么 / 怎么 (着) + 也得 + verbe"
+  pattern_en: "说什么 / 怎么 (着) + 也得 + verb"
+  examples:
+    - ["你来北京，我说什么也得请你吃饭。", "Tu viens à Pékin, je dois absolument t'inviter à dîner.", "You're coming to Beijing; I insist on taking you out for a meal."]
+    - ["这次比赛怎么着也得拿个第一。", "Cette compétition, il faut la gagner coûte que coûte.", "We have to win this competition no matter what."]
+  quiz:
+    - q: 好不容易来一次，说什么（　）得多玩儿几天。
+      options: ["也", "就", "才"]
+      why: La structure est 说什么也得.
+      why_en: The pattern is 说什么也得.
