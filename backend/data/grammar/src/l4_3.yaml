@@ -216,7 +216,7 @@
   quiz:
     - q: "« 我哪儿有时间？ » veut dire :"
       q_en: "\"我哪儿有时间？\" means:"
-      options: ["Je n'ai pas le temps.", "Où est mon temps ?", "J'ai beaucoup de temps."]
+      options: ["我没有时间。", "我的时间在哪儿？", "我有很多时间。"]
       why: Question rhétorique = « je n'ai pas le temps ».
       why_en: A rhetorical question = "I don't have time."
 
