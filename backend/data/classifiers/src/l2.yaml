@@ -223,7 +223,7 @@
 - hanzi: 遍
   pinyin: biàn
   kind: verbal
-  level: {"3.0": 2, "2.0": null}
+  level: {"3.0": 2, "2.0": 4}
   usage: "Une fois du début à la fin (lire, écouter, répéter en entier) : 再说一遍."
   explanation: >-
     遍 compte une action faite entièrement, d'un bout à l'autre : 这本书我看了三遍 (je l'ai lu trois
@@ -244,7 +244,7 @@
 - hanzi: 场
   pinyin: chǎng
   kind: nominal
-  level: {"3.0": 2, "2.0": null}
+  level: {"3.0": 2, "2.0": 4}
   usage: "Les événements qui durent : séance de film, match, examen, spectacle, averse (一场雨)."
   explanation: >-
     场 compte ce qui se déroule dans le temps : 一场电影 (une séance), 一场比赛, 一场考试,

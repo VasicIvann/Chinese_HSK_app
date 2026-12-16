@@ -1,0 +1,369 @@
+# Classificateurs du niveau 4 (HSK 3.0). Voir ../README.md pour le format.
+# Niveaux 4-5 : l'anglais est écrit à côté du français (usage_en, explanation_en, traps_en,
+# noms « zh|fr|autres|en », exemples [zh, fr, en], phrases « … | en=… »).
+
+- hanzi: 部
+  pinyin: bù
+  kind: nominal
+  level: {"3.0": 4, "2.0": null}
+  usage: "Les films, les livres en plusieurs volumes, les téléphones et machines."
+  usage_en: "Films, books (works), phones and machines."
+  explanation: >-
+    部 compte les œuvres longues (一部电影, 一部小说) et certains appareils (一部手机, 一部电话).
+  explanation_en: >-
+    部 counts long works (一部电影, 一部小说) and some devices (一部手机, 一部电话).
+  nouns: ["电影|film||film", "小说|roman|本|novel", "手机|téléphone portable|个|mobile phone"]
+  examples:
+    - ["这部电影我看过两遍。", "J'ai vu ce film deux fois.", "I've seen this film twice."]
+    - ["他写了一部很有名的小说。", "Il a écrit un roman très célèbre.", "He wrote a very famous novel."]
+  traps: >-
+    Un livre en tant qu'objet : 一本书 ; une œuvre : 一部小说 (本 est aussi accepté). Un film : 部 ou 个, jamais 张.
+  traps_en: >-
+    A book as an object: 一本书; a work: 一部小说 (本 is also accepted). A film: 部 or 个, never 张.
+  sentences:
+    - "这{部}电影我看过两遍。 | 张 条 件 双 杯 | J'ai vu ce film deux fois. | en=I've seen this film twice. | ok=个"
+    - "最近有一{部}新电影很受欢迎。 | 张 条 件 双 杯 | Un nouveau film a beaucoup de succès en ce moment. | en=A new film is very popular at the moment. | ok=个"
+    - "他写了一{部}很有名的小说。 | 张 条 件 双 杯 | Il a écrit un roman très célèbre. | en=He wrote a very famous novel. | ok=本"
+    - "我想换一{部}新手机。 | 张 条 件 双 杯 | Je voudrais changer de téléphone. | en=I'd like to get a new phone. | ok=个"
+
+- hanzi: 道
+  pinyin: dào
+  kind: nominal
+  level: {"3.0": 4, "2.0": null}
+  usage: "Les questions d'examen, les plats d'un repas, les portes et les traits de lumière."
+  usage_en: "Exam questions, courses of a meal, doors and streaks of light."
+  explanation: >-
+    道 compte les questions ou exercices (一道题), les plats (一道菜), et certaines choses longues ou
+    successives : 一道门, 一道光.
+  explanation_en: >-
+    道 counts questions or exercises (一道题), dishes (一道菜), and some long or successive things:
+    一道门, 一道光.
+  nouns: ["题|question (d'examen)||question (in a test)", "菜|plat|个|dish"]
+  examples:
+    - ["这道题太难了，我不会做。", "Cette question est trop difficile, je n'y arrive pas.", "This question is too hard; I can't do it."]
+    - ["今天晚上妈妈做了五道菜。", "Ce soir maman a préparé cinq plats.", "Mum made five dishes tonight."]
+  traps: >-
+    Une question qu'on pose à l'oral : 一个问题 ; une question d'exercice : 一道题.
+  traps_en: >-
+    A question you ask out loud: 一个问题; an exercise question: 一道题.
+  sentences:
+    - "这{道}题太难了，我不会做。 | 本 张 件 双 辆 | Cette question est trop difficile, je n'y arrive pas. | en=This question is too hard; I can't do it."
+    - "考试一共有一百{道}题。 | 本 张 件 双 辆 | L'examen compte cent questions en tout. | en=The exam has a hundred questions in all."
+    - "今天晚上妈妈做了五{道}菜。 | 本 张 件 双 辆 | Ce soir maman a préparé cinq plats. | en=Mum made five dishes tonight. | ok=个"
+    - "这{道}菜是我们饭店最有名的。 | 本 张 件 双 辆 | Ce plat est le plus célèbre de notre restaurant. | en=This dish is our restaurant's most famous. | ok=个"
+
+- hanzi: 份
+  pinyin: fèn
+  kind: nominal
+  level: {"3.0": 4, "2.0": 4}
+  usage: "Une portion, un exemplaire, un emploi, un cadeau : 一份饭, 一份报纸, 一份工作."
+  usage_en: "A portion, a copy, a job, a present: 一份饭, 一份报纸, 一份工作."
+  explanation: >-
+    份 compte les portions (一份米饭), les exemplaires de documents ou journaux (一份报纸, 一份合同),
+    les emplois (一份工作) et les choses qu'on offre (一份礼物).
+  explanation_en: >-
+    份 counts portions (一份米饭), copies of documents or newspapers (一份报纸, 一份合同), jobs
+    (一份工作) and things you give (一份礼物).
+  nouns: ["工作|emploi||job", "报纸|journal|张|newspaper", "礼物|cadeau|个|present", "米饭|portion de riz|碗|portion of rice"]
+  examples:
+    - ["他找到了一份新工作。", "Il a trouvé un nouvel emploi.", "He's found a new job."]
+    - ["请给我来一份米饭。", "Une portion de riz, s'il vous plaît.", "A portion of rice, please."]
+  traps: >-
+    Un emploi : 一份工作 (jamais 一个工作 à l'écrit soigné). Un journal : 一份 ou 一张报纸.
+  traps_en: >-
+    A job: 一份工作 (avoid 一个工作 in careful writing). A newspaper: 一份 or 一张报纸.
+  sentences:
+    - "他找到了一{份}新工作。 | 本 张 条 双 辆 | Il a trouvé un nouvel emploi. | en=He's found a new job."
+    - "请给我来一{份}米饭。 | 本 张 条 双 辆 | Une portion de riz, s'il vous plaît. | en=A portion of rice, please. | ok=碗"
+    - "这是我送给你的一{份}礼物。 | 本 张 条 双 辆 | Voici un cadeau que je t'offre. | en=This is a present for you. | ok=个"
+    - "这{份}材料请复印二十份。 | 本 张 条 双 辆 | Photocopiez ce document en vingt exemplaires. | en=Please make twenty copies of this document."
+
+- hanzi: 篇
+  pinyin: piān
+  kind: nominal
+  level: {"3.0": 4, "2.0": 4}
+  usage: "Les textes : articles, rédactions, essais."
+  usage_en: "Texts: articles, compositions, essays."
+  explanation: >-
+    篇 compte les textes écrits d'une certaine longueur : 一篇文章, 一篇作文, 一篇日记.
+  explanation_en: >-
+    篇 counts written texts of some length: 一篇文章, 一篇作文, 一篇日记.
+  nouns: ["文章|article, texte||article, text", "作文|rédaction||composition", "日记|page de journal intime||diary entry"]
+  examples:
+    - ["我写了一篇关于旅游的文章。", "J'ai écrit un article sur le voyage.", "I wrote an article about travel."]
+    - ["老师让我们写一篇作文。", "Le professeur nous a demandé d'écrire une rédaction.", "The teacher asked us to write a composition."]
+  traps: >-
+    Un livre : 本 ; un texte (dans un livre ou un journal) : 篇. Une phrase : 句.
+  traps_en: >-
+    A book: 本; a text (in a book or paper): 篇. A sentence: 句.
+  sentences:
+    - "我写了一{篇}关于旅游的文章。 | 本 张 件 条 双 | J'ai écrit un article sur le voyage. | en=I wrote an article about travel."
+    - "老师让我们写一{篇}作文。 | 本 张 件 条 双 | Le professeur nous a demandé d'écrire une rédaction. | en=The teacher asked us to write a composition."
+    - "这{篇}文章写得非常好。 | 本 张 件 条 双 | Cet article est très bien écrit. | en=This article is very well written."
+    - "他每天睡觉前写一{篇}日记。 | 本 张 件 条 双 | Il écrit une page de journal chaque soir avant de dormir. | en=He writes a diary entry every night before bed."
+
+- hanzi: 片
+  pinyin: piàn
+  kind: nominal
+  level: {"3.0": 4, "2.0": 5}
+  usage: "Les choses plates et fines (tranches, comprimés, feuilles) et les étendues (forêt, ciel)."
+  usage_en: "Flat thin things (slices, tablets, leaves) and stretches (woods, sky)."
+  explanation: >-
+    片 compte ce qui est plat et fin : 一片面包, 一片药, 一片树叶 ; et une étendue qu'on embrasse du
+    regard : 一片树林, 一片蓝天.
+  explanation_en: >-
+    片 counts flat, thin things: 一片面包, 一片药, 一片树叶; and an expanse you take in at a glance:
+    一片树林, 一片蓝天.
+  nouns: ["面包|tranche de pain|块|slice of bread", "药|comprimé||tablet", "树叶|feuille d'arbre||leaf"]
+  examples:
+    - ["早上我只吃了一片面包。", "Ce matin je n'ai mangé qu'une tranche de pain.", "I only had one slice of bread this morning."]
+    - ["医生让我每天吃两片药。", "Le médecin m'a dit de prendre deux comprimés par jour.", "The doctor told me to take two tablets a day."]
+  traps: >-
+    Un morceau épais : 块 (一块蛋糕) ; une tranche fine : 片 (一片面包).
+  traps_en: >-
+    A thick piece: 块 (一块蛋糕); a thin slice: 片 (一片面包).
+  sentences:
+    - "早上我只吃了一{片}面包。 | 本 张 件 条 双 | Ce matin je n'ai mangé qu'une tranche de pain. | en=I only had one slice of bread this morning. | ok=块"
+    - "医生让我每天吃两{片}药。 | 本 张 件 条 双 | Le médecin m'a dit de prendre deux comprimés par jour. | en=The doctor told me to take two tablets a day."
+    - "地上有一{片}树叶。 | 本 张 件 双 辆 | Il y a une feuille par terre. | en=There's a leaf on the ground."
+    - "山上是一大{片}树林。 | 本 张 件 双 辆 | Sur la montagne s'étend une grande forêt. | en=There's a large stretch of woods on the mountain."
+
+- hanzi: 首
+  pinyin: shǒu
+  kind: nominal
+  level: {"3.0": 4, "2.0": 5}
+  usage: "Les chansons et les poèmes."
+  usage_en: "Songs and poems."
+  explanation: >-
+    首 compte les chansons (一首歌) et les poèmes (一首诗).
+  explanation_en: >-
+    首 counts songs (一首歌) and poems (一首诗).
+  nouns: ["歌|chanson|个|song", "诗|poème||poem"]
+  examples:
+    - ["这首歌我听过很多次。", "J'ai écouté cette chanson de nombreuses fois.", "I've listened to this song many times."]
+    - ["他给女朋友写了一首诗。", "Il a écrit un poème pour sa copine.", "He wrote a poem for his girlfriend."]
+  traps: >-
+    À l'oral on entend 一个歌, mais 一首歌 est la forme correcte attendue à l'examen.
+  traps_en: >-
+    In speech you may hear 一个歌, but 一首歌 is the correct form expected in the exam.
+  sentences:
+    - "这{首}歌我听过很多次。 | 本 张 件 条 双 | J'ai écouté cette chanson de nombreuses fois. | en=I've listened to this song many times."
+    - "你会唱这{首}中文歌吗？ | 本 张 件 条 双 | Tu sais chanter cette chanson chinoise ? | en=Can you sing this Chinese song?"
+    - "他给女朋友写了一{首}诗。 | 本 张 件 条 双 | Il a écrit un poème pour sa copine. | en=He wrote a poem for his girlfriend."
+    - "晚会上她唱了两{首}歌。 | 本 张 件 条 双 | À la soirée, elle a chanté deux chansons. | en=She sang two songs at the party."
+
+- hanzi: 趟
+  pinyin: tàng
+  kind: verbal
+  level: {"3.0": 4, "2.0": 4}
+  usage: "Un aller-retour, un déplacement : 去一趟, 跑一趟."
+  usage_en: "A trip there and back: 去一趟, 跑一趟."
+  explanation: >-
+    趟 compte les allers-retours : 我去一趟银行 (je fais un saut à la banque). Il compte aussi les
+    passages d'un train ou d'un bus : 这趟车.
+  explanation_en: >-
+    趟 counts trips there and back: 我去一趟银行 (I'll pop to the bank). It also counts runs of a train
+    or bus: 这趟车.
+  nouns: ["火车|(passage d'un) train||(a run of a) train"]
+  examples:
+    - ["我下午要去一趟银行。", "Cet après-midi je dois faire un saut à la banque.", "I need to go to the bank this afternoon."]
+    - ["为了这件事，我跑了三趟。", "Pour cette affaire, j'ai fait trois allers-retours.", "I made three trips for this."]
+  traps: >-
+    次 compte les fois en général ; 趟 insiste sur l'aller et le retour. 遍 = d'un bout à l'autre.
+  traps_en: >-
+    次 counts times in general; 趟 stresses going and coming back. 遍 = from beginning to end.
+  sentences:
+    - "我下午要去一{趟}银行。 | 本 张 件 双 遍 | Cet après-midi je dois faire un saut à la banque. | en=I need to go to the bank this afternoon. | ok=次"
+    - "为了这件事，我跑了三{趟}。 | 本 张 件 双 遍 | Pour cette affaire, j'ai fait trois allers-retours. | en=I made three trips for this. | ok=次"
+    - "这{趟}火车开往上海。 | 本 张 件 双 遍 | Ce train va à Shanghai. | en=This train goes to Shanghai. | extra=上海"
+    - "你能陪我去一{趟}医院吗？ | 本 张 件 双 遍 | Tu peux m'accompagner à l'hôpital ? | en=Can you come to the hospital with me? | ok=次"
+
+- hanzi: 项
+  pinyin: xiàng
+  kind: nominal
+  level: {"3.0": 4, "2.0": 5}
+  usage: "Les éléments d'une liste officielle : tâches, projets, règlements, épreuves."
+  usage_en: "Items in an official list: tasks, projects, rules, events."
+  explanation: >-
+    项 compte des éléments abstraits qu'on énumère, surtout à l'écrit : 一项工作, 一项任务,
+    一项规定, 一项运动.
+  explanation_en: >-
+    项 counts abstract items you list, mostly in writing: 一项工作, 一项任务, 一项规定, 一项运动.
+  nouns: ["任务|mission, tâche|个|task", "运动|sport (une discipline)|种|sport (a discipline)"]
+  examples:
+    - ["这是一项很重要的任务。", "C'est une mission très importante.", "This is a very important task."]
+    - ["游泳是一项很好的运动。", "La natation est un très bon sport.", "Swimming is a very good sport."]
+  traps: >-
+    À l'oral, 个 remplace souvent 项 ; à l'écrit et à l'examen, 项 est plus soutenu.
+  traps_en: >-
+    In speech 个 often replaces 项; in writing and in the exam, 项 is more formal.
+  sentences:
+    - "这是一{项}很重要的任务。 | 本 张 双 辆 杯 | C'est une mission très importante. | en=This is a very important task. | ok=个"
+    - "游泳是一{项}很好的运动。 | 本 张 双 辆 杯 | La natation est un très bon sport. | en=Swimming is a very good sport. | ok=种"
+    - "公司今年完成了三{项}大工作。 | 本 张 双 辆 杯 | Cette année, l'entreprise a mené à bien trois grands chantiers. | en=This year the company completed three major pieces of work."
+
+- hanzi: 座
+  pinyin: zuò
+  kind: nominal
+  level: {"3.0": 4, "2.0": 4}
+  usage: "Les grandes constructions fixes et les montagnes : immeubles, ponts, villes, montagnes."
+  usage_en: "Big fixed structures and mountains: buildings, bridges, cities, mountains."
+  explanation: >-
+    座 compte ce qui est grand et ancré au sol : 一座山, 一座桥, 一座楼, 一座城市.
+  explanation_en: >-
+    座 counts big things fixed to the ground: 一座山, 一座桥, 一座楼, 一座城市.
+  nouns: ["山|montagne||mountain", "桥|pont||bridge", "城市|ville|个|city", "楼|immeuble, bâtiment||building"]
+  examples:
+    - ["那座桥有八百年的历史了。", "Ce pont a huit cents ans d'histoire.", "That bridge is eight hundred years old."]
+    - ["我们的城市有很多座高楼。", "Notre ville a beaucoup de tours.", "Our city has many tall buildings."]
+  traps: >-
+    Une ville : 座 ou 个. Une maison (un logement) : 套 ou 个 ; un bâtiment : 座.
+  traps_en: >-
+    A city: 座 or 个. A home (flat): 套 or 个; a building: 座.
+  sentences:
+    - "那{座}桥有八百年的历史了。 | 本 张 件 双 杯 | Ce pont a huit cents ans d'histoire. | en=That bridge is eight hundred years old."
+    - "我家后面有一{座}山。 | 本 张 件 双 杯 | Il y a une montagne derrière chez moi. | en=There's a mountain behind my house."
+    - "这是一{座}很美的城市。 | 本 张 件 双 杯 | C'est une très belle ville. | en=This is a very beautiful city. | ok=个"
+    - "学校旁边新建了一{座}图书馆。 | 本 张 件 双 杯 | Une bibliothèque a été construite à côté de l'école. | en=A new library has been built next to the school. | ok=个"
+
+- hanzi: 棵
+  pinyin: kē
+  kind: nominal
+  level: {"3.0": 4, "2.0": 4}
+  usage: "Les arbres et les plantes."
+  usage_en: "Trees and plants."
+  explanation: >-
+    棵 compte les arbres et les plantes : 一棵树, 一棵草, 一棵白菜.
+  explanation_en: >-
+    棵 counts trees and plants: 一棵树, 一棵草, 一棵白菜.
+  nouns: ["树|arbre||tree", "草|brin d'herbe||blade of grass"]
+  examples:
+    - ["院子里有两棵苹果树。", "Il y a deux pommiers dans la cour.", "There are two apple trees in the yard."]
+    - ["这棵树已经一百多岁了。", "Cet arbre a plus de cent ans.", "This tree is over a hundred years old."]
+  traps: >-
+    Une fleur : 朵 (la fleur elle-même) ; la plante entière : 棵.
+  traps_en: >-
+    A flower: 朵 (the bloom itself); the whole plant: 棵.
+  sentences:
+    - "院子里有两{棵}苹果树。 | 本 张 件 双 杯 | Il y a deux pommiers dans la cour. | en=There are two apple trees in the yard."
+    - "这{棵}树已经一百多岁了。 | 本 张 件 双 杯 | Cet arbre a plus de cent ans. | en=This tree is over a hundred years old."
+    - "我们在学校门口种了十{棵}树。 | 本 张 件 双 杯 | Nous avons planté dix arbres devant l'école. | en=We planted ten trees at the school gate."
+    - "路两边有很多{棵}大树。 | 本 张 件 双 杯 | Il y a beaucoup de grands arbres des deux côtés de la route. | en=There are lots of big trees on both sides of the road."
+
+- hanzi: 根
+  pinyin: gēn
+  kind: nominal
+  level: {"3.0": 4, "2.0": 5}
+  usage: "Les objets longs et fins : baguettes, bananes, cheveux, cordes."
+  usage_en: "Long thin things: chopsticks, bananas, hairs, ropes."
+  explanation: >-
+    根 compte ce qui est long et fin : 一根筷子, 一根香蕉, 一根头发, 一根绳子.
+  explanation_en: >-
+    根 counts long, thin things: 一根筷子, 一根香蕉, 一根头发, 一根绳子.
+  nouns: ["香蕉|banane|个|banana", "筷子|baguette (une)||chopstick", "头发|cheveu||hair"]
+  examples:
+    - ["他一顿饭能吃三根香蕉。", "Il peut manger trois bananes en un repas.", "He can eat three bananas in one meal."]
+    - ["我只有一根筷子，怎么吃饭？", "Je n'ai qu'une baguette, comment manger ?", "I've only got one chopstick; how can I eat?"]
+  traps: >-
+    Une paire de baguettes : 一双筷子 ; une seule : 一根筷子. Long et plat (route, rivière) : 条.
+  traps_en: >-
+    A pair of chopsticks: 一双筷子; a single one: 一根筷子. Long and flat (road, river): 条.
+  sentences:
+    - "他一顿饭能吃三{根}香蕉。 | 本 张 件 杯 辆 | Il peut manger trois bananes en un repas. | en=He can eat three bananas in one meal. | ok=个"
+    - "我只有一{根}筷子，怎么吃饭？ | 本 张 件 杯 辆 | Je n'ai qu'une baguette, comment manger ? | en=I've only got one chopstick; how can I eat? | ok=只"
+    - "你头上有一{根}白头发。 | 本 张 件 杯 辆 | Tu as un cheveu blanc sur la tête. | en=You've got a white hair on your head."
+    - "桌子上有几{根}香蕉，你吃吧。 | 本 张 件 杯 辆 | Il y a quelques bananes sur la table, sers-toi. | en=There are a few bananas on the table; help yourself. | ok=个"
+
+- hanzi: 袋
+  pinyin: dài
+  kind: nominal
+  level: {"3.0": 4, "2.0": null}
+  usage: "Le contenu d'un sac ou d'un sachet : 一袋米, 一袋苹果."
+  usage_en: "What a bag or packet holds: 一袋米, 一袋苹果."
+  explanation: >-
+    袋 (« sac ») sert de classificateur pour ce qu'on vend ou porte en sac : 一袋米, 一袋面包, 一袋垃圾.
+  explanation_en: >-
+    袋 ("bag") is the measure word for things sold or carried in bags: 一袋米, 一袋面包, 一袋垃圾.
+  nouns: ["米|riz (cru)||rice (uncooked)", "苹果|pommes (un sac de)|个|apples (a bag of)"]
+  examples:
+    - ["我去超市买了一袋米。", "Je suis allé acheter un sac de riz au supermarché.", "I went to the supermarket and bought a bag of rice."]
+    - ["这袋苹果是妈妈买的。", "Ce sac de pommes, c'est maman qui l'a acheté.", "Mum bought this bag of apples."]
+  traps: >-
+    Une seule pomme : 一个苹果 ; un sac de pommes : 一袋苹果.
+  traps_en: >-
+    One apple: 一个苹果; a bag of apples: 一袋苹果.
+  sentences:
+    - "我去超市买了一{袋}米。 | 本 张 件 双 辆 | Je suis allé acheter un sac de riz au supermarché. | en=I went to the supermarket and bought a bag of rice. | ok=包"
+    - "这{袋}苹果是妈妈买的。 | 本 张 件 双 辆 | Ce sac de pommes, c'est maman qui l'a acheté. | en=Mum bought this bag of apples."
+    - "出门的时候把这{袋}垃圾带下去。 | 本 张 件 双 辆 | En sortant, descends ce sac de poubelle. | en=Take this bag of rubbish down when you go out. | extra=垃圾"
+
+- hanzi: 批
+  pinyin: pī
+  kind: nominal
+  level: {"3.0": 4, "2.0": 5}
+  usage: "Un lot, un groupe arrivé ou traité ensemble : marchandises, personnes."
+  usage_en: "A batch or group that arrives or is handled together: goods, people."
+  explanation: >-
+    批 compte un ensemble traité en une fois : 一批货 (un lot de marchandises), 一批学生 (une
+    promotion, un groupe), 第一批.
+  explanation_en: >-
+    批 counts a set handled at one time: 一批货 (a batch of goods), 一批学生 (a group of students),
+    第一批 (the first batch).
+  nouns: ["学生|élèves (un groupe d')|群|students (a group of)"]
+  examples:
+    - ["这批产品下周就能送到。", "Ce lot de produits arrivera la semaine prochaine.", "This batch of products will arrive next week."]
+    - ["今年学校来了一批新老师。", "Cette année, un groupe de nouveaux professeurs est arrivé à l'école.", "A group of new teachers came to the school this year."]
+  traps: >-
+    群 = une foule, un groupe réuni ; 批 = un groupe qui arrive ou est traité en même temps.
+  traps_en: >-
+    群 = a crowd, a group gathered; 批 = a group that arrives or is handled at the same time.
+  sentences:
+    - "这{批}产品下周就能送到。 | 本 张 件 双 辆 | Ce lot de produits arrivera la semaine prochaine. | en=This batch of products will arrive next week."
+    - "今年学校来了一{批}新老师。 | 本 张 件 双 辆 | Cette année, un groupe de nouveaux professeurs est arrivé à l'école. | en=A group of new teachers came to the school this year."
+    - "第一{批}客人已经到了。 | 本 张 件 双 辆 | Le premier groupe d'invités est déjà arrivé. | en=The first group of guests has already arrived."
+
+- hanzi: 碗
+  pinyin: wǎn
+  kind: nominal
+  level: {"3.0": 4, "2.0": 3}
+  usage: "Le contenu d'un bol : riz, soupe, nouilles."
+  usage_en: "What a bowl holds: rice, soup, noodles."
+  explanation: >-
+    碗 (« bol ») est un classificateur emprunté : 一碗米饭, 一碗汤, 一碗面条.
+  explanation_en: >-
+    碗 ("bowl") is a borrowed measure word: 一碗米饭, 一碗汤, 一碗面条.
+  nouns: ["米饭|riz (cuit)||rice (cooked)", "汤|soupe||soup", "面条|nouilles||noodles"]
+  examples:
+    - ["我饿了，想吃一碗面条。", "J'ai faim, je voudrais un bol de nouilles.", "I'm hungry; I'd like a bowl of noodles."]
+    - ["他一口气喝了两碗汤。", "Il a bu deux bols de soupe d'un trait.", "He drank two bowls of soup in one go."]
+  traps: >-
+    Un verre : 杯 ; un bol : 碗 ; une assiette : 盘.
+  traps_en: >-
+    A glass: 杯; a bowl: 碗; a plate: 盘.
+  sentences:
+    - "我饿了，想吃一{碗}面条。 | 本 张 件 双 辆 | J'ai faim, je voudrais un bol de nouilles. | en=I'm hungry; I'd like a bowl of noodles."
+    - "他一口气喝了两{碗}汤。 | 本 张 件 双 辆 | Il a bu deux bols de soupe d'un trait. | en=He drank two bowls of soup in one go."
+    - "再来一{碗}米饭吧。 | 本 张 件 双 辆 | Encore un bol de riz, s'il vous plaît. | en=Another bowl of rice, please."
+
+- hanzi: 幅
+  pinyin: fú
+  kind: nominal
+  level: {"3.0": 4, "2.0": 5}
+  usage: "Les tableaux, dessins, cartes, photos encadrées."
+  usage_en: "Paintings, drawings, maps, framed photos."
+  explanation: >-
+    幅 compte les images sur une surface : 一幅画, 一幅地图, 一幅照片.
+  explanation_en: >-
+    幅 counts pictures on a surface: 一幅画, 一幅地图, 一幅照片.
+  nouns: ["画|tableau, dessin|张|painting, drawing", "地图|carte|张|map"]
+  examples:
+    - ["墙上挂着一幅中国画。", "Un tableau chinois est accroché au mur.", "A Chinese painting hangs on the wall."]
+    - ["这幅画是我爷爷画的。", "C'est mon grand-père qui a peint ce tableau.", "My grandfather painted this picture."]
+  traps: >-
+    Une photo ordinaire : 张 ; une image encadrée ou une œuvre : 幅 (张 reste possible).
+  traps_en: >-
+    An ordinary photo: 张; a framed picture or artwork: 幅 (张 is still possible).
+  sentences:
+    - "墙上挂着一{幅}中国画。 | 本 件 条 双 杯 | Un tableau chinois est accroché au mur. | en=A Chinese painting hangs on the wall. | ok=张"
+    - "这{幅}画是我爷爷画的。 | 本 件 条 双 杯 | C'est mon grand-père qui a peint ce tableau. | en=My grandfather painted this picture. | ok=张"
+    - "教室里有一{幅}世界地图。 | 本 件 条 双 杯 | Il y a une carte du monde dans la classe. | en=There's a world map in the classroom. | ok=张"

@@ -45,7 +45,7 @@ def test_levels_are_cumulative_and_follow_the_version() -> None:
 
 
 @pytest.mark.parametrize("version", ["3.0", "2.0"])
-@pytest.mark.parametrize("level", [1, 2, 3])
+@pytest.mark.parametrize("level", [1, 2, 3, 4, 5])
 def test_fill_questions_are_well_formed(version: str, level: int) -> None:
     known = cs.by_hanzi(version, level)
     for seed in range(15):
@@ -66,7 +66,7 @@ def _fill(version: str, level: int, seed: int):
 
 
 @pytest.mark.parametrize("version", ["3.0", "2.0"])
-@pytest.mark.parametrize("level", [1, 2, 3])
+@pytest.mark.parametrize("level", [1, 2, 3, 4, 5])
 def test_usage_questions_never_offer_a_correct_distractor(version: str, level: int) -> None:
     fits: dict[str, set[str]] = {}
     for c in cs.all_classifiers():

@@ -1,4 +1,4 @@
-"""Classifiers (量词) of HSK 1-3: fiches, fill-in sentences, usage quizzes."""
+"""Classifiers (量词) of HSK 1-5: fiches, fill-in sentences, usage quizzes."""
 
 from __future__ import annotations
 

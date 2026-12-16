@@ -44,7 +44,7 @@
 - hanzi: 节
   pinyin: jié
   kind: nominal
-  level: {"3.0": 3, "2.0": null}
+  level: {"3.0": 3, "2.0": 4}
   usage: "Les cours (一节课) ; les sections, les wagons."
   explanation: >-
     节 compte les séances de cours : 我今天有四节课. Il compte aussi les parties d'un tout
@@ -191,7 +191,7 @@
 - hanzi: 行
   pinyin: háng
   kind: nominal
-  level: {"3.0": 3, "2.0": null}
+  level: {"3.0": 3, "2.0": 4}
   usage: "Les lignes d'un texte, les rangées : 一行字."
   explanation: >-
     行 (prononcé háng) compte les lignes : 两行字 (deux lignes de caractères), 第三行 (la troisième
@@ -227,7 +227,7 @@
 - hanzi: 群
   pinyin: qún
   kind: nominal
-  level: {"3.0": 3, "2.0": null}
+  level: {"3.0": 3, "2.0": 5}
   usage: "Un groupe, une foule, un troupeau : 一群人, 一群孩子, 一群鸟."
   explanation: >-
     群 compte un ensemble de personnes ou d'animaux réunis : 一群学生, 一群孩子, 一群鸟, 一群羊.
@@ -259,7 +259,7 @@
 - hanzi: 台
   pinyin: tái
   kind: nominal
-  level: {"3.0": 3, "2.0": null}
+  level: {"3.0": 3, "2.0": 4}
   usage: "Les machines et appareils : ordinateur, télévision, climatiseur, réfrigérateur."
   explanation: >-
     台 compte les appareils : 一台电脑, 一台电视, 一台空调, 一台冰箱.
@@ -278,7 +278,7 @@
 - hanzi: 支
   pinyin: zhī
   kind: nominal
-  level: {"3.0": 3, "2.0": null}
+  level: {"3.0": 3, "2.0": 5}
   usage: "Les objets longs et fins (stylos, crayons) ; une chanson, une équipe."
   explanation: >-
     支 compte les objets fins comme des bâtons : 一支笔, 一支铅笔, 一支烟. Aussi : 一支歌
@@ -297,7 +297,7 @@
 - hanzi: 顿
   pinyin: dùn
   kind: verbal
-  level: {"3.0": 3, "2.0": null}
+  level: {"3.0": 3, "2.0": 5}
   usage: "Les repas (吃一顿饭) ; une réprimande (说了他一顿)."
   explanation: >-
     顿 compte les repas : 一天吃三顿饭, 我请你吃一顿饭. Il compte aussi une série de reproches ou

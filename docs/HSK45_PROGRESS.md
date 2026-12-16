@@ -47,7 +47,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [x] 4. Claude generation guides for the new types (FR + EN prompts)
 - [x] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
 - [x] 6. Writing structures L4/L5 (make_sentence) FR + EN
-- [ ] 7. Measure words L4/L5 (fiches + sentences) FR + EN
+- [x] 7. Measure words L4/L5 (fiches + sentences) FR + EN
 - [ ] 8. Free writing: topics L4/L5, length guidance, picker 1–5, FR + EN
 - [ ] 9. Other sections checked at 4–5 (vocabulary, tones, dictation, stats, account)
 - [ ] 10. Full verification (tests, build, browser EN/FR desktop/phone), PR, deploy
@@ -104,3 +104,9 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   `build_set("all")` and frontend `playable`), shown with an "Off-exam practice" chip.
   Practice texts no longer say "HSK 1 to 3". Frontend tests: asyncUtilTimeout 4 s (flaky
   quiz-finish-early under load). Next: step 7 measure words L4/L5.
+- 2026-12-16: step 7 done — src/l4.yaml (15 measure words, official points 213-214 + words
+  marked 量 in the HSK 4 list) and src/l5.yaml (12, point 288 + HSK 5 list), FR + EN written in
+  the sources (usage_en, explanation_en, traps_en, nouns 4th field, examples 3rd item, en=).
+  build_classifiers.py: LEVELS 1-5, merges English into i18n/en/classifiers.json. HSK 2.0 levels
+  4-5 filled in on the older fiches (页 遍 场 节 行 台 → 4, 群 支 顿 → 5). Totals: 3.0 L4 59 / L5
+  71 measure words, 311 sentences. Next: step 8 free-writing topics L4/L5.

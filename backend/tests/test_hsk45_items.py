@@ -212,3 +212,18 @@ def test_structures_follow_the_level_and_the_practice_part_stays_out_of_papers(c
     catalog = client.get("/v1/exercises/catalog?section=writing&level=4&version=2.0", headers=headers).json()
     w3 = next(p for p in catalog["parts"] if p["part"] == "W3")
     assert w3["extra"] is True and w3["word_counts"]["structures"] == 105 - 20
+
+
+def test_measure_words_of_levels_4_and_5_in_both_languages(client, seed_quizzes) -> None:
+    headers = _token(client, "classifiers45@example.com")
+    for level, new in ((4, {"部", "篇", "座", "棵", "趟"}), (5, {"朵", "匹", "副", "所", "套"})):
+        fr = client.get(f"/v1/classifiers?level={level}", headers={**headers, "X-Language": "fr"}).json()
+        en = client.get(f"/v1/classifiers?level={level}", headers={**headers, "X-Language": "en"}).json()
+        fr_by = {c["hanzi"]: c for c in fr["classifiers"]}
+        en_by = {c["hanzi"]: c for c in en["classifiers"]}
+        assert new <= set(fr_by) and new <= {c["hanzi"] for c in fr["classifiers"] if c["level"] == level}
+        assert all(en_by[h]["usage"] != fr_by[h]["usage"] for h in new)
+        quiz = client.get(f"/v1/classifiers/quiz?mode=fill&level={level}", headers={**headers, "X-Language": "en"}).json()
+        assert len(quiz["questions"]) >= 10
+    # HSK 2.0 has measure words at levels 4 and 5 too.
+    assert len(client.get("/v1/classifiers?level=5&version=2.0", headers=headers).json()["classifiers"]) > 47

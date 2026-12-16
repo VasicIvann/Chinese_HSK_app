@@ -31,7 +31,8 @@ DATA = BACKEND / "data" / "classifiers"
 SRC = DATA / "src"
 OUT = DATA / "classifiers.json"
 VERSIONS = ("3.0", "2.0")
-LEVELS = (1, 2, 3)
+LEVELS = (1, 2, 3, 4, 5)
+EN_FILE = BACKEND / "data" / "i18n" / "en" / "classifiers.json"
 KINDS = {"nominal", "verbal", "both"}
 BLANK = re.compile(r"\{([^{}]+)\}")
 # Place names used in the sentences (the papers use them freely).
@@ -57,6 +58,8 @@ def parse_sentence(line: str) -> dict:
             out["lv"] = int(value)
         elif key == "extra":
             out["extra"] = {w for w in value.split(",") if w}
+        elif key == "en":
+            out["en"] = value.strip()
         elif key == "ok":
             # other classifiers just as correct, with the same meaning
             out["ok"] = [w for w in value.split(",") if w]
@@ -80,6 +83,17 @@ def build(check_only: bool) -> int:
             sources.append((path.name, file_level, raw))
 
     problems = 0
+    # Levels 4-5 sources give the English next to the French: usage_en, explanation_en,
+    # traps_en, nouns "zh|fr|also|en", examples [zh, fr, en], sentences "… | en=…".
+    english: dict[str, str] = {}
+
+    def pair(fr, en) -> None:
+        if fr and en and str(fr).strip() and str(en).strip():
+            english[str(fr).strip()] = str(en).strip()
+
+    for _, _, raw in sources:
+        for field in ("usage", "explanation", "traps"):
+            pair(raw.get(field), raw.pop(f"{field}_en", None))
     levels = {raw["hanzi"]: {v: raw.get("level", {}).get(v) for v in VERSIONS} for _, _, raw in sources}
     warnings: Counter = Counter()
     classifiers = []
@@ -104,7 +118,10 @@ def build(check_only: bool) -> int:
 
         nouns = []
         for entry in raw.get("nouns") or []:
-            zh, fr, *rest = (entry.split("|") + [""])[:3]
+            zh, fr, *rest = (entry.split("|") + ["", ""])[:4]
+            if len(rest) > 1 and rest[1]:
+                pair(fr, rest[1])
+            rest = rest[:1]
             also = rest[0].split() if rest and rest[0] else []
             if not zh or not fr or any(a not in levels for a in also):
                 print(f"✗ {where}: nom mal formé « {entry} »")
@@ -115,10 +132,12 @@ def build(check_only: bool) -> int:
             nouns.append({"zh": zh, "fr": fr, "also": also, "levels": noun_levels})
 
         examples = []
-        for zh, fr in raw.get("examples") or []:
+        for zh, fr, *en in raw.get("examples") or []:
             examples.append({"zh": zh, "fr": fr})
+            if en:
+                pair(fr, en[0])
             if min_level(zh, "3.0", PROPER | {hz}) is None:
-                warnings[f"exemple hors HSK 1-3 (3.0) : {zh}"] += 1
+                warnings[f"exemple hors HSK 1-5 (3.0) : {zh}"] += 1
         if not examples:
             print(f"✗ {where}: aucun exemple")
             problems += 1
@@ -132,6 +151,7 @@ def build(check_only: bool) -> int:
                 print(f"✗ {where} phrase {n}: {exc}")
                 problems += 1
                 continue
+            pair(s["fr"], s.get("en"))
             blanks = BLANK.findall(s["zh"])
             if blanks != [hz]:
                 print(f"✗ {sid}: le trou doit contenir {hz} (trouvé {blanks})")
@@ -159,15 +179,15 @@ def build(check_only: bool) -> int:
                 level = min_level(plain, v, known, floor=max(lv[v], s["lv"]))
                 # at least three wrong options the learner of that level knows
                 while level is not None and sum(1 for w in s["wrong"] if (levels[w][v] or 9) <= level) < 3:
-                    level = level + 1 if level < 3 else None
+                    level = level + 1 if level < LEVELS[-1] else None
                 sentence_levels[v] = level
             if all(x is None for x in sentence_levels.values()):
-                missing = oov([plain], "3.0", 3, s["extra"] | PROPER | {hz})
+                missing = oov([plain], "3.0", 5, s["extra"] | PROPER | {hz})
                 print(f"✗ {sid}: utilisable dans aucune version (hors liste 3.0 : {missing})")
                 problems += 1
                 continue
             if sentence_levels["3.0"] is None:
-                warnings[f"{sid} absente en 3.0 : {oov([plain], '3.0', 3, s['extra'] | PROPER | {hz})}"] += 1
+                warnings[f"{sid} absente en 3.0 : {oov([plain], '3.0', 5, s['extra'] | PROPER | {hz})}"] += 1
             sentences.append(
                 {
                     "id": sid,
@@ -221,6 +241,11 @@ def build(check_only: bool) -> int:
         for w in sorted(warnings):
             print(f"  · {w}")
     print(f"\n{len(classifiers)} classificateurs, {sum(len(c['sentences']) for c in classifiers)} phrases, {problems} problème(s)")
+    if english and not check_only:
+        table = json.loads(EN_FILE.read_text(encoding="utf-8"))
+        table.update(english)
+        EN_FILE.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Anglais pris dans les sources : {len(english)}")
     if not check_only:
         OUT.write_text(json.dumps({"classifiers": classifiers}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"→ {OUT.relative_to(BACKEND)}")

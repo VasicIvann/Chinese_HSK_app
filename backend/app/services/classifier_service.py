@@ -1,4 +1,4 @@
-"""Classifiers (量词) of HSK levels 1-3: fiches, fill-in sentences and usage quizzes.
+"""Classifiers (量词) of HSK levels 1-5: fiches, fill-in sentences and usage quizzes.
 
 `data/classifiers/classifiers.json` is built by `scripts/build_classifiers.py` from the
 reviewed sources in `data/classifiers/src` (fiches, sentences, level of every sentence
