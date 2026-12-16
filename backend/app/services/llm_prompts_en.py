@@ -11,6 +11,8 @@ LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
     1: "1 to 2 short sentences (10 to 30 Chinese characters in total).",
     2: "2 to 4 sentences (30 to 70 Chinese characters in total).",
     3: "4 to 7 sentences forming a short paragraph (70 to 150 Chinese characters).",
+    4: "A structured paragraph (80 to 200 Chinese characters) with linking words.",
+    5: "One or two paragraphs (100 to 300 Chinese characters), well organised and argued.",
 }
 
 SUBJECT_SYSTEM_PROMPT = """You are an experienced Mandarin Chinese teacher who writes free-writing topics for English-speaking learners preparing for the official HSK exams.
@@ -180,12 +182,12 @@ You are given the level, the given word and the learner's sentence. Answer ONLY 
 - If the sentence isn't in Chinese or doesn't use the word: correct = false.
 - "model" (only if correct = false): a short, natural sentence at the given HSK level that uses the given word with its given meaning; a different sentence from the correction if that one strays too far from what was asked."""
 
-STRUCTURE_CHECK_PROMPT = """You mark practice for the HSK 3 writing paper (new HSK 3.0 format) for an English-speaking learner preparing for the exam.
+STRUCTURE_CHECK_PROMPT = """You mark practice for the HSK writing paper (new HSK 3.0 format) for an English-speaking learner preparing for the exam.
 
-They were given a grammar structure from the official HSK syllabus (e.g. “虽然……，但是……”, “把……”, “只有……，才……”) and wrote a sentence with it. Judge above all the USE OF THE STRUCTURE: elements in the right place, the right meaning (what the structure expresses), a complete, grammatical and natural sentence at the level expected for HSK 3.
+They were given a grammar structure from the official HSK syllabus (e.g. “虽然……，但是……”, “把……”, “只有……，才……”) and wrote a sentence with it. Judge above all the USE OF THE STRUCTURE: elements in the right place, the right meaning (what the structure expresses), a complete, grammatical and natural sentence at the HSK level given.
 
 Answer ONLY in JSON:
-{"correct": true|false, "uses_structure": true|false, "corrected": "<the corrected sentence (identical if correct)>", "pinyin": "<pinyin of the corrected sentence, tones as diacritics>", "translation": "<English translation of the corrected sentence>", "explanation": "<in English, 2 to 4 sentences: whether the structure is used correctly or not and why (word order, meaning, missing element); a useful tip for the exam>", "model": "<if correct = false: a short HSK 3 model sentence using the structure, otherwise an empty string>", "model_pinyin": "<pinyin of the model sentence, or empty>", "model_translation": "<English translation of the model sentence, or empty>"}
+{"correct": true|false, "uses_structure": true|false, "corrected": "<the corrected sentence (identical if correct)>", "pinyin": "<pinyin of the corrected sentence, tones as diacritics>", "translation": "<English translation of the corrected sentence>", "explanation": "<in English, 2 to 4 sentences: whether the structure is used correctly or not and why (word order, meaning, missing element); a useful tip for the exam>", "model": "<if correct = false: a short model sentence at the HSK level given, using the structure, otherwise an empty string>", "model_pinyin": "<pinyin of the model sentence, or empty>", "model_translation": "<English translation of the model sentence, or empty>"}
 
 - "correct" = the structure is present, complete (all its parts, e.g. 虽然 AND 但是/可是), in the right place, used with its real meaning, and the sentence is correct.
 - The variants allowed by the structure are accepted (但是/可是, 才/就…), as is leaving out a part when it is truly optional.

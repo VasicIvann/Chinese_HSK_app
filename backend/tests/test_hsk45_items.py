@@ -1,0 +1,92 @@
+"""Item types added for HSK 4-5: validation, shuffling, question counting, formats."""
+
+from __future__ import annotations
+
+import random
+
+import pytest
+
+from app.services import exercise_service
+from app.services.exercise_schema import ITEM_TYPES, InvalidItem, chinese_texts, normalize, shuffle_item
+
+
+def test_every_part_of_every_paper_uses_known_types() -> None:
+    for version, levels in exercise_service.formats().items():
+        assert set(levels) == {"1", "2", "3", "4", "5"}, version
+        for level in ("4", "5"):
+            for section in ("listening", "reading", "writing"):
+                parts = levels[level][section]
+                assert parts, (version, level, section)
+                for part in parts:
+                    for item_type, count in exercise_service.part_slots(part):
+                        assert item_type in ITEM_TYPES and count > 0
+
+
+def test_four_choices_from_level_4() -> None:
+    raw = {"audio": "男：你去哪儿？\n女：我去图书馆还书。", "q": "女的去哪儿？", "fr": "x", "qfr": "y",
+           "options": ["图书馆", "医院", "银行", "机场"], "answer": "A"}
+    assert len(normalize(raw, "short_mcq", 4)["options"]) == 4
+    with pytest.raises(InvalidItem):
+        normalize(raw, "short_mcq", 3)
+
+
+def test_passage_group() -> None:
+    raw = {
+        "audio": "我叫小王，在一家公司工作。每天早上我坐地铁上班，路上看看新闻。",
+        "fr": "Je m'appelle Xiao Wang…",
+        "items": [
+            {"q": "小王怎么上班？", "qfr": "Comment va-t-il au travail ?", "options": ["坐地铁", "开车", "走路", "骑车"], "answer": "A"},
+            {"q": "他在路上做什么？", "qfr": "Que fait-il en route ?", "options": ["看新闻", "听音乐", "睡觉", "打电话"], "answer": "A"},
+        ],
+    }
+    item = normalize(raw, "passage_group", 4)
+    assert len(item["items"]) == 2 and exercise_service.questions_in(item) == 2
+    raw["items"] = raw["items"][:1]
+    with pytest.raises(InvalidItem):
+        normalize(raw, "passage_group", 4)
+
+
+def test_cloze_blanks_are_numbered_and_filled_for_the_vocabulary_check() -> None:
+    raw = {
+        "text": "我们家楼下新开了一家超市，（1）。很多人都去那儿买东西，（2）。",
+        "fr": "Un supermarché a ouvert…",
+        "items": [
+            {"options": ["卖的东西又新鲜又便宜", "我很少出门", "天气很冷"], "answer": "A"},
+            {"options": ["每天晚上人都很多", "我不喜欢", "他是医生"], "answer": "A"},
+        ],
+    }
+    item = normalize(raw, "cloze", 4)
+    assert item["text"].count("{") == 2 and exercise_service.questions_in(item) == 2
+    assert any("卖的东西又新鲜又便宜" in t and "{" not in t for t in chinese_texts(item))
+    raw["text"] = raw["text"].replace("（2）", "")
+    with pytest.raises(InvalidItem):
+        normalize(raw, "cloze", 4)
+
+
+def test_order_shuffled_and_scored() -> None:
+    three = {"segments": ["我昨天去了书店。", "在那儿买了两本书。", "晚上我就开始看了。"], "fr": "x"}
+    item = normalize(three, "order", 4)
+    right = item["segments"][:]
+    shuffle_item(item, random.Random(1))
+    assert item["segments"] != right
+    assert [item["segments"][i] for i in item["answer"]] == right
+    assert exercise_service.questions_in(item) == 1
+    five = {"segments": [f"第{n}段话。" for n in "一二三四五"], "fr": "x"}
+    assert exercise_service.questions_in(normalize(five, "order", 5)) == 5
+
+
+def test_written_types() -> None:
+    item = normalize({"picture": "Une femme paie à la caisse.", "word": "结账", "reference": "她在超市结账。", "fr": "Elle paie."}, "pic_sentence", 4)
+    assert item["word"] == "结账"
+    essay = normalize({"kind": "words", "prompt": "Écris un texte avec ces mots.", "words": ["元旦", "放松", "礼物", "表演", "善良"], "min_chars": 80}, "essay", 5)
+    assert essay["min_chars"] == 80 and len(essay["words"]) == 5
+    with pytest.raises(InvalidItem):
+        normalize({"kind": "pictures", "prompt": "Raconte.", "min_chars": 100}, "essay", 5)
+
+
+def test_level_5_catalog_and_set(client, seed_quizzes) -> None:
+    res = client.post("/v1/auth/register", json={"email": "l5@example.com", "password": "supersecret"})
+    headers = {"Authorization": f"Bearer {res.json()['access_token']}"}
+    catalog = client.get("/v1/exercises/catalog?section=reading&level=5&version=3.0", headers=headers)
+    assert catalog.status_code == 200, catalog.text
+    assert [p["part"] for p in catalog.json()["parts"]] == ["R1", "R2", "R3"]

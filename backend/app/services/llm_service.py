@@ -30,9 +30,11 @@ LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
     1: "1 à 2 phrases courtes (10 à 30 caractères chinois au total).",
     2: "2 à 4 phrases (30 à 70 caractères chinois au total).",
     3: "4 à 7 phrases formant un petit paragraphe (70 à 150 caractères chinois).",
+    4: "Un paragraphe structuré (80 à 200 caractères chinois), avec des mots de liaison.",
+    5: "Un ou deux paragraphes (100 à 300 caractères chinois), bien organisés et argumentés.",
 }
 
-LEVEL_MAX_CHARS: dict[int, int] = {1: 200, 2: 400, 3: 700}
+LEVEL_MAX_CHARS: dict[int, int] = {1: 200, 2: 400, 3: 700, 4: 900, 5: 1200}
 
 
 SUBJECT_SYSTEM_PROMPT = """Tu es un professeur de chinois mandarin expérimenté qui crée des sujets de production écrite pour des apprenants francophones préparant les examens HSK officiels.
@@ -586,12 +588,12 @@ def check_sentence(*, word: str, sentence: str, level: int, meaning: str | None 
     return result, usage
 
 
-STRUCTURE_CHECK_PROMPT = """Tu corriges un entraînement à l'épreuve d'écriture du HSK 3 (nouveau format HSK 3.0) pour un apprenant francophone qui prépare l'examen.
+STRUCTURE_CHECK_PROMPT = """Tu corriges un entraînement à l'épreuve d'écriture du HSK (nouveau format HSK 3.0) pour un apprenant francophone qui prépare l'examen.
 
-On lui a donné une structure grammaticale du programme officiel HSK (ex. « 虽然……，但是…… », « 把…… », « 只有……，才…… ») et il a écrit une phrase avec. Juge surtout l'EMPLOI DE LA STRUCTURE : bonne place des éléments, bon sens (ce que la structure exprime), phrase complète, grammaticale et naturelle, d'un niveau attendu au HSK 3.
+On lui a donné une structure grammaticale du programme officiel HSK (ex. « 虽然……，但是…… », « 把…… », « 只有……，才…… ») et il a écrit une phrase avec. Juge surtout l'EMPLOI DE LA STRUCTURE : bonne place des éléments, bon sens (ce que la structure exprime), phrase complète, grammaticale et naturelle, du niveau HSK indiqué.
 
 Réponds UNIQUEMENT en JSON :
-{"correct": true|false, "uses_structure": true|false, "corrected": "<la phrase corrigée (identique si correcte)>", "pinyin": "<pinyin de la phrase corrigée, tons en diacritiques>", "translation": "<traduction française de la phrase corrigée>", "explanation": "<en français, 2 à 4 phrases : si la structure est bien employée ou non et pourquoi (place des mots, sens, élément manquant) ; un conseil utile pour l'examen>", "model": "<si correct = false : une phrase modèle courte de niveau HSK 3 qui emploie la structure, sinon chaîne vide>", "model_pinyin": "<pinyin de la phrase modèle, ou vide>", "model_translation": "<traduction française de la phrase modèle, ou vide>"}
+{"correct": true|false, "uses_structure": true|false, "corrected": "<la phrase corrigée (identique si correcte)>", "pinyin": "<pinyin de la phrase corrigée, tons en diacritiques>", "translation": "<traduction française de la phrase corrigée>", "explanation": "<en français, 2 à 4 phrases : si la structure est bien employée ou non et pourquoi (place des mots, sens, élément manquant) ; un conseil utile pour l'examen>", "model": "<si correct = false : une phrase modèle courte du niveau HSK indiqué qui emploie la structure, sinon chaîne vide>", "model_pinyin": "<pinyin de la phrase modèle, ou vide>", "model_translation": "<traduction française de la phrase modèle, ou vide>"}
 
 - "correct" = la structure est présente, complète (toutes ses parties, ex. 虽然 ET 但是/可是), bien placée, employée avec son vrai sens, et la phrase est correcte.
 - Les variantes prévues par la structure sont acceptées (但是/可是, 才/就…), ainsi que l'omission d'une partie quand elle est vraiment facultative.

@@ -40,7 +40,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 
 ## Steps
 
-- [ ] 1. Backend: item types, levels 1–5 everywhere, formats L4/L5 (both versions), grading of
+- [x] 1. Backend: item types, levels 1–5 everywhere, formats L4/L5 (both versions), grading of
        written answers (pic_sentence, essay), tests
 - [ ] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
 - [ ] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
@@ -53,3 +53,10 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [ ] 10. Full verification (tests, build, browser EN/FR desktop/phone), PR, deploy
 
 ## Log
+- 2026-12-16: step 1 done — `exercise_schema.py`: `choices(level)` (A–D from HSK 4), new types
+  passage_group / cloze / order / pic_sentence / essay, shared `shuffle_item` (build + generated
+  items; bank.json unchanged by the refactor). `exercise_service.LEVELS` 1–5, `order_questions`.
+  API level bounds 1–5 (exercises, classifiers, grammar, expression). formats.json: HSK 3.0 + 2.0
+  levels 4–5 (EN in i18n/en/formats.json). Length guidance + max chars L4/L5 (FR/EN prompts),
+  grading prompts no longer say "HSK 3". Written answers: pic_sentence → /exercises/check-sentence,
+  essay → /expression/correct (to wire in the frontend). Tests: tests/test_hsk45_items.py (182 pass).

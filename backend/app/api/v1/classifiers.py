@@ -27,13 +27,13 @@ GENERATED_PER_CALL = 10
 
 class GenerateRequest(BaseModel):
     version: Version | None = None
-    level: int = Field(ge=1, le=3)
+    level: int = Field(ge=1, le=5)
     hanzi: str | None = Field(None, max_length=2)
 
 
 @router.get("", summary="Classifiers of a level (cumulative), with their fiche.")
 def get_classifiers(
-    level: int = Query(..., ge=1, le=3),
+    level: int = Query(..., ge=1, le=5),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
@@ -50,10 +50,10 @@ def get_classifiers(
 @router.get("/quiz", summary="A practice set: fill-in sentences (mode=fill) or usage questions (mode=usage).")
 def get_quiz(
     mode: Literal["fill", "usage"] = Query(...),
-    level: int = Query(..., ge=1, le=3),
+    level: int = Query(..., ge=1, le=5),
     version: Version | None = Query(None),
     hanzi: str | None = Query(None, max_length=2),
-    count: int = Query(10, ge=1, le=30),
+    count: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:

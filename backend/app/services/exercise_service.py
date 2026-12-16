@@ -26,12 +26,12 @@ from sqlalchemy.orm import Session
 
 from app.core.language import current_language
 from app.models import Entry, ExerciseResult, GeneratedExercise, UserVocabMastery
-from app.services.exercise_schema import GROUP_SIZES, chinese_texts
+from app.services.exercise_schema import GROUP_SIZES, chinese_texts, order_questions
 from app.services.version_service import version_entries
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "exercises"
 SECTIONS = ("listening", "reading", "writing")
-LEVELS = (1, 2, 3)
+LEVELS = (1, 2, 3, 4, 5)
 # One item = several questions sharing options (6 options, 5 questions) or a text (2 questions).
 GROUP_TYPES = set(GROUP_SIZES)
 GROUP_SIZE = 5
@@ -72,6 +72,8 @@ def part_slots(part: dict[str, Any]) -> list[tuple[str, int]]:
 
 
 def questions_in(item: dict[str, Any]) -> int:
+    if item["type"] == "order":
+        return order_questions(item)
     return len(item["items"]) if item["type"] in GROUP_TYPES else 1
 
 
@@ -462,6 +464,10 @@ def recent_texts(items: list[dict[str, Any]], limit: int = 30) -> list[str]:
             out.append(" / ".join(line["t"] for line in item["audio"])[:60])
         elif item.get("text"):
             out.append(item["text"][:60])
+        elif item.get("segments"):
+            out.append(" ".join(item["segments"])[:60])
+        elif item.get("prompt"):
+            out.append((item["prompt"] + " " + "、".join(item.get("words", [])))[:60])
         elif item.get("items"):
             out.append(" / ".join(q["audio"][0]["t"] if q.get("audio") else q.get("text", "") for q in item["items"])[:60])
         elif item.get("before") is not None:
