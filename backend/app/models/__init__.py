@@ -13,6 +13,7 @@ from app.models.expression import ExpressionAttempt, UserDailyUsage
 from app.models.mastery import UserVocabMastery
 from app.models.quiz import Entry, Quiz, QuizEntry
 from app.models.review import ReviewLog
+from app.models.saved_word import SavedWord
 from app.models.user import User, UserSetting
 
 __all__ = [
@@ -23,6 +24,7 @@ __all__ = [
     "Quiz",
     "QuizEntry",
     "ReviewLog",
+    "SavedWord",
     "User",
     "UserDailyUsage",
     "UserSetting",
