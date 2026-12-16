@@ -169,7 +169,7 @@ def test_check_sentence_gives_a_model_only_when_wrong(client: TestClient, fake_a
 
 def test_structures_data_is_complete() -> None:
     items = es.structures()
-    assert len(items) >= 55 and {s["level"] for s in items} == {2, 3}
+    assert len(items) >= 100 and {s["level"] for s in items} == {2, 3, 4, 5}
     ids = [s["id"] for s in items]
     assert len(ids) == len(set(ids))
     by_structure = {s["structure"]: s for s in items}

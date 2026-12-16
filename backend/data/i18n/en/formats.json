@@ -100,5 +100,7 @@
  "Des textes plus longs, suivis de trois ou quatre questions. Quatre réponses A, B, C, D.": "Longer texts, followed by three or four questions. Four answers A, B, C, D.",
  "Quelques mots en désordre (ex. 发表 这篇论文 什么时候 是 的) : écris la phrase complète.": "A few words out of order (e.g. 发表 这篇论文 什么时候 是 的): write the complete sentence.",
  "Écris un court texte (environ 80 caractères)": "Write a short text (about 80 characters)",
- "99 : utilise les cinq mots donnés (ex. 元旦、放松、礼物、表演、善良) ; 100 : écris sur une image (décrite ici). Environ 80 caractères ; Claude corrige ton texte et le note.": "99: use the five given words (e.g. 元旦、放松、礼物、表演、善良); 100: write about a picture (described here). About 80 characters; Claude corrects and scores your text."
+ "99 : utilise les cinq mots donnés (ex. 元旦、放松、礼物、表演、善良) ; 100 : écris sur une image (décrite ici). Environ 80 caractères ; Claude corrige ton texte et le note.": "99: use the five given words (e.g. 元旦、放松、礼物、表演、善良); 100: write about a picture (described here). About 80 characters; Claude corrects and scores your text.",
+ "Entraînement : une phrase avec un mot ou une structure": "Practice: a sentence with a word or a structure",
+ "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle.": "Not part of the exam. A word from your vocabulary or a grammar structure (up to HSK 5): write a sentence that uses it; Claude corrects it and, if it's wrong, suggests a model sentence."
 }

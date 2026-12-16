@@ -53,11 +53,11 @@ function useSentenceWords(): [SentenceWords, (w: SentenceWords) => void] {
 const M = messages({
   en: {
     sources: {
-      seen: { label: "Words already seen", description: "A random word among those you have already seen (HSK 1 to 3).", short: "words already seen" },
+      seen: { label: "Words already seen", description: "A random word among those you have already seen (up to the chosen level).", short: "words already seen" },
       weak: { label: "Words to review", description: "A random word among your 50 lowest-scoring “To review” words.", short: "words to review" },
       structures: {
         label: "Grammar structures",
-        description: "A HSK 2–3 structure (e.g. 虽然……，但是……): write a sentence that uses it.",
+        description: "A grammar structure of the syllabus (e.g. 虽然……，但是……): write a sentence that uses it.",
         short: "grammar structures",
       },
     },
@@ -98,11 +98,12 @@ const M = messages({
     best: "Best:",
     last: "Last:",
     notReproduced: "Not reproduced",
+    extraPart: "Off-exam practice",
     imposedWords: "Given words",
     structuresCount: (n: number, fresh: number) => `${n} structures · ${fresh} never practised`,
     wordsCount: (n: number, setOf: boolean) => `${n} word${n === 1 ? "" : "s"}${setOf ? ` · set of ${n}` : ""}`,
-    noWeak: "No “To review” words (score under 0.5) among your HSK 1 to 3 words. Choose “Words already seen”.",
-    noSeen: "You have not seen any HSK 1 to 3 word yet: do a few quizzes in Vocabulary first.",
+    noWeak: "No “To review” words (score under 0.5) among your words up to this level. Choose “Words already seen”.",
+    noSeen: "You have not seen any word up to this level yet: do a few quizzes in Vocabulary first.",
     practise: "Practise",
     structuresNote: "Never-practised structures first, then those missed last time. Claude corrects each sentence.",
     claudeCorrects: "Claude corrects each sentence.",
@@ -119,11 +120,11 @@ const M = messages({
   },
   fr: {
     sources: {
-      seen: { label: "Mots déjà vus", description: "Un mot au hasard parmi ceux que tu as déjà vus (HSK 1 à 3).", short: "mots déjà vus" },
+      seen: { label: "Mots déjà vus", description: "Un mot au hasard parmi ceux que tu as déjà vus (jusqu'au niveau choisi).", short: "mots déjà vus" },
       weak: { label: "Mots à revoir", description: "Un mot au hasard parmi tes 50 mots « À revoir » au score le plus bas.", short: "mots à revoir" },
       structures: {
         label: "Structures de grammaire",
-        description: "Une structure du HSK 2–3 (ex. 虽然……，但是……) : écris une phrase qui l'emploie.",
+        description: "Une structure de grammaire du programme (ex. 虽然……，但是……) : écris une phrase qui l'emploie.",
         short: "structures de grammaire",
       },
     },
@@ -164,11 +165,12 @@ const M = messages({
     best: "Meilleur :",
     last: "Dernier :",
     notReproduced: "Non reproduite",
+    extraPart: "Entraînement hors examen",
     imposedWords: "Mots imposés",
     structuresCount: (n: number, fresh: number) => `${n} structures · ${fresh} jamais travaillée${fresh > 1 ? "s" : ""}`,
     wordsCount: (n: number, setOf: boolean) => `${n} mot${n > 1 ? "s" : ""}${setOf ? ` · série de ${n}` : ""}`,
-    noWeak: "Aucun mot « À revoir » (score sous 0,5) dans tes mots des HSK 1 à 3. Choisis « Mots déjà vus ».",
-    noSeen: "Tu n'as encore vu aucun mot des HSK 1 à 3 : fais d'abord quelques quiz dans Compréhension.",
+    noWeak: "Aucun mot « À revoir » (score sous 0,5) dans tes mots jusqu'à ce niveau. Choisis « Mots déjà vus ».",
+    noSeen: "Tu n'as encore vu aucun mot jusqu'à ce niveau : fais d'abord quelques quiz dans Compréhension.",
     practise: "S'entraîner",
     structuresNote: "D'abord les structures jamais travaillées, puis celles ratées la dernière fois. Claude corrige chaque phrase.",
     claudeCorrects: "Claude corrige chaque phrase.",
@@ -240,8 +242,9 @@ export function PracticePage({ section }: { section: Section }) {
   }
 
   const parts = catalog.data?.parts ?? [];
+  // Practice parts that are not in the exam (`extra`) stay out of the full paper.
   const playable = parts.filter(
-    (p) => p.type !== "unavailable" && (p.word_counts ? p.word_counts[words] > 0 : p.available > 0)
+    (p) => !p.extra && p.type !== "unavailable" && (p.word_counts ? p.word_counts[words] > 0 : p.available > 0)
   );
   const totalQuestions = playable.reduce((n, p) => n + p.count, 0);
 
@@ -346,7 +349,11 @@ function PartCard({
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           <span className="font-medium text-foreground">{t.part(part.part.slice(1))}</span>
-          <span>{t.questionsRange(part.numbers.replace("-", "–"))}</span>
+          {part.extra ? (
+            <span className="rounded bg-muted px-1.5 py-0.5 text-xs">{t.extraPart}</span>
+          ) : (
+            <span>{t.questionsRange(part.numbers.replace("-", "–"))}</span>
+          )}
           <span>{t.nQuestions(part.count)}</span>
           {part.best && (
             <span className="inline-flex items-center gap-1">

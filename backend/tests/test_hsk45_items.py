@@ -197,3 +197,18 @@ def test_grammar_levels_4_and_5_in_both_languages(client, seed_quizzes) -> None:
         assert len(en) == len(fr) == count and en[0]["code"] == first
         assert all(p["quiz"] and len(p["examples"]) >= 2 for p in en)
         assert en[0]["title"] != fr[0]["title"]
+
+
+def test_structures_follow_the_level_and_the_practice_part_stays_out_of_papers(client, seed_quizzes) -> None:
+    headers = _token(client, "structures45@example.com")
+    l3 = client.get("/v1/exercises/set?section=writing&level=3&part=W2&version=3.0&words=structures", headers=headers).json()
+    assert all(i["level"] <= 3 for p in l3["parts"] for i in p["items"])
+    l5 = client.get("/v1/exercises/set?section=writing&level=5&part=W3&version=3.0&words=structures", headers=headers).json()
+    items = l5["parts"][0]["items"]
+    # Never-practised structures of the set's own level come first.
+    assert len(items) == 5 and all(i["level"] == 5 for i in items)
+    paper = client.get("/v1/exercises/set?section=writing&level=5&part=all&version=3.0", headers=headers).json()
+    assert [p["part"] for p in paper["parts"]] == ["W1", "W2"]
+    catalog = client.get("/v1/exercises/catalog?section=writing&level=4&version=2.0", headers=headers).json()
+    w3 = next(p for p in catalog["parts"] if p["part"] == "W3")
+    assert w3["extra"] is True and w3["word_counts"]["structures"] == 105 - 20

@@ -46,7 +46,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [x] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
 - [x] 4. Claude generation guides for the new types (FR + EN prompts)
 - [x] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
-- [ ] 6. Writing structures L4/L5 (make_sentence) FR + EN
+- [x] 6. Writing structures L4/L5 (make_sentence) FR + EN
 - [ ] 7. Measure words L4/L5 (fiches + sentences) FR + EN
 - [ ] 8. Free writing: topics L4/L5, length guidance, picker 1–5, FR + EN
 - [ ] 9. Other sections checked at 4–5 (vocabulary, tones, dictation, stats, account)
@@ -96,3 +96,11 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   data/grammar/src/l4_{1,2,3}.yaml and l5_{1,2,3}.yaml; points.json = 357 points, 0 problems;
   English complete. Grammar page: label for 句群. Test: API grammar L4/L5 in both languages.
   Next: step 6 (writing structures L4/L5 for the make_sentence "structures" source).
+- 2026-12-16: step 6 done — 44 structures for HSK 4 (24) and 5 (20) in src/structures.yaml
+  (meaning_en / pattern_en / example [zh, fr, en]); build_structures.py accepts levels 2–5 and
+  merges the English. `structures_up_to(level)` + own level first in `structure_items`. The HSK
+  4–5 papers have no "sentence with a word/structure" part, so formats.json adds an off-exam
+  practice part W3 (`extra: true`, make_sentence) at levels 4–5, left out of full papers (backend
+  `build_set("all")` and frontend `playable`), shown with an "Off-exam practice" chip.
+  Practice texts no longer say "HSK 1 to 3". Frontend tests: asyncUtilTimeout 4 s (flaky
+  quiz-finish-early under load). Next: step 7 measure words L4/L5.

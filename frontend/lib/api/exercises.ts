@@ -151,7 +151,7 @@ export type DictationItem = Base & {
 
 /**
  * What is imposed: any already-seen word, one of the 50 weakest "À revoir" words,
- * or a grammar structure of HSK 2-3.
+ * or a grammar structure of the syllabus (up to the set's level).
  */
 export type SentenceWords = "seen" | "weak" | "structures";
 
@@ -178,7 +178,11 @@ export type PartInfo = {
   pinyin: boolean;
   title: string;
   how: string;
-  mix?: { type: string; count: number }[];
+  mix?: { type: string; count: number; kind?: string }[];
+  /** Essay parts: the kind of task asked (topic, words to use, pictures). */
+  kind?: string;
+  /** A practice part that is not in the exam (left out of the full paper). */
+  extra?: boolean;
 };
 
 export type CatalogPart = PartInfo & {

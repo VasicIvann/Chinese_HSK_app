@@ -368,6 +368,16 @@
           "title": "Écris un court texte (80 caractères ou plus)",
           "how": "Un sujet de la vie courante (ex. ton voyage le plus mémorable) : écris au moins 80 caractères. Claude corrige ton texte et le note.",
           "kind": "topic"
+        },
+        {
+          "part": "W3",
+          "numbers": "1-5",
+          "type": "make_sentence",
+          "count": 5,
+          "pinyin": false,
+          "extra": true,
+          "title": "Entraînement : une phrase avec un mot ou une structure",
+          "how": "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle."
         }
       ]
     },
@@ -451,6 +461,16 @@
           "title": "Écris un texte (200 caractères ou plus)",
           "how": "Un sujet personnel (ex. une chose que tu as essayée et ce que tu as ressenti) : écris au moins 200 caractères. Claude corrige ton texte et le note.",
           "kind": "topic"
+        },
+        {
+          "part": "W3",
+          "numbers": "1-5",
+          "type": "make_sentence",
+          "count": 5,
+          "pinyin": false,
+          "extra": true,
+          "title": "Entraînement : une phrase avec un mot ou une structure",
+          "how": "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle."
         }
       ]
     }
@@ -695,6 +715,16 @@
           "pinyin": false,
           "title": "Regarde l'image, écris une phrase avec le mot",
           "how": "Une image (décrite ici) et un mot (ex. 乒乓球) : écris une phrase qui utilise le mot et correspond à l'image. Claude corrige ta phrase."
+        },
+        {
+          "part": "W3",
+          "numbers": "1-5",
+          "type": "make_sentence",
+          "count": 5,
+          "pinyin": false,
+          "extra": true,
+          "title": "Entraînement : une phrase avec un mot ou une structure",
+          "how": "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle."
         }
       ]
     },
@@ -788,6 +818,16 @@
               "kind": "pictures"
             }
           ]
+        },
+        {
+          "part": "W3",
+          "numbers": "1-5",
+          "type": "make_sentence",
+          "count": 5,
+          "pinyin": false,
+          "extra": true,
+          "title": "Entraînement : une phrase avec un mot ou une structure",
+          "how": "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle."
         }
       ]
     }
