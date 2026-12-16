@@ -114,6 +114,31 @@ def oov(texts: list[str], version: str, level: int, extra: set[str]) -> list[str
     return [m[0] for m in missing]
 
 
+EN_FILE = DATA / "i18n" / "en" / "bank.json"
+
+
+def take_english(raw, table: dict[str, str]) -> None:
+    """Sources may give the English next to each French field (`fr` + `fr_en`,
+    `ofr` + `ofr_en`, `picture` + `picture_en`…): collect the pairs, drop the `_en` keys."""
+    if isinstance(raw, list):
+        for value in raw:
+            take_english(value, table)
+        return
+    if not isinstance(raw, dict):
+        return
+    for key in [k for k in raw if k.endswith("_en")]:
+        french, english = raw.get(key[:-3]), raw.pop(key)
+        if isinstance(french, list) and isinstance(english, list) and len(french) == len(english):
+            for f, e in zip(french, english):
+                table[str(f).strip()] = str(e).strip()
+        elif isinstance(french, str) and isinstance(english, str):
+            table[french.strip()] = english.strip()
+        else:
+            raise InvalidItem(f"« {key} » ne correspond pas à « {key[:-3]} »")
+    for value in raw.values():
+        take_english(value, table)
+
+
 def shuffle_options(item: dict) -> None:
     """Deterministic shuffle (seeded by the item id), so the right answer is not
     always where it was written."""
@@ -134,6 +159,7 @@ def build(check_only: bool) -> int:
 
     problems = 0
     items = []
+    english: dict[str, str] = {}
     misfits: list[str] = []
     oov_report: dict[str, Counter] = defaultdict(Counter)
     for path in sorted(SRC.glob("l*.yaml")):
@@ -143,6 +169,7 @@ def build(check_only: bool) -> int:
             for n, raw in enumerate(entries or [], start=1):
                 item_id = f"{level}-{item_type}-{n:03d}"
                 try:
+                    take_english(raw, english)
                     item = normalize(raw, item_type, level)
                 except InvalidItem as exc:
                     print(f"✗ {path.name} {item_id}: {exc}")
@@ -192,6 +219,13 @@ def build(check_only: bool) -> int:
 
     counts = Counter(f"L{i['level']} {i['type']}" for i in items)
     print(f"\n{len(items)} items, {problems} problème(s)")
+    if english:
+        table = json.loads(EN_FILE.read_text(encoding="utf-8"))
+        added = {k: v for k, v in english.items() if table.get(k) != v}
+        print(f"Anglais pris dans les sources : {len(english)} ({len(added)} nouveaux ou changés)")
+        if added and not check_only:
+            table.update(added)
+            EN_FILE.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not check_only:
         OUT.write_text(
             json.dumps({"counts": dict(sorted(counts.items())), "items": items}, ensure_ascii=False, indent=1),

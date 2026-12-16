@@ -216,7 +216,8 @@ def _reading(raw: dict[str, Any], item_type: str, level: int = 1) -> dict[str, A
             "fr": _text(raw, "fr"),
             "question_fr": _text(raw, "qfr"),
             "options": _options(raw, n),
-            "options_fr": _options(raw, n, "ofr"),
+            # Translations of the options: required up to HSK 3, optional after.
+            "options_fr": _options(raw, n, "ofr") if level < 4 or raw.get("ofr") else [],
             "answer": _letter(raw.get("answer"), n),
         }
     if item_type == "cloze":

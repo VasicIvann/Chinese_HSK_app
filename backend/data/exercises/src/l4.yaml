@@ -1,0 +1,1115 @@
+# HSK 4 — listening and writing, questions written for this app (HSK 3.0 and 2.0 formats).
+# The right answer is written first (A); the build script shuffles the options.
+# Every French field has its English version next to it (`fr` + `fr_en`, `qfr` + `qfr_en`…).
+# Append new items at the end (ids are numbered by position).
+
+short_mcq:
+  - audio: |
+      女：该加油了，去机场的路上有加油站吗？
+      男：有，你放心吧，前面不远就有一个。
+    q: 男的主要是什么意思？
+    qfr: Que veut dire l'homme, au fond ?
+    qfr_en: What does the man mainly mean?
+    fr: "F : Il faut prendre de l'essence ; il y a une station sur la route de l'aéroport ? H : Oui, ne t'inquiète pas, il y en a une pas loin devant."
+    fr_en: "W: We need petrol; is there a petrol station on the way to the airport? M: Yes, don't worry, there's one not far ahead."
+    options: [不用担心, 车坏了, 去机场太远, 应该先吃饭]
+    answer: A
+  - audio: |
+      男：这个周末你有什么打算？
+      女：我想在家好好休息一下，这个星期太累了。
+    q: 女的周末打算做什么？
+    qfr: Que compte faire la femme ce week-end ?
+    qfr_en: What does the woman plan to do this weekend?
+    fr: "H : Qu'est-ce que tu prévois ce week-end ? F : Je veux bien me reposer à la maison, cette semaine a été trop fatigante."
+    fr_en: "M: What are your plans for this weekend? W: I want to have a good rest at home; this week was too tiring."
+    options: [在家休息, 去旅游, 去加班, 去看朋友]
+    answer: A
+  - audio: |
+      女：你的护照办好了吗？
+      男：还没有，他们说下个星期才能拿到。
+    q: 关于护照，可以知道什么？
+    qfr: Que sait-on du passeport ?
+    qfr_en: What do we learn about the passport?
+    fr: "F : Ton passeport est prêt ? H : Pas encore, ils disent que je ne l'aurai que la semaine prochaine."
+    fr_en: "W: Is your passport ready? M: Not yet, they say I won't get it until next week."
+    options: [还没拿到, 已经丢了, 不需要了, 今天能拿]
+    answer: A
+  - audio: |
+      男：这件衣服打折吗？
+      女：打八折，原价五百，现在只要四百。
+    q: 这件衣服现在多少钱？
+    qfr: Combien coûte ce vêtement maintenant ?
+    qfr_en: How much is this item of clothing now?
+    fr: "H : Ce vêtement est en promotion ? F : Moins vingt pour cent : cinq cents au départ, quatre cents maintenant."
+    fr_en: "M: Is this item on sale? W: Twenty percent off: five hundred originally, only four hundred now."
+    options: [四百, 五百, 八百, 一百]
+    answer: A
+  - audio: |
+      女：你怎么又迟到了？
+      男：真抱歉，路上堵车堵得太厉害了。
+    q: 男的为什么迟到？
+    qfr: Pourquoi l'homme est-il en retard ?
+    qfr_en: Why is the man late?
+    fr: "F : Pourquoi es-tu encore en retard ? H : Vraiment désolé, il y avait énormément de bouchons."
+    fr_en: "W: Why are you late again? M: I'm really sorry, the traffic was terrible."
+    options: [堵车了, 起晚了, 生病了, 走错路了]
+    answer: A
+  - audio: |
+      男：听说你换工作了，新公司怎么样？
+      女：工资比以前高，就是离家有点儿远。
+    q: 女的觉得新工作怎么样？
+    qfr: Que pense la femme de son nouveau travail ?
+    qfr_en: What does the woman think of her new job?
+    fr: "H : Il paraît que tu as changé de travail, comment est la nouvelle entreprise ? F : Le salaire est plus élevé qu'avant, c'est juste un peu loin de chez moi."
+    fr_en: "M: I hear you changed jobs; how's the new company? W: The pay is higher than before, it's just a bit far from home."
+    options: [工资高但是远, 很近也很轻松, 工资太低了, 同事不友好]
+    answer: A
+  - audio: |
+      女：明天的会议几点开始？
+      男：本来是九点，后来改成十点半了。
+    q: 会议几点开始？
+    qfr: À quelle heure commence la réunion ?
+    qfr_en: What time does the meeting start?
+    fr: "F : À quelle heure commence la réunion de demain ? H : C'était prévu à neuf heures, puis ça a été déplacé à dix heures et demie."
+    fr_en: "W: What time does tomorrow's meeting start? M: It was going to be at nine, then it was moved to half past ten."
+    options: [十点半, 九点, 十点, 九点半]
+    answer: A
+  - audio: |
+      男：这本小说你看完了吗？好看吗？
+      女：看完了，故事很感人，我觉得你也应该看看。
+    q: 女的觉得那本小说怎么样？
+    qfr: Que pense la femme de ce roman ?
+    qfr_en: What does the woman think of the novel?
+    fr: "H : Tu as fini ce roman ? Il est bien ? F : Oui, l'histoire est très émouvante, je te le conseille."
+    fr_en: "M: Have you finished this novel? Is it good? W: Yes, the story is very moving; I recommend you read it too."
+    options: [值得看, 太长了, 没意思, 看不懂]
+    answer: A
+  - audio: |
+      女：你能帮我把这个箱子搬到楼上吗？
+      男：没问题，不过等我先把这个电话打完。
+    q: 男的接下来先做什么？
+    qfr: Que va faire l'homme d'abord ?
+    qfr_en: What will the man do first?
+    fr: "F : Tu peux m'aider à monter cette valise à l'étage ? H : Pas de problème, mais laisse-moi d'abord finir ce coup de fil."
+    fr_en: "W: Can you help me carry this suitcase upstairs? M: No problem, but let me finish this phone call first."
+    options: [打电话, 搬箱子, 上楼, 出门]
+    answer: A
+  - audio: |
+      男：外面在下雨，你带伞了吗？
+      女：没带，我以为今天是晴天呢。
+    q: 女的为什么没带伞？
+    qfr: Pourquoi la femme n'a-t-elle pas pris de parapluie ?
+    qfr_en: Why didn't the woman bring an umbrella?
+    fr: "H : Il pleut dehors, tu as pris un parapluie ? F : Non, je croyais qu'il ferait beau aujourd'hui."
+    fr_en: "M: It's raining outside; did you bring an umbrella? W: No, I thought it would be sunny today."
+    options: [以为不会下雨, 伞坏了, 忘在公司了, 不喜欢带伞]
+    answer: A
+  - audio: |
+      女：这道菜是你做的？味道真不错！
+      男：是我跟妈妈学的，她做得比我好多了。
+    q: 根据对话，可以知道什么？
+    qfr: D'après le dialogue, que sait-on ?
+    qfr_en: According to the dialogue, what do we know?
+    fr: "F : C'est toi qui as fait ce plat ? Il est vraiment bon ! H : Ma mère me l'a appris, elle le fait bien mieux que moi."
+    fr_en: "W: Did you make this dish? It tastes really good! M: My mother taught me; she makes it much better than I do."
+    options: [妈妈做菜更好, 菜不好吃, 男的不会做饭, 这是饭店的菜]
+    answer: A
+  - audio: |
+      男：我们的航班推迟了吗？
+      女：对，因为天气原因，要晚两个小时起飞。
+    q: 飞机为什么推迟起飞？
+    qfr: Pourquoi l'avion décolle-t-il en retard ?
+    qfr_en: Why is the plane taking off late?
+    fr: "H : Notre vol est retardé ? F : Oui, à cause de la météo, il décollera avec deux heures de retard."
+    fr_en: "M: Has our flight been delayed? W: Yes, because of the weather it will take off two hours late."
+    options: [天气不好, 飞机坏了, 人太多, 司机迟到]
+    answer: A
+  - audio: |
+      女：你的汉语说得越来越流利了。
+      男：谢谢，我每天都跟中国朋友聊天儿，练习了很久。
+    q: 男的汉语为什么进步了？
+    qfr: Pourquoi le chinois de l'homme a-t-il progressé ?
+    qfr_en: Why has the man's Chinese improved?
+    fr: "F : Tu parles chinois de plus en plus couramment. H : Merci, je discute tous les jours avec des amis chinois, je m'entraîne depuis longtemps."
+    fr_en: "W: Your Chinese is getting more and more fluent. M: Thanks, I chat with Chinese friends every day; I've practised for a long time."
+    options: [经常跟中国人聊天儿, 去中国留学了, 上了很多课, 看了很多电视]
+    answer: A
+  - audio: |
+      男：这个房间又干净又安静，就是有点儿小。
+      女：那我们再看看别的吧，反正还有时间。
+    q: 他们接下来可能做什么？
+    qfr: Que vont-ils probablement faire ensuite ?
+    qfr_en: What will they probably do next?
+    fr: "H : Cette pièce est propre et calme, c'est juste qu'elle est un peu petite. F : Alors regardons-en d'autres, de toute façon on a le temps."
+    fr_en: "M: This room is clean and quiet, it's just a bit small. W: Then let's look at some others; we have time anyway."
+    options: [再看别的房间, 马上租这个房间, 回家休息, 去找朋友]
+    answer: A
+  - audio: |
+      女：你最近怎么瘦了这么多？
+      男：我每天下班以后去跑步，还少吃了很多甜的东西。
+    q: 男的为什么瘦了？
+    qfr: Pourquoi l'homme a-t-il maigri ?
+    qfr_en: Why has the man lost weight?
+    fr: "F : Comment as-tu autant maigri ces derniers temps ? H : Je cours tous les jours après le travail, et je mange beaucoup moins de sucré."
+    fr_en: "W: How have you lost so much weight lately? M: I run every day after work and eat a lot less sweet food."
+    options: [运动和少吃甜的, 生病了, 工作太累, 没时间吃饭]
+    answer: A
+  - audio: |
+      男：请问，这附近有银行吗？
+      女：你往前走，到第二个路口往左走就能看到。
+    q: 男的要去哪儿？
+    qfr: Où l'homme veut-il aller ?
+    qfr_en: Where does the man want to go?
+    fr: "H : Excusez-moi, il y a une banque près d'ici ? F : Allez tout droit, au deuxième carrefour prenez à gauche, vous la verrez."
+    fr_en: "M: Excuse me, is there a bank near here? W: Go straight on, turn left at the second crossroads and you'll see it."
+    options: [银行, 医院, 学校, 超市]
+    answer: A
+  - audio: |
+      女：这次比赛你们输了，别难过。
+      男：没关系，我们已经尽力了，下次再努力。
+    q: 男的现在心情怎么样？
+    qfr: Comment se sent l'homme maintenant ?
+    qfr_en: How does the man feel now?
+    fr: "F : Vous avez perdu ce match, ne sois pas triste. H : Ce n'est pas grave, on a fait de notre mieux, on fera mieux la prochaine fois."
+    fr_en: "W: You lost this match; don't be sad. M: It's fine, we did our best; we'll try harder next time."
+    options: [能接受结果, 非常生气, 很后悔, 不想再比赛了]
+    answer: A
+  - audio: |
+      男：你帮我看看，这封邮件写得有没有问题？
+      女：内容没问题，不过有两个字写错了。
+    q: 那封邮件怎么样？
+    qfr: Comment est cet e-mail ?
+    qfr_en: What is the e-mail like?
+    fr: "H : Tu peux regarder si ce mail est correct ? F : Le contenu va bien, mais il y a deux caractères mal écrits."
+    fr_en: "M: Can you check whether this e-mail is all right? W: The content is fine, but two characters are written wrong."
+    options: [有错字, 内容不对, 写得太长, 没写完]
+    answer: A
+  - audio: |
+      女：周末去爬山的人多吗？
+      男：多极了，山上到处都是人，我们只好早点儿下来了。
+    q: 他们为什么早点儿下山？
+    qfr: Pourquoi sont-ils redescendus plus tôt ?
+    qfr_en: Why did they come down the mountain early?
+    fr: "F : Il y avait beaucoup de monde en montagne ce week-end ? H : Énormément, il y avait des gens partout là-haut, alors on est redescendus plus tôt."
+    fr_en: "W: Were there many people climbing the mountain at the weekend? M: Loads, there were people everywhere up there, so we had to come down early."
+    options: [人太多, 下雨了, 太累了, 天黑了]
+    answer: A
+  - audio: |
+      男：这台电脑用了快十年了，该换新的了吧？
+      女：我觉得还能用，修一修就好了，没必要买新的。
+    q: 女的是什么意思？
+    qfr: Que veut dire la femme ?
+    qfr_en: What does the woman mean?
+    fr: "H : Cet ordinateur a presque dix ans, il faudrait en changer, non ? F : Je pense qu'il marche encore, il suffit de le réparer, pas besoin d'en acheter un neuf."
+    fr_en: "M: This computer is almost ten years old; isn't it time for a new one? W: I think it still works; a repair will do, there's no need to buy a new one."
+    options: [修一修就行, 马上买新的, 电脑太贵了, 已经坏得不能用了]
+    answer: A
+  - audio: |
+      女：您好，我想要明天晚上两个人的桌子。
+      男：好的，请问几点？我们七点以后还有。
+    q: 他们最可能在哪儿？
+    qfr: Où sont-ils très probablement ?
+    qfr_en: Where are they most likely?
+    fr: "F : Bonjour, je voudrais réserver deux places pour demain soir. H : Très bien, à quelle heure ? Il nous reste des places après sept heures."
+    fr_en: "W: Hello, I'd like to book two seats for tomorrow evening. M: Certainly, what time? We still have seats after seven."
+    options: [餐厅, 医院, 图书馆, 银行]
+    answer: A
+  - audio: |
+      男：你的钥匙找到了吗？
+      女：找到了，原来一直在我的包里，我还以为丢了呢。
+    q: 钥匙在哪儿？
+    qfr: Où étaient les clés ?
+    qfr_en: Where were the keys?
+    fr: "H : Tu as retrouvé tes clés ? F : Oui, en fait elles étaient dans mon sac depuis le début, je croyais les avoir perdues."
+    fr_en: "M: Did you find your keys? W: Yes, they were in my bag all along; I thought I'd lost them."
+    options: [包里, 桌子上, 车里, 办公室]
+    answer: A
+  - audio: |
+      女：这条裤子有点儿长，能换一条短一点儿的吗？
+      男：可以，您稍等，我去给您拿。
+    q: 女的想做什么？
+    qfr: Que veut faire la femme ?
+    qfr_en: What does the woman want to do?
+    fr: "F : Ce pantalon est un peu long, je peux en échanger un plus court ? H : Bien sûr, un instant, je vais vous le chercher."
+    fr_en: "W: These trousers are a bit long; can I swap them for a shorter pair? M: Sure, just a moment, I'll get them for you."
+    options: [换短一点儿的裤子, 买一件衬衫, 不买了, 换一个颜色]
+    answer: A
+  - audio: |
+      男：你觉得这次考试难吗？
+      女：阅读部分还可以，听力部分说得太快，很多我都没听懂。
+    q: 女的觉得哪部分比较难？
+    qfr: Quelle partie la femme a-t-elle trouvée difficile ?
+    qfr_en: Which part did the woman find harder?
+    fr: "H : Tu as trouvé cet examen difficile ? F : La lecture, ça allait ; l'écoute parlait trop vite, je n'ai pas compris beaucoup de choses."
+    fr_en: "M: Did you find this exam hard? W: The reading was OK; the listening was too fast, I didn't understand a lot of it."
+    options: [听力, 阅读, 写作, 语法]
+    answer: A
+  - audio: |
+      女：你怎么不坐电梯？
+      男：电梯正在修理，我只好走上来了，累死我了。
+    q: 男的为什么没坐电梯？
+    qfr: Pourquoi l'homme n'a-t-il pas pris l'ascenseur ?
+    qfr_en: Why didn't the man take the lift?
+    fr: "F : Pourquoi tu n'as pas pris l'ascenseur ? H : Il est en réparation, j'ai dû monter à pied, je suis mort de fatigue."
+    fr_en: "W: Why didn't you take the lift? M: It's being repaired, so I had to walk up; I'm exhausted."
+    options: [电梯坏了, 想锻炼身体, 人太多, 不知道电梯在哪儿]
+    answer: A
+  - audio: |
+      男：你妹妹现在在哪儿工作？
+      女：她大学毕业以后去了一家报社，当了记者。
+    q: 女的妹妹做什么工作？
+    qfr: Quel est le métier de la sœur de la femme ?
+    qfr_en: What does the woman's younger sister do?
+    fr: "H : Où travaille ta petite sœur maintenant ? F : Après l'université, elle est entrée dans un journal, elle est devenue journaliste."
+    fr_en: "M: Where does your younger sister work now? W: After graduating she joined a newspaper and became a journalist."
+    options: [记者, 老师, 医生, 律师]
+    answer: A
+  - audio: |
+      女：这个周末的音乐会你去吗？
+      男：我很想去，可是票早就卖完了。
+    q: 男的为什么可能去不了音乐会？
+    qfr: Pourquoi l'homme ne pourra sans doute pas aller au concert ?
+    qfr_en: Why probably can't the man go to the concert?
+    fr: "F : Tu vas au concert ce week-end ? H : J'aimerais beaucoup, mais les billets sont épuisés depuis longtemps."
+    fr_en: "W: Are you going to the concert this weekend? M: I'd love to, but the tickets sold out long ago."
+    options: [没有票了, 没有时间, 不喜欢音乐, 生病了]
+    answer: A
+  - audio: |
+      男：小王今天怎么没来上班？
+      女：他请假了，好像是孩子生病了。
+    q: 小王为什么没来上班？
+    qfr: Pourquoi Xiao Wang n'est-il pas venu travailler ?
+    qfr_en: Why didn't Xiao Wang come to work?
+    fr: "H : Pourquoi Xiao Wang n'est pas venu travailler aujourd'hui ? F : Il a pris un congé, il semble que son enfant soit malade."
+    fr_en: "M: Why didn't Xiao Wang come to work today? W: He took leave; it seems his child is ill."
+    options: [孩子病了, 他自己病了, 去出差了, 起晚了]
+    answer: A
+  - audio: |
+      女：这个问题我想了半天也没想出来。
+      男：别着急，你先休息一下，也许一会儿就有办法了。
+    q: 男的建议女的做什么？
+    qfr: Que conseille l'homme à la femme ?
+    qfr_en: What does the man suggest the woman do?
+    fr: "F : J'ai réfléchi longtemps à ce problème sans trouver. H : Ne t'énerve pas, repose-toi d'abord, peut-être que tu trouveras une solution tout à l'heure."
+    fr_en: "W: I've thought about this problem for ages and still can't solve it. M: Don't worry, rest a bit first; maybe you'll find a way in a while."
+    options: [先休息一下, 去问老师, 放弃这个问题, 马上回家]
+    answer: A
+  - audio: |
+      男：你们公司离地铁站远不远？
+      女：不远，出了地铁站走五分钟就到了。
+    q: 女的公司怎么样？
+    qfr: Comment est l'entreprise de la femme ?
+    qfr_en: What is the woman's company like?
+    fr: "H : Ton entreprise est loin de la station de métro ? F : Non, en sortant du métro on y est en cinq minutes à pied."
+    fr_en: "M: Is your company far from the metro station? W: No, it's a five-minute walk from the station."
+    options: [离地铁站很近, 离地铁站很远, 在地铁站里, 要坐公共汽车]
+    answer: A
+
+long_mcq:
+  - audio: |
+      男：经理，这趟出差只有我一个人去吗？
+      女：不是，这次的任务有些复杂，小周会和你一起去。
+      男：好的，那我们什么时候出发？
+      女：下周一早上，飞机票我已经让人买好了。
+    q: 关于那趟出差，可以知道什么？
+    qfr: Que sait-on de ce voyage d'affaires ?
+    qfr_en: What do we learn about the business trip?
+    fr: "H : Monsieur le directeur, je pars seul en déplacement ? F : Non, la mission est un peu compliquée, Xiao Zhou ira avec toi. H : D'accord, on part quand ? F : Lundi matin, j'ai déjà fait réserver les billets d'avion."
+    fr_en: "M: Boss, am I going on this trip alone? W: No, the task is rather complicated; Xiao Zhou will go with you. M: OK, when do we leave? W: Next Monday morning; I've already had the plane tickets booked."
+    options: [小周也去, 男的一个人去, 下周五出发, 机票还没买]
+    answer: A
+  - audio: |
+      女：请问，吸烟室在哪儿？
+      男：就在电梯旁边，你往右走就能看到。
+      女：是在这一层吗？
+      男：对，每一层都有一个。
+    q: 吸烟室在哪儿？
+    qfr: Où est le fumoir ?
+    qfr_en: Where is the smoking room?
+    fr: "F : Excusez-moi, où est le fumoir ? H : Juste à côté de l'ascenseur, allez à droite, vous le verrez. F : C'est à cet étage ? H : Oui, il y en a un à chaque étage."
+    fr_en: "W: Excuse me, where is the smoking room? M: Right next to the lift; go right and you'll see it. W: Is it on this floor? M: Yes, there's one on every floor."
+    options: [电梯旁边, 楼下, 门口, 洗手间对面]
+    answer: A
+  - audio: |
+      男：你周末一般做什么？
+      女：以前喜欢睡懒觉，现在每个星期六都去学游泳。
+      男：学了多长时间了？
+      女：快三个月了，现在已经能游一百米了。
+    q: 女的现在周末常做什么？
+    qfr: Que fait souvent la femme le week-end maintenant ?
+    qfr_en: What does the woman often do at weekends now?
+    fr: "H : Que fais-tu d'habitude le week-end ? F : Avant j'aimais faire la grasse matinée, maintenant tous les samedis je vais apprendre à nager. H : Depuis combien de temps ? F : Presque trois mois, je nage déjà cent mètres."
+    fr_en: "M: What do you usually do at weekends? W: I used to like sleeping in; now I go to swimming lessons every Saturday. M: How long have you been learning? W: Almost three months; I can already swim a hundred metres."
+    options: [学游泳, 睡懒觉, 去爬山, 去上班]
+    answer: A
+  - audio: |
+      女：这个月的电费怎么这么高？
+      男：天太热了，空调一直开着。
+      女：那以后不用的时候记得关上。
+      男：知道了，我一定注意。
+    q: 电费为什么高？
+    qfr: Pourquoi la facture d'électricité est-elle élevée ?
+    qfr_en: Why is the electricity bill high?
+    fr: "F : Pourquoi l'électricité est si chère ce mois-ci ? H : Il fait trop chaud, la clim est restée allumée. F : Alors pense à l'éteindre quand on ne s'en sert pas. H : Compris, je ferai attention."
+    fr_en: "W: Why is this month's electricity bill so high? M: It's too hot; the air conditioning has been on all the time. W: Then remember to turn it off when it's not needed. M: Got it, I'll be careful."
+    options: [一直开空调, 电费变贵了, 家里人多, 电脑没关]
+    answer: A
+  - audio: |
+      男：你好，我想办一张信用卡。
+      女：好的，请您先填一下这张表。
+      男：需要带什么证件吗？
+      女：带上您的护照就可以了。
+    q: 男的需要带什么？
+    qfr: Que doit apporter l'homme ?
+    qfr_en: What does the man need to bring?
+    fr: "H : Bonjour, je voudrais faire une carte de crédit. F : Très bien, remplissez d'abord ce formulaire. H : Il faut apporter un document ? F : Votre passeport suffit."
+    fr_en: "M: Hello, I'd like to apply for a credit card. W: Certainly, please fill in this form first. M: Do I need to bring any documents? W: Your passport is enough."
+    options: [护照, 照片, 现金, 工作证明]
+    answer: A
+  - audio: |
+      女：我们班下个月要举行一个演出，你能参加吗？
+      男：我很愿意，可是我不会唱歌。
+      女：没关系，你可以帮我们准备节目。
+      男：那没问题。
+    q: 男的会怎么参加演出？
+    qfr: Comment l'homme va-t-il participer au spectacle ?
+    qfr_en: How will the man take part in the show?
+    fr: "F : Notre classe organise un spectacle le mois prochain, tu peux participer ? H : Avec plaisir, mais je ne sais pas chanter. F : Ce n'est pas grave, tu peux nous aider à préparer le programme. H : Ça, pas de problème."
+    fr_en: "W: Our class is putting on a show next month; can you take part? M: I'd love to, but I can't sing. W: No problem, you can help us prepare the programme. M: That I can do."
+    options: [帮忙准备节目, 唱歌, 跳舞, 当主持人]
+    answer: A
+  - audio: |
+      男：你看起来不太高兴，怎么了？
+      女：我的手机丢了，里面有很多重要的照片。
+      男：你好好想想，最后一次在哪儿用的？
+      女：好像是在出租车上。
+    q: 女的为什么不高兴？
+    qfr: Pourquoi la femme n'est-elle pas contente ?
+    qfr_en: Why is the woman unhappy?
+    fr: "H : Tu n'as pas l'air contente, qu'est-ce qui se passe ? F : J'ai perdu mon téléphone, il y avait plein de photos importantes. H : Réfléchis bien, où l'as-tu utilisé la dernière fois ? F : Je crois que c'était dans le taxi."
+    fr_en: "M: You don't look happy; what's wrong? W: I've lost my phone, and it had lots of important photos on it. M: Think hard, where did you last use it? W: I think it was in the taxi."
+    options: [手机丢了, 考试没考好, 跟朋友生气了, 照片照得不好]
+    answer: A
+  - audio: |
+      女：你这次去上海是开会还是旅游？
+      男：主要是开会，不过会议结束以后我打算多留两天。
+      女：那你可以去外滩看看，晚上特别漂亮。
+      男：好，我一定去。
+    q: 男的去上海主要做什么？
+    qfr: Que va faire principalement l'homme à Shanghai ?
+    qfr_en: What is the man mainly going to Shanghai for?
+    fr: "F : Tu vas à Shanghai pour une réunion ou pour voyager ? H : Surtout pour une réunion, mais après je compte rester deux jours de plus. F : Alors va voir le Bund, c'est magnifique le soir. H : D'accord, j'irai sans faute."
+    fr_en: "W: Are you going to Shanghai for a meeting or for a holiday? M: Mainly a meeting, but I plan to stay two more days afterwards. W: Then go and see the Bund; it's beautiful at night. M: OK, I definitely will."
+    options: [开会, 旅游, 看朋友, 找工作]
+    answer: A
+    extra: [上海, 外滩]
+  - audio: |
+      男：这家饭馆的菜怎么样？
+      女：味道还行，就是服务员态度不太好。
+      男：那我们下次换一家吧。
+      女：好，我知道附近有一家很不错的。
+    q: 女的觉得这家饭馆怎么样？
+    qfr: Que pense la femme de ce restaurant ?
+    qfr_en: What does the woman think of this restaurant?
+    fr: "H : Comment est la cuisine de ce restaurant ? F : Le goût, ça va, c'est juste que les serveurs ne sont pas très aimables. H : Alors la prochaine fois on en essaie un autre. F : D'accord, j'en connais un très bien tout près."
+    fr_en: "M: How's the food in this restaurant? W: The taste is OK, it's just that the waiters aren't very friendly. M: Then let's try another one next time. W: OK, I know a very good one nearby."
+    options: [服务不好, 菜太贵, 菜很难吃, 环境很差]
+    answer: A
+  - audio: |
+      女：你儿子今年考上大学了吗？
+      男：考上了，是一所很有名的大学。
+      女：太好了！学的是什么专业？
+      男：法律，他从小就想当律师。
+    q: 男的儿子想做什么工作？
+    qfr: Quel métier veut faire le fils de l'homme ?
+    qfr_en: What job does the man's son want to do?
+    fr: "F : Ton fils a réussi l'entrée à l'université cette année ? H : Oui, dans une université très connue. F : Formidable ! Il étudie quoi ? H : Le droit, il veut être avocat depuis tout petit."
+    fr_en: "W: Did your son get into university this year? M: Yes, a very famous one. W: Wonderful! What is he studying? M: Law; he's wanted to be a lawyer since he was little."
+    options: [律师, 医生, 老师, 记者]
+    answer: A
+  - audio: |
+      男：我想去健身房锻炼，你跟我一起去吧？
+      女：今天不行，我还有一份报告没写完。
+      男：那明天呢？
+      女：明天可以，下班以后我在门口等你。
+    q: 女的今天为什么不去健身房？
+    qfr: Pourquoi la femme ne va-t-elle pas à la salle de sport aujourd'hui ?
+    qfr_en: Why isn't the woman going to the gym today?
+    fr: "H : Je veux aller à la salle de sport, tu viens avec moi ? F : Pas aujourd'hui, j'ai encore un rapport à finir. H : Et demain ? F : Demain d'accord, je t'attends à l'entrée après le travail."
+    fr_en: "M: I want to go to the gym; will you come with me? W: Not today, I still have a report to finish. M: What about tomorrow? W: Tomorrow's fine; I'll wait for you at the entrance after work."
+    options: [要写报告, 身体不舒服, 不喜欢运动, 要去接孩子]
+    answer: A
+  - audio: |
+      女：先生，您的行李超重了。
+      男：超了多少？
+      女：超了三公斤，您可以拿出一些东西，或者另外付钱。
+      男：那我拿出几本书吧。
+    q: 男的打算怎么办？
+    qfr: Que compte faire l'homme ?
+    qfr_en: What does the man plan to do?
+    fr: "F : Monsieur, vos bagages sont trop lourds. H : De combien ? F : Trois kilos ; vous pouvez retirer des affaires ou payer un supplément. H : Alors je vais sortir quelques livres."
+    fr_en: "W: Sir, your luggage is overweight. M: By how much? W: Three kilos; you can take some things out or pay extra. M: Then I'll take out a few books."
+    options: [拿出几本书, 另外付钱, 换一个箱子, 不坐飞机了]
+    answer: A
+  - audio: |
+      男：你觉得我穿这件衬衫去面试合适吗？
+      女：颜色有点儿太亮了，你最好穿那件白色的。
+      男：白色的那件需要洗一下。
+      女：现在洗还来得及，明天就干了。
+    q: 女的建议男的穿什么？
+    qfr: Que conseille la femme à l'homme de porter ?
+    qfr_en: What does the woman suggest the man wear?
+    fr: "H : Tu trouves que cette chemise convient pour l'entretien ? F : La couleur est un peu trop vive, mets plutôt la blanche. H : La blanche doit être lavée. F : Il est encore temps de la laver, elle sera sèche demain."
+    fr_en: "M: Do you think this shirt is suitable for the interview? W: The colour is a bit too bright; you'd better wear the white one. M: The white one needs washing. W: There's still time to wash it; it'll be dry by tomorrow."
+    options: [白色的衬衫, 这件衬衫, 新买的衬衫, 黑色的衬衫]
+    answer: A
+  - audio: |
+      女：这个周末我们去海边玩儿吧。
+      男：好啊，不过天气预报说周六可能有大雨。
+      女：那我们周日去。
+      男：行，我们早点儿出发，路上人少。
+    q: 他们可能哪天去海边？
+    qfr: Quel jour iront-ils probablement à la mer ?
+    qfr_en: Which day will they probably go to the seaside?
+    fr: "F : Allons à la mer ce week-end. H : D'accord, mais la météo annonce peut-être une grosse pluie samedi. F : Alors on y va dimanche. H : Ça marche, partons tôt, il y aura moins de monde sur la route."
+    fr_en: "W: Let's go to the seaside this weekend. M: Great, but the forecast says there may be heavy rain on Saturday. W: Then we'll go on Sunday. M: OK, let's leave early; there'll be fewer people on the road."
+    options: [星期天, 星期六, 星期五, 下个周末]
+    answer: A
+  - audio: |
+      男：你好，我在网上买的东西收到了，可是颜色不对。
+      女：真对不起，您可以把东西寄回来，我们给您换。
+      男：寄回去要我自己付钱吗？
+      女：不用，我们来付。
+    q: 关于寄回去的费用，可以知道什么？
+    qfr: Que sait-on des frais de retour ?
+    qfr_en: What do we know about the cost of sending it back?
+    fr: "H : Bonjour, j'ai reçu ce que j'ai acheté en ligne, mais la couleur n'est pas la bonne. F : Vraiment désolée, renvoyez-le-nous et nous vous l'échangerons. H : Je dois payer l'envoi moi-même ? F : Non, c'est nous qui payons."
+    fr_en: "M: Hello, I've received what I bought online, but the colour is wrong. W: I'm very sorry; you can send it back and we'll exchange it. M: Do I have to pay for sending it back? W: No, we'll pay."
+    options: [商店付, 男的付, 两个人一起付, 不需要寄回]
+    answer: A
+  - audio: |
+      女：你的腿怎么了？
+      男：上周踢足球的时候不小心受伤了。
+      女：严重吗？去医院看了没有？
+      男：看了，医生说休息两个星期就好了。
+    q: 男的腿为什么受伤了？
+    qfr: Comment l'homme s'est-il blessé à la jambe ?
+    qfr_en: How did the man hurt his leg?
+    fr: "F : Qu'est-ce qui est arrivé à ta jambe ? H : Je me suis blessé la semaine dernière en jouant au foot. F : C'est grave ? Tu es allé à l'hôpital ? H : Oui, le médecin dit que deux semaines de repos suffiront."
+    fr_en: "W: What happened to your leg? M: I hurt it by accident playing football last week. W: Is it serious? Did you go to hospital? M: Yes, the doctor says two weeks' rest will be enough."
+    options: [踢足球, 跑步, 骑车, 爬山]
+    answer: A
+  - audio: |
+      男：这些材料你复印好了吗？
+      女：复印好了，一共二十份，都放在会议室了。
+      男：辛苦了，还有一件事，记得通知大家明天开会。
+      女：好的，我马上发邮件。
+    q: 女的接下来要做什么？
+    qfr: Que va faire la femme ensuite ?
+    qfr_en: What will the woman do next?
+    fr: "H : Tu as photocopié ces documents ? F : Oui, vingt exemplaires en tout, ils sont dans la salle de réunion. H : Merci beaucoup ; autre chose, pense à prévenir tout le monde de la réunion de demain. F : D'accord, j'envoie un mail tout de suite."
+    fr_en: "M: Have you photocopied these documents? W: Yes, twenty copies in all; they're in the meeting room. M: Thanks for your hard work. One more thing: remember to tell everyone about tomorrow's meeting. W: OK, I'll send an e-mail right away."
+    options: [发邮件, 复印材料, 去会议室, 打电话]
+    answer: A
+  - audio: |
+      女：你学开车学得怎么样了？
+      男：别提了，上次考试没通过。
+      女：哪部分没过？
+      男：停车那部分，我太紧张了。
+    q: 男的为什么没通过考试？
+    qfr: Pourquoi l'homme a-t-il raté l'examen ?
+    qfr_en: Why did the man fail the test?
+    fr: "F : Où en es-tu avec le permis ? H : N'en parlons pas, j'ai raté l'examen la dernière fois. F : Quelle partie ? H : Le stationnement, j'étais trop stressé."
+    fr_en: "W: How's your driving going? M: Don't ask; I failed the test last time. W: Which part? M: The parking part; I was too nervous."
+    options: [太紧张了, 迟到了, 车坏了, 没复习]
+    answer: A
+  - audio: |
+      男：明天我们几点在哪儿见面？
+      女：九点在学校门口吧。
+      男：九点太早了，九点半怎么样？
+      女：好吧，那你别迟到。
+    q: 他们明天几点见面？
+    qfr: À quelle heure se retrouvent-ils demain ?
+    qfr_en: What time are they meeting tomorrow?
+    fr: "H : À quelle heure et où on se retrouve demain ? F : À neuf heures devant l'école. H : Neuf heures, c'est trop tôt, neuf heures et demie ? F : D'accord, mais ne sois pas en retard."
+    fr_en: "M: What time and where shall we meet tomorrow? W: Nine o'clock at the school gate. M: Nine is too early; how about half past nine? W: All right, but don't be late."
+    options: [九点半, 九点, 十点, 八点半]
+    answer: A
+  - audio: |
+      女：您好，我的房间空调不太凉快。
+      男：真抱歉，我马上叫人去看一下。
+      女：如果修不好，能给我换个房间吗？
+      男：没问题，请您稍等。
+    q: 他们最可能在哪儿？
+    qfr: Où sont-ils très probablement ?
+    qfr_en: Where are they most likely?
+    fr: "F : Bonjour, la clim de ma chambre ne rafraîchit pas bien. H : Vraiment désolé, j'envoie quelqu'un voir tout de suite. F : Si ça ne se répare pas, je peux changer de chambre ? H : Pas de problème, un instant s'il vous plaît."
+    fr_en: "W: Hello, the air conditioning in my room isn't very cool. M: I'm very sorry; I'll send someone to look at it right away. W: If it can't be fixed, can I change rooms? M: No problem, just a moment please."
+    options: [宾馆, 医院, 商店, 机场]
+    answer: A
+
+passage_mcq:
+  - audio: 弟弟，我今天要给爷爷寄点儿茶叶，已经跟快递员约好了上门取件，不过一会儿我要出去一趟。要是快递员来了，你直接把东西给他就行。
+    q: 说话人让弟弟帮忙做什么？
+    qfr: Que demande la personne à son petit frère ?
+    qfr_en: What does the speaker ask the younger brother to help with?
+    fr: "Petit frère, aujourd'hui j'envoie du thé à grand-père ; j'ai convenu avec le livreur qu'il passe le prendre, mais je dois sortir tout à l'heure. Si le livreur vient, donne-lui simplement le paquet."
+    fr_en: "Little brother, today I'm sending some tea to Grandpa; I've arranged for the courier to collect it, but I have to go out in a moment. If the courier comes, just give him the parcel."
+    options: [寄快递, 买茶叶, 去看爷爷, 打扫房间]
+    answer: A
+  - audio: 各位乘客，欢迎乘坐本次航班。我们的飞机将在二十分钟后起飞，请大家系好安全带，关掉手机。飞行时间大约两个小时，谢谢大家。
+    q: 这段话最可能在哪儿听到？
+    qfr: Où entend-on très probablement ces paroles ?
+    qfr_en: Where would you most likely hear this?
+    fr: "Mesdames et messieurs, bienvenue à bord de ce vol. Nous décollerons dans vingt minutes ; veuillez attacher vos ceintures et éteindre vos téléphones. Le vol durera environ deux heures. Merci de votre coopération."
+    fr_en: "Ladies and gentlemen, welcome aboard this flight. We will take off in twenty minutes; please fasten your seat belts and switch off your phones. The flight will take about two hours. Thank you for your cooperation."
+    options: [飞机上, 火车上, 公共汽车上, 地铁站]
+    answer: A
+  - audio: 我以前觉得做饭很麻烦，所以经常在外面吃。后来发现外面的菜又贵又不健康，我就开始自己学做饭。现在我每天晚上都自己做，既省钱又放心。
+    q: 说话人为什么开始自己做饭？
+    qfr: Pourquoi la personne s'est-elle mise à cuisiner ?
+    qfr_en: Why did the speaker start cooking?
+    fr: "Avant, je trouvais que cuisiner était pénible, alors je mangeais souvent dehors. Puis j'ai découvert que la nourriture dehors était chère et pas saine, alors je me suis mis à apprendre. Maintenant je cuisine tous les soirs : c'est économique et rassurant."
+    fr_en: "I used to think cooking was a hassle, so I often ate out. Then I found that food outside was expensive and unhealthy, so I started learning to cook. Now I cook every evening; it saves money and I know what I'm eating."
+    options: [外面的菜不健康, 想当厨师, 喜欢请朋友吃饭, 饭馆离家太远]
+    answer: A
+  - audio: 同学们，下周三我们要去参观博物馆。早上八点在学校门口见面，请大家不要迟到。记得带上学生证，可以免费进去。
+    q: 参观博物馆要带什么？
+    qfr: Que faut-il apporter pour la visite du musée ?
+    qfr_en: What should be brought for the museum visit?
+    fr: "Chers élèves, mercredi prochain nous visitons le musée. Rendez-vous à huit heures devant l'école, ne soyez pas en retard. Pensez à apporter votre carte d'étudiant : l'entrée sera gratuite."
+    fr_en: "Students, next Wednesday we are visiting the museum. Meet at the school gate at eight a.m.; please don't be late. Remember to bring your student card so you can get in free."
+    options: [学生证, 门票, 护照, 照相机]
+    answer: A
+  - audio: 很多人以为喝咖啡对身体不好，其实每天喝一两杯对大部分人来说没有问题。不过，晚上最好别喝，不然可能会睡不着觉。
+    q: 说话人认为晚上喝咖啡会怎么样？
+    qfr: D'après la personne, que se passe-t-il si on boit du café le soir ?
+    qfr_en: According to the speaker, what may happen if you drink coffee in the evening?
+    fr: "Beaucoup de gens pensent que le café est mauvais pour la santé ; en fait, une ou deux tasses par jour ne posent pas de problème à la plupart des gens. Mais mieux vaut ne pas en boire le soir, sinon on risque de ne pas dormir."
+    fr_en: "Many people think coffee is bad for you; in fact one or two cups a day is no problem for most people. But it's best not to drink it in the evening, or you may not be able to sleep."
+    options: [影响睡觉, 让人发胖, 对眼睛不好, 让人更累]
+    answer: A
+  - audio: 我们小区旁边新开了一个公园，里面有很多树和花，还有一条小河。每天早上很多老人在那儿锻炼身体，周末还有很多父母带着孩子去玩儿。
+    q: 关于那个公园，可以知道什么？
+    qfr: Que sait-on de ce parc ?
+    qfr_en: What do we learn about the park?
+    fr: "Un nouveau parc a ouvert à côté de notre résidence ; il y a beaucoup d'arbres et de fleurs, et une petite rivière. Chaque matin, beaucoup de personnes âgées y font de l'exercice, et le week-end beaucoup de parents y emmènent leurs enfants."
+    fr_en: "A new park has opened next to our housing estate; it has lots of trees and flowers and a small river. Every morning many old people exercise there, and at weekends lots of parents take their children there to play."
+    options: [是新开的, 离小区很远, 只有老人去, 要买门票]
+    answer: A
+  - audio: 我上大学的时候，有一位老师对我的影响特别大。他不但课讲得好，还常常鼓励我们多读书、多思考。我现在也当了老师，希望能像他一样帮助我的学生。
+    q: 说话人现在做什么工作？
+    qfr: Quel métier fait la personne aujourd'hui ?
+    qfr_en: What does the speaker do now?
+    fr: "Quand j'étais à l'université, un professeur m'a énormément marqué. Il faisait non seulement très bien cours, mais nous encourageait souvent à lire et à réfléchir. Aujourd'hui je suis professeur moi aussi, et j'espère aider mes élèves comme lui."
+    fr_en: "When I was at university, one teacher had a great influence on me. Not only did he teach well, he often encouraged us to read more and think more. Now I'm a teacher too, and I hope to help my students the way he did."
+    options: [老师, 学生, 医生, 作家]
+    answer: A
+  - audio: 你好，我是楼下的邻居。现在已经晚上十一点了，你家的音乐声音太大了，我孩子明天还要考试，麻烦你声音小一点儿，谢谢。
+    q: 说话人为什么打这个电话？
+    qfr: Pourquoi la personne appelle-t-elle ?
+    qfr_en: Why is the speaker making this call?
+    fr: "Bonjour, je suis votre voisin du dessous. Il est déjà onze heures du soir et votre musique est trop forte ; mon enfant a un examen demain, pourriez-vous baisser le son ? Merci."
+    fr_en: "Hello, I'm your downstairs neighbour. It's already eleven at night and your music is too loud; my child has an exam tomorrow, so could you turn it down, please? Thank you."
+    options: [楼上声音太大, 想借东西, 邀请邻居吃饭, 想问路]
+    answer: A
+
+passage_judge:
+  - audio: 我想去办个信用卡，今天下午你有时间吗？陪我去一趟银行？
+    statement: ★ 他打算下午去银行。
+    sfr: ★ Il compte aller à la banque cet après-midi.
+    sfr_en: ★ He plans to go to the bank this afternoon.
+    fr: Je voudrais faire une carte de crédit, tu as le temps cet après-midi ? Tu m'accompagnes à la banque ?
+    fr_en: I want to apply for a credit card; are you free this afternoon? Will you come to the bank with me?
+    answer: true
+  - audio: 现在我很少看电视，其中一个原因是，广告太多了，不管什么时间，也不管什么节目，只要你打开电视，总能看到那么多的广告。
+    statement: ★ 他喜欢看电视广告。
+    sfr: ★ Il aime regarder les publicités à la télé.
+    sfr_en: ★ He likes watching TV adverts.
+    fr: "Maintenant je regarde rarement la télé, entre autres parce qu'il y a trop de publicités : peu importe l'heure ou l'émission, dès qu'on l'allume, on voit des tas de pubs."
+    fr_en: "I rarely watch TV now, partly because there are too many adverts: whatever the time or the programme, as soon as you switch it on you see loads of adverts."
+    answer: false
+  - audio: 这家超市的东西很新鲜，价格也不贵，所以每天来买东西的人都很多，特别是周末，常常要排很长时间的队才能付钱。
+    statement: ★ 那家超市周末人很少。
+    sfr: ★ Ce supermarché est peu fréquenté le week-end.
+    sfr_en: ★ That supermarket has few customers at weekends.
+    fr: Les produits de ce supermarché sont frais et pas chers, alors il y a beaucoup de monde tous les jours, surtout le week-end, où il faut souvent faire longtemps la queue pour payer.
+    fr_en: This supermarket's goods are fresh and not expensive, so lots of people shop there every day, especially at weekends, when you often have to queue for a long time to pay.
+    answer: false
+  - audio: 我弟弟从小就对画画儿感兴趣，现在他是一名很有名的画家，很多国家都有人买他的画儿。
+    statement: ★ 弟弟是画家。
+    sfr: ★ Le petit frère est peintre.
+    sfr_en: ★ The younger brother is a painter.
+    fr: Mon petit frère s'intéresse au dessin depuis tout petit ; aujourd'hui c'est un peintre très connu, on achète ses tableaux dans de nombreux pays.
+    fr_en: My younger brother has been interested in drawing since he was little; now he's a famous painter, and people in many countries buy his paintings.
+    answer: true
+  - audio: 我们公司离家不太远，坐公共汽车二十分钟就到了。不过我一般骑自行车上班，既可以锻炼身体，又不用担心堵车。
+    statement: ★ 他一般坐公共汽车上班。
+    sfr: ★ Il va d'habitude au travail en bus.
+    sfr_en: ★ He usually goes to work by bus.
+    fr: "Notre entreprise n'est pas très loin de chez moi, vingt minutes en bus. Mais d'habitude j'y vais à vélo : ça me fait faire de l'exercice et je n'ai pas à m'inquiéter des bouchons."
+    fr_en: Our company isn't far from home; it's twenty minutes by bus. But I usually cycle to work; it's good exercise and I don't have to worry about traffic jams.
+    answer: false
+  - audio: 这次考试的成绩下个星期五才能出来，到时候学校会给每个学生发邮件，大家不用每天打电话问。
+    statement: ★ 成绩会通过邮件通知学生。
+    sfr: ★ Les notes seront communiquées aux élèves par e-mail.
+    sfr_en: ★ Students will be told their results by e-mail.
+    fr: Les résultats de cet examen ne sortiront que vendredi prochain ; l'école enverra alors un mail à chaque élève, inutile d'appeler tous les jours pour demander.
+    fr_en: The results of this exam won't be out until next Friday; the school will then e-mail every student, so there's no need to phone every day to ask.
+    answer: true
+  - audio: 我的手机用了三年了，虽然有点儿旧，但是用起来没什么问题，所以我暂时不打算换新的。
+    statement: ★ 他想马上换手机。
+    sfr: ★ Il veut changer de téléphone tout de suite.
+    sfr_en: ★ He wants to change his phone right away.
+    fr: Mon téléphone a trois ans ; il est un peu vieux, mais il marche sans problème, donc pour l'instant je ne compte pas en changer.
+    fr_en: My phone is three years old; although it's a bit old it works fine, so I'm not planning to replace it for now.
+    answer: false
+  - audio: 小李昨天晚上一直在准备今天的面试，只睡了四个小时，所以今天看起来有点儿累。
+    statement: ★ 小李昨天睡得很少。
+    sfr: ★ Xiao Li a très peu dormi hier.
+    sfr_en: ★ Xiao Li slept very little yesterday.
+    fr: Xiao Li a passé toute la soirée d'hier à préparer l'entretien d'aujourd'hui et n'a dormi que quatre heures, c'est pourquoi il a l'air un peu fatigué.
+    fr_en: Xiao Li spent all last night preparing for today's interview and only slept four hours, so he looks a bit tired today.
+    answer: true
+  - audio: 我妈妈做的饺子特别好吃，每年春节我们全家都会一起包饺子，一边包一边聊天儿，非常热闹。
+    statement: ★ 他们春节的时候一起包饺子。
+    sfr: ★ Ils font des raviolis ensemble au Nouvel An chinois.
+    sfr_en: ★ They make dumplings together at the Spring Festival.
+    fr: Les raviolis de ma mère sont délicieux ; chaque Nouvel An, toute la famille en prépare ensemble, en bavardant, c'est très animé.
+    fr_en: My mother's dumplings are delicious; every Spring Festival the whole family makes dumplings together, chatting as we go; it's very lively.
+    answer: true
+  - audio: 我本来打算这个暑假去云南旅游，可是公司突然让我去外地工作一个月，只好等到明年再去了。
+    statement: ★ 他今年暑假去云南了。
+    sfr: ★ Il est allé au Yunnan cet été.
+    sfr_en: ★ He went to Yunnan this summer.
+    fr: Je comptais voyager au Yunnan ces vacances d'été, mais mon entreprise m'a soudain envoyé travailler un mois ailleurs ; je devrai attendre l'an prochain.
+    fr_en: I was planning to travel to Yunnan these summer holidays, but my company suddenly sent me to work elsewhere for a month, so I'll have to wait until next year.
+    answer: false
+    extra: [云南]
+  - audio: 很多人觉得学汉语很难，其实只要每天坚持练习，多听多说，半年以后就能进行简单的交流了。
+    statement: ★ 说话人认为坚持练习很重要。
+    sfr: ★ La personne pense qu'il est important de s'entraîner régulièrement.
+    sfr_en: ★ The speaker thinks regular practice is important.
+    fr: "Beaucoup trouvent le chinois difficile ; en fait, si on s'entraîne tous les jours, en écoutant et en parlant beaucoup, on peut avoir des échanges simples au bout de six mois."
+    fr_en: "Many people think Chinese is hard; in fact, if you keep practising every day, listening and speaking a lot, after six months you can have simple conversations."
+    answer: true
+  - audio: 这个房子虽然离公司比较远，但是周围环境很好，房租也便宜，我和妻子都很满意。
+    statement: ★ 他们对房子不满意。
+    sfr: ★ Ils ne sont pas satisfaits de la maison.
+    sfr_en: ★ They are not happy with the house.
+    fr: Cette maison est assez loin du travail, mais l'environnement est agréable et le loyer bon marché ; ma femme et moi en sommes très contents.
+    fr_en: Although this house is quite far from the office, the surroundings are nice and the rent is cheap; my wife and I are both very happy with it.
+    answer: false
+  - audio: 上个月我参加了一个网球比赛，虽然没有得到第一名，但是认识了很多新朋友，我觉得很值得。
+    statement: ★ 他在比赛中得了第一名。
+    sfr: ★ Il a gagné la compétition.
+    sfr_en: ★ He came first in the competition.
+    fr: Le mois dernier, j'ai participé à un tournoi de tennis ; je n'ai pas gagné, mais je me suis fait plein de nouveaux amis, ça en valait la peine.
+    fr_en: Last month I took part in a tennis competition; although I didn't win, I made lots of new friends, and I think it was worth it.
+    answer: false
+  - audio: 我习惯每天睡觉前看半个小时的书，这样不但能学到很多东西，而且睡得也比较好。
+    statement: ★ 他睡觉前有看书的习惯。
+    sfr: ★ Il a l'habitude de lire avant de dormir.
+    sfr_en: ★ He has the habit of reading before bed.
+    fr: J'ai l'habitude de lire une demi-heure chaque soir avant de dormir ; non seulement j'apprends beaucoup, mais je dors aussi mieux.
+    fr_en: I'm used to reading for half an hour every night before bed; not only do I learn a lot, I also sleep better.
+    answer: true
+  - audio: 先生，您要的这个房间是三楼的，窗户对着公园，非常安静，早饭从七点到九点半，在一楼的餐厅。
+    statement: ★ 早饭在三楼吃。
+    sfr: ★ Le petit-déjeuner se prend au deuxième étage (3e niveau).
+    sfr_en: ★ Breakfast is on the third floor.
+    fr: Monsieur, la chambre que vous avez demandée est au troisième niveau, la fenêtre donne sur le parc, c'est très calme ; le petit-déjeuner est servi de sept heures à neuf heures et demie au restaurant du rez-de-chaussée.
+    fr_en: Sir, the room you asked for is on the third floor; the window faces the park and it's very quiet. Breakfast is from seven to half past nine in the restaurant on the ground floor.
+    answer: false
+  - audio: 我姐姐是一名护士，她的工作非常辛苦，经常要晚上上班，但是她说能帮助病人让她觉得很幸福。
+    statement: ★ 姐姐觉得帮助病人很幸福。
+    sfr: ★ La grande sœur est heureuse d'aider les malades.
+    sfr_en: ★ The older sister is happy to help patients.
+    fr: Ma grande sœur est infirmière ; son travail est très dur, elle fait souvent des nuits, mais elle dit qu'aider les malades la rend heureuse.
+    fr_en: My older sister is a nurse; her work is very hard and she often works nights, but she says helping patients makes her happy.
+    answer: true
+  - audio: 这次的会议改到下周二了，地点还是在二楼的会议室，请大家互相通知一下。
+    statement: ★ 会议的地点改了。
+    sfr: ★ Le lieu de la réunion a changé.
+    sfr_en: ★ The meeting place has changed.
+    fr: La réunion est reportée à mardi prochain, toujours dans la salle de réunion du premier étage ; merci de vous prévenir les uns les autres.
+    fr_en: The meeting has been moved to next Tuesday, still in the meeting room on the second floor; please let each other know.
+    answer: false
+  - audio: 我的老家是一个小城市，人不多，空气很新鲜，生活也很安静，虽然没有大城市那么方便，但是我很喜欢。
+    statement: ★ 他喜欢自己的老家。
+    sfr: ★ Il aime sa ville natale.
+    sfr_en: ★ He likes his hometown.
+    fr: Ma ville natale est une petite ville, peu peuplée, l'air y est pur et la vie calme ; ce n'est pas aussi pratique qu'une grande ville, mais je l'aime beaucoup.
+    fr_en: My hometown is a small city with few people, fresh air and a quiet life; it isn't as convenient as a big city, but I really like it.
+    answer: true
+  - audio: 李老师今天身体不舒服，下午的课由王老师来上，同学们还是在原来的教室上课。
+    statement: ★ 下午的课不上了。
+    sfr: ★ Le cours de l'après-midi est annulé.
+    sfr_en: ★ The afternoon class is cancelled.
+    fr: Le professeur Li ne se sent pas bien aujourd'hui ; le cours de l'après-midi sera assuré par le professeur Wang, toujours dans la même salle.
+    fr_en: Teacher Li isn't feeling well today; the afternoon class will be taught by Teacher Wang, still in the usual classroom.
+    answer: false
+  - audio: 我昨天在商店看到一件很漂亮的大衣，可是价格太贵了，我想等打折的时候再去买。
+    statement: ★ 他已经买了那件大衣。
+    sfr: ★ Il a déjà acheté ce manteau.
+    sfr_en: ★ He has already bought the coat.
+    fr: Hier j'ai vu un très beau manteau dans un magasin, mais il était trop cher ; je compte attendre les soldes pour l'acheter.
+    fr_en: Yesterday I saw a beautiful coat in a shop, but it was too expensive; I'll wait until it's on sale to buy it.
+    answer: false
+
+passage_group:
+  - audio: 我们家楼下新开了一家超市。这家超市十分重视东西的质量，卖的水果和菜都很新鲜，价格也比别的地方便宜一些。另外，如果买的东西比较多，他们还可以免费送到家里。所以开业才一个月，就有了很多老顾客。
+    fr: "Un nouveau supermarché a ouvert en bas de chez nous. Il fait très attention à la qualité : ses fruits et légumes sont très frais, et un peu moins chers qu'ailleurs. En plus, si on achète beaucoup, ils livrent gratuitement à domicile. Ouvert depuis un mois seulement, il a déjà beaucoup d'habitués."
+    fr_en: "A new supermarket has opened below our flat. It cares a lot about quality: its fruit and vegetables are very fresh and a bit cheaper than elsewhere. Also, if you buy a lot, they deliver to your home for free. Open only a month, it already has many regular customers."
+    items:
+      - q: 关于那家超市的水果，可以知道什么？
+        qfr: Que sait-on des fruits de ce supermarché ?
+        qfr_en: What do we learn about the supermarket's fruit?
+        options: [很新鲜, 很贵, 不太好吃, 是从外国来的]
+        answer: A
+      - q: 买的东西多的时候，超市会怎么做？
+        qfr: Que fait le supermarché quand on achète beaucoup ?
+        qfr_en: What does the supermarket do when you buy a lot?
+        options: [免费送到家, 打八折, 送一个礼物, 给一张会员卡]
+        answer: A
+  - audio: 我有一个房子要出租，房子在七楼，有电梯，两个房间，一个客厅，厨房和洗手间都很大。房子离地铁站只有五分钟的路，附近还有一个大超市，生活很方便。如果你有兴趣，周末可以来看看。
+    fr: "J'ai un appartement à louer : au septième étage, avec ascenseur, deux chambres, un salon, une grande cuisine et une grande salle de bains. Il est à cinq minutes à pied du métro, et il y a un grand supermarché à côté : la vie y est très pratique. Si ça t'intéresse, viens le voir ce week-end."
+    fr_en: "I have a flat to rent: on the seventh floor, with a lift, two bedrooms, a living room, and a big kitchen and bathroom. It's only five minutes' walk from the metro and there's a big supermarket nearby, so life there is very convenient. If you're interested, come and see it at the weekend."
+    items:
+      - q: 那个房子有几个房间？
+        qfr: Combien de chambres a l'appartement ?
+        qfr_en: How many bedrooms does the flat have?
+        options: [两个, 一个, 三个, 四个]
+        answer: A
+      - q: 说话人认为那个房子哪方面好？
+        qfr: Quel avantage la personne voit-elle à cet appartement ?
+        qfr_en: What does the speaker think is good about the flat?
+        options: [交通方便, 房租很便宜, 非常安静, 有花园]
+        answer: A
+  - audio: 很多人早上起床以后不吃早饭，因为他们觉得时间不够，或者早上不饿。其实，早饭是一天中最重要的饭。不吃早饭的人上午更容易觉得累，工作和学习也会受到影响。所以，就算再忙，也应该吃一点儿东西。
+    fr: "Beaucoup de gens ne prennent pas de petit-déjeuner, parce qu'ils manquent de temps ou n'ont pas faim le matin. En fait, c'est le repas le plus important de la journée. Ceux qui le sautent se fatiguent plus vite le matin, et leur efficacité au travail ou dans les études baisse. Donc, même très occupé, il faut manger un peu."
+    fr_en: "Many people skip breakfast because they think there isn't enough time or they aren't hungry in the morning. In fact breakfast is the most important meal of the day. People who skip it get tired more easily in the morning, and they work and study less efficiently. So however busy you are, you should eat something."
+    items:
+      - q: 有些人为什么不吃早饭？
+        qfr: Pourquoi certaines personnes ne prennent-elles pas de petit-déjeuner ?
+        qfr_en: Why do some people skip breakfast?
+        options: [觉得时间不够, 想变瘦, 早饭太贵, 不会做饭]
+        answer: A
+      - q: 这段话主要想告诉我们什么？
+        qfr: Que veut surtout nous dire ce passage ?
+        qfr_en: What does the passage mainly want to tell us?
+        options: [应该吃早饭, 早上要多运动, 工作不要太忙, 晚饭最重要]
+        answer: A
+  - audio: 我刚来中国的时候，一句汉语也不会说。去饭馆吃饭，只能用手指着别人的菜对服务员说"这个"。后来我开始上汉语课，每天下课以后都跟中国同学练习口语。现在我不但能自己点菜，还能跟服务员开玩笑了。
+    fr: "Quand je suis arrivé en Chine, je ne parlais pas un mot de chinois. Au restaurant, je ne pouvais que montrer du doigt les plats des autres en disant au serveur « ça ». Puis j'ai commencé des cours de chinois et, chaque jour après les cours, je pratiquais l'oral avec des camarades chinois. Maintenant, non seulement je commande seul, mais je plaisante même avec les serveurs."
+    fr_en: "When I first came to China I couldn't say a word of Chinese. In restaurants I could only point at other people's dishes and say \"this\" to the waiter. Then I started Chinese classes and practised speaking with Chinese classmates every day after class. Now not only can I order by myself, I can even joke with the waiters."
+    items:
+      - q: 说话人刚来中国时怎么点菜？
+        qfr: Comment la personne commandait-elle à son arrivée en Chine ?
+        qfr_en: How did the speaker order food when they first arrived in China?
+        options: [用手指别人的菜, 请朋友帮忙, 看菜单上的照片, 画画儿]
+        answer: A
+      - q: 说话人的口语是怎么进步的？
+        qfr: Comment l'oral de la personne a-t-il progressé ?
+        qfr_en: How did the speaker's spoken Chinese improve?
+        options: [跟中国同学练习, 看电视, 去饭馆打工, 自己读课本]
+        answer: A
+  - audio: |
+        女：你周末去看那个新电影了吗？
+        男：看了，跟我女朋友一起去的。
+        女：怎么样？好看吗？
+        男：故事还可以，就是太长了，差不多三个小时，我看到后面都快睡着了。
+        女：那我还是在网上看吧，可以随时停下来休息。
+    fr: "F : Tu es allé voir ce nouveau film ce week-end ? H : Oui, avec ma copine. F : Alors, il est bien ? H : L'histoire, ça va, mais il est trop long, presque trois heures, à la fin je m'endormais presque. F : Alors je le regarderai plutôt en ligne, je pourrai faire des pauses quand je veux."
+    fr_en: "W: Did you see that new film at the weekend? M: Yes, I went with my girlfriend. W: So, was it good? M: The story's OK, but it's too long, almost three hours; I nearly fell asleep towards the end. W: Then I'll watch it online, so I can stop for a break whenever I like."
+    items:
+      - q: 男的觉得那个电影怎么样？
+        qfr: Que pense l'homme de ce film ?
+        qfr_en: What does the man think of the film?
+        options: [时间太长, 非常好看, 故事很难懂, 票很贵]
+        answer: A
+      - q: 女的打算怎么看那个电影？
+        qfr: Comment la femme compte-t-elle voir ce film ?
+        qfr_en: How does the woman plan to watch the film?
+        options: [在网上看, 去电影院看, 跟男朋友一起看, 不打算看]
+        answer: A
+  - audio: |
+        女：先生，您需要点儿什么？
+        男：我想买一个生日礼物送给我妈妈，她今年六十岁了。
+        女：您看这条围巾怎么样？颜色很适合年纪大一点儿的人。
+        男：挺好看的，多少钱？
+        女：三百八，今天店里活动，可以打九折。
+        男：好，就要这条吧，麻烦您帮我包一下。
+    fr: "F : Monsieur, vous désirez ? H : Je voudrais acheter un cadeau d'anniversaire pour ma mère, elle a soixante ans cette année. F : Que pensez-vous de cette écharpe ? La couleur va bien aux personnes un peu âgées. H : Elle est jolie, combien ? F : Trois cent quatre-vingts, et aujourd'hui il y a une promotion de dix pour cent. H : Bien, je la prends, pouvez-vous me l'emballer ?"
+    fr_en: "W: Sir, what can I get you? M: I'd like to buy a birthday present for my mother; she's sixty this year. W: What do you think of this scarf? The colour suits older people. M: It's nice; how much? W: Three hundred and eighty, and there's ten percent off in the shop today. M: Good, I'll take it; could you wrap it for me?"
+    items:
+      - q: 男的给谁买礼物？
+        qfr: Pour qui l'homme achète-t-il un cadeau ?
+        qfr_en: Who is the man buying a present for?
+        options: [妈妈, 妻子, 女儿, 奶奶]
+        answer: A
+      - q: 男的最后买了什么？
+        qfr: Qu'a finalement acheté l'homme ?
+        qfr_en: What did the man buy in the end?
+        options: [围巾, 衣服, 帽子, 手表]
+        answer: A
+  - audio: 现在越来越多的年轻人喜欢在网上买东西。网上购物不但方便，可以节省很多时间，而且东西也很多，价格往往比商店里便宜。不过，网上购物也有一些问题，比如有时候买到的东西跟照片上的不一样，换起来也比较麻烦。
+    fr: "De plus en plus de jeunes aiment acheter en ligne. C'est pratique et ça fait gagner beaucoup de temps, le choix est très large, et les prix sont souvent plus bas qu'en magasin. Mais il y a aussi des problèmes : parfois, ce qu'on reçoit ne ressemble pas à la photo, et les retours ou échanges sont assez compliqués."
+    fr_en: "More and more young people like shopping online. It's convenient and saves a lot of time, there's a wide range of goods, and prices are often lower than in shops. But online shopping also has problems: sometimes what you receive isn't like the photo, and returns or exchanges are rather troublesome."
+    items:
+      - q: 下面哪个是网上购物的好处？
+        qfr: Lequel est un avantage des achats en ligne ?
+        qfr_en: Which of these is an advantage of online shopping?
+        options: [节省时间, 东西都很好, 换东西很容易, 可以先试试]
+        answer: A
+      - q: 网上购物有什么问题？
+        qfr: Quel problème posent les achats en ligne ?
+        qfr_en: What problem does online shopping have?
+        options: [东西可能跟照片不一样, 价格太贵, 东西太少, 送得太慢]
+        answer: A
+  - audio: |
+        男：你好，我想问一下，你们这儿的游泳课怎么报名？
+        女：您可以在网上报名，也可以直接在这儿填表。
+        男：一节课多长时间？
+        女：一个小时，一个星期上两次，一共十节课。
+        男：价格呢？
+        女：十节课一共八百块，学生可以打八折。
+    fr: "H : Bonjour, comment s'inscrit-on à vos cours de natation ? F : Vous pouvez vous inscrire en ligne ou remplir le formulaire directement ici. H : Combien dure un cours ? F : Une heure, deux fois par semaine, dix cours en tout. H : Et le prix ? F : Huit cents yuans les dix cours, moins vingt pour cent pour les étudiants."
+    fr_en: "M: Hello, how do I sign up for your swimming lessons? W: You can register online or fill in a form here. M: How long is a lesson? W: An hour, twice a week, ten lessons in all. M: And the price? W: Eight hundred yuan for ten lessons; students get twenty percent off."
+    items:
+      - q: 游泳课一个星期上几次？
+        qfr: Combien de cours de natation par semaine ?
+        qfr_en: How many swimming lessons are there a week?
+        options: [两次, 一次, 三次, 五次]
+        answer: A
+      - q: 关于价格，可以知道什么？
+        qfr: Que sait-on du prix ?
+        qfr_en: What do we learn about the price?
+        options: [学生更便宜, 一节课八百块, 不能打折, 第一节课免费]
+        answer: A
+  - audio: 我以前是一个很容易紧张的人，特别是在很多人面前说话的时候，常常不知道该说什么。后来一位朋友建议我参加一个演讲比赛，我准备了很长时间，每天对着镜子练习。虽然比赛那天我还是很紧张，但是最后得了第二名。从那以后，我就不怕在别人面前说话了。
+    fr: "Avant, j'étais quelqu'un de très anxieux, surtout quand je devais parler devant beaucoup de monde : souvent je ne savais plus quoi dire. Puis un ami m'a conseillé de participer à un concours d'éloquence. Je me suis préparé longtemps, en m'entraînant tous les jours devant le miroir. Le jour du concours j'étais encore très stressé, mais j'ai fini deuxième. Depuis, je n'ai plus peur de parler devant les autres."
+    fr_en: "I used to get nervous very easily, especially when speaking in front of lots of people; I often didn't know what to say. Then a friend suggested I enter a speech competition. I prepared for a long time, practising in front of the mirror every day. Although I was still very nervous on the day, I came second in the end. Since then I haven't been afraid of speaking in front of others."
+    items:
+      - q: 说话人以前有什么问题？
+        qfr: Quel problème avait la personne avant ?
+        qfr_en: What problem did the speaker have before?
+        options: [在很多人面前说话紧张, 不会说汉语, 没有朋友, 睡不好觉]
+        answer: A
+      - q: 说话人在比赛中得了第几名？
+        qfr: À quelle place la personne a-t-elle fini le concours ?
+        qfr_en: What place did the speaker come in the competition?
+        options: [第二名, 第一名, 第三名, 没得名次]
+        answer: A
+  - audio: |
+        女：小张，你下个月就要结婚了吧？
+        男：是啊，婚礼在五月二十号，你一定要来啊。
+        女：一定去！在哪儿举行？
+        男：在我老家，离这儿大概三个小时的路。
+        女：那么远啊，我们怎么去？
+        男：别担心，我们会安排车接大家。
+    fr: "F : Xiao Zhang, tu te maries le mois prochain, c'est ça ? H : Oui, le mariage est le vingt mai, il faut absolument que tu viennes. F : J'y serai ! Où a-t-il lieu ? H : Dans ma ville natale, à environ trois heures d'ici. F : Si loin ! Comment on y va ? H : Ne t'inquiète pas, on organise des voitures pour venir chercher tout le monde."
+    fr_en: "W: Xiao Zhang, you're getting married next month, aren't you? M: Yes, the wedding is on the twentieth of May; you must come. W: I'll definitely come! Where is it? M: In my hometown, about three hours from here. W: That far! How will we get there? M: Don't worry, we'll arrange cars to pick everyone up."
+    items:
+      - q: 婚礼在哪儿举行？
+        qfr: Où a lieu le mariage ?
+        qfr_en: Where is the wedding being held?
+        options: [男的老家, 女的家, 公司附近, 一个大饭店]
+        answer: A
+      - q: 客人们怎么去参加婚礼？
+        qfr: Comment les invités vont-ils au mariage ?
+        qfr_en: How will the guests get to the wedding?
+        options: [有车来接, 自己坐火车, 坐飞机, 走路]
+        answer: A
+  - audio: 爬山是一种很好的运动，它不但能锻炼身体，还能让人放松心情。不过爬山的时候要注意几点：第一，要穿舒服的鞋；第二，要带够水；第三，最好不要一个人去，要是遇到什么问题，可以互相帮助。
+    fr: "La randonnée en montagne est un très bon sport : elle entretient le corps et détend l'esprit. Mais il faut faire attention à plusieurs choses : un, porter des chaussures confortables ; deux, emporter assez d'eau ; trois, mieux vaut ne pas y aller seul, pour pouvoir s'entraider en cas de problème."
+    fr_en: "Mountain climbing is a very good sport: it exercises the body and relaxes the mind. But there are a few things to watch out for: first, wear comfortable shoes; second, take enough water; third, it's best not to go alone, so you can help each other if something goes wrong."
+    items:
+      - q: 根据这段话，爬山有什么好处？
+        qfr: D'après ce passage, quels sont les bienfaits de la montagne ?
+        qfr_en: According to the passage, what are the benefits of mountain climbing?
+        options: [让人放松, 可以变瘦, 能交朋友, 能看风景]
+        answer: A
+      - q: 说话人为什么建议不要一个人爬山？
+        qfr: Pourquoi la personne conseille-t-elle de ne pas grimper seul ?
+        qfr_en: Why does the speaker advise against climbing alone?
+        options: [遇到问题可以互相帮助, 一个人会迷路, 一个人太无聊, 山上人太多]
+        answer: A
+  - audio: 各位顾客，本店今天晚上十点关门，请您快一点儿买好东西。另外，从明天开始，我们的开门时间改为早上八点到晚上十一点，欢迎大家来买东西。
+    fr: "Chers clients, le magasin fermera ce soir à dix heures ; merci de terminer vos achats. Par ailleurs, à partir de demain, nos horaires deviennent huit heures du matin – onze heures du soir. Nous vous attendons."
+    fr_en: "Dear customers, the shop will close at ten tonight; please finish your shopping. Also, from tomorrow our opening hours will change to eight a.m. to eleven p.m. You are all welcome."
+    items:
+      - q: 这段话最可能在哪儿听到？
+        qfr: Où entend-on très probablement ces paroles ?
+        qfr_en: Where would you most likely hear this?
+        options: [商店里, 学校里, 医院里, 飞机上]
+        answer: A
+      - q: 从明天开始，商店几点关门？
+        qfr: À partir de demain, à quelle heure le magasin ferme-t-il ?
+        qfr_en: From tomorrow, what time does the shop close?
+        options: [晚上十一点, 晚上十点, 早上八点, 晚上九点]
+        answer: A
+
+reorder:
+  - words: 音乐 喜欢 流行 他 听
+    answer: 他喜欢听流行音乐。
+    fr: Il aime écouter de la musique pop.
+    fr_en: He likes listening to pop music.
+  - words: 有效 这种药 对 头疼 很
+    answer: 这种药对头疼很有效。
+    fr: Ce médicament est très efficace contre le mal de tête.
+    fr_en: This medicine works very well for headaches.
+  - words: 更 南方 的 暖和 气候
+    answer: 南方的气候更暖和。
+    fr: Le climat du Sud est plus doux.
+    fr_en: The climate in the south is warmer.
+  - words: 把 请 关上 窗户 你
+    answer: 请你把窗户关上。
+    fr: Ferme la fenêtre, s'il te plaît.
+    fr_en: Please close the window.
+  - words: 被 我的 蛋糕 吃了 弟弟
+    answer: 我的蛋糕被弟弟吃了。
+    fr: Mon gâteau a été mangé par mon petit frère.
+    fr_en: My cake was eaten by my younger brother.
+  - words: 比 弟弟 高 我 多了
+    answer: 弟弟比我高多了。
+    fr: Mon petit frère est bien plus grand que moi.
+    fr_en: My younger brother is much taller than me.
+  - words: 已经 这个 了 完成 任务
+    answer: 这个任务已经完成了。
+    fr: Cette mission est déjà terminée.
+    fr_en: This task has already been completed.
+  - words: 越来越 天气 了 暖和
+    answer: 天气越来越暖和了。
+    fr: Il fait de plus en plus doux.
+    fr_en: The weather is getting warmer and warmer.
+  - words: 我们 一起 吧 去 博物馆 参观
+    answer: 我们一起去参观博物馆吧。
+    alt: [我们一起去博物馆参观吧。]
+    fr: Allons visiter le musée ensemble.
+    fr_en: Let's go and visit the museum together.
+  - words: 让 很 感动 这个 故事 我
+    answer: 这个故事让我很感动。
+    fr: Cette histoire m'a beaucoup ému.
+    fr_en: This story moved me a lot.
+  - words: 收到 你 了 吗 我的 邮件
+    answer: 你收到我的邮件了吗？
+    fr: Tu as reçu mon e-mail ?
+    fr_en: Did you get my e-mail?
+  - words: 适合 这件 你 衣服 很
+    answer: 这件衣服很适合你。
+    fr: Ce vêtement te va très bien.
+    fr_en: This piece of clothing suits you very well.
+  - words: 是 的 坐 他 飞机 来
+    answer: 他是坐飞机来的。
+    fr: Il est venu en avion.
+    fr_en: He came by plane.
+  - words: 难 一点儿 也 这道题 不
+    answer: 这道题一点儿也不难。
+    fr: Cet exercice n'est pas difficile du tout.
+    fr_en: This question isn't hard at all.
+  - words: 好 你 准备 了 吗 考试
+    answer: 考试你准备好了吗？
+    alt: [你考试准备好了吗？]
+    fr: Tu es prêt pour l'examen ?
+    fr_en: Are you ready for the exam?
+  - words: 一直 下 雨 着 外面
+    answer: 外面一直下着雨。
+    fr: Il ne cesse de pleuvoir dehors.
+    fr_en: It keeps raining outside.
+  - words: 我 把 放 桌子上 在 了 钥匙
+    answer: 我把钥匙放在桌子上了。
+    fr: J'ai posé les clés sur la table.
+    fr_en: I put the keys on the table.
+  - words: 得 他 流利 说 汉语 很
+    answer: 他汉语说得很流利。
+    fr: Il parle chinois très couramment.
+    fr_en: He speaks Chinese very fluently.
+  - words: 不但 便宜 而且 好吃 这家饭馆
+    answer: 这家饭馆不但便宜，而且好吃。
+    fr: Ce restaurant est non seulement bon marché, mais aussi bon.
+    fr_en: This restaurant is not only cheap but also good.
+  - words: 的 他 是 我们 经理 新来
+    answer: 他是我们新来的经理。
+    fr: C'est notre nouveau directeur.
+    fr_en: He is our new manager.
+
+pic_sentence:
+  - picture: Une femme paie à la caisse d'un supermarché avec sa carte.
+    picture_en: A woman pays at a supermarket checkout with her card.
+    word: 信用卡
+    reference: 我没带现金，请问能用信用卡付钱吗？
+    fr: Je n'ai pas de liquide, est-ce que je peux payer par carte de crédit ?
+    fr_en: I haven't brought any cash; can I pay by credit card?
+  - picture: Une jeune fille joue au ping-pong en souriant.
+    picture_en: A girl is smiling while playing table tennis.
+    word: 乒乓球
+    reference: 她很喜欢打乒乓球。
+    fr: Elle aime beaucoup jouer au ping-pong.
+    fr_en: She really likes playing table tennis.
+  - picture: Un homme dort sur un canapé, un livre ouvert sur le ventre.
+    picture_en: A man is asleep on a sofa with an open book on his stomach.
+    word: 累
+    reference: 他今天太累了，看着书就睡着了。
+    fr: Il était si fatigué aujourd'hui qu'il s'est endormi en lisant.
+    fr_en: He was so tired today that he fell asleep reading.
+  - picture: Deux amis trinquent au restaurant devant un gâteau d'anniversaire.
+    picture_en: Two friends raise their glasses in a restaurant in front of a birthday cake.
+    word: 祝贺
+    reference: 祝贺你生日快乐！
+    fr: Joyeux anniversaire, toutes mes félicitations !
+    fr_en: Congratulations, and happy birthday!
+  - picture: Une femme regarde par la fenêtre ; dehors il pleut fort.
+    picture_en: A woman looks out of the window; outside it is pouring with rain.
+    word: 估计
+    reference: 我估计这场雨一会儿就会停。
+    fr: J'estime que cette pluie va s'arrêter bientôt.
+    fr_en: I reckon this rain will stop soon.
+  - picture: Un étudiant, l'air inquiet, regarde ses notes affichées au tableau.
+    picture_en: A student looks worried as he reads his marks on the notice board.
+    word: 成绩
+    reference: 他对这次考试的成绩不太满意。
+    fr: Il n'est pas très satisfait de ses résultats à cet examen.
+    fr_en: He isn't very happy with his results in this exam.
+  - picture: Un serveur apporte un plat fumant à une table.
+    picture_en: A waiter brings a steaming dish to a table.
+    word: 味道
+    reference: 这个菜的味道好极了。
+    fr: Ce plat a un goût excellent.
+    fr_en: This dish tastes wonderful.
+  - picture: Un père apprend à sa fille à faire du vélo dans un parc.
+    picture_en: A father is teaching his daughter to ride a bike in a park.
+    word: 骑
+    reference: 爸爸正在教女儿骑自行车。
+    fr: Le papa apprend à sa fille à faire du vélo.
+    fr_en: Dad is teaching his daughter to ride a bike.
+  - picture: Une valise ouverte sur un lit, à moitié remplie de vêtements.
+    picture_en: An open suitcase on a bed, half full of clothes.
+    word: 整理
+    reference: 她正在整理明天去旅行要带的东西。
+    fr: Elle range les affaires à emporter pour le voyage de demain.
+    fr_en: She is sorting out what to take on tomorrow's trip.
+  - picture: Un homme montre son passeport au guichet d'un aéroport.
+    picture_en: A man shows his passport at an airport counter.
+    word: 护照
+    reference: 坐飞机的时候一定要带护照。
+    fr: Quand on prend l'avion, il faut absolument avoir son passeport.
+    fr_en: You must take your passport when you fly.
+
+essay:
+  - kind: topic
+    prompt: Écris un court texte pour présenter ton voyage le plus mémorable.
+    prompt_en: Write a short text about your most memorable trip.
+    min_chars: 80
+  - kind: topic
+    prompt: Écris un court texte sur un ami qui compte beaucoup pour toi.
+    prompt_en: Write a short text about a friend who matters a lot to you.
+    min_chars: 80
+  - kind: topic
+    prompt: Écris un court texte sur ce que tu fais pour rester en bonne santé.
+    prompt_en: Write a short text about what you do to stay healthy.
+    min_chars: 80
+  - kind: topic
+    prompt: Écris un court texte pour raconter ton premier jour dans un nouveau travail ou une nouvelle école.
+    prompt_en: Write a short text about your first day in a new job or a new school.
+    min_chars: 80

@@ -31,7 +31,15 @@
   "L3 read_passage": 6,
   "L3 reorder": 15,
   "L3 short_mcq": 30,
-  "L3 word_fill": 6
+  "L3 word_fill": 6,
+  "L4 essay": 4,
+  "L4 long_mcq": 20,
+  "L4 passage_group": 12,
+  "L4 passage_judge": 20,
+  "L4 passage_mcq": 8,
+  "L4 pic_sentence": 10,
+  "L4 reorder": 20,
+  "L4 short_mcq": 30
  },
  "items": [
   {
@@ -12246,6 +12254,3429 @@
     }
    ],
    "id": "3-read_passage-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "该加油了，去机场的路上有加油站吗？"
+    },
+    {
+     "s": "m",
+     "t": "有，你放心吧，前面不远就有一个。"
+    }
+   ],
+   "question": "男的主要是什么意思？",
+   "fr": "F : Il faut prendre de l'essence ; il y a une station sur la route de l'aéroport ? H : Oui, ne t'inquiète pas, il y en a une pas loin devant.",
+   "question_fr": "Que veut dire l'homme, au fond ?",
+   "options": [
+    "不用担心",
+    "车坏了",
+    "应该先吃饭",
+    "去机场太远"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这个周末你有什么打算？"
+    },
+    {
+     "s": "f",
+     "t": "我想在家好好休息一下，这个星期太累了。"
+    }
+   ],
+   "question": "女的周末打算做什么？",
+   "fr": "H : Qu'est-ce que tu prévois ce week-end ? F : Je veux bien me reposer à la maison, cette semaine a été trop fatigante.",
+   "question_fr": "Que compte faire la femme ce week-end ?",
+   "options": [
+    "去看朋友",
+    "去加班",
+    "在家休息",
+    "去旅游"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你的护照办好了吗？"
+    },
+    {
+     "s": "m",
+     "t": "还没有，他们说下个星期才能拿到。"
+    }
+   ],
+   "question": "关于护照，可以知道什么？",
+   "fr": "F : Ton passeport est prêt ? H : Pas encore, ils disent que je ne l'aurai que la semaine prochaine.",
+   "question_fr": "Que sait-on du passeport ?",
+   "options": [
+    "已经丢了",
+    "不需要了",
+    "还没拿到",
+    "今天能拿"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这件衣服打折吗？"
+    },
+    {
+     "s": "f",
+     "t": "打八折，原价五百，现在只要四百。"
+    }
+   ],
+   "question": "这件衣服现在多少钱？",
+   "fr": "H : Ce vêtement est en promotion ? F : Moins vingt pour cent : cinq cents au départ, quatre cents maintenant.",
+   "question_fr": "Combien coûte ce vêtement maintenant ?",
+   "options": [
+    "五百",
+    "一百",
+    "四百",
+    "八百"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你怎么又迟到了？"
+    },
+    {
+     "s": "m",
+     "t": "真抱歉，路上堵车堵得太厉害了。"
+    }
+   ],
+   "question": "男的为什么迟到？",
+   "fr": "F : Pourquoi es-tu encore en retard ? H : Vraiment désolé, il y avait énormément de bouchons.",
+   "question_fr": "Pourquoi l'homme est-il en retard ?",
+   "options": [
+    "起晚了",
+    "走错路了",
+    "堵车了",
+    "生病了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "听说你换工作了，新公司怎么样？"
+    },
+    {
+     "s": "f",
+     "t": "工资比以前高，就是离家有点儿远。"
+    }
+   ],
+   "question": "女的觉得新工作怎么样？",
+   "fr": "H : Il paraît que tu as changé de travail, comment est la nouvelle entreprise ? F : Le salaire est plus élevé qu'avant, c'est juste un peu loin de chez moi.",
+   "question_fr": "Que pense la femme de son nouveau travail ?",
+   "options": [
+    "工资高但是远",
+    "同事不友好",
+    "很近也很轻松",
+    "工资太低了"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "明天的会议几点开始？"
+    },
+    {
+     "s": "m",
+     "t": "本来是九点，后来改成十点半了。"
+    }
+   ],
+   "question": "会议几点开始？",
+   "fr": "F : À quelle heure commence la réunion de demain ? H : C'était prévu à neuf heures, puis ça a été déplacé à dix heures et demie.",
+   "question_fr": "À quelle heure commence la réunion ?",
+   "options": [
+    "九点",
+    "九点半",
+    "十点",
+    "十点半"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-short_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这本小说你看完了吗？好看吗？"
+    },
+    {
+     "s": "f",
+     "t": "看完了，故事很感人，我觉得你也应该看看。"
+    }
+   ],
+   "question": "女的觉得那本小说怎么样？",
+   "fr": "H : Tu as fini ce roman ? Il est bien ? F : Oui, l'histoire est très émouvante, je te le conseille.",
+   "question_fr": "Que pense la femme de ce roman ?",
+   "options": [
+    "值得看",
+    "看不懂",
+    "太长了",
+    "没意思"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你能帮我把这个箱子搬到楼上吗？"
+    },
+    {
+     "s": "m",
+     "t": "没问题，不过等我先把这个电话打完。"
+    }
+   ],
+   "question": "男的接下来先做什么？",
+   "fr": "F : Tu peux m'aider à monter cette valise à l'étage ? H : Pas de problème, mais laisse-moi d'abord finir ce coup de fil.",
+   "question_fr": "Que va faire l'homme d'abord ?",
+   "options": [
+    "搬箱子",
+    "出门",
+    "打电话",
+    "上楼"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "外面在下雨，你带伞了吗？"
+    },
+    {
+     "s": "f",
+     "t": "没带，我以为今天是晴天呢。"
+    }
+   ],
+   "question": "女的为什么没带伞？",
+   "fr": "H : Il pleut dehors, tu as pris un parapluie ? F : Non, je croyais qu'il ferait beau aujourd'hui.",
+   "question_fr": "Pourquoi la femme n'a-t-elle pas pris de parapluie ?",
+   "options": [
+    "忘在公司了",
+    "不喜欢带伞",
+    "以为不会下雨",
+    "伞坏了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这道菜是你做的？味道真不错！"
+    },
+    {
+     "s": "m",
+     "t": "是我跟妈妈学的，她做得比我好多了。"
+    }
+   ],
+   "question": "根据对话，可以知道什么？",
+   "fr": "F : C'est toi qui as fait ce plat ? Il est vraiment bon ! H : Ma mère me l'a appris, elle le fait bien mieux que moi.",
+   "question_fr": "D'après le dialogue, que sait-on ?",
+   "options": [
+    "妈妈做菜更好",
+    "菜不好吃",
+    "这是饭店的菜",
+    "男的不会做饭"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "我们的航班推迟了吗？"
+    },
+    {
+     "s": "f",
+     "t": "对，因为天气原因，要晚两个小时起飞。"
+    }
+   ],
+   "question": "飞机为什么推迟起飞？",
+   "fr": "H : Notre vol est retardé ? F : Oui, à cause de la météo, il décollera avec deux heures de retard.",
+   "question_fr": "Pourquoi l'avion décolle-t-il en retard ?",
+   "options": [
+    "飞机坏了",
+    "人太多",
+    "司机迟到",
+    "天气不好"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-short_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你的汉语说得越来越流利了。"
+    },
+    {
+     "s": "m",
+     "t": "谢谢，我每天都跟中国朋友聊天儿，练习了很久。"
+    }
+   ],
+   "question": "男的汉语为什么进步了？",
+   "fr": "F : Tu parles chinois de plus en plus couramment. H : Merci, je discute tous les jours avec des amis chinois, je m'entraîne depuis longtemps.",
+   "question_fr": "Pourquoi le chinois de l'homme a-t-il progressé ?",
+   "options": [
+    "看了很多电视",
+    "上了很多课",
+    "经常跟中国人聊天儿",
+    "去中国留学了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这个房间又干净又安静，就是有点儿小。"
+    },
+    {
+     "s": "f",
+     "t": "那我们再看看别的吧，反正还有时间。"
+    }
+   ],
+   "question": "他们接下来可能做什么？",
+   "fr": "H : Cette pièce est propre et calme, c'est juste qu'elle est un peu petite. F : Alors regardons-en d'autres, de toute façon on a le temps.",
+   "question_fr": "Que vont-ils probablement faire ensuite ?",
+   "options": [
+    "再看别的房间",
+    "回家休息",
+    "去找朋友",
+    "马上租这个房间"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你最近怎么瘦了这么多？"
+    },
+    {
+     "s": "m",
+     "t": "我每天下班以后去跑步，还少吃了很多甜的东西。"
+    }
+   ],
+   "question": "男的为什么瘦了？",
+   "fr": "F : Comment as-tu autant maigri ces derniers temps ? H : Je cours tous les jours après le travail, et je mange beaucoup moins de sucré.",
+   "question_fr": "Pourquoi l'homme a-t-il maigri ?",
+   "options": [
+    "工作太累",
+    "没时间吃饭",
+    "生病了",
+    "运动和少吃甜的"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-short_mcq-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "请问，这附近有银行吗？"
+    },
+    {
+     "s": "f",
+     "t": "你往前走，到第二个路口往左走就能看到。"
+    }
+   ],
+   "question": "男的要去哪儿？",
+   "fr": "H : Excusez-moi, il y a une banque près d'ici ? F : Allez tout droit, au deuxième carrefour prenez à gauche, vous la verrez.",
+   "question_fr": "Où l'homme veut-il aller ?",
+   "options": [
+    "学校",
+    "银行",
+    "超市",
+    "医院"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-short_mcq-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这次比赛你们输了，别难过。"
+    },
+    {
+     "s": "m",
+     "t": "没关系，我们已经尽力了，下次再努力。"
+    }
+   ],
+   "question": "男的现在心情怎么样？",
+   "fr": "F : Vous avez perdu ce match, ne sois pas triste. H : Ce n'est pas grave, on a fait de notre mieux, on fera mieux la prochaine fois.",
+   "question_fr": "Comment se sent l'homme maintenant ?",
+   "options": [
+    "能接受结果",
+    "不想再比赛了",
+    "非常生气",
+    "很后悔"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你帮我看看，这封邮件写得有没有问题？"
+    },
+    {
+     "s": "f",
+     "t": "内容没问题，不过有两个字写错了。"
+    }
+   ],
+   "question": "那封邮件怎么样？",
+   "fr": "H : Tu peux regarder si ce mail est correct ? F : Le contenu va bien, mais il y a deux caractères mal écrits.",
+   "question_fr": "Comment est cet e-mail ?",
+   "options": [
+    "有错字",
+    "没写完",
+    "写得太长",
+    "内容不对"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "周末去爬山的人多吗？"
+    },
+    {
+     "s": "m",
+     "t": "多极了，山上到处都是人，我们只好早点儿下来了。"
+    }
+   ],
+   "question": "他们为什么早点儿下山？",
+   "fr": "F : Il y avait beaucoup de monde en montagne ce week-end ? H : Énormément, il y avait des gens partout là-haut, alors on est redescendus plus tôt.",
+   "question_fr": "Pourquoi sont-ils redescendus plus tôt ?",
+   "options": [
+    "人太多",
+    "下雨了",
+    "天黑了",
+    "太累了"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这台电脑用了快十年了，该换新的了吧？"
+    },
+    {
+     "s": "f",
+     "t": "我觉得还能用，修一修就好了，没必要买新的。"
+    }
+   ],
+   "question": "女的是什么意思？",
+   "fr": "H : Cet ordinateur a presque dix ans, il faudrait en changer, non ? F : Je pense qu'il marche encore, il suffit de le réparer, pas besoin d'en acheter un neuf.",
+   "question_fr": "Que veut dire la femme ?",
+   "options": [
+    "修一修就行",
+    "已经坏得不能用了",
+    "电脑太贵了",
+    "马上买新的"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "您好，我想要明天晚上两个人的桌子。"
+    },
+    {
+     "s": "m",
+     "t": "好的，请问几点？我们七点以后还有。"
+    }
+   ],
+   "question": "他们最可能在哪儿？",
+   "fr": "F : Bonjour, je voudrais réserver deux places pour demain soir. H : Très bien, à quelle heure ? Il nous reste des places après sept heures.",
+   "question_fr": "Où sont-ils très probablement ?",
+   "options": [
+    "银行",
+    "图书馆",
+    "餐厅",
+    "医院"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你的钥匙找到了吗？"
+    },
+    {
+     "s": "f",
+     "t": "找到了，原来一直在我的包里，我还以为丢了呢。"
+    }
+   ],
+   "question": "钥匙在哪儿？",
+   "fr": "H : Tu as retrouvé tes clés ? F : Oui, en fait elles étaient dans mon sac depuis le début, je croyais les avoir perdues.",
+   "question_fr": "Où étaient les clés ?",
+   "options": [
+    "办公室",
+    "车里",
+    "桌子上",
+    "包里"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-short_mcq-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这条裤子有点儿长，能换一条短一点儿的吗？"
+    },
+    {
+     "s": "m",
+     "t": "可以，您稍等，我去给您拿。"
+    }
+   ],
+   "question": "女的想做什么？",
+   "fr": "F : Ce pantalon est un peu long, je peux en échanger un plus court ? H : Bien sûr, un instant, je vais vous le chercher.",
+   "question_fr": "Que veut faire la femme ?",
+   "options": [
+    "换短一点儿的裤子",
+    "换一个颜色",
+    "买一件衬衫",
+    "不买了"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-023",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你觉得这次考试难吗？"
+    },
+    {
+     "s": "f",
+     "t": "阅读部分还可以，听力部分说得太快，很多我都没听懂。"
+    }
+   ],
+   "question": "女的觉得哪部分比较难？",
+   "fr": "H : Tu as trouvé cet examen difficile ? F : La lecture, ça allait ; l'écoute parlait trop vite, je n'ai pas compris beaucoup de choses.",
+   "question_fr": "Quelle partie la femme a-t-elle trouvée difficile ?",
+   "options": [
+    "听力",
+    "写作",
+    "阅读",
+    "语法"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-short_mcq-024",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你怎么不坐电梯？"
+    },
+    {
+     "s": "m",
+     "t": "电梯正在修理，我只好走上来了，累死我了。"
+    }
+   ],
+   "question": "男的为什么没坐电梯？",
+   "fr": "F : Pourquoi tu n'as pas pris l'ascenseur ? H : Il est en réparation, j'ai dû monter à pied, je suis mort de fatigue.",
+   "question_fr": "Pourquoi l'homme n'a-t-il pas pris l'ascenseur ?",
+   "options": [
+    "人太多",
+    "想锻炼身体",
+    "电梯坏了",
+    "不知道电梯在哪儿"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-025",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你妹妹现在在哪儿工作？"
+    },
+    {
+     "s": "f",
+     "t": "她大学毕业以后去了一家报社，当了记者。"
+    }
+   ],
+   "question": "女的妹妹做什么工作？",
+   "fr": "H : Où travaille ta petite sœur maintenant ? F : Après l'université, elle est entrée dans un journal, elle est devenue journaliste.",
+   "question_fr": "Quel est le métier de la sœur de la femme ?",
+   "options": [
+    "律师",
+    "医生",
+    "记者",
+    "老师"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-short_mcq-026",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这个周末的音乐会你去吗？"
+    },
+    {
+     "s": "m",
+     "t": "我很想去，可是票早就卖完了。"
+    }
+   ],
+   "question": "男的为什么可能去不了音乐会？",
+   "fr": "F : Tu vas au concert ce week-end ? H : J'aimerais beaucoup, mais les billets sont épuisés depuis longtemps.",
+   "question_fr": "Pourquoi l'homme ne pourra sans doute pas aller au concert ?",
+   "options": [
+    "没有时间",
+    "不喜欢音乐",
+    "生病了",
+    "没有票了"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-short_mcq-027",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "小王今天怎么没来上班？"
+    },
+    {
+     "s": "f",
+     "t": "他请假了，好像是孩子生病了。"
+    }
+   ],
+   "question": "小王为什么没来上班？",
+   "fr": "H : Pourquoi Xiao Wang n'est pas venu travailler aujourd'hui ? F : Il a pris un congé, il semble que son enfant soit malade.",
+   "question_fr": "Pourquoi Xiao Wang n'est-il pas venu travailler ?",
+   "options": [
+    "他自己病了",
+    "去出差了",
+    "起晚了",
+    "孩子病了"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-short_mcq-028",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这个问题我想了半天也没想出来。"
+    },
+    {
+     "s": "m",
+     "t": "别着急，你先休息一下，也许一会儿就有办法了。"
+    }
+   ],
+   "question": "男的建议女的做什么？",
+   "fr": "F : J'ai réfléchi longtemps à ce problème sans trouver. H : Ne t'énerve pas, repose-toi d'abord, peut-être que tu trouveras une solution tout à l'heure.",
+   "question_fr": "Que conseille l'homme à la femme ?",
+   "options": [
+    "去问老师",
+    "先休息一下",
+    "放弃这个问题",
+    "马上回家"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-short_mcq-029",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你们公司离地铁站远不远？"
+    },
+    {
+     "s": "f",
+     "t": "不远，出了地铁站走五分钟就到了。"
+    }
+   ],
+   "question": "女的公司怎么样？",
+   "fr": "H : Ton entreprise est loin de la station de métro ? F : Non, en sortant du métro on y est en cinq minutes à pied.",
+   "question_fr": "Comment est l'entreprise de la femme ?",
+   "options": [
+    "要坐公共汽车",
+    "离地铁站很近",
+    "在地铁站里",
+    "离地铁站很远"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-short_mcq-030",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "经理，这趟出差只有我一个人去吗？"
+    },
+    {
+     "s": "f",
+     "t": "不是，这次的任务有些复杂，小周会和你一起去。"
+    },
+    {
+     "s": "m",
+     "t": "好的，那我们什么时候出发？"
+    },
+    {
+     "s": "f",
+     "t": "下周一早上，飞机票我已经让人买好了。"
+    }
+   ],
+   "question": "关于那趟出差，可以知道什么？",
+   "fr": "H : Monsieur le directeur, je pars seul en déplacement ? F : Non, la mission est un peu compliquée, Xiao Zhou ira avec toi. H : D'accord, on part quand ? F : Lundi matin, j'ai déjà fait réserver les billets d'avion.",
+   "question_fr": "Que sait-on de ce voyage d'affaires ?",
+   "options": [
+    "机票还没买",
+    "男的一个人去",
+    "小周也去",
+    "下周五出发"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "请问，吸烟室在哪儿？"
+    },
+    {
+     "s": "m",
+     "t": "就在电梯旁边，你往右走就能看到。"
+    },
+    {
+     "s": "f",
+     "t": "是在这一层吗？"
+    },
+    {
+     "s": "m",
+     "t": "对，每一层都有一个。"
+    }
+   ],
+   "question": "吸烟室在哪儿？",
+   "fr": "F : Excusez-moi, où est le fumoir ? H : Juste à côté de l'ascenseur, allez à droite, vous le verrez. F : C'est à cet étage ? H : Oui, il y en a un à chaque étage.",
+   "question_fr": "Où est le fumoir ?",
+   "options": [
+    "门口",
+    "电梯旁边",
+    "洗手间对面",
+    "楼下"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-long_mcq-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你周末一般做什么？"
+    },
+    {
+     "s": "f",
+     "t": "以前喜欢睡懒觉，现在每个星期六都去学游泳。"
+    },
+    {
+     "s": "m",
+     "t": "学了多长时间了？"
+    },
+    {
+     "s": "f",
+     "t": "快三个月了，现在已经能游一百米了。"
+    }
+   ],
+   "question": "女的现在周末常做什么？",
+   "fr": "H : Que fais-tu d'habitude le week-end ? F : Avant j'aimais faire la grasse matinée, maintenant tous les samedis je vais apprendre à nager. H : Depuis combien de temps ? F : Presque trois mois, je nage déjà cent mètres.",
+   "question_fr": "Que fait souvent la femme le week-end maintenant ?",
+   "options": [
+    "去爬山",
+    "睡懒觉",
+    "学游泳",
+    "去上班"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这个月的电费怎么这么高？"
+    },
+    {
+     "s": "m",
+     "t": "天太热了，空调一直开着。"
+    },
+    {
+     "s": "f",
+     "t": "那以后不用的时候记得关上。"
+    },
+    {
+     "s": "m",
+     "t": "知道了，我一定注意。"
+    }
+   ],
+   "question": "电费为什么高？",
+   "fr": "F : Pourquoi l'électricité est si chère ce mois-ci ? H : Il fait trop chaud, la clim est restée allumée. F : Alors pense à l'éteindre quand on ne s'en sert pas. H : Compris, je ferai attention.",
+   "question_fr": "Pourquoi la facture d'électricité est-elle élevée ?",
+   "options": [
+    "电脑没关",
+    "一直开空调",
+    "电费变贵了",
+    "家里人多"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-long_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你好，我想办一张信用卡。"
+    },
+    {
+     "s": "f",
+     "t": "好的，请您先填一下这张表。"
+    },
+    {
+     "s": "m",
+     "t": "需要带什么证件吗？"
+    },
+    {
+     "s": "f",
+     "t": "带上您的护照就可以了。"
+    }
+   ],
+   "question": "男的需要带什么？",
+   "fr": "H : Bonjour, je voudrais faire une carte de crédit. F : Très bien, remplissez d'abord ce formulaire. H : Il faut apporter un document ? F : Votre passeport suffit.",
+   "question_fr": "Que doit apporter l'homme ?",
+   "options": [
+    "工作证明",
+    "现金",
+    "照片",
+    "护照"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "我们班下个月要举行一个演出，你能参加吗？"
+    },
+    {
+     "s": "m",
+     "t": "我很愿意，可是我不会唱歌。"
+    },
+    {
+     "s": "f",
+     "t": "没关系，你可以帮我们准备节目。"
+    },
+    {
+     "s": "m",
+     "t": "那没问题。"
+    }
+   ],
+   "question": "男的会怎么参加演出？",
+   "fr": "F : Notre classe organise un spectacle le mois prochain, tu peux participer ? H : Avec plaisir, mais je ne sais pas chanter. F : Ce n'est pas grave, tu peux nous aider à préparer le programme. H : Ça, pas de problème.",
+   "question_fr": "Comment l'homme va-t-il participer au spectacle ?",
+   "options": [
+    "当主持人",
+    "唱歌",
+    "帮忙准备节目",
+    "跳舞"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你看起来不太高兴，怎么了？"
+    },
+    {
+     "s": "f",
+     "t": "我的手机丢了，里面有很多重要的照片。"
+    },
+    {
+     "s": "m",
+     "t": "你好好想想，最后一次在哪儿用的？"
+    },
+    {
+     "s": "f",
+     "t": "好像是在出租车上。"
+    }
+   ],
+   "question": "女的为什么不高兴？",
+   "fr": "H : Tu n'as pas l'air contente, qu'est-ce qui se passe ? F : J'ai perdu mon téléphone, il y avait plein de photos importantes. H : Réfléchis bien, où l'as-tu utilisé la dernière fois ? F : Je crois que c'était dans le taxi.",
+   "question_fr": "Pourquoi la femme n'est-elle pas contente ?",
+   "options": [
+    "跟朋友生气了",
+    "照片照得不好",
+    "考试没考好",
+    "手机丢了"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你这次去上海是开会还是旅游？"
+    },
+    {
+     "s": "m",
+     "t": "主要是开会，不过会议结束以后我打算多留两天。"
+    },
+    {
+     "s": "f",
+     "t": "那你可以去外滩看看，晚上特别漂亮。"
+    },
+    {
+     "s": "m",
+     "t": "好，我一定去。"
+    }
+   ],
+   "question": "男的去上海主要做什么？",
+   "fr": "F : Tu vas à Shanghai pour une réunion ou pour voyager ? H : Surtout pour une réunion, mais après je compte rester deux jours de plus. F : Alors va voir le Bund, c'est magnifique le soir. H : D'accord, j'irai sans faute.",
+   "question_fr": "Que va faire principalement l'homme à Shanghai ?",
+   "options": [
+    "看朋友",
+    "找工作",
+    "旅游",
+    "开会"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这家饭馆的菜怎么样？"
+    },
+    {
+     "s": "f",
+     "t": "味道还行，就是服务员态度不太好。"
+    },
+    {
+     "s": "m",
+     "t": "那我们下次换一家吧。"
+    },
+    {
+     "s": "f",
+     "t": "好，我知道附近有一家很不错的。"
+    }
+   ],
+   "question": "女的觉得这家饭馆怎么样？",
+   "fr": "H : Comment est la cuisine de ce restaurant ? F : Le goût, ça va, c'est juste que les serveurs ne sont pas très aimables. H : Alors la prochaine fois on en essaie un autre. F : D'accord, j'en connais un très bien tout près.",
+   "question_fr": "Que pense la femme de ce restaurant ?",
+   "options": [
+    "环境很差",
+    "服务不好",
+    "菜很难吃",
+    "菜太贵"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-long_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你儿子今年考上大学了吗？"
+    },
+    {
+     "s": "m",
+     "t": "考上了，是一所很有名的大学。"
+    },
+    {
+     "s": "f",
+     "t": "太好了！学的是什么专业？"
+    },
+    {
+     "s": "m",
+     "t": "法律，他从小就想当律师。"
+    }
+   ],
+   "question": "男的儿子想做什么工作？",
+   "fr": "F : Ton fils a réussi l'entrée à l'université cette année ? H : Oui, dans une université très connue. F : Formidable ! Il étudie quoi ? H : Le droit, il veut être avocat depuis tout petit.",
+   "question_fr": "Quel métier veut faire le fils de l'homme ?",
+   "options": [
+    "律师",
+    "记者",
+    "老师",
+    "医生"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-long_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "我想去健身房锻炼，你跟我一起去吧？"
+    },
+    {
+     "s": "f",
+     "t": "今天不行，我还有一份报告没写完。"
+    },
+    {
+     "s": "m",
+     "t": "那明天呢？"
+    },
+    {
+     "s": "f",
+     "t": "明天可以，下班以后我在门口等你。"
+    }
+   ],
+   "question": "女的今天为什么不去健身房？",
+   "fr": "H : Je veux aller à la salle de sport, tu viens avec moi ? F : Pas aujourd'hui, j'ai encore un rapport à finir. H : Et demain ? F : Demain d'accord, je t'attends à l'entrée après le travail.",
+   "question_fr": "Pourquoi la femme ne va-t-elle pas à la salle de sport aujourd'hui ?",
+   "options": [
+    "不喜欢运动",
+    "要写报告",
+    "身体不舒服",
+    "要去接孩子"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-long_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "先生，您的行李超重了。"
+    },
+    {
+     "s": "m",
+     "t": "超了多少？"
+    },
+    {
+     "s": "f",
+     "t": "超了三公斤，您可以拿出一些东西，或者另外付钱。"
+    },
+    {
+     "s": "m",
+     "t": "那我拿出几本书吧。"
+    }
+   ],
+   "question": "男的打算怎么办？",
+   "fr": "F : Monsieur, vos bagages sont trop lourds. H : De combien ? F : Trois kilos ; vous pouvez retirer des affaires ou payer un supplément. H : Alors je vais sortir quelques livres.",
+   "question_fr": "Que compte faire l'homme ?",
+   "options": [
+    "不坐飞机了",
+    "另外付钱",
+    "拿出几本书",
+    "换一个箱子"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你觉得我穿这件衬衫去面试合适吗？"
+    },
+    {
+     "s": "f",
+     "t": "颜色有点儿太亮了，你最好穿那件白色的。"
+    },
+    {
+     "s": "m",
+     "t": "白色的那件需要洗一下。"
+    },
+    {
+     "s": "f",
+     "t": "现在洗还来得及，明天就干了。"
+    }
+   ],
+   "question": "女的建议男的穿什么？",
+   "fr": "H : Tu trouves que cette chemise convient pour l'entretien ? F : La couleur est un peu trop vive, mets plutôt la blanche. H : La blanche doit être lavée. F : Il est encore temps de la laver, elle sera sèche demain.",
+   "question_fr": "Que conseille la femme à l'homme de porter ?",
+   "options": [
+    "黑色的衬衫",
+    "这件衬衫",
+    "白色的衬衫",
+    "新买的衬衫"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这个周末我们去海边玩儿吧。"
+    },
+    {
+     "s": "m",
+     "t": "好啊，不过天气预报说周六可能有大雨。"
+    },
+    {
+     "s": "f",
+     "t": "那我们周日去。"
+    },
+    {
+     "s": "m",
+     "t": "行，我们早点儿出发，路上人少。"
+    }
+   ],
+   "question": "他们可能哪天去海边？",
+   "fr": "F : Allons à la mer ce week-end. H : D'accord, mais la météo annonce peut-être une grosse pluie samedi. F : Alors on y va dimanche. H : Ça marche, partons tôt, il y aura moins de monde sur la route.",
+   "question_fr": "Quel jour iront-ils probablement à la mer ?",
+   "options": [
+    "星期五",
+    "下个周末",
+    "星期六",
+    "星期天"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你好，我在网上买的东西收到了，可是颜色不对。"
+    },
+    {
+     "s": "f",
+     "t": "真对不起，您可以把东西寄回来，我们给您换。"
+    },
+    {
+     "s": "m",
+     "t": "寄回去要我自己付钱吗？"
+    },
+    {
+     "s": "f",
+     "t": "不用，我们来付。"
+    }
+   ],
+   "question": "关于寄回去的费用，可以知道什么？",
+   "fr": "H : Bonjour, j'ai reçu ce que j'ai acheté en ligne, mais la couleur n'est pas la bonne. F : Vraiment désolée, renvoyez-le-nous et nous vous l'échangerons. H : Je dois payer l'envoi moi-même ? F : Non, c'est nous qui payons.",
+   "question_fr": "Que sait-on des frais de retour ?",
+   "options": [
+    "两个人一起付",
+    "不需要寄回",
+    "商店付",
+    "男的付"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你的腿怎么了？"
+    },
+    {
+     "s": "m",
+     "t": "上周踢足球的时候不小心受伤了。"
+    },
+    {
+     "s": "f",
+     "t": "严重吗？去医院看了没有？"
+    },
+    {
+     "s": "m",
+     "t": "看了，医生说休息两个星期就好了。"
+    }
+   ],
+   "question": "男的腿为什么受伤了？",
+   "fr": "F : Qu'est-ce qui est arrivé à ta jambe ? H : Je me suis blessé la semaine dernière en jouant au foot. F : C'est grave ? Tu es allé à l'hôpital ? H : Oui, le médecin dit que deux semaines de repos suffiront.",
+   "question_fr": "Comment l'homme s'est-il blessé à la jambe ?",
+   "options": [
+    "爬山",
+    "骑车",
+    "跑步",
+    "踢足球"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这些材料你复印好了吗？"
+    },
+    {
+     "s": "f",
+     "t": "复印好了，一共二十份，都放在会议室了。"
+    },
+    {
+     "s": "m",
+     "t": "辛苦了，还有一件事，记得通知大家明天开会。"
+    },
+    {
+     "s": "f",
+     "t": "好的，我马上发邮件。"
+    }
+   ],
+   "question": "女的接下来要做什么？",
+   "fr": "H : Tu as photocopié ces documents ? F : Oui, vingt exemplaires en tout, ils sont dans la salle de réunion. H : Merci beaucoup ; autre chose, pense à prévenir tout le monde de la réunion de demain. F : D'accord, j'envoie un mail tout de suite.",
+   "question_fr": "Que va faire la femme ensuite ?",
+   "options": [
+    "复印材料",
+    "去会议室",
+    "打电话",
+    "发邮件"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你学开车学得怎么样了？"
+    },
+    {
+     "s": "m",
+     "t": "别提了，上次考试没通过。"
+    },
+    {
+     "s": "f",
+     "t": "哪部分没过？"
+    },
+    {
+     "s": "m",
+     "t": "停车那部分，我太紧张了。"
+    }
+   ],
+   "question": "男的为什么没通过考试？",
+   "fr": "F : Où en es-tu avec le permis ? H : N'en parlons pas, j'ai raté l'examen la dernière fois. F : Quelle partie ? H : Le stationnement, j'étais trop stressé.",
+   "question_fr": "Pourquoi l'homme a-t-il raté l'examen ?",
+   "options": [
+    "没复习",
+    "迟到了",
+    "太紧张了",
+    "车坏了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "明天我们几点在哪儿见面？"
+    },
+    {
+     "s": "f",
+     "t": "九点在学校门口吧。"
+    },
+    {
+     "s": "m",
+     "t": "九点太早了，九点半怎么样？"
+    },
+    {
+     "s": "f",
+     "t": "好吧，那你别迟到。"
+    }
+   ],
+   "question": "他们明天几点见面？",
+   "fr": "H : À quelle heure et où on se retrouve demain ? F : À neuf heures devant l'école. H : Neuf heures, c'est trop tôt, neuf heures et demie ? F : D'accord, mais ne sois pas en retard.",
+   "question_fr": "À quelle heure se retrouvent-ils demain ?",
+   "options": [
+    "十点",
+    "九点半",
+    "八点半",
+    "九点"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-long_mcq-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "您好，我的房间空调不太凉快。"
+    },
+    {
+     "s": "m",
+     "t": "真抱歉，我马上叫人去看一下。"
+    },
+    {
+     "s": "f",
+     "t": "如果修不好，能给我换个房间吗？"
+    },
+    {
+     "s": "m",
+     "t": "没问题，请您稍等。"
+    }
+   ],
+   "question": "他们最可能在哪儿？",
+   "fr": "F : Bonjour, la clim de ma chambre ne rafraîchit pas bien. H : Vraiment désolé, j'envoie quelqu'un voir tout de suite. F : Si ça ne se répare pas, je peux changer de chambre ? H : Pas de problème, un instant s'il vous plaît.",
+   "question_fr": "Où sont-ils très probablement ?",
+   "options": [
+    "医院",
+    "机场",
+    "宾馆",
+    "商店"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-long_mcq-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "弟弟，我今天要给爷爷寄点儿茶叶，已经跟快递员约好了上门取件，不过一会儿我要出去一趟。要是快递员来了，你直接把东西给他就行。"
+    }
+   ],
+   "question": "说话人让弟弟帮忙做什么？",
+   "fr": "Petit frère, aujourd'hui j'envoie du thé à grand-père ; j'ai convenu avec le livreur qu'il passe le prendre, mais je dois sortir tout à l'heure. Si le livreur vient, donne-lui simplement le paquet.",
+   "question_fr": "Que demande la personne à son petit frère ?",
+   "options": [
+    "去看爷爷",
+    "打扫房间",
+    "买茶叶",
+    "寄快递"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-passage_mcq-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "各位乘客，欢迎乘坐本次航班。我们的飞机将在二十分钟后起飞，请大家系好安全带，关掉手机。飞行时间大约两个小时，谢谢大家。"
+    }
+   ],
+   "question": "这段话最可能在哪儿听到？",
+   "fr": "Mesdames et messieurs, bienvenue à bord de ce vol. Nous décollerons dans vingt minutes ; veuillez attacher vos ceintures et éteindre vos téléphones. Le vol durera environ deux heures. Merci de votre coopération.",
+   "question_fr": "Où entend-on très probablement ces paroles ?",
+   "options": [
+    "地铁站",
+    "火车上",
+    "飞机上",
+    "公共汽车上"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-passage_mcq-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我以前觉得做饭很麻烦，所以经常在外面吃。后来发现外面的菜又贵又不健康，我就开始自己学做饭。现在我每天晚上都自己做，既省钱又放心。"
+    }
+   ],
+   "question": "说话人为什么开始自己做饭？",
+   "fr": "Avant, je trouvais que cuisiner était pénible, alors je mangeais souvent dehors. Puis j'ai découvert que la nourriture dehors était chère et pas saine, alors je me suis mis à apprendre. Maintenant je cuisine tous les soirs : c'est économique et rassurant.",
+   "question_fr": "Pourquoi la personne s'est-elle mise à cuisiner ?",
+   "options": [
+    "外面的菜不健康",
+    "喜欢请朋友吃饭",
+    "想当厨师",
+    "饭馆离家太远"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-passage_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "同学们，下周三我们要去参观博物馆。早上八点在学校门口见面，请大家不要迟到。记得带上学生证，可以免费进去。"
+    }
+   ],
+   "question": "参观博物馆要带什么？",
+   "fr": "Chers élèves, mercredi prochain nous visitons le musée. Rendez-vous à huit heures devant l'école, ne soyez pas en retard. Pensez à apporter votre carte d'étudiant : l'entrée sera gratuite.",
+   "question_fr": "Que faut-il apporter pour la visite du musée ?",
+   "options": [
+    "照相机",
+    "门票",
+    "护照",
+    "学生证"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-passage_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "很多人以为喝咖啡对身体不好，其实每天喝一两杯对大部分人来说没有问题。不过，晚上最好别喝，不然可能会睡不着觉。"
+    }
+   ],
+   "question": "说话人认为晚上喝咖啡会怎么样？",
+   "fr": "Beaucoup de gens pensent que le café est mauvais pour la santé ; en fait, une ou deux tasses par jour ne posent pas de problème à la plupart des gens. Mais mieux vaut ne pas en boire le soir, sinon on risque de ne pas dormir.",
+   "question_fr": "D'après la personne, que se passe-t-il si on boit du café le soir ?",
+   "options": [
+    "让人发胖",
+    "影响睡觉",
+    "对眼睛不好",
+    "让人更累"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-passage_mcq-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我们小区旁边新开了一个公园，里面有很多树和花，还有一条小河。每天早上很多老人在那儿锻炼身体，周末还有很多父母带着孩子去玩儿。"
+    }
+   ],
+   "question": "关于那个公园，可以知道什么？",
+   "fr": "Un nouveau parc a ouvert à côté de notre résidence ; il y a beaucoup d'arbres et de fleurs, et une petite rivière. Chaque matin, beaucoup de personnes âgées y font de l'exercice, et le week-end beaucoup de parents y emmènent leurs enfants.",
+   "question_fr": "Que sait-on de ce parc ?",
+   "options": [
+    "只有老人去",
+    "要买门票",
+    "离小区很远",
+    "是新开的"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-passage_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我上大学的时候，有一位老师对我的影响特别大。他不但课讲得好，还常常鼓励我们多读书、多思考。我现在也当了老师，希望能像他一样帮助我的学生。"
+    }
+   ],
+   "question": "说话人现在做什么工作？",
+   "fr": "Quand j'étais à l'université, un professeur m'a énormément marqué. Il faisait non seulement très bien cours, mais nous encourageait souvent à lire et à réfléchir. Aujourd'hui je suis professeur moi aussi, et j'espère aider mes élèves comme lui.",
+   "question_fr": "Quel métier fait la personne aujourd'hui ?",
+   "options": [
+    "学生",
+    "老师",
+    "医生",
+    "作家"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-passage_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "你好，我是楼下的邻居。现在已经晚上十一点了，你家的音乐声音太大了，我孩子明天还要考试，麻烦你声音小一点儿，谢谢。"
+    }
+   ],
+   "question": "说话人为什么打这个电话？",
+   "fr": "Bonjour, je suis votre voisin du dessous. Il est déjà onze heures du soir et votre musique est trop forte ; mon enfant a un examen demain, pourriez-vous baisser le son ? Merci.",
+   "question_fr": "Pourquoi la personne appelle-t-elle ?",
+   "options": [
+    "想借东西",
+    "想问路",
+    "邀请邻居吃饭",
+    "楼上声音太大"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-passage_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我想去办个信用卡，今天下午你有时间吗？陪我去一趟银行？"
+    }
+   ],
+   "fr": "Je voudrais faire une carte de crédit, tu as le temps cet après-midi ? Tu m'accompagnes à la banque ?",
+   "statement": "他打算下午去银行。",
+   "statement_fr": "★ Il compte aller à la banque cet après-midi.",
+   "answer": true,
+   "id": "4-passage_judge-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "现在我很少看电视，其中一个原因是，广告太多了，不管什么时间，也不管什么节目，只要你打开电视，总能看到那么多的广告。"
+    }
+   ],
+   "fr": "Maintenant je regarde rarement la télé, entre autres parce qu'il y a trop de publicités : peu importe l'heure ou l'émission, dès qu'on l'allume, on voit des tas de pubs.",
+   "statement": "他喜欢看电视广告。",
+   "statement_fr": "★ Il aime regarder les publicités à la télé.",
+   "answer": false,
+   "id": "4-passage_judge-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这家超市的东西很新鲜，价格也不贵，所以每天来买东西的人都很多，特别是周末，常常要排很长时间的队才能付钱。"
+    }
+   ],
+   "fr": "Les produits de ce supermarché sont frais et pas chers, alors il y a beaucoup de monde tous les jours, surtout le week-end, où il faut souvent faire longtemps la queue pour payer.",
+   "statement": "那家超市周末人很少。",
+   "statement_fr": "★ Ce supermarché est peu fréquenté le week-end.",
+   "answer": false,
+   "id": "4-passage_judge-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我弟弟从小就对画画儿感兴趣，现在他是一名很有名的画家，很多国家都有人买他的画儿。"
+    }
+   ],
+   "fr": "Mon petit frère s'intéresse au dessin depuis tout petit ; aujourd'hui c'est un peintre très connu, on achète ses tableaux dans de nombreux pays.",
+   "statement": "弟弟是画家。",
+   "statement_fr": "★ Le petit frère est peintre.",
+   "answer": true,
+   "id": "4-passage_judge-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我们公司离家不太远，坐公共汽车二十分钟就到了。不过我一般骑自行车上班，既可以锻炼身体，又不用担心堵车。"
+    }
+   ],
+   "fr": "Notre entreprise n'est pas très loin de chez moi, vingt minutes en bus. Mais d'habitude j'y vais à vélo : ça me fait faire de l'exercice et je n'ai pas à m'inquiéter des bouchons.",
+   "statement": "他一般坐公共汽车上班。",
+   "statement_fr": "★ Il va d'habitude au travail en bus.",
+   "answer": false,
+   "id": "4-passage_judge-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这次考试的成绩下个星期五才能出来，到时候学校会给每个学生发邮件，大家不用每天打电话问。"
+    }
+   ],
+   "fr": "Les résultats de cet examen ne sortiront que vendredi prochain ; l'école enverra alors un mail à chaque élève, inutile d'appeler tous les jours pour demander.",
+   "statement": "成绩会通过邮件通知学生。",
+   "statement_fr": "★ Les notes seront communiquées aux élèves par e-mail.",
+   "answer": true,
+   "id": "4-passage_judge-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我的手机用了三年了，虽然有点儿旧，但是用起来没什么问题，所以我暂时不打算换新的。"
+    }
+   ],
+   "fr": "Mon téléphone a trois ans ; il est un peu vieux, mais il marche sans problème, donc pour l'instant je ne compte pas en changer.",
+   "statement": "他想马上换手机。",
+   "statement_fr": "★ Il veut changer de téléphone tout de suite.",
+   "answer": false,
+   "id": "4-passage_judge-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "小李昨天晚上一直在准备今天的面试，只睡了四个小时，所以今天看起来有点儿累。"
+    }
+   ],
+   "fr": "Xiao Li a passé toute la soirée d'hier à préparer l'entretien d'aujourd'hui et n'a dormi que quatre heures, c'est pourquoi il a l'air un peu fatigué.",
+   "statement": "小李昨天睡得很少。",
+   "statement_fr": "★ Xiao Li a très peu dormi hier.",
+   "answer": true,
+   "id": "4-passage_judge-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我妈妈做的饺子特别好吃，每年春节我们全家都会一起包饺子，一边包一边聊天儿，非常热闹。"
+    }
+   ],
+   "fr": "Les raviolis de ma mère sont délicieux ; chaque Nouvel An, toute la famille en prépare ensemble, en bavardant, c'est très animé.",
+   "statement": "他们春节的时候一起包饺子。",
+   "statement_fr": "★ Ils font des raviolis ensemble au Nouvel An chinois.",
+   "answer": true,
+   "id": "4-passage_judge-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我本来打算这个暑假去云南旅游，可是公司突然让我去外地工作一个月，只好等到明年再去了。"
+    }
+   ],
+   "fr": "Je comptais voyager au Yunnan ces vacances d'été, mais mon entreprise m'a soudain envoyé travailler un mois ailleurs ; je devrai attendre l'an prochain.",
+   "statement": "他今年暑假去云南了。",
+   "statement_fr": "★ Il est allé au Yunnan cet été.",
+   "answer": false,
+   "id": "4-passage_judge-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "很多人觉得学汉语很难，其实只要每天坚持练习，多听多说，半年以后就能进行简单的交流了。"
+    }
+   ],
+   "fr": "Beaucoup trouvent le chinois difficile ; en fait, si on s'entraîne tous les jours, en écoutant et en parlant beaucoup, on peut avoir des échanges simples au bout de six mois.",
+   "statement": "说话人认为坚持练习很重要。",
+   "statement_fr": "★ La personne pense qu'il est important de s'entraîner régulièrement.",
+   "answer": true,
+   "id": "4-passage_judge-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这个房子虽然离公司比较远，但是周围环境很好，房租也便宜，我和妻子都很满意。"
+    }
+   ],
+   "fr": "Cette maison est assez loin du travail, mais l'environnement est agréable et le loyer bon marché ; ma femme et moi en sommes très contents.",
+   "statement": "他们对房子不满意。",
+   "statement_fr": "★ Ils ne sont pas satisfaits de la maison.",
+   "answer": false,
+   "id": "4-passage_judge-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "上个月我参加了一个网球比赛，虽然没有得到第一名，但是认识了很多新朋友，我觉得很值得。"
+    }
+   ],
+   "fr": "Le mois dernier, j'ai participé à un tournoi de tennis ; je n'ai pas gagné, mais je me suis fait plein de nouveaux amis, ça en valait la peine.",
+   "statement": "他在比赛中得了第一名。",
+   "statement_fr": "★ Il a gagné la compétition.",
+   "answer": false,
+   "id": "4-passage_judge-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我习惯每天睡觉前看半个小时的书，这样不但能学到很多东西，而且睡得也比较好。"
+    }
+   ],
+   "fr": "J'ai l'habitude de lire une demi-heure chaque soir avant de dormir ; non seulement j'apprends beaucoup, mais je dors aussi mieux.",
+   "statement": "他睡觉前有看书的习惯。",
+   "statement_fr": "★ Il a l'habitude de lire avant de dormir.",
+   "answer": true,
+   "id": "4-passage_judge-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "先生，您要的这个房间是三楼的，窗户对着公园，非常安静，早饭从七点到九点半，在一楼的餐厅。"
+    }
+   ],
+   "fr": "Monsieur, la chambre que vous avez demandée est au troisième niveau, la fenêtre donne sur le parc, c'est très calme ; le petit-déjeuner est servi de sept heures à neuf heures et demie au restaurant du rez-de-chaussée.",
+   "statement": "早饭在三楼吃。",
+   "statement_fr": "★ Le petit-déjeuner se prend au deuxième étage (3e niveau).",
+   "answer": false,
+   "id": "4-passage_judge-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我姐姐是一名护士，她的工作非常辛苦，经常要晚上上班，但是她说能帮助病人让她觉得很幸福。"
+    }
+   ],
+   "fr": "Ma grande sœur est infirmière ; son travail est très dur, elle fait souvent des nuits, mais elle dit qu'aider les malades la rend heureuse.",
+   "statement": "姐姐觉得帮助病人很幸福。",
+   "statement_fr": "★ La grande sœur est heureuse d'aider les malades.",
+   "answer": true,
+   "id": "4-passage_judge-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这次的会议改到下周二了，地点还是在二楼的会议室，请大家互相通知一下。"
+    }
+   ],
+   "fr": "La réunion est reportée à mardi prochain, toujours dans la salle de réunion du premier étage ; merci de vous prévenir les uns les autres.",
+   "statement": "会议的地点改了。",
+   "statement_fr": "★ Le lieu de la réunion a changé.",
+   "answer": false,
+   "id": "4-passage_judge-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我的老家是一个小城市，人不多，空气很新鲜，生活也很安静，虽然没有大城市那么方便，但是我很喜欢。"
+    }
+   ],
+   "fr": "Ma ville natale est une petite ville, peu peuplée, l'air y est pur et la vie calme ; ce n'est pas aussi pratique qu'une grande ville, mais je l'aime beaucoup.",
+   "statement": "他喜欢自己的老家。",
+   "statement_fr": "★ Il aime sa ville natale.",
+   "answer": true,
+   "id": "4-passage_judge-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "李老师今天身体不舒服，下午的课由王老师来上，同学们还是在原来的教室上课。"
+    }
+   ],
+   "fr": "Le professeur Li ne se sent pas bien aujourd'hui ; le cours de l'après-midi sera assuré par le professeur Wang, toujours dans la même salle.",
+   "statement": "下午的课不上了。",
+   "statement_fr": "★ Le cours de l'après-midi est annulé.",
+   "answer": false,
+   "id": "4-passage_judge-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我昨天在商店看到一件很漂亮的大衣，可是价格太贵了，我想等打折的时候再去买。"
+    }
+   ],
+   "fr": "Hier j'ai vu un très beau manteau dans un magasin, mais il était trop cher ; je compte attendre les soldes pour l'acheter.",
+   "statement": "他已经买了那件大衣。",
+   "statement_fr": "★ Il a déjà acheté ce manteau.",
+   "answer": false,
+   "id": "4-passage_judge-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我们家楼下新开了一家超市。这家超市十分重视东西的质量，卖的水果和菜都很新鲜，价格也比别的地方便宜一些。另外，如果买的东西比较多，他们还可以免费送到家里。所以开业才一个月，就有了很多老顾客。"
+    }
+   ],
+   "fr": "Un nouveau supermarché a ouvert en bas de chez nous. Il fait très attention à la qualité : ses fruits et légumes sont très frais, et un peu moins chers qu'ailleurs. En plus, si on achète beaucoup, ils livrent gratuitement à domicile. Ouvert depuis un mois seulement, il a déjà beaucoup d'habitués.",
+   "items": [
+    {
+     "question": "关于那家超市的水果，可以知道什么？",
+     "question_fr": "Que sait-on des fruits de ce supermarché ?",
+     "options": [
+      "是从外国来的",
+      "不太好吃",
+      "很贵",
+      "很新鲜"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "买的东西多的时候，超市会怎么做？",
+     "question_fr": "Que fait le supermarché quand on achète beaucoup ?",
+     "options": [
+      "免费送到家",
+      "送一个礼物",
+      "给一张会员卡",
+      "打八折"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "4-passage_group-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我有一个房子要出租，房子在七楼，有电梯，两个房间，一个客厅，厨房和洗手间都很大。房子离地铁站只有五分钟的路，附近还有一个大超市，生活很方便。如果你有兴趣，周末可以来看看。"
+    }
+   ],
+   "fr": "J'ai un appartement à louer : au septième étage, avec ascenseur, deux chambres, un salon, une grande cuisine et une grande salle de bains. Il est à cinq minutes à pied du métro, et il y a un grand supermarché à côté : la vie y est très pratique. Si ça t'intéresse, viens le voir ce week-end.",
+   "items": [
+    {
+     "question": "那个房子有几个房间？",
+     "question_fr": "Combien de chambres a l'appartement ?",
+     "options": [
+      "四个",
+      "一个",
+      "两个",
+      "三个"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "说话人认为那个房子哪方面好？",
+     "question_fr": "Quel avantage la personne voit-elle à cet appartement ?",
+     "options": [
+      "房租很便宜",
+      "交通方便",
+      "非常安静",
+      "有花园"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-passage_group-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "很多人早上起床以后不吃早饭，因为他们觉得时间不够，或者早上不饿。其实，早饭是一天中最重要的饭。不吃早饭的人上午更容易觉得累，工作和学习也会受到影响。所以，就算再忙，也应该吃一点儿东西。"
+    }
+   ],
+   "fr": "Beaucoup de gens ne prennent pas de petit-déjeuner, parce qu'ils manquent de temps ou n'ont pas faim le matin. En fait, c'est le repas le plus important de la journée. Ceux qui le sautent se fatiguent plus vite le matin, et leur efficacité au travail ou dans les études baisse. Donc, même très occupé, il faut manger un peu.",
+   "items": [
+    {
+     "question": "有些人为什么不吃早饭？",
+     "question_fr": "Pourquoi certaines personnes ne prennent-elles pas de petit-déjeuner ?",
+     "options": [
+      "不会做饭",
+      "觉得时间不够",
+      "早饭太贵",
+      "想变瘦"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "这段话主要想告诉我们什么？",
+     "question_fr": "Que veut surtout nous dire ce passage ?",
+     "options": [
+      "工作不要太忙",
+      "应该吃早饭",
+      "早上要多运动",
+      "晚饭最重要"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-passage_group-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我刚来中国的时候，一句汉语也不会说。去饭馆吃饭，只能用手指着别人的菜对服务员说\"这个\"。后来我开始上汉语课，每天下课以后都跟中国同学练习口语。现在我不但能自己点菜，还能跟服务员开玩笑了。"
+    }
+   ],
+   "fr": "Quand je suis arrivé en Chine, je ne parlais pas un mot de chinois. Au restaurant, je ne pouvais que montrer du doigt les plats des autres en disant au serveur « ça ». Puis j'ai commencé des cours de chinois et, chaque jour après les cours, je pratiquais l'oral avec des camarades chinois. Maintenant, non seulement je commande seul, mais je plaisante même avec les serveurs.",
+   "items": [
+    {
+     "question": "说话人刚来中国时怎么点菜？",
+     "question_fr": "Comment la personne commandait-elle à son arrivée en Chine ?",
+     "options": [
+      "看菜单上的照片",
+      "画画儿",
+      "用手指别人的菜",
+      "请朋友帮忙"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "说话人的口语是怎么进步的？",
+     "question_fr": "Comment l'oral de la personne a-t-il progressé ?",
+     "options": [
+      "去饭馆打工",
+      "看电视",
+      "跟中国同学练习",
+      "自己读课本"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-passage_group-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你周末去看那个新电影了吗？"
+    },
+    {
+     "s": "m",
+     "t": "看了，跟我女朋友一起去的。"
+    },
+    {
+     "s": "f",
+     "t": "怎么样？好看吗？"
+    },
+    {
+     "s": "m",
+     "t": "故事还可以，就是太长了，差不多三个小时，我看到后面都快睡着了。"
+    },
+    {
+     "s": "f",
+     "t": "那我还是在网上看吧，可以随时停下来休息。"
+    }
+   ],
+   "fr": "F : Tu es allé voir ce nouveau film ce week-end ? H : Oui, avec ma copine. F : Alors, il est bien ? H : L'histoire, ça va, mais il est trop long, presque trois heures, à la fin je m'endormais presque. F : Alors je le regarderai plutôt en ligne, je pourrai faire des pauses quand je veux.",
+   "items": [
+    {
+     "question": "男的觉得那个电影怎么样？",
+     "question_fr": "Que pense l'homme de ce film ?",
+     "options": [
+      "票很贵",
+      "非常好看",
+      "时间太长",
+      "故事很难懂"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "女的打算怎么看那个电影？",
+     "question_fr": "Comment la femme compte-t-elle voir ce film ?",
+     "options": [
+      "去电影院看",
+      "在网上看",
+      "跟男朋友一起看",
+      "不打算看"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-passage_group-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "先生，您需要点儿什么？"
+    },
+    {
+     "s": "m",
+     "t": "我想买一个生日礼物送给我妈妈，她今年六十岁了。"
+    },
+    {
+     "s": "f",
+     "t": "您看这条围巾怎么样？颜色很适合年纪大一点儿的人。"
+    },
+    {
+     "s": "m",
+     "t": "挺好看的，多少钱？"
+    },
+    {
+     "s": "f",
+     "t": "三百八，今天店里活动，可以打九折。"
+    },
+    {
+     "s": "m",
+     "t": "好，就要这条吧，麻烦您帮我包一下。"
+    }
+   ],
+   "fr": "F : Monsieur, vous désirez ? H : Je voudrais acheter un cadeau d'anniversaire pour ma mère, elle a soixante ans cette année. F : Que pensez-vous de cette écharpe ? La couleur va bien aux personnes un peu âgées. H : Elle est jolie, combien ? F : Trois cent quatre-vingts, et aujourd'hui il y a une promotion de dix pour cent. H : Bien, je la prends, pouvez-vous me l'emballer ?",
+   "items": [
+    {
+     "question": "男的给谁买礼物？",
+     "question_fr": "Pour qui l'homme achète-t-il un cadeau ?",
+     "options": [
+      "妻子",
+      "女儿",
+      "奶奶",
+      "妈妈"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "男的最后买了什么？",
+     "question_fr": "Qu'a finalement acheté l'homme ?",
+     "options": [
+      "手表",
+      "围巾",
+      "帽子",
+      "衣服"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-passage_group-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "现在越来越多的年轻人喜欢在网上买东西。网上购物不但方便，可以节省很多时间，而且东西也很多，价格往往比商店里便宜。不过，网上购物也有一些问题，比如有时候买到的东西跟照片上的不一样，换起来也比较麻烦。"
+    }
+   ],
+   "fr": "De plus en plus de jeunes aiment acheter en ligne. C'est pratique et ça fait gagner beaucoup de temps, le choix est très large, et les prix sont souvent plus bas qu'en magasin. Mais il y a aussi des problèmes : parfois, ce qu'on reçoit ne ressemble pas à la photo, et les retours ou échanges sont assez compliqués.",
+   "items": [
+    {
+     "question": "下面哪个是网上购物的好处？",
+     "question_fr": "Lequel est un avantage des achats en ligne ?",
+     "options": [
+      "节省时间",
+      "可以先试试",
+      "东西都很好",
+      "换东西很容易"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "网上购物有什么问题？",
+     "question_fr": "Quel problème posent les achats en ligne ?",
+     "options": [
+      "价格太贵",
+      "东西太少",
+      "东西可能跟照片不一样",
+      "送得太慢"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-passage_group-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你好，我想问一下，你们这儿的游泳课怎么报名？"
+    },
+    {
+     "s": "f",
+     "t": "您可以在网上报名，也可以直接在这儿填表。"
+    },
+    {
+     "s": "m",
+     "t": "一节课多长时间？"
+    },
+    {
+     "s": "f",
+     "t": "一个小时，一个星期上两次，一共十节课。"
+    },
+    {
+     "s": "m",
+     "t": "价格呢？"
+    },
+    {
+     "s": "f",
+     "t": "十节课一共八百块，学生可以打八折。"
+    }
+   ],
+   "fr": "H : Bonjour, comment s'inscrit-on à vos cours de natation ? F : Vous pouvez vous inscrire en ligne ou remplir le formulaire directement ici. H : Combien dure un cours ? F : Une heure, deux fois par semaine, dix cours en tout. H : Et le prix ? F : Huit cents yuans les dix cours, moins vingt pour cent pour les étudiants.",
+   "items": [
+    {
+     "question": "游泳课一个星期上几次？",
+     "question_fr": "Combien de cours de natation par semaine ?",
+     "options": [
+      "三次",
+      "一次",
+      "五次",
+      "两次"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "关于价格，可以知道什么？",
+     "question_fr": "Que sait-on du prix ?",
+     "options": [
+      "第一节课免费",
+      "一节课八百块",
+      "学生更便宜",
+      "不能打折"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-passage_group-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我以前是一个很容易紧张的人，特别是在很多人面前说话的时候，常常不知道该说什么。后来一位朋友建议我参加一个演讲比赛，我准备了很长时间，每天对着镜子练习。虽然比赛那天我还是很紧张，但是最后得了第二名。从那以后，我就不怕在别人面前说话了。"
+    }
+   ],
+   "fr": "Avant, j'étais quelqu'un de très anxieux, surtout quand je devais parler devant beaucoup de monde : souvent je ne savais plus quoi dire. Puis un ami m'a conseillé de participer à un concours d'éloquence. Je me suis préparé longtemps, en m'entraînant tous les jours devant le miroir. Le jour du concours j'étais encore très stressé, mais j'ai fini deuxième. Depuis, je n'ai plus peur de parler devant les autres.",
+   "items": [
+    {
+     "question": "说话人以前有什么问题？",
+     "question_fr": "Quel problème avait la personne avant ?",
+     "options": [
+      "没有朋友",
+      "在很多人面前说话紧张",
+      "睡不好觉",
+      "不会说汉语"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "说话人在比赛中得了第几名？",
+     "question_fr": "À quelle place la personne a-t-elle fini le concours ?",
+     "options": [
+      "第二名",
+      "没得名次",
+      "第一名",
+      "第三名"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "4-passage_group-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "小张，你下个月就要结婚了吧？"
+    },
+    {
+     "s": "m",
+     "t": "是啊，婚礼在五月二十号，你一定要来啊。"
+    },
+    {
+     "s": "f",
+     "t": "一定去！在哪儿举行？"
+    },
+    {
+     "s": "m",
+     "t": "在我老家，离这儿大概三个小时的路。"
+    },
+    {
+     "s": "f",
+     "t": "那么远啊，我们怎么去？"
+    },
+    {
+     "s": "m",
+     "t": "别担心，我们会安排车接大家。"
+    }
+   ],
+   "fr": "F : Xiao Zhang, tu te maries le mois prochain, c'est ça ? H : Oui, le mariage est le vingt mai, il faut absolument que tu viennes. F : J'y serai ! Où a-t-il lieu ? H : Dans ma ville natale, à environ trois heures d'ici. F : Si loin ! Comment on y va ? H : Ne t'inquiète pas, on organise des voitures pour venir chercher tout le monde.",
+   "items": [
+    {
+     "question": "婚礼在哪儿举行？",
+     "question_fr": "Où a lieu le mariage ?",
+     "options": [
+      "男的老家",
+      "一个大饭店",
+      "女的家",
+      "公司附近"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "客人们怎么去参加婚礼？",
+     "question_fr": "Comment les invités vont-ils au mariage ?",
+     "options": [
+      "走路",
+      "自己坐火车",
+      "坐飞机",
+      "有车来接"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "4-passage_group-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "爬山是一种很好的运动，它不但能锻炼身体，还能让人放松心情。不过爬山的时候要注意几点：第一，要穿舒服的鞋；第二，要带够水；第三，最好不要一个人去，要是遇到什么问题，可以互相帮助。"
+    }
+   ],
+   "fr": "La randonnée en montagne est un très bon sport : elle entretient le corps et détend l'esprit. Mais il faut faire attention à plusieurs choses : un, porter des chaussures confortables ; deux, emporter assez d'eau ; trois, mieux vaut ne pas y aller seul, pour pouvoir s'entraider en cas de problème.",
+   "items": [
+    {
+     "question": "根据这段话，爬山有什么好处？",
+     "question_fr": "D'après ce passage, quels sont les bienfaits de la montagne ?",
+     "options": [
+      "能看风景",
+      "可以变瘦",
+      "能交朋友",
+      "让人放松"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "说话人为什么建议不要一个人爬山？",
+     "question_fr": "Pourquoi la personne conseille-t-elle de ne pas grimper seul ?",
+     "options": [
+      "一个人会迷路",
+      "一个人太无聊",
+      "山上人太多",
+      "遇到问题可以互相帮助"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "4-passage_group-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "各位顾客，本店今天晚上十点关门，请您快一点儿买好东西。另外，从明天开始，我们的开门时间改为早上八点到晚上十一点，欢迎大家来买东西。"
+    }
+   ],
+   "fr": "Chers clients, le magasin fermera ce soir à dix heures ; merci de terminer vos achats. Par ailleurs, à partir de demain, nos horaires deviennent huit heures du matin – onze heures du soir. Nous vous attendons.",
+   "items": [
+    {
+     "question": "这段话最可能在哪儿听到？",
+     "question_fr": "Où entend-on très probablement ces paroles ?",
+     "options": [
+      "飞机上",
+      "学校里",
+      "医院里",
+      "商店里"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "从明天开始，商店几点关门？",
+     "question_fr": "À partir de demain, à quelle heure le magasin ferme-t-il ?",
+     "options": [
+      "早上八点",
+      "晚上十一点",
+      "晚上十点",
+      "晚上九点"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-passage_group-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "音乐",
+    "喜欢",
+    "流行",
+    "他",
+    "听"
+   ],
+   "answers": [
+    "他喜欢听流行音乐。"
+   ],
+   "fr": "Il aime écouter de la musique pop.",
+   "id": "4-reorder-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "有效",
+    "这种药",
+    "对",
+    "头疼",
+    "很"
+   ],
+   "answers": [
+    "这种药对头疼很有效。"
+   ],
+   "fr": "Ce médicament est très efficace contre le mal de tête.",
+   "id": "4-reorder-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "更",
+    "南方",
+    "的",
+    "暖和",
+    "气候"
+   ],
+   "answers": [
+    "南方的气候更暖和。"
+   ],
+   "fr": "Le climat du Sud est plus doux.",
+   "id": "4-reorder-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "把",
+    "请",
+    "关上",
+    "窗户",
+    "你"
+   ],
+   "answers": [
+    "请你把窗户关上。"
+   ],
+   "fr": "Ferme la fenêtre, s'il te plaît.",
+   "id": "4-reorder-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "被",
+    "我的",
+    "蛋糕",
+    "吃了",
+    "弟弟"
+   ],
+   "answers": [
+    "我的蛋糕被弟弟吃了。"
+   ],
+   "fr": "Mon gâteau a été mangé par mon petit frère.",
+   "id": "4-reorder-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "比",
+    "弟弟",
+    "高",
+    "我",
+    "多了"
+   ],
+   "answers": [
+    "弟弟比我高多了。"
+   ],
+   "fr": "Mon petit frère est bien plus grand que moi.",
+   "id": "4-reorder-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "已经",
+    "这个",
+    "了",
+    "完成",
+    "任务"
+   ],
+   "answers": [
+    "这个任务已经完成了。"
+   ],
+   "fr": "Cette mission est déjà terminée.",
+   "id": "4-reorder-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "越来越",
+    "天气",
+    "了",
+    "暖和"
+   ],
+   "answers": [
+    "天气越来越暖和了。"
+   ],
+   "fr": "Il fait de plus en plus doux.",
+   "id": "4-reorder-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "我们",
+    "一起",
+    "吧",
+    "去",
+    "博物馆",
+    "参观"
+   ],
+   "answers": [
+    "我们一起去参观博物馆吧。",
+    "我们一起去博物馆参观吧。"
+   ],
+   "fr": "Allons visiter le musée ensemble.",
+   "id": "4-reorder-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "让",
+    "很",
+    "感动",
+    "这个",
+    "故事",
+    "我"
+   ],
+   "answers": [
+    "这个故事让我很感动。"
+   ],
+   "fr": "Cette histoire m'a beaucoup ému.",
+   "id": "4-reorder-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "收到",
+    "你",
+    "了",
+    "吗",
+    "我的",
+    "邮件"
+   ],
+   "answers": [
+    "你收到我的邮件了吗？"
+   ],
+   "fr": "Tu as reçu mon e-mail ?",
+   "id": "4-reorder-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "适合",
+    "这件",
+    "你",
+    "衣服",
+    "很"
+   ],
+   "answers": [
+    "这件衣服很适合你。"
+   ],
+   "fr": "Ce vêtement te va très bien.",
+   "id": "4-reorder-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "是",
+    "的",
+    "坐",
+    "他",
+    "飞机",
+    "来"
+   ],
+   "answers": [
+    "他是坐飞机来的。"
+   ],
+   "fr": "Il est venu en avion.",
+   "id": "4-reorder-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "难",
+    "一点儿",
+    "也",
+    "这道题",
+    "不"
+   ],
+   "answers": [
+    "这道题一点儿也不难。"
+   ],
+   "fr": "Cet exercice n'est pas difficile du tout.",
+   "id": "4-reorder-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "好",
+    "你",
+    "准备",
+    "了",
+    "吗",
+    "考试"
+   ],
+   "answers": [
+    "考试你准备好了吗？",
+    "你考试准备好了吗？"
+   ],
+   "fr": "Tu es prêt pour l'examen ?",
+   "id": "4-reorder-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "一直",
+    "下",
+    "雨",
+    "着",
+    "外面"
+   ],
+   "answers": [
+    "外面一直下着雨。"
+   ],
+   "fr": "Il ne cesse de pleuvoir dehors.",
+   "id": "4-reorder-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "我",
+    "把",
+    "放",
+    "桌子上",
+    "在",
+    "了",
+    "钥匙"
+   ],
+   "answers": [
+    "我把钥匙放在桌子上了。"
+   ],
+   "fr": "J'ai posé les clés sur la table.",
+   "id": "4-reorder-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "得",
+    "他",
+    "流利",
+    "说",
+    "汉语",
+    "很"
+   ],
+   "answers": [
+    "他汉语说得很流利。"
+   ],
+   "fr": "Il parle chinois très couramment.",
+   "id": "4-reorder-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "不但",
+    "便宜",
+    "而且",
+    "好吃",
+    "这家饭馆"
+   ],
+   "answers": [
+    "这家饭馆不但便宜，而且好吃。"
+   ],
+   "fr": "Ce restaurant est non seulement bon marché, mais aussi bon.",
+   "id": "4-reorder-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "的",
+    "他",
+    "是",
+    "我们",
+    "经理",
+    "新来"
+   ],
+   "answers": [
+    "他是我们新来的经理。"
+   ],
+   "fr": "C'est notre nouveau directeur.",
+   "id": "4-reorder-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Une femme paie à la caisse d'un supermarché avec sa carte.",
+   "word": "信用卡",
+   "reference": "我没带现金，请问能用信用卡付钱吗？",
+   "fr": "Je n'ai pas de liquide, est-ce que je peux payer par carte de crédit ?",
+   "id": "4-pic_sentence-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Une jeune fille joue au ping-pong en souriant.",
+   "word": "乒乓球",
+   "reference": "她很喜欢打乒乓球。",
+   "fr": "Elle aime beaucoup jouer au ping-pong.",
+   "id": "4-pic_sentence-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un homme dort sur un canapé, un livre ouvert sur le ventre.",
+   "word": "累",
+   "reference": "他今天太累了，看着书就睡着了。",
+   "fr": "Il était si fatigué aujourd'hui qu'il s'est endormi en lisant.",
+   "id": "4-pic_sentence-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Deux amis trinquent au restaurant devant un gâteau d'anniversaire.",
+   "word": "祝贺",
+   "reference": "祝贺你生日快乐！",
+   "fr": "Joyeux anniversaire, toutes mes félicitations !",
+   "id": "4-pic_sentence-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Une femme regarde par la fenêtre ; dehors il pleut fort.",
+   "word": "估计",
+   "reference": "我估计这场雨一会儿就会停。",
+   "fr": "J'estime que cette pluie va s'arrêter bientôt.",
+   "id": "4-pic_sentence-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un étudiant, l'air inquiet, regarde ses notes affichées au tableau.",
+   "word": "成绩",
+   "reference": "他对这次考试的成绩不太满意。",
+   "fr": "Il n'est pas très satisfait de ses résultats à cet examen.",
+   "id": "4-pic_sentence-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un serveur apporte un plat fumant à une table.",
+   "word": "味道",
+   "reference": "这个菜的味道好极了。",
+   "fr": "Ce plat a un goût excellent.",
+   "id": "4-pic_sentence-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un père apprend à sa fille à faire du vélo dans un parc.",
+   "word": "骑",
+   "reference": "爸爸正在教女儿骑自行车。",
+   "fr": "Le papa apprend à sa fille à faire du vélo.",
+   "id": "4-pic_sentence-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Une valise ouverte sur un lit, à moitié remplie de vêtements.",
+   "word": "整理",
+   "reference": "她正在整理明天去旅行要带的东西。",
+   "fr": "Elle range les affaires à emporter pour le voyage de demain.",
+   "id": "4-pic_sentence-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un homme montre son passeport au guichet d'un aéroport.",
+   "word": "护照",
+   "reference": "坐飞机的时候一定要带护照。",
+   "fr": "Quand on prend l'avion, il faut absolument avoir son passeport.",
+   "id": "4-pic_sentence-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 4,
+   "kind": "topic",
+   "prompt": "Écris un court texte pour présenter ton voyage le plus mémorable.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 80,
+   "id": "4-essay-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 4,
+   "kind": "topic",
+   "prompt": "Écris un court texte sur un ami qui compte beaucoup pour toi.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 80,
+   "id": "4-essay-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 4,
+   "kind": "topic",
+   "prompt": "Écris un court texte sur ce que tu fais pour rester en bonne santé.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 80,
+   "id": "4-essay-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 4,
+   "kind": "topic",
+   "prompt": "Écris un court texte pour raconter ton premier jour dans un nouveau travail ou une nouvelle école.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 80,
+   "id": "4-essay-004",
    "versions": [
     "2.0",
     "3.0"
