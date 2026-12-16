@@ -49,7 +49,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [x] 6. Writing structures L4/L5 (make_sentence) FR + EN
 - [x] 7. Measure words L4/L5 (fiches + sentences) FR + EN
 - [x] 8. Free writing: topics L4/L5, length guidance, picker 1–5, FR + EN
-- [ ] 9. Other sections checked at 4–5 (vocabulary, tones, dictation, stats, account)
+- [x] 9. Other sections checked at 4–5 (vocabulary, tones, dictation, stats, account)
 - [ ] 10. Full verification (tests, build, browser EN/FR desktop/phone), PR, deploy
 
 ## Log
@@ -113,3 +113,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - 2026-12-16: step 8 done — 12 topics each for HSK 4 and 5 in expression_subjects.json (keywords
   checked against the 3.0 lists of their level) + EN in i18n/en/subjects.json. Topic generation
   prompts (FR + EN) allow opinion / argued topics from HSK 4, as in the exam. Next: step 9.
+- 2026-12-16: step 9 done — vocabulary / tones / stats already cover levels 1–5 (word lists
+  4–5 seeded by migrations 0005 / 0007 / 0010; stats group by level). Dictation now also takes
+  the reference sentence of picture-sentence items (L4: 30 sentences, L5: 16 per version).
+  Exercise data README updated. Next: step 10 full verification + PR + deploy.

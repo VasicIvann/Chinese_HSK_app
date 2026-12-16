@@ -38,7 +38,7 @@ def _sentence(item: dict[str, Any]) -> str | None:
         return f"{item['before']}{item['answer']}{item['after']}"
     if kind == "reorder":
         return item["answers"][0]
-    if kind == "make_sentence":
+    if kind in ("make_sentence", "pic_sentence"):
         return item.get("reference")
     return None
 
