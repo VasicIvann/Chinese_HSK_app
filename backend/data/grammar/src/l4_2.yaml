@@ -161,8 +161,8 @@
   quiz:
     - q: 房间（　）打扫干净了。
       options: ["已经", "被把", "让被"]
-      why: Pas besoin de 被 : 房间已经打扫干净了.
-      why_en: No 被 needed: 房间已经打扫干净了.
+      why: "Pas besoin de 被 : 房间已经打扫干净了."
+      why_en: "No 被 needed: 房间已经打扫干净了."
 
 246:
   title: "Plusieurs déterminants devant un nom"
@@ -217,8 +217,8 @@
     - q: Quelle phrase est correcte ?
       q_en: Which sentence is correct?
       options: ["他把窗户开着。", "他把窗户开。", "他开把窗户着。"]
-      why: Le verbe après 把 ne peut pas rester seul : 开着.
-      why_en: The verb after 把 can't stand alone: 开着.
+      why: "Le verbe après 把 ne peut pas rester seul : 开着."
+      why_en: "The verb after 把 can't stand alone: 开着."
 
 249:
   title: "Phrase passive en 被 (2)"
