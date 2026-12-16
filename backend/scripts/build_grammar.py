@@ -22,15 +22,34 @@ import yaml
 
 BACKEND = Path(__file__).resolve().parents[1]
 GRAMMAR = BACKEND / "data" / "grammar"
-LEVEL_CN = {1: "一", 2: "二", 3: "三"}
+LEVEL_CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五"}
+EN_FILE = GRAMMAR.parent / "i18n" / "en" / "grammar.json"
 
 
 def build(check_only: bool) -> int:
     official = list(csv.DictReader(open(GRAMMAR / "official.csv", encoding="utf-8")))
-    first_no = {lv: min(int(r["no"]) for r in official if int(r["level"]) == lv) for lv in (1, 2, 3)}
+    first_no = {lv: min(int(r["no"]) for r in official if int(r["level"]) == lv) for lv in LEVEL_CN if any(int(r["level"]) == lv for r in official)}
     content: dict[int, dict] = {}
     for path in sorted((GRAMMAR / "src").glob("l*.yaml")):
         content.update({int(k): v for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()})
+
+    # Levels 4-5 sources give the English next to the French: title + title_en, explanation +
+    # explanation_en, pattern + pattern_en, examples [zh, fr, en], quiz q_en / why_en.
+    english: dict[str, str] = {}
+
+    def pair(fr: str, en: str | None) -> None:
+        if en and fr and str(fr).strip():
+            english[str(fr).strip()] = str(en).strip()
+
+    for src in content.values():
+        for field in ("title", "explanation", "pattern"):
+            pair(src.get(field, ""), src.pop(f"{field}_en", None))
+        for example in src.get("examples", []):
+            if len(example) == 3:
+                pair(example[1], example.pop())
+        for q in src.get("quiz", []):
+            pair(q.get("q", ""), q.pop("q_en", None))
+            pair(q.get("why", ""), q.pop("why_en", None))
 
     problems, points, missing = 0, [], []
     for row in official:
@@ -87,6 +106,13 @@ def build(check_only: bool) -> int:
     if missing:
         print(f"⚠ {len(missing)} point(s) sans contenu : {missing[:20]}{'…' if len(missing) > 20 else ''}")
     print(f"{len(points)} points, {problems} problème(s)")
+    if english:
+        table = json.loads(EN_FILE.read_text(encoding="utf-8"))
+        added = {k: v for k, v in english.items() if table.get(k) != v}
+        print(f"Anglais pris dans les sources : {len(english)} ({len(added)} nouveaux ou changés)")
+        if added and not check_only:
+            table.update(added)
+            EN_FILE.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not check_only:
         (GRAMMAR / "points.json").write_text(
             json.dumps({"points": points}, ensure_ascii=False, indent=1), encoding="utf-8"

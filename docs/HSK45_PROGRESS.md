@@ -86,3 +86,9 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   for 3.0 L5 order, 3 clauses for L4 cloze, essay kind + min_chars); generation passes the slot's
   essay kind and drops items of another kind. Tests in test_hsk45_items.py (12 pass).
   Next: step 5 grammar L4/L5 — find the official list (GF 0025-2021 中等 四级/五级) first.
+- 2026-12-16: step 5 started — official.csv now has levels 4 (211–286) and 5 (287–357), from
+  github.com/shawkynasr/HSK-official-Query-System "HSK 3.0-Yufa 2025 final.csv". build_grammar.py
+  reads `title_en`/`explanation_en`/`pattern_en`, examples [zh, fr, en], quiz `q_en`/`why_en`.
+  Sources: data/grammar/src/l4_1.yaml (211–236), l4_2.yaml (237–261), l4_3.yaml (262–286),
+  l5_1.yaml (287–310), l5_2.yaml (311–334), l5_3.yaml (335–357). `build_grammar.py --check`
+  lists the points still without content.
