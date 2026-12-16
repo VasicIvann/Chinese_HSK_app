@@ -39,7 +39,7 @@ Merge to `main` (= deploy) only when every box is ticked and verified.
   - [x] classifier cards and sentences
   - [x] expression subjects
 - [x] 6. Claude in the user's language (corrections, examples, subjects, generated series, sentence grading)
-- [ ] 7. Full verification (tests, build, browser EN + FR on desktop and phone), then merge / deploy
+- [x] 7. Full verification (tests, build, browser EN + FR on desktop and phone), then merge / deploy
 
 ## How to translate a component
 `import { messages, useT } from "@/lib/i18n";` then a `const M = messages({ en: {...}, fr: {...} })`
@@ -50,6 +50,11 @@ Dates: `useLocale()`. Tests run in French by default (tests/setup.ts); add a blo
 to `tests/i18n-english.test.tsx` (renders in English, fails on any French text left).
 
 ## Log
+- 2026-12-16: step 7 — verification: 172 backend + 140 frontend tests, tsc, production build;
+  browser sweep of every page EN/FR × desktop/phone (no other-language text, <html lang> right,
+  no page errors); inside vocabulary, listening, reading, writing, grammar, measure words, tones in
+  English; FR/EN switch saved on the account (PUT /v1/account/settings, picked up by a fresh browser).
+  Then PR → CI → squash merge → Render/Vercel deploy (migrations 0010 + 0011).
 - 2026-12-15: step 6 done — every Claude prompt exists in English (`app/services/llm_prompts_en.py`)
   and French (`llm_service.py`); the request's X-Language picks one (topics, correction + length
   guidance + parse-failure advice, examples, generated series, measure-word sentences, sentence and
