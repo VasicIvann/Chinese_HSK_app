@@ -1,0 +1,55 @@
+# Phase 2 — HSK 4 and 5 in every section
+
+Branch: `feat/hsk45`. Rule: tick a step only when its tests pass; log what was done
+under "Log" so work can resume after an interruption (read this file first).
+Deploy (PR → CI → squash merge) only when every step is done and verified.
+
+## Official exam structure used (sources)
+
+- **HSK 3.0** — 《新版HSK（1-6级）考试结构与样题示例》, 汉考国际 2025-12, in force 2026-07
+  (sample pages for levels 4 and 5).
+  - Level 4 (70 q.): listening 1–14 dialogues (short then long, 4 options), 15–32 one speaker
+    (single question, then passages with 2+ questions, 4 options); reading 33–42 word in the
+    blank (A–E, sentences then dialogues), 43–57 short text + ★ question then text + two ★
+    questions (4 options), 58–64 text with numbered blanks, choose the clause (A–C);
+    writing 65–69 picture + word → sentence, 70 essay ≥ 80 characters on a topic.
+  - Level 5 (72 q.): listening 1–19 dialogues (10 single, then longer ones with several
+    questions), 20–35 passages with several questions; reading 36–45 cloze text (4 options
+    per blank), 46–55 put five paragraphs in order (two texts), 56–70 texts with several
+    questions; writing 71 story from four pictures ≥ 100 characters, 72 essay ≥ 200 characters.
+- **HSK 2.0** — official 2012 sample papers (样卷) H4 / H5.
+  - Level 4 (100 q.): listening 1–10 ★ statement true/false, 11–25 two-line dialogue + question
+    (4 options), 26–45 4–5-line dialogues or short passages, 1–2 questions; reading 46–55 word in
+    the blank (A–F), 56–65 put three sentences in order, 66–85 short texts + ★ question(s);
+    writing 86–95 reorder words into a sentence, 96–100 picture + word → sentence.
+  - Level 5 (100 q.): listening 1–20 short dialogue + question, 21–45 longer dialogues and
+    passages with several questions; reading 46–60 cloze texts (4 options per blank), 61–70
+    which statement matches the text, 71–90 longer texts with several questions; writing 91–98
+    reorder words, 99 essay ~80 characters using five given words, 100 essay ~80 characters on
+    a picture.
+- Pictures are replaced by descriptions of the scene (as for levels 1–3).
+
+## New item types (backend `exercise_schema.py` + frontend renderers)
+
+- options: 3 or 4 choices (levels 4–5 use 4)
+- `passage_group` — audio (one speaker or a dialogue) + 2–4 questions
+- `cloze` — text with numbered blanks, options per blank (words or clauses)
+- `order` — 3 to 5 sentences / paragraphs to put in order
+- `pic_sentence` — scene description + word → write a sentence (graded by Claude)
+- `essay` — topic, or words to use, or scene(s); minimum length (graded by Claude)
+
+## Steps
+
+- [ ] 1. Backend: item types, levels 1–5 everywhere, formats L4/L5 (both versions), grading of
+       written answers (pic_sentence, essay), tests
+- [ ] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
+- [ ] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
+- [ ] 4. Claude generation guides for the new types (FR + EN prompts)
+- [ ] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
+- [ ] 6. Writing structures L4/L5 (make_sentence) FR + EN
+- [ ] 7. Measure words L4/L5 (fiches + sentences) FR + EN
+- [ ] 8. Free writing: topics L4/L5, length guidance, picker 1–5, FR + EN
+- [ ] 9. Other sections checked at 4–5 (vocabulary, tones, dictation, stats, account)
+- [ ] 10. Full verification (tests, build, browser EN/FR desktop/phone), PR, deploy
+
+## Log
