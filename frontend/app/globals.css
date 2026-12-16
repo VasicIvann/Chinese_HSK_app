@@ -143,8 +143,10 @@
     font-family: var(--font-noto-sc), var(--font-inter), serif;
     letter-spacing: 0.02em;
   }
+  /* Song typeface, as printed on HSK exam papers: the fonts already on the device
+     (macOS/iOS, Windows, Android/Linux), so nothing extra is downloaded. */
   .hanzi-song {
-    font-family: var(--font-noto-serif-sc), var(--font-noto-sc), serif;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", var(--font-noto-sc), serif;
   }
   /* 田字格: the square writing grid of Chinese exercise books (dashed midlines). */
   .tianzige {
