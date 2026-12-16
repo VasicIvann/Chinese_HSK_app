@@ -10,6 +10,7 @@ import { QuizQuestion } from "@/components/quiz/quiz-question";
 import { QuizSetup, type QuizStartParams } from "@/components/quiz/quiz-setup";
 import { QuizSummary } from "@/components/quiz/quiz-summary";
 import { Button } from "@/components/ui/button";
+import { SaveWordButton } from "@/components/vocab/save-word-button";
 import { ApiError } from "@/lib/api/client";
 import { getDueEntries, postRate } from "@/lib/api/endpoints";
 import type { DueEntry, MasterySnapshotResponse, RatingEnum } from "@/lib/api/types";
@@ -251,6 +252,7 @@ export default function ComprehensionPage() {
           {config?.words === "new" ? t.newTag : config?.words === "seen" ? t.reviewTag : ""} · {t.question} {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
           {session.state.questions.length}
         </p>
+        {currentEntry && <SaveWordButton entry={currentEntry} />}
         {session.state.history.length > 0 || session.state.correcting ? (
           <Button
             variant="ghost"

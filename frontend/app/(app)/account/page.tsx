@@ -14,6 +14,7 @@ import { StudyStatsSection } from "@/components/dashboard/study-stats";
 import { AttemptsList } from "@/components/expression/attempts-list";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { MasterySections } from "@/components/mastery/mastery-sections";
+import { SavedWordsSection } from "@/components/vocab/saved-words";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DrawingsGallery } from "@/components/writing/drawings-gallery";
@@ -208,6 +209,8 @@ export default function AccountPage() {
           />
         </CardContent>
       </Card>
+
+      <SavedWordsSection />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

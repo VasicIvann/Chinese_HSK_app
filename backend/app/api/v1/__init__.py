@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1 import account, admin, auth, classifiers, drawings, examples, exercises, expression, mastery, quizzes, srs
+from app.api.v1 import account, admin, auth, classifiers, drawings, examples, exercises, expression, mastery, quizzes, saved_words, srs
 
 api_router = APIRouter(prefix="/v1")
 api_router.include_router(auth.router)
@@ -14,5 +14,6 @@ api_router.include_router(exercises.router)
 api_router.include_router(classifiers.router)
 api_router.include_router(account.router)
 api_router.include_router(admin.router)
+api_router.include_router(saved_words.router)
 
 __all__ = ["api_router"]
