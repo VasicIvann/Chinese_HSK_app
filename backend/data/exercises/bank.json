@@ -32,14 +32,19 @@
   "L3 reorder": 15,
   "L3 short_mcq": 30,
   "L3 word_fill": 6,
+  "L4 cloze": 4,
   "L4 essay": 4,
   "L4 long_mcq": 20,
+  "L4 order": 20,
   "L4 passage_group": 12,
   "L4 passage_judge": 20,
   "L4 passage_mcq": 8,
   "L4 pic_sentence": 10,
+  "L4 read_mcq": 28,
+  "L4 read_passage": 6,
   "L4 reorder": 20,
-  "L4 short_mcq": 30
+  "L4 short_mcq": 30,
+  "L4 word_fill": 4
  },
  "items": [
   {
@@ -15677,6 +15682,1551 @@
    "scenes": [],
    "min_chars": 80,
    "id": "4-essay-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 4,
+   "options": [
+    "原因",
+    "打扰",
+    "详细",
+    "积累",
+    "适应",
+    "提醒"
+   ],
+   "items": [
+    {
+     "text": "（ ）一下，同学，请不要在自习室里大声讨论。",
+     "fr": "Excusez-moi de vous déranger, ne discutez pas fort dans la salle d'étude, s'il vous plaît.",
+     "answer": 1
+    },
+    {
+     "text": "关于这次活动的安排，我会在邮件里（ ）地说明。",
+     "fr": "J'expliquerai en détail le programme de cette activité dans le mail.",
+     "answer": 2
+    },
+    {
+     "text": "工作经验是需要慢慢（ ）的。",
+     "fr": "L'expérience professionnelle s'accumule petit à petit.",
+     "answer": 3
+    },
+    {
+     "text": "刚来北方的时候，我很不（ ）这里的天气。",
+     "fr": "Quand je suis arrivé dans le Nord, je n'étais pas du tout habitué au climat.",
+     "answer": 4
+    },
+    {
+     "text": "他今天没来上课，你知道是什么（ ）吗？",
+     "fr": "Il n'est pas venu en cours aujourd'hui, tu sais pourquoi ?",
+     "answer": 0
+    }
+   ],
+   "id": "4-word_fill-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 4,
+   "options": [
+    "至少",
+    "负责",
+    "竟然",
+    "按时",
+    "尊重",
+    "举办"
+   ],
+   "items": [
+    {
+     "text": "医生让他每天（ ）吃药。",
+     "fr": "Le médecin lui a dit de prendre ses médicaments à l'heure chaque jour.",
+     "answer": 3
+    },
+    {
+     "text": "这么简单的问题，他（ ）回答错了。",
+     "fr": "Une question aussi simple, et il s'est quand même trompé !",
+     "answer": 2
+    },
+    {
+     "text": "从这儿到机场（ ）要一个小时。",
+     "fr": "D'ici à l'aéroport, il faut au moins une heure.",
+     "answer": 0
+    },
+    {
+     "text": "每个人都应该（ ）别人的选择。",
+     "fr": "Chacun doit respecter les choix des autres.",
+     "answer": 4
+    },
+    {
+     "text": "这次比赛由我们学校（ ）。",
+     "fr": "C'est notre école qui organise cette compétition.",
+     "answer": 5
+    }
+   ],
+   "id": "4-word_fill-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 4,
+   "options": [
+    "打折",
+    "干杯",
+    "倒",
+    "来不及",
+    "联系",
+    "估计"
+   ],
+   "items": [
+    {
+     "text": "A：这件大衣原来一千多，现在才五百。\nB：是吗？最近商场在（ ）吧。",
+     "fr": "A : Ce manteau coûtait plus de mille, maintenant seulement cinq cents. B : Ah bon ? Le centre commercial doit faire des soldes.",
+     "answer": 0
+    },
+    {
+     "text": "A：电影七点开始，现在已经六点五十了。\nB：坐出租车去应该还（ ）吧？",
+     "fr": "A : Le film commence à sept heures, il est déjà sept heures moins dix. B : En taxi, on devrait avoir le temps, non ?",
+     "answer": 3
+    },
+    {
+     "text": "A：你知道小王什么时候回来吗？\nB：不清楚，我（ ）他下个月才能回来。",
+     "fr": "A : Tu sais quand Xiao Wang revient ? B : Je ne sais pas, j'imagine qu'il ne rentrera que le mois prochain.",
+     "answer": 5
+    },
+    {
+     "text": "A：毕业以后我们还要经常（ ）啊！\nB：当然，有时间就给我打电话。",
+     "fr": "A : Après le diplôme, il faudra qu'on reste en contact ! B : Bien sûr, appelle-moi quand tu as le temps.",
+     "answer": 4
+    },
+    {
+     "text": "A：冰箱里还有我上午做的葡萄汁，给你（ ）一杯？\nB：好啊，谢谢！",
+     "fr": "A : Il reste du jus de raisin que j'ai fait ce matin dans le frigo, je t'en sers un verre ? B : Volontiers, merci !",
+     "answer": 2
+    }
+   ],
+   "id": "4-word_fill-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 4,
+   "options": [
+    "免费",
+    "仔细",
+    "小心",
+    "推迟",
+    "肯定",
+    "当然"
+   ],
+   "items": [
+    {
+     "text": "A：这个博物馆要买门票吗？\nB：不用，每周三对学生（ ）开放。",
+     "fr": "A : Il faut acheter un billet pour ce musée ? B : Non, il est gratuit pour les étudiants tous les mercredis.",
+     "answer": 0
+    },
+    {
+     "text": "A：你看他今天穿得这么正式，是不是有什么重要的事？\nB：（ ）是去面试了。",
+     "fr": "A : Regarde comme il est habillé de façon formelle aujourd'hui, il a quelque chose d'important ? B : Il va sûrement à un entretien.",
+     "answer": 4
+    },
+    {
+     "text": "A：这份合同你看过了吗？\nB：还没有，我想下午再（ ）看看。",
+     "fr": "A : Tu as lu ce contrat ? B : Pas encore, je veux le regarder attentivement cet après-midi.",
+     "answer": 1
+    },
+    {
+     "text": "A：明天的考试为什么不考了？\nB：老师说要（ ）到下个星期。",
+     "fr": "A : Pourquoi l'examen de demain n'a pas lieu ? B : Le professeur dit qu'il est reporté à la semaine prochaine.",
+     "answer": 3
+    },
+    {
+     "text": "A：路上车很多，开车一定要（ ）。\nB：放心吧，我会慢慢开的。",
+     "fr": "A : Il y a beaucoup de voitures sur la route, sois très prudent en conduisant. B : Ne t'inquiète pas, je conduirai doucement.",
+     "answer": 2
+    }
+   ],
+   "id": "4-word_fill-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "小谢，下周开始你去市场部工作吧。在那儿你可以多跟客户见面，了解大家的需要，这对你以后的工作很有帮助。",
+   "question": "让小谢去市场部，是为了让他：",
+   "fr": "Xiao Xie, à partir de la semaine prochaine, tu travailleras au service marketing. Là-bas tu seras davantage en contact avec les clients et tu comprendras leurs besoins, ce qui t'aidera beaucoup pour la suite.",
+   "question_fr": "★ On envoie Xiao Xie au service marketing pour qu'il :",
+   "options": [
+    "积累经验",
+    "多休息",
+    "整理文件",
+    "学习外语"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "读书不但能让我们学到知识，还能让我们更了解自己。一本好书就像一位好朋友，在你难过的时候让你开心起来，在你迷路的时候给你指出方向。",
+   "question": "这段话主要谈的是：",
+   "fr": "La lecture nous apporte des connaissances, mais nous aide aussi à mieux nous connaître. Un bon livre est comme un bon ami qui vous redonne le sourire quand vous êtes triste et vous montre la direction quand vous êtes perdu.",
+   "question_fr": "★ Ce passage parle surtout :",
+   "options": [
+    "怎么买书",
+    "怎样不迷路",
+    "怎么交朋友",
+    "读书的好处"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "现在很多人习惯用手机看新闻、买东西、付钱，甚至用手机学习。手机给我们的生活带来了很多方便，但是也有人每天看手机的时间太长，对眼睛和身体都不好。",
+   "question": "根据这段话，可以知道：",
+   "fr": "Beaucoup de gens ont pris l'habitude de lire les infos, faire leurs achats, payer et même étudier sur leur téléphone. Le téléphone a rendu la vie plus pratique, mais certains le regardent trop longtemps chaque jour, ce qui est mauvais pour les yeux et la santé.",
+   "question_fr": "★ D'après ce passage, on sait que :",
+   "options": [
+    "手机不能用来学习",
+    "很少有人用手机付钱",
+    "手机越来越贵",
+    "看手机太久对身体不好"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "我的爷爷今年八十岁了，身体还非常好。他每天早上六点起床，先去公园散步，然后回家看报纸。他说，保持好心情是健康最重要的原因。",
+   "question": "爷爷认为健康最重要的是：",
+   "fr": "Mon grand-père a quatre-vingts ans cette année et il est encore en pleine forme. Chaque matin il se lève à six heures, va se promener au parc, puis rentre lire le journal. Il dit que rester de bonne humeur est la clé de la santé.",
+   "question_fr": "★ Pour le grand-père, le plus important pour la santé, c'est :",
+   "options": [
+    "心情好",
+    "起得早",
+    "多看报纸",
+    "多吃水果"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "这家餐厅的菜很有特色，价格也不贵，所以每到周末都需要提前打电话预订，否则很可能没有位子。",
+   "question": "周末去这家餐厅，最好：",
+   "fr": "Les plats de ce restaurant ont du caractère et ne sont pas chers, alors chaque week-end il faut réserver à l'avance par téléphone, sinon on risque fort de ne pas avoir de place.",
+   "question_fr": "★ Pour aller dans ce restaurant le week-end, mieux vaut :",
+   "options": [
+    "自己带菜",
+    "提前预订",
+    "多带点儿钱",
+    "早上去"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-read_mcq-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "小林工作很认真，不管遇到什么困难都不放弃。上个月公司的一个项目出了问题，他连续加班一个星期，最后终于解决了。",
+   "question": "关于小林，可以知道：",
+   "fr": "Xiao Lin travaille très sérieusement et n'abandonne jamais face aux difficultés. Le mois dernier, un projet de l'entreprise a rencontré un problème ; il a fait des heures sup' une semaine entière et a fini par le résoudre.",
+   "question_fr": "★ À propos de Xiao Lin, on sait que :",
+   "options": [
+    "刚来公司",
+    "经常迟到",
+    "不喜欢加班",
+    "做事不放弃"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "旅行的时候，很多人喜欢买一些当地的东西带回家。其实，比起买东西，多和当地人聊聊天儿，了解他们的生活和文化，可能更有意思。",
+   "question": "说话人认为旅行时最好：",
+   "fr": "En voyage, beaucoup aiment rapporter des produits locaux. En fait, plutôt qu'acheter, bavarder avec les gens du coin et découvrir leur vie et leur culture est peut-être plus intéressant.",
+   "question_fr": "★ D'après l'auteur, en voyage il vaut mieux :",
+   "options": [
+    "多跟当地人交流",
+    "多买东西",
+    "多住几天",
+    "多照相"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "学习一门语言，最好的方法是多用。很多人学了好几年的外语，但是因为平时很少说，所以见到外国人还是不敢开口。",
+   "question": "很多人不敢说外语，是因为：",
+   "fr": "Pour apprendre une langue, la meilleure méthode est de s'en servir. Beaucoup ont appris une langue étrangère pendant des années mais, comme ils le parlent rarement, n'osent toujours pas ouvrir la bouche devant un étranger.",
+   "question_fr": "★ Beaucoup de gens n'osent pas parler une langue étrangère parce que :",
+   "options": [
+    "老师不好",
+    "学的时间太短",
+    "平时说得太少",
+    "外国人说得太快"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-read_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "我们公司每年夏天都会带员工去旅游，今年去的是海边。大家白天游泳、打球，晚上一起吃烧烤、唱歌，玩儿得非常开心。",
+   "question": "关于今年的旅游，下面哪个正确？",
+   "fr": "Chaque été, notre entreprise organise un voyage pour le personnel ; cette année, c'était à la mer. La journée on nageait et jouait au ballon, le soir on faisait un barbecue et on chantait ensemble : on s'est beaucoup amusés.",
+   "question_fr": "★ À propos du voyage de cette année, laquelle est vraie ?",
+   "options": [
+    "大家玩儿得很开心",
+    "只去了一天",
+    "是冬天去的",
+    "去的是山上"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "你好，你上周借的那几本书明天就到期了。如果还没看完，可以在网上续借，最多可以再借一个月。",
+   "question": "这段话最可能是谁说的？",
+   "fr": "Bonjour, les livres que vous avez empruntés la semaine dernière arrivent à échéance demain. Si vous ne les avez pas finis, vous pouvez prolonger en ligne, d'un mois au maximum.",
+   "question_fr": "★ Qui dit très probablement ces mots ?",
+   "options": [
+    "图书馆的人",
+    "医生",
+    "出租车司机",
+    "售货员"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "很多父母觉得孩子越早学习越好，所以让孩子三四岁就开始上各种课。其实，对小孩子来说，最重要的是快乐地玩儿，在玩儿中慢慢学会东西。",
+   "question": "说话人的看法是：",
+   "fr": "Beaucoup de parents pensent que plus un enfant apprend tôt, mieux c'est, et l'inscrivent à toutes sortes de cours dès trois ou quatre ans. En fait, pour un petit enfant, le plus important est de jouer joyeusement et d'apprendre en jouant.",
+   "question_fr": "★ L'avis de l'auteur est que :",
+   "options": [
+    "父母应该多工作",
+    "小孩子应该多玩儿",
+    "孩子越早上课越好",
+    "孩子要多考试"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-read_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "春天是北京最短的季节，有时候刚觉得暖和了，夏天就来了。而且春天常常刮大风，所以很多北京人最喜欢的是秋天。",
+   "question": "很多北京人最喜欢秋天，可能是因为：",
+   "fr": "Le printemps est la saison la plus courte à Pékin ; parfois, à peine commence-t-il à faire doux que l'été arrive. En plus, il y a souvent beaucoup de vent au printemps, c'est pourquoi beaucoup de Pékinois préfèrent l'automne.",
+   "question_fr": "★ Beaucoup de Pékinois préfèrent l'automne, sans doute parce que :",
+   "options": [
+    "秋天很长",
+    "冬天下雪",
+    "夏天太热",
+    "春天风太大"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "这种手机虽然样子很普通，但是一次能用很长时间，价格也比较便宜，所以很受老年人欢迎。",
+   "question": "这种手机的优点是：",
+   "fr": "Ce téléphone a un aspect ordinaire, mais sa batterie dure longtemps et il est assez bon marché, c'est pourquoi les personnes âgées l'apprécient.",
+   "question_fr": "★ L'avantage de ce téléphone, c'est :",
+   "options": [
+    "样子很漂亮",
+    "照相很好",
+    "功能很多",
+    "能用很长时间"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "我刚开始工作的时候，常常因为一些小事着急。一位老同事告诉我，遇到问题先别急，冷静下来想一想，办法总会有的。这句话我一直记到现在。",
+   "question": "老同事告诉说话人：",
+   "fr": "Quand j'ai commencé à travailler, je m'énervais souvent pour des petites choses. Un ancien collègue m'a dit qu'en cas de problème, il ne faut pas s'affoler, mais se calmer et réfléchir : on trouve toujours une solution. Je ne l'ai jamais oublié.",
+   "question_fr": "★ L'ancien collègue a dit à l'auteur :",
+   "options": [
+    "遇到问题要冷静",
+    "工作要快",
+    "小事不用做",
+    "要多问别人"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "这条街以前又脏又乱，晚上也很黑。去年这条路重新修了，还在两边种了很多树，现在这里成了大家散步的好地方。",
+   "question": "这条街现在怎么样？",
+   "fr": "Cette rue était sale et en désordre, et sombre le soir. L'an dernier, la chaussée a été refaite et planté beaucoup d'arbres des deux côtés : c'est maintenant un endroit agréable pour se promener.",
+   "question_fr": "★ Comment est cette rue aujourd'hui ?",
+   "options": [
+    "车很多",
+    "还是很脏",
+    "晚上很黑",
+    "变得很漂亮"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "王经理，明天上午的会我可能参加不了了，我母亲生病住院了，我得去医院照顾她。会议的材料我已经整理好，放在您的桌子上了。",
+   "question": "说话人为什么不能参加会议？",
+   "fr": "Monsieur Wang, je ne pourrai sans doute pas assister à la réunion de demain matin : ma mère est malade et hospitalisée, je dois aller m'occuper d'elle. J'ai préparé les documents de la réunion et je les ai posés sur votre bureau.",
+   "question_fr": "★ Pourquoi la personne ne peut-elle pas assister à la réunion ?",
+   "options": [
+    "要照顾妈妈",
+    "自己生病了",
+    "材料没准备好",
+    "要出差"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "一个人的性格不是一天就有的，跟他从小生活的环境有很大关系。所以父母的一言一行，对孩子的影响都非常大。",
+   "question": "这段话主要想说明：",
+   "fr": "Le caractère d'une personne ne se forme pas en un jour : il dépend beaucoup de l'environnement dans lequel elle a grandi. C'est pourquoi chaque parole et chaque geste des parents ont une grande influence sur l'enfant.",
+   "question_fr": "★ Ce passage veut surtout montrer que :",
+   "options": [
+    "环境不重要",
+    "性格很容易改变",
+    "父母对孩子影响很大",
+    "孩子应该多说话"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-read_mcq-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "这次的汉语水平考试一共有听力、阅读和写作三部分，考试时间大约九十分钟。考试的时候不能使用手机和词典。",
+   "question": "关于这次考试，可以知道：",
+   "fr": "Cet examen de chinois comporte trois parties — écoute, lecture et écriture — et dure environ quatre-vingt-dix minutes. Téléphones et dictionnaires sont interdits pendant l'épreuve.",
+   "question_fr": "★ À propos de cet examen, on sait que :",
+   "options": [
+    "有四个部分",
+    "可以用手机",
+    "不能用词典",
+    "考两个小时"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-read_mcq-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "一般来说，男孩子比女孩子更喜欢运动，但是我妹妹是个例外。她从小就爱踢足球，现在是学校女子足球队的队长。",
+   "question": "关于妹妹，下面哪个正确？",
+   "fr": "En général, les garçons aiment plus le sport que les filles, mais ma petite sœur fait exception. Elle adore le foot depuis toute petite et elle est aujourd'hui capitaine de l'équipe féminine de son école.",
+   "question_fr": "★ À propos de la petite sœur, laquelle est vraie ?",
+   "options": [
+    "很喜欢踢足球",
+    "是足球老师",
+    "刚开始学踢球",
+    "不喜欢运动"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "现在越来越多的人选择骑自行车上下班，这样不仅能锻炼身体，还能减少空气污染。很多城市也为骑车的人修了专门的路。",
+   "question": "根据这段话，骑车上班：",
+   "fr": "De plus en plus de gens vont travailler à vélo : ça fait faire de l'exercice et ça réduit la pollution de l'air. Beaucoup de villes ont même construit des pistes réservées aux cyclistes.",
+   "question_fr": "★ D'après ce passage, aller travailler à vélo :",
+   "options": [
+    "比坐车贵",
+    "很危险",
+    "很慢",
+    "对环境有好处"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "我们学校的图书馆周一到周五早上八点开门，晚上十点关门；周末开门时间晚一个小时，关门时间不变。",
+   "question": "周六图书馆几点开门？",
+   "fr": "La bibliothèque de notre école ouvre du lundi au vendredi à huit heures et ferme à vingt-deux heures ; le week-end elle ouvre une heure plus tard, la fermeture ne change pas.",
+   "question_fr": "★ À quelle heure la bibliothèque ouvre-t-elle le samedi ?",
+   "options": [
+    "九点",
+    "十点",
+    "七点",
+    "八点"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "张阿姨的女儿在国外留学，她每个星期都要跟女儿视频聊天儿。虽然两个人离得很远，但是她们好像每天都在一起。",
+   "question": "张阿姨和女儿：",
+   "fr": "La fille de tante Zhang fait ses études à l'étranger ; chaque semaine elles discutent par vidéo. Même si elles vivent loin l'une de l'autre, c'est comme si elles étaient ensemble tous les jours.",
+   "question_fr": "★ Tante Zhang et sa fille :",
+   "options": [
+    "经常视频聊天儿",
+    "住在一起",
+    "一起在国外",
+    "很少联系"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "这个城市的冬天虽然很冷，但是一下雪就特别美，很多南方人专门在这个时候来这里旅游，就是为了看雪。",
+   "question": "很多南方人冬天来这个城市是为了：",
+   "fr": "L'hiver est froid dans cette ville, mais dès qu'il neige, c'est magnifique ; beaucoup de gens du Sud viennent exprès à cette saison, juste pour voir la neige.",
+   "question_fr": "★ Beaucoup de gens du Sud viennent dans cette ville en hiver pour :",
+   "options": [
+    "买衣服",
+    "工作",
+    "看朋友",
+    "看雪"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-023",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "我的邻居是一位很热情的老人。我刚搬来的时候，什么都不熟悉，是她带我去超市、银行，还告诉我附近哪家饭馆的菜好吃。",
+   "question": "关于邻居，可以知道：",
+   "fr": "Ma voisine est une dame âgée très chaleureuse. Quand j'ai emménagé, je ne connaissais rien ; c'est elle qui m'a emmené au supermarché et à la banque, et m'a dit quels restaurants du coin étaient bons.",
+   "question_fr": "★ À propos de la voisine, on sait que :",
+   "options": [
+    "不喜欢说话",
+    "在饭馆工作",
+    "很热情",
+    "刚搬来"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-read_mcq-024",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "每年的六月是大学生毕业的时候，很多学生会穿上毕业服，和同学、老师一起照相，留下美好的回忆。",
+   "question": "学生们毕业时常常：",
+   "fr": "Chaque année, juin est le mois où les étudiants obtiennent leur diplôme ; beaucoup enfilent la toge et prennent des photos avec leurs camarades et professeurs pour garder de beaux souvenirs.",
+   "question_fr": "★ Au moment du diplôme, les étudiants :",
+   "options": [
+    "回家休息",
+    "和同学照相",
+    "马上找工作",
+    "出国旅游"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-read_mcq-025",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "有的人认为钱越多越幸福，可是调查发现，当收入高到一定水平以后，钱再多，人们的幸福感也不会增加多少。",
+   "question": "根据调查，可以知道：",
+   "fr": "Certains pensent que plus on a d'argent, plus on est heureux ; mais une enquête montre qu'au-delà d'un certain niveau de revenu, avoir plus d'argent n'augmente guère le sentiment de bonheur.",
+   "question_fr": "★ D'après l'enquête, on sait que :",
+   "options": [
+    "钱多不一定更幸福",
+    "收入都很高",
+    "大家都不幸福",
+    "钱越多越幸福"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-026",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "下个月我们要搬家了，新房子离公司很近，走路只要十分钟。我以后不用每天早上六点起床去赶地铁了。",
+   "question": "搬家以后，说话人：",
+   "fr": "Le mois prochain on déménage ; la nouvelle maison est tout près du travail, à dix minutes à pied. Je n'aurai plus besoin de me lever à six heures pour courir prendre le métro.",
+   "question_fr": "★ Après le déménagement, l'auteur :",
+   "options": [
+    "可以晚点儿起床",
+    "要换工作",
+    "离公司更远了",
+    "要坐地铁上班"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "4-read_mcq-027",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 4,
+   "text": "小明这次数学考试只得了六十分，他很难过。老师对他说：“一次考试说明不了什么，找到问题在哪儿，下次就能考好。”",
+   "question": "老师的意思是：",
+   "fr": "Xiao Ming n'a eu que soixante à ce contrôle de maths, il est triste. Le professeur lui a dit : « Un seul examen ne prouve rien ; trouve où est le problème et la prochaine fois tu réussiras. »",
+   "question_fr": "★ Le professeur veut dire :",
+   "options": [
+    "应该换老师",
+    "数学不重要",
+    "六十分很好",
+    "要找到问题"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-read_mcq-028",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "我们家楼下新开了一家超市。这家超市十分重视东西的质量，卖的东西既新鲜又便宜。超市里的服务员也很热情，你有什么问题，他们都会耐心地回答。另外，超市每天晚上八点以后，面包和水果都打八折，所以那个时候人特别多。",
+   "fr": "Un nouveau supermarché a ouvert en bas de chez nous. Il fait très attention à la qualité : ses produits sont frais et bon marché. Les employés sont aussi très aimables et répondent patiemment à toutes les questions. En plus, chaque soir après vingt heures, le pain et les fruits sont à moins vingt pour cent, alors il y a énormément de monde à ce moment-là.",
+   "items": [
+    {
+     "question": "关于那家超市，可以知道：",
+     "question_fr": "★ À propos de ce supermarché, on sait que :",
+     "options": [
+      "开了很多年",
+      "东西很贵",
+      "晚上八点关门",
+      "服务员很热情"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "晚上八点以后超市人多，是因为：",
+     "question_fr": "★ Il y a beaucoup de monde après vingt heures parce que :",
+     "options": [
+      "有表演",
+      "大家下班了",
+      "有些东西打折",
+      "东西更新鲜"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-read_passage-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "小王是一家公司的职员，他每天要坐一个半小时的地铁上班。以前他觉得这段时间很浪费，后来他开始在地铁上听课、看书。一年下来，他不但读完了二十多本书，还通过了汉语考试。他说，时间就像海绵里的水，只要愿意挤，总还是有的。",
+   "fr": "Xiao Wang est employé dans une entreprise ; il passe une heure et demie dans le métro chaque matin. Avant, il trouvait ce temps perdu ; puis il s'est mis à écouter des cours et à lire dans le métro. En un an, il a lu plus de vingt livres et réussi un examen de chinois. Il dit que le temps, c'est comme l'eau d'une éponge : si on veut bien presser, on en trouve toujours.",
+   "items": [
+    {
+     "question": "小王在地铁上做什么？",
+     "question_fr": "★ Que fait Xiao Wang dans le métro ?",
+     "options": [
+      "听课看书",
+      "玩儿游戏",
+      "睡觉",
+      "打电话"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "这段话主要想告诉我们：",
+     "question_fr": "★ Ce passage veut surtout nous dire :",
+     "options": [
+      "要多学外语",
+      "要好好利用时间",
+      "工作很辛苦",
+      "地铁很方便"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-read_passage-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "各位同学，学校下周六将举办一场运动会。参加比赛的同学请在本周五以前到体育馆报名。每人最多可以报两个项目。没有比赛的同学也欢迎来给大家加油。运动会结束以后，学校会给前三名发奖。",
+   "fr": "Chers élèves, l'école organise une compétition sportive samedi prochain. Ceux qui veulent concourir doivent s'inscrire au gymnase avant vendredi. Chacun peut s'inscrire à deux épreuves au maximum. Ceux qui ne concourent pas sont aussi les bienvenus pour encourager. À la fin, l'école remettra des prix aux trois premiers.",
+   "items": [
+    {
+     "question": "想参加比赛的同学应该：",
+     "question_fr": "★ Les élèves qui veulent concourir doivent :",
+     "options": [
+      "周五以前报名",
+      "在网上报名",
+      "周六报名",
+      "给老师打电话"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "每个人最多能参加几个比赛？",
+     "question_fr": "★ À combien d'épreuves chacun peut-il participer au maximum ?",
+     "options": [
+      "一个",
+      "两个",
+      "三个",
+      "没有要求"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-read_passage-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "很多人喜欢养小动物。在城市里，养狗的人越来越多。狗不仅能陪伴主人，还能让人更愿意出门散步。不过，养狗也需要花很多时间和精力，比如每天要带它出去，还要给它洗澡、看病。所以，决定养狗以前，一定要想清楚自己有没有足够的时间。",
+   "fr": "Beaucoup de gens aiment avoir des animaux. En ville, de plus en plus de gens ont un chien. Un chien tient compagnie à son maître et donne plus envie de sortir se promener. Mais s'en occuper demande beaucoup de temps et d'énergie : il faut le sortir tous les jours, le laver, l'emmener chez le vétérinaire… Avant de décider d'avoir un chien, il faut donc bien se demander si on a assez de temps.",
+   "items": [
+    {
+     "question": "根据这段话，养狗有什么好处？",
+     "question_fr": "★ D'après ce passage, quel est l'avantage d'avoir un chien ?",
+     "options": [
+      "不用花时间",
+      "很省钱",
+      "让人更愿意散步",
+      "能保护家"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "作者建议养狗以前：",
+     "question_fr": "★ Avant d'avoir un chien, l'auteur conseille de :",
+     "options": [
+      "先买一个大房子",
+      "先学会看病",
+      "问问邻居",
+      "想清楚有没有时间"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "4-read_passage-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "李明大学学的是法律，毕业以后在一家律师事务所工作。工作了三年，他发现自己更喜欢做饭，于是辞了工作，开了一家小饭馆。刚开始的时候，家人都不理解，饭馆的生意也不太好。但是他没有放弃，不断学习新的菜，现在他的饭馆已经很有名了。",
+   "fr": "Li Ming a étudié le droit à l'université, puis a travaillé dans un cabinet d'avocats. Au bout de trois ans, il s'est rendu compte qu'il préférait cuisiner ; il a démissionné et ouvert un petit restaurant. Au début, sa famille ne comprenait pas et les affaires n'allaient pas très bien. Mais il n'a pas abandonné et a sans cesse appris de nouveaux plats ; aujourd'hui son restaurant est très connu.",
+   "items": [
+    {
+     "question": "李明为什么开饭馆？",
+     "question_fr": "★ Pourquoi Li Ming a-t-il ouvert un restaurant ?",
+     "options": [
+      "找不到工作",
+      "家人让他开",
+      "更喜欢做饭",
+      "工资太低"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "饭馆刚开的时候：",
+     "question_fr": "★ Quand le restaurant venait d'ouvrir :",
+     "options": [
+      "生意不太好",
+      "他想放弃",
+      "家人很支持",
+      "客人很多"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "4-read_passage-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "研究发现，每天午饭后睡二十到三十分钟，对身体很有好处。午睡可以让人下午不容易累，工作和学习也更好。但是午睡时间不能太长，超过一个小时，人反而会觉得更累。",
+   "fr": "Des recherches montrent qu'une sieste de vingt à trente minutes après le déjeuner fait beaucoup de bien. On se fatigue moins l'après-midi, et on travaille ou étudie mieux. Mais elle ne doit pas être trop longue : au-delà d'une heure, on se sent au contraire encore plus fatigué.",
+   "items": [
+    {
+     "question": "午睡多长时间最好？",
+     "question_fr": "★ Quelle est la meilleure durée de sieste ?",
+     "options": [
+      "一个小时",
+      "十分钟以内",
+      "两个小时",
+      "二十到三十分钟"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "午睡时间太长会怎么样？",
+     "question_fr": "★ Que se passe-t-il si la sieste est trop longue ?",
+     "options": [
+      "更舒服",
+      "睡不着",
+      "更想吃饭",
+      "更累"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "4-read_passage-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 4,
+   "text": "我们家楼下新开了一家超市。这家超市十分重视东西的质量，卖的食物既新鲜{1}，所以开业不到一个月，就有了很多老顾客。超市的服务员也很热情，{2}。另外，买的东西多的话，{3}。",
+   "fr": "Un nouveau supermarché a ouvert en bas de chez nous. Il fait très attention à la qualité : ses produits sont frais et bon marché, si bien qu'en moins d'un mois il a déjà beaucoup d'habitués. Les employés sont aussi très aimables et répondent patiemment à toutes les questions. Et si on achète beaucoup, ils livrent gratuitement à domicile.",
+   "items": [
+    {
+     "options": [
+      "也很贵",
+      "但是不好吃",
+      "又便宜"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "我很少去那儿买东西",
+      "有问题他们都会耐心地回答",
+      "所以东西都卖完了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "就要多付钱",
+      "还可以免费送到家里",
+      "他们就不卖了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-cloze-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 4,
+   "text": "现在很多年轻人喜欢晚睡。他们常常{1}，第二天上班的时候就没有精神。其实，晚睡对身体的影响非常大，{2}。医生建议，每天最好在十一点以前睡觉，{3}。",
+   "fr": "Aujourd'hui, beaucoup de jeunes se couchent tard. Ils jouent souvent sur leur téléphone jusqu'à une ou deux heures du matin, et le lendemain au travail ils n'ont aucune énergie. En réalité, se coucher tard a beaucoup d'effet sur la santé : avec le temps, on tombe facilement malade. Les médecins conseillent de se coucher avant vingt-trois heures et de dormir au moins sept heures.",
+   "items": [
+    {
+     "options": [
+      "玩儿手机玩儿到一两点",
+      "早上六点就起床",
+      "中午不吃饭"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "所以大家都很健康",
+      "但是工作会更好",
+      "时间长了容易生病"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "每天至少睡七个小时",
+      "早上不要吃早饭",
+      "睡觉以前多喝咖啡"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "4-cloze-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 4,
+   "text": "我的家乡是一个美丽的小城，{1}。春天的时候，到处都是花；夏天不太热，{2}。虽然这几年我一直在大城市工作，但是{3}。",
+   "fr": "Ma ville natale est une belle petite ville, entourée de montagnes et traversée par une rivière. Au printemps, il y a des fleurs partout ; l'été n'est pas trop chaud, beaucoup de gens viennent y passer les vacances. Même si je travaille en grande ville depuis quelques années, j'y retourne chaque année voir mes parents.",
+   "items": [
+    {
+     "options": [
+      "城里的车非常多",
+      "四周都是山，中间有一条河",
+      "那儿的冬天特别长"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "很多人去那儿度假",
+      "所以没有人去",
+      "大家都不愿意出门"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "我已经忘了那里",
+      "我再也没回去过",
+      "每年都回去看父母"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-cloze-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 4,
+   "text": "学习外语的时候，很多人只注意记单词和语法，{1}。其实，语言是用来交流的，{2}。所以，我们应该多找机会跟别人说，{3}，这样才能真正学好一门外语。",
+   "fr": "En apprenant une langue étrangère, beaucoup ne se concentrent que sur le vocabulaire et la grammaire, et négligent l'oral. Or une langue sert à communiquer : si on ne parle jamais, on ne saura jamais bien l'utiliser. Il faut donc chercher des occasions de parler avec les autres et ne pas avoir peur de faire des fautes : c'est ainsi qu'on apprend vraiment une langue.",
+   "items": [
+    {
+     "options": [
+      "也很喜欢跟人聊天儿",
+      "却不重视练习口语",
+      "所以说得很流利"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "所以不用开口说话",
+      "单词比说话更重要",
+      "只看不说永远也用不好"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "最好一个人练习",
+      "一定要先写下来",
+      "不要害怕说错"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-cloze-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "结果一看就看到了晚上十二点。",
+    "我昨天去书店买了两本小说。",
+    "回家以后，我马上开始看其中的一本。"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "fr": "Hier, je suis allé acheter deux romans à la librairie. En rentrant, je me suis tout de suite mis à en lire un. Résultat, j'ai lu jusqu'à minuit.",
+   "id": "4-order-001",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "虽然这家饭馆离我家很远，",
+    "所以我每个周末都要去一次。",
+    "但是它的菜做得特别好吃，"
+   ],
+   "answer": [
+    0,
+    2,
+    1
+   ],
+   "fr": "Bien que ce restaurant soit loin de chez moi, ses plats sont délicieux, alors j'y vais chaque week-end.",
+   "id": "4-order-002",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "他只好在家看了一天电视。",
+    "小王本来打算周末去爬山，",
+    "可是周六早上突然下起了大雨，"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "fr": "Xiao Wang comptait faire de la montagne ce week-end, mais samedi matin il s'est soudain mis à pleuvoir à verse ; il a dû passer la journée à regarder la télé.",
+   "id": "4-order-003",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "很多人以为学汉语很难，",
+    "学起来并没有那么难。",
+    "其实只要找到好的方法，"
+   ],
+   "answer": [
+    0,
+    2,
+    1
+   ],
+   "fr": "Beaucoup pensent que le chinois est difficile ; en fait, avec une bonne méthode, ce n'est pas si dur.",
+   "id": "4-order-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "下个月他就要退休了，",
+    "学生们准备给他开一个告别会。",
+    "张老师在这所学校工作了三十年，"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "Le professeur Zhang travaille dans cette école depuis trente ans ; il part à la retraite le mois prochain, et les élèves préparent une fête d'adieu.",
+   "id": "4-order-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "我的手机突然没电了，",
+    "真不好意思。",
+    "所以没能及时给你回电话，"
+   ],
+   "answer": [
+    0,
+    2,
+    1
+   ],
+   "fr": "Mon téléphone s'est soudain déchargé, c'est pour ça que je n'ai pas pu te rappeler à temps, vraiment désolé.",
+   "id": "4-order-006",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "为了能早点儿适应这里的生活，",
+    "现在已经交了很多朋友。",
+    "他每天都跟邻居聊天儿，"
+   ],
+   "answer": [
+    0,
+    2,
+    1
+   ],
+   "fr": "Pour s'adapter plus vite à la vie ici, il discute tous les jours avec ses voisins ; maintenant il s'est déjà fait beaucoup d'amis.",
+   "id": "4-order-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "只有两个人没及格。",
+    "大部分同学都通过了，",
+    "这次考试的题目不太难，"
+   ],
+   "answer": [
+    2,
+    1,
+    0
+   ],
+   "fr": "Les questions de cet examen n'étaient pas très difficiles ; la plupart des élèves ont réussi, seuls deux ont échoué.",
+   "id": "4-order-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "我觉得天气很好，没有听她的，",
+    "妈妈让我出门的时候带上雨伞，",
+    "结果下午在路上遇到了大雨。"
+   ],
+   "answer": [
+    1,
+    0,
+    2
+   ],
+   "fr": "Maman m'a dit de prendre un parapluie en sortant ; trouvant qu'il faisait beau, je ne l'ai pas écoutée, et l'après-midi je me suis retrouvé sous une grosse averse.",
+   "id": "4-order-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "毕业以后又来中国留学了。",
+    "他从小就对中国文化很感兴趣，",
+    "大学的时候选择了学汉语，"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "fr": "Il s'intéresse à la culture chinoise depuis tout petit ; à l'université il a choisi d'étudier le chinois, et après son diplôme il est venu étudier en Chine.",
+   "id": "4-order-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "不过工作环境很好，同事们也很友好，",
+    "这家公司的工资不算高，",
+    "所以我打算在这儿多工作几年。"
+   ],
+   "answer": [
+    1,
+    0,
+    2
+   ],
+   "fr": "Le salaire dans cette entreprise n'est pas élevé, mais l'environnement de travail est agréable et les collègues sympathiques, donc je compte y rester encore quelques années.",
+   "id": "4-order-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "上个星期我感冒了，",
+    "吃了几天药才好。",
+    "一直咳嗽，还发烧，"
+   ],
+   "answer": [
+    0,
+    2,
+    1
+   ],
+   "fr": "La semaine dernière j'ai attrapé un rhume ; je n'arrêtais pas de tousser et j'avais de la fièvre, il a fallu plusieurs jours de médicaments pour guérir.",
+   "id": "4-order-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "外面已经下了很厚的雪，",
+    "孩子们都高兴地跑出去玩儿了。",
+    "打开窗户一看，"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "En ouvrant la fenêtre, on a vu qu'une épaisse couche de neige était tombée ; les enfants sont tous sortis jouer, ravis.",
+   "id": "4-order-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "比如唱歌、跳舞、打篮球，",
+    "小李的爱好很多，",
+    "其中他最喜欢的是打篮球。"
+   ],
+   "answer": [
+    1,
+    0,
+    2
+   ],
+   "fr": "Xiao Li a beaucoup de passe-temps, comme chanter, danser ou jouer au basket ; celui qu'il préfère, c'est le basket.",
+   "id": "4-order-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "可是他到七点半才来，",
+    "让我等了半个小时。",
+    "我们本来约好七点见面，"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "On avait rendez-vous à sept heures, mais il n'est arrivé qu'à sept heures et demie : il m'a fait attendre une demi-heure.",
+   "id": "4-order-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "也不容易生病。",
+    "只要你每天坚持锻炼，",
+    "身体就会越来越好，"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "fr": "Si tu fais de l'exercice tous les jours, ta santé s'améliorera et tu tomberas moins facilement malade.",
+   "id": "4-order-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "现在已经能跟中国人聊天儿了。",
+    "一句汉语也不会说，",
+    "我第一次来北京的时候，"
+   ],
+   "answer": [
+    2,
+    1,
+    0
+   ],
+   "fr": "La première fois que je suis venu à Pékin, je ne parlais pas un mot de chinois ; maintenant je peux déjà discuter avec des Chinois.",
+   "id": "4-order-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "可是太大了，",
+    "能不能换一件小一点儿的？",
+    "这件衣服的颜色很好看，"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "La couleur de ce vêtement est jolie, mais il est trop grand ; est-ce que je peux en échanger un plus petit ?",
+   "id": "4-order-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "有什么事你可以先找他的助理。",
+    "要下周三才回来，",
+    "经理今天去上海出差了，"
+   ],
+   "answer": [
+    2,
+    1,
+    0
+   ],
+   "fr": "Le directeur est parti en déplacement à Shanghai aujourd'hui et ne revient que mercredi prochain ; si tu as besoin, adresse-toi d'abord à son assistant.",
+   "id": "4-order-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "不管刮风还是下雨，",
+    "他每天早上都去公园跑步，",
+    "从来没有停过。"
+   ],
+   "answer": [
+    1,
+    0,
+    2
+   ],
+   "fr": "Il va courir au parc tous les matins, qu'il vente ou qu'il pleuve ; il ne s'est jamais arrêté.",
+   "id": "4-order-020",
    "versions": [
     "2.0",
     "3.0"
