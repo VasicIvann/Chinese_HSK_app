@@ -10,6 +10,9 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/setup.ts"],
     globals: true,
+    // The first test of a file also pays for loading its modules: under load (CI, whole
+    // suite in parallel) that can pass the default 5 s.
+    testTimeout: 15000,
   },
   resolve: {
     alias: {

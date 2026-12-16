@@ -7859,6 +7859,5151 @@
      "why": "X什么 exprime ici que la peur est injustifiée."
     }
    ]
+  },
+  {
+   "id": "4-01",
+   "code": "四01",
+   "level": 4,
+   "no": 211,
+   "item": "词类",
+   "category": "动词",
+   "detail": "能愿动词",
+   "content": "得",
+   "title": "得 (děi) : devoir, il faut",
+   "explanation": "Prononcé děi, 得 est un verbe modal oral : « il faut, devoir ». 得 + verbe. La négation n'est pas 不得 mais 不用 ou 不必.",
+   "pattern": "sujet + 得 (děi) + verbe",
+   "examples": [
+    {
+     "zh": "时间不早了，我得走了。",
+     "fr": "Il est tard, je dois y aller."
+    },
+    {
+     "zh": "这件事你得自己决定。",
+     "fr": "Cette affaire, tu dois la décider toi-même."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "明天考试，今天晚上我（　）好好复习。",
+     "options": [
+      "得",
+      "肯",
+      "敢"
+     ],
+     "answer": 0,
+     "why": "Une obligation → 得 (děi)."
+    }
+   ]
+  },
+  {
+   "id": "4-02",
+   "code": "四02",
+   "level": 4,
+   "no": 212,
+   "item": "词类",
+   "category": "代词",
+   "detail": "人称代词",
+   "content": "人家",
+   "title": "人家 : les autres / moi (pronom)",
+   "explanation": "人家 désigne « les autres, autrui » (人家都去了). À l'oral, il peut aussi désigner une personne précise déjà mentionnée, ou même le locuteur lui-même, avec une nuance affective : 人家不想去嘛 (moi, je ne veux pas !).",
+   "pattern": "人家 + verbe…",
+   "examples": [
+    {
+     "zh": "你看人家小王，工作多认真！",
+     "fr": "Regarde Xiao Wang, comme il travaille sérieusement !"
+    },
+    {
+     "zh": "别总拿人家的东西。",
+     "fr": "Ne prends pas toujours les affaires des autres."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "你别生气了，（　）也不是故意的。",
+     "options": [
+      "自己",
+      "人家",
+      "大家"
+     ],
+     "answer": 1,
+     "why": "Il s'agit d'une autre personne déjà connue → 人家."
+    }
+   ]
+  },
+  {
+   "id": "4-03",
+   "code": "四03",
+   "level": 4,
+   "no": 213,
+   "item": "词类",
+   "category": "量词",
+   "detail": "名量词",
+   "content": "打、袋、根、卷、棵、批",
+   "title": "Classificateurs : 打、袋、根、卷、棵、批",
+   "explanation": "打 (dá) = douzaine (一打鸡蛋) · 袋 = sac, sachet (一袋米) · 根 = objets longs et fins (一根筷子、一根香蕉) · 卷 = rouleau (一卷纸) · 棵 = arbres et plantes (一棵树) · 批 = lot, groupe (一批货、一批学生).",
+   "pattern": "nombre + 打 / 袋 / 根 / 卷 / 棵 / 批 + nom",
+   "examples": [
+    {
+     "zh": "院子里有两棵苹果树。",
+     "fr": "Il y a deux pommiers dans la cour."
+    },
+    {
+     "zh": "这批产品下周就能送到。",
+     "fr": "Ce lot de produits arrivera la semaine prochaine."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他一顿饭能吃三（　）香蕉。",
+     "options": [
+      "棵",
+      "卷",
+      "根"
+     ],
+     "answer": 2,
+     "why": "Une banane est longue et fine → 根."
+    }
+   ]
+  },
+  {
+   "id": "4-04",
+   "code": "四04",
+   "level": 4,
+   "no": 214,
+   "item": "词类",
+   "category": "量词",
+   "detail": "借用量词",
+   "content": "（1）名量词：碗、脸、手、屋子、桌子 \n（2）动量词：刀、针",
+   "title": "Noms et verbes empruntés comme classificateurs : 一碗、一脸、一刀…",
+   "explanation": "Un nom de contenant ou de surface sert de classificateur : 一碗饭、一桌子菜、一屋子人、一脸汗、一手油 (souvent avec l'idée de « plein de »). Certains noms d'instruments comptent une action : 打了一针 (une piqûre), 砍了一刀 (un coup de couteau).",
+   "pattern": "一 + 碗 / 脸 / 手 / 屋子 / 桌子 + nom · verbe + 一刀 / 一针",
+   "examples": [
+    {
+     "zh": "妈妈做了一桌子菜。",
+     "fr": "Maman a préparé toute une table de plats."
+    },
+    {
+     "zh": "他跑回来，一脸的汗。",
+     "fr": "Il est revenu en courant, le visage couvert de sueur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "生日那天，家里来了一（　）客人，特别热闹。",
+     "options": [
+      "棵",
+      "根",
+      "屋子"
+     ],
+     "answer": 2,
+     "why": "« Une pièce pleine d'invités » → 一屋子."
+    }
+   ]
+  },
+  {
+   "id": "4-05",
+   "code": "四05",
+   "level": 4,
+   "no": 215,
+   "item": "词类",
+   "category": "副词",
+   "detail": "程度副词",
+   "content": "格外、极、极其",
+   "title": "格外、极、极其 : extrêmement",
+   "explanation": "格外 = particulièrement, plus que d'habitude (今天格外冷). 极 = extrêmement, devant l'adjectif (极少) ou en complément 好极了. 极其 = extrêmement, plus écrit, devant des mots de deux syllabes (极其重要).",
+   "pattern": "格外 / 极 / 极其 + adjectif · adjectif + 极了",
+   "examples": [
+    {
+     "zh": "雪后的公园格外安静。",
+     "fr": "Après la neige, le parc est particulièrement calme."
+    },
+    {
+     "zh": "这个问题极其复杂。",
+     "fr": "Ce problème est extrêmement complexe."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "好久没见到老朋友，大家都（　）高兴。",
+     "options": [
+      "共",
+      "格外",
+      "未必"
+     ],
+     "answer": 1,
+     "why": "Plus que d'habitude → 格外."
+    }
+   ]
+  },
+  {
+   "id": "4-06",
+   "code": "四06",
+   "level": 4,
+   "no": 216,
+   "item": "词类",
+   "category": "副词",
+   "detail": "范围、协同副词",
+   "content": "共",
+   "title": "共 : en tout, ensemble",
+   "explanation": "共 (souvent 一共 ou 总共) donne un total : 共三十人. Plus écrit, il peut aussi vouloir dire « ensemble » : 共同、共有.",
+   "pattern": "共 + nombre (+ classificateur + nom)",
+   "examples": [
+    {
+     "zh": "这本书共有十二章。",
+     "fr": "Ce livre compte douze chapitres en tout."
+    },
+    {
+     "zh": "这次活动共来了两百多人。",
+     "fr": "Plus de deux cents personnes sont venues en tout."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "我们班（　）有三十五个学生。",
+     "options": [
+      "却",
+      "极",
+      "共"
+     ],
+     "answer": 2,
+     "why": "Un total → 共."
+    }
+   ]
+  },
+  {
+   "id": "4-07",
+   "code": "四07",
+   "level": 4,
+   "no": 217,
+   "item": "词类",
+   "category": "副词",
+   "detail": "时间副词",
+   "content": "按时、即将、急忙、渐渐、尽快",
+   "title": "按时、即将、急忙、渐渐、尽快 : adverbes de temps",
+   "explanation": "按时 = à l'heure prévue · 即将 = sur le point de (écrit) · 急忙 = en hâte · 渐渐 = peu à peu · 尽快 = le plus vite possible.",
+   "pattern": "按时 / 即将 / 急忙 / 渐渐 / 尽快 + verbe",
+   "examples": [
+    {
+     "zh": "天渐渐黑了。",
+     "fr": "La nuit tombe peu à peu."
+    },
+    {
+     "zh": "请尽快给我回复。",
+     "fr": "Répondez-moi le plus vite possible, s'il vous plaît."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "比赛（　）开始，请大家回到座位上。",
+     "options": [
+      "按时",
+      "即将",
+      "渐渐"
+     ],
+     "answer": 1,
+     "why": "Sur le point de commencer → 即将."
+    }
+   ]
+  },
+  {
+   "id": "4-08",
+   "code": "四08",
+   "level": 4,
+   "no": 218,
+   "item": "词类",
+   "category": "副词",
+   "detail": "频率、重复副词",
+   "content": "一再、再三",
+   "title": "一再、再三 : à plusieurs reprises",
+   "explanation": "一再 et 再三 = à maintes reprises, avec insistance : 他一再道歉 · 我再三考虑. 再三 peut aussi suivre le verbe : 考虑再三.",
+   "pattern": "一再 / 再三 + verbe · verbe + 再三",
+   "examples": [
+    {
+     "zh": "医生一再提醒他少喝酒。",
+     "fr": "Le médecin lui a rappelé à maintes reprises de boire moins."
+    },
+    {
+     "zh": "经过再三考虑，我决定留下来。",
+     "fr": "Après mûre réflexion, j'ai décidé de rester."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "妈妈（　）叮嘱我路上注意安全。",
+     "options": [
+      "共",
+      "再三",
+      "却"
+     ],
+     "answer": 1,
+     "why": "À plusieurs reprises → 再三."
+    }
+   ]
+  },
+  {
+   "id": "4-09",
+   "code": "四09",
+   "level": 4,
+   "no": 219,
+   "item": "词类",
+   "category": "副词",
+   "detail": "关联副词",
+   "content": "却",
+   "title": "却 : pourtant, mais",
+   "explanation": "却 marque une opposition ; c'est un adverbe, placé APRÈS le sujet, devant le verbe : 他很累，却不想睡. Il peut s'ajouter à 但是 / 可是.",
+   "pattern": "…，sujet + 却 + verbe / adjectif",
+   "examples": [
+    {
+     "zh": "天气很冷，他却只穿了一件衬衫。",
+     "fr": "Il fait très froid, pourtant il ne porte qu'une chemise."
+    },
+    {
+     "zh": "东西不多，价格却很贵。",
+     "fr": "Il n'y a pas grand-chose, mais c'est très cher."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他学了三年汉语，（　）还不敢跟中国人说话。",
+     "options": [
+      "却",
+      "共",
+      "极"
+     ],
+     "answer": 0,
+     "why": "Opposition entre les deux parties → 却."
+    }
+   ]
+  },
+  {
+   "id": "4-10",
+   "code": "四10",
+   "level": 4,
+   "no": 220,
+   "item": "词类",
+   "category": "副词",
+   "detail": "否定副词",
+   "content": "未必",
+   "title": "未必 : pas forcément",
+   "explanation": "未必 = pas nécessairement, il n'est pas sûr que : 贵的东西未必好. Plus écrit que 不一定.",
+   "pattern": "sujet + 未必 + verbe / adjectif",
+   "examples": [
+    {
+     "zh": "他说的未必是真的。",
+     "fr": "Ce qu'il dit n'est pas forcément vrai."
+    },
+    {
+     "zh": "成绩好的学生未必能力强。",
+     "fr": "Un élève qui a de bonnes notes n'est pas forcément très capable."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "外国的月亮（　）比中国的圆。",
+     "options": [
+      "未必",
+      "竟然",
+      "共"
+     ],
+     "answer": 0,
+     "why": "« Pas forcément » → 未必."
+    }
+   ]
+  },
+  {
+   "id": "4-11",
+   "code": "四11",
+   "level": 4,
+   "no": 221,
+   "item": "词类",
+   "category": "副词",
+   "detail": "情态副词",
+   "content": "几乎、似乎",
+   "title": "几乎、似乎 : presque / il semble",
+   "explanation": "几乎 = presque, à peu près (几乎每天) ; 几乎 + 没 = « presque pas ». 似乎 = il semble que, on dirait (他似乎不高兴).",
+   "pattern": "几乎 + verbe / nombre · 似乎 + verbe / adjectif",
+   "examples": [
+    {
+     "zh": "我几乎每天都去跑步。",
+     "fr": "Je vais courir presque tous les jours."
+    },
+    {
+     "zh": "他似乎知道了这件事。",
+     "fr": "Il semble qu'il soit au courant."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他看起来很累，（　）一夜没睡。",
+     "options": [
+      "共",
+      "似乎",
+      "几乎"
+     ],
+     "answer": 1,
+     "why": "Une impression → 似乎 (« on dirait que »)."
+    }
+   ]
+  },
+  {
+   "id": "4-12",
+   "code": "四12",
+   "level": 4,
+   "no": 222,
+   "item": "词类",
+   "category": "副词",
+   "detail": "语气副词",
+   "content": "的确、反而、还4、竟然、究竟",
+   "title": "的确、反而、还、竟然、究竟 : adverbes de modalité",
+   "explanation": "的确 = vraiment, effectivement · 反而 = au contraire (contre l'attente) · 还 = (ton) quand même, même (他还是老师呢！) · 竟然 = contre toute attente · 究竟 = au juste, finalement (dans une question).",
+   "pattern": "sujet + 的确 / 反而 / 竟然 / 究竟 + verbe",
+   "examples": [
+    {
+     "zh": "吃了药，病不但没好，反而更重了。",
+     "fr": "Après le médicament, il ne va pas mieux, au contraire c'est pire."
+    },
+    {
+     "zh": "你究竟想说什么？",
+     "fr": "Qu'est-ce que tu veux dire au juste ?"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这么简单的题，他（　）做错了。",
+     "options": [
+      "竟然",
+      "的确",
+      "究竟"
+     ],
+     "answer": 0,
+     "why": "Contre toute attente → 竟然."
+    }
+   ]
+  },
+  {
+   "id": "4-13",
+   "code": "四13",
+   "level": 4,
+   "no": 223,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出时间、处所",
+   "content": "自",
+   "title": "自 : depuis, de (écrit)",
+   "explanation": "自 = 从 en style écrit : origine dans le temps ou l'espace. 自……以来 (depuis), 来自 (venir de).",
+   "pattern": "自 + temps / lieu · 来自 + lieu",
+   "examples": [
+    {
+     "zh": "这些学生来自世界各地。",
+     "fr": "Ces étudiants viennent du monde entier."
+    },
+    {
+     "zh": "本规定自下月一日起实行。",
+     "fr": "Ce règlement s'applique à partir du premier du mois prochain."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他来（　）一个小城市。",
+     "options": [
+      "替",
+      "自",
+      "对"
+     ],
+     "answer": 1,
+     "why": "来自 = venir de."
+    }
+   ]
+  },
+  {
+   "id": "4-14",
+   "code": "四14",
+   "level": 4,
+   "no": 224,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出对象",
+   "content": "对于",
+   "title": "对于 : quant à, à l'égard de",
+   "explanation": "对于 introduit la chose dont on parle ou envers laquelle on a une attitude ; plus écrit que 对. Il peut se placer en tête de phrase : 对于这个问题，……",
+   "pattern": "对于 + nom，… · sujet + 对于 + nom + verbe",
+   "examples": [
+    {
+     "zh": "对于这个问题，大家的看法不一样。",
+     "fr": "Sur cette question, les avis divergent."
+    },
+    {
+     "zh": "对于留学生来说，适应环境很重要。",
+     "fr": "Pour les étudiants étrangers, s'adapter est important."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）你的建议，我们会认真考虑。",
+     "options": [
+      "关于",
+      "对于",
+      "替"
+     ],
+     "answer": 1,
+     "why": "L'attitude envers la proposition → 对于."
+    }
+   ]
+  },
+  {
+   "id": "4-15",
+   "code": "四15",
+   "level": 4,
+   "no": 225,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出对象",
+   "content": "关于",
+   "title": "关于 : au sujet de, concernant",
+   "explanation": "关于 indique le sujet, le thème : 关于中国历史的书. En tête de phrase, 关于 + thème ; il ne se place pas entre le sujet et le verbe (contrairement à 对于).",
+   "pattern": "关于 + thème (+ 的 + nom)",
+   "examples": [
+    {
+     "zh": "我买了一本关于中国文化的书。",
+     "fr": "J'ai acheté un livre sur la culture chinoise."
+    },
+    {
+     "zh": "关于放假的安排，明天再通知。",
+     "fr": "Pour les vacances, on vous préviendra demain."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这是一部（　）友谊的电影。",
+     "options": [
+      "自",
+      "对于",
+      "关于"
+     ],
+     "answer": 2,
+     "why": "Le thème du film → 关于."
+    }
+   ]
+  },
+  {
+   "id": "4-16",
+   "code": "四16",
+   "level": 4,
+   "no": 226,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出对象",
+   "content": "替",
+   "title": "替 : à la place de, pour",
+   "explanation": "替 + personne + verbe = faire quelque chose pour quelqu'un, à sa place : 我替你去 · 替你高兴 (être content pour toi).",
+   "pattern": "替 + personne + verbe",
+   "examples": [
+    {
+     "zh": "你忙的话，我替你去开会。",
+     "fr": "Si tu es occupé, j'irai à la réunion à ta place."
+    },
+    {
+     "zh": "听说你考上了，我真替你高兴。",
+     "fr": "J'ai appris que tu as réussi, je suis vraiment content pour toi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他病了，今天我（　）他上课。",
+     "options": [
+      "关于",
+      "对于",
+      "替"
+     ],
+     "answer": 2,
+     "why": "À sa place → 替."
+    }
+   ]
+  },
+  {
+   "id": "4-17",
+   "code": "四17",
+   "level": 4,
+   "no": 227,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出凭借、依据",
+   "content": "根据",
+   "title": "根据 : d'après, selon",
+   "explanation": "根据 + base, source = d'après, en se fondant sur : 根据天气预报 · 根据大家的意见.",
+   "pattern": "根据 + nom，…",
+   "examples": [
+    {
+     "zh": "根据天气预报，明天有大雨。",
+     "fr": "D'après la météo, il y aura de fortes pluies demain."
+    },
+    {
+     "zh": "这部电影是根据一本小说改编的。",
+     "fr": "Ce film est adapté d'un roman."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）调查，大部分人每天上网超过三个小时。",
+     "options": [
+      "根据",
+      "自",
+      "替"
+     ],
+     "answer": 0,
+     "why": "La source de l'information → 根据."
+    }
+   ]
+  },
+  {
+   "id": "4-18",
+   "code": "四18",
+   "level": 4,
+   "no": 228,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出凭借、依据",
+   "content": "作为",
+   "title": "作为 : en tant que",
+   "explanation": "作为 + rôle, identité = en tant que : 作为老师，…… Il peut aussi être un verbe : 把……作为…… (considérer comme).",
+   "pattern": "作为 + rôle，…",
+   "examples": [
+    {
+     "zh": "作为学生，学习是最重要的。",
+     "fr": "En tant qu'étudiant, l'étude est ce qu'il y a de plus important."
+    },
+    {
+     "zh": "作为父母，应该多陪孩子。",
+     "fr": "En tant que parents, il faut passer du temps avec ses enfants."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）一名医生，他每天都很忙。",
+     "options": [
+      "关于",
+      "作为",
+      "根据"
+     ],
+     "answer": 1,
+     "why": "Une identité, un rôle → 作为."
+    }
+   ]
+  },
+  {
+   "id": "4-19",
+   "code": "四19",
+   "level": 4,
+   "no": 229,
+   "item": "词类",
+   "category": "连词",
+   "detail": "连接词或词组",
+   "content": "并2、以及",
+   "title": "并、以及 : et (écrit)",
+   "explanation": "并 relie deux verbes ou propositions : « et (en plus) » (讨论并通过了). 以及 relie des noms ou groupes, souvent pour le dernier élément d'une liste : 老师、学生以及家长.",
+   "pattern": "verbe 1 + 并 + verbe 2 · A、B 以及 C",
+   "examples": [
+    {
+     "zh": "会议讨论并通过了这个计划。",
+     "fr": "La réunion a discuté et adopté ce plan."
+    },
+    {
+     "zh": "请写下你的姓名、地址以及电话。",
+     "fr": "Écrivez votre nom, votre adresse et votre téléphone."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "公司的员工、领导（　）他们的家人都参加了晚会。",
+     "options": [
+      "替",
+      "却",
+      "以及"
+     ],
+     "answer": 2,
+     "why": "Dernier élément d'une liste de noms → 以及."
+    }
+   ]
+  },
+  {
+   "id": "4-20",
+   "code": "四20",
+   "level": 4,
+   "no": 230,
+   "item": "词类",
+   "category": "连词",
+   "detail": "连接分句或句子",
+   "content": "此外、而1、而是、既然、可见、甚至、假如、总之",
+   "title": "此外、而、而是、既然、可见、甚至、假如、总之 : connecteurs",
+   "explanation": "此外 = en outre · 而 = et / mais (opposition légère) · 而是 = mais plutôt (après 不是) · 既然 = puisque · 可见 = on voit donc que · 甚至 = et même · 假如 = si (supposition) · 总之 = bref, en somme.",
+   "pattern": "…，此外 / 可见 / 总之，…",
+   "examples": [
+    {
+     "zh": "这里交通方便，此外，房租也不贵。",
+     "fr": "Ici, les transports sont pratiques ; en outre, le loyer n'est pas cher."
+    },
+    {
+     "zh": "他连饭都没吃，可见有多忙。",
+     "fr": "Il n'a même pas mangé : on voit à quel point il est occupé."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "有的人喜欢热闹，（　）有的人喜欢安静。",
+     "options": [
+      "此外",
+      "而",
+      "总之"
+     ],
+     "answer": 1,
+     "why": "Opposition légère entre deux cas → 而."
+    }
+   ]
+  },
+  {
+   "id": "4-21",
+   "code": "四21",
+   "level": 4,
+   "no": 231,
+   "item": "词类",
+   "category": "助词",
+   "detail": "其他助词",
+   "content": "似的",
+   "title": "似的 : comme, on dirait",
+   "explanation": "(像 / 好像) + nom / proposition + 似的 = comme, comme si : 像孩子似的 · 好像什么都没发生似的.",
+   "pattern": "(像 / 好像) + X + 似的",
+   "examples": [
+    {
+     "zh": "他高兴得像个孩子似的。",
+     "fr": "Il est content comme un enfant."
+    },
+    {
+     "zh": "她好像什么都知道似的。",
+     "fr": "On dirait qu'elle sait tout."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "外面下着大雨，天黑得像晚上（　）。",
+     "options": [
+      "却",
+      "以及",
+      "似的"
+     ],
+     "answer": 2,
+     "why": "Une comparaison → 像……似的."
+    }
+   ]
+  },
+  {
+   "id": "4-22",
+   "code": "四22",
+   "level": 4,
+   "no": 232,
+   "item": "词类",
+   "category": "叹词",
+   "detail": "",
+   "content": "啊2",
+   "title": "啊 (interjection) : ah !, hein ?",
+   "explanation": "啊 en tête de phrase exprime l'étonnement, la compréhension ou la demande de répétition ; le ton change le sens : 啊 (á) ? = « hein ? » ; 啊 (à) = « ah, d'accord ».",
+   "pattern": "啊，… / 啊？",
+   "examples": [
+    {
+     "zh": "啊？你说什么？我没听清楚。",
+     "fr": "Hein ? Tu dis quoi ? Je n'ai pas bien entendu."
+    },
+    {
+     "zh": "啊，原来是你！",
+     "fr": "Ah, c'est toi !"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）？明天就考试？我还没复习呢！",
+     "options": [
+      "啊",
+      "却",
+      "似的"
+     ],
+     "answer": 0,
+     "why": "L'étonnement en tête de phrase → 啊."
+    }
+   ]
+  },
+  {
+   "id": "4-23",
+   "code": "四23",
+   "level": 4,
+   "no": 233,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "大A大B",
+   "title": "大A大B : expression à quatre caractères",
+   "explanation": "大 + A + 大 + B, avec deux mots de sens proche, insiste sur l'ampleur : 大吃大喝 (faire bombance), 大鱼大肉 (des plats riches), 大红大紫 (très en vogue).",
+   "pattern": "大 + A + 大 + B",
+   "examples": [
+    {
+     "zh": "过年的时候大家常常大吃大喝。",
+     "fr": "Au Nouvel An, on fait souvent bombance."
+    },
+    {
+     "zh": "医生说他不能再吃大鱼大肉了。",
+     "fr": "Le médecin dit qu'il ne doit plus manger aussi riche."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "周末朋友聚会，我们（　），花了不少钱。",
+     "options": [
+      "一上一下",
+      "一来一去",
+      "大吃大喝"
+     ],
+     "answer": 2,
+     "why": "大吃大喝 = manger et boire avec excès."
+    }
+   ]
+  },
+  {
+   "id": "4-24",
+   "code": "四24",
+   "level": 4,
+   "no": 234,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "一A一B",
+   "title": "一A一B : expression à quatre caractères",
+   "explanation": "一 + A + 一 + B : deux actions qui alternent (一问一答, 一来一去), deux éléments opposés ou complémentaires (一上一下), ou une petite quantité (一草一木).",
+   "pattern": "一 + A + 一 + B",
+   "examples": [
+    {
+     "zh": "老师和学生一问一答，课堂气氛很好。",
+     "fr": "Le professeur et les élèves se répondent, l'ambiance est bonne."
+    },
+    {
+     "zh": "一来一去要花两个小时。",
+     "fr": "L'aller-retour prend deux heures."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "从家到公司，（　）要三个小时，太远了。",
+     "options": [
+      "一来一去",
+      "大吃大喝",
+      "一问一答"
+     ],
+     "answer": 0,
+     "why": "L'aller et le retour → 一来一去."
+    }
+   ]
+  },
+  {
+   "id": "4-25",
+   "code": "四25",
+   "level": 4,
+   "no": 235,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "看来",
+   "title": "看来 : apparemment, on dirait que",
+   "explanation": "看来 introduit une conclusion tirée de ce qu'on voit : 看来要下雨了. Souvent en tête de phrase.",
+   "pattern": "看来，… / 看来 + proposition",
+   "examples": [
+    {
+     "zh": "天这么黑，看来要下雨了。",
+     "fr": "Le ciel est si sombre, on dirait qu'il va pleuvoir."
+    },
+    {
+     "zh": "他还没来，看来是忘了。",
+     "fr": "Il n'est toujours pas là, il a dû oublier."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他一直笑，（　）心情不错。",
+     "options": [
+      "替",
+      "未必",
+      "看来"
+     ],
+     "answer": 2,
+     "why": "Une déduction à partir d'un indice → 看来."
+    }
+   ]
+  },
+  {
+   "id": "4-26",
+   "code": "四26",
+   "level": 4,
+   "no": 236,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "来得及/来不及",
+   "title": "来得及 / 来不及 : avoir / ne pas avoir le temps",
+   "explanation": "来得及 = il est encore temps ; 来不及 = c'est trop tard, pas le temps. Suivis d'un verbe : 来不及吃早饭.",
+   "pattern": "来得及 / 来不及 (+ verbe)",
+   "examples": [
+    {
+     "zh": "别着急，现在出发还来得及。",
+     "fr": "Pas de panique, si on part maintenant on a encore le temps."
+    },
+    {
+     "zh": "我起晚了，来不及吃早饭。",
+     "fr": "Je me suis levé tard, je n'ai pas eu le temps de prendre le petit-déjeuner."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "火车十分钟后就开了，我们恐怕（　）了。",
+     "options": [
+      "来不及",
+      "来得及",
+      "看来"
+     ],
+     "answer": 0,
+     "why": "Il n'y a plus le temps → 来不及."
+    }
+   ]
+  },
+  {
+   "id": "4-27",
+   "code": "四27",
+   "level": 4,
+   "no": 237,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "说不定",
+   "title": "说不定 : peut-être, qui sait",
+   "explanation": "说不定 = il est possible que, qui sait si : 说不定他已经走了. Il exprime une supposition, souvent en tête de proposition.",
+   "pattern": "说不定 + proposition",
+   "examples": [
+    {
+     "zh": "别等了，说不定他今天不来了。",
+     "fr": "N'attendons plus, il ne viendra peut-être pas aujourd'hui."
+    },
+    {
+     "zh": "你去问问，说不定还有票。",
+     "fr": "Va demander, il reste peut-être des billets."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "天这么阴，（　）一会儿要下雨。",
+     "options": [
+      "作为",
+      "来不及",
+      "说不定"
+     ],
+     "answer": 2,
+     "why": "Une supposition → 说不定."
+    }
+   ]
+  },
+  {
+   "id": "4-28",
+   "code": "四28",
+   "level": 4,
+   "no": 238,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "一般来说",
+   "title": "一般来说 : en général",
+   "explanation": "一般来说 introduit une règle générale, souvent en tête de phrase : 一般来说，南方比北方暖和.",
+   "pattern": "一般来说，…",
+   "examples": [
+    {
+     "zh": "一般来说，周末超市的人比较多。",
+     "fr": "En général, il y a plus de monde au supermarché le week-end."
+    },
+    {
+     "zh": "一般来说，孩子学语言比大人快。",
+     "fr": "En règle générale, les enfants apprennent les langues plus vite que les adultes."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　），早上的空气比较新鲜。",
+     "options": [
+      "一般来说",
+      "来得及",
+      "说不定"
+     ],
+     "answer": 0,
+     "why": "Une règle générale → 一般来说."
+    }
+   ]
+  },
+  {
+   "id": "4-29",
+   "code": "四29",
+   "level": 4,
+   "no": 239,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "一+量词+比+一+量词",
+   "title": "一 + classificateur + 比 + 一 + classificateur : de plus en plus",
+   "explanation": "一天比一天、一年比一年、一次比一次… = de jour en jour, d'année en année : la qualité progresse à chaque fois. Suivi d'un adjectif : 天气一天比一天冷.",
+   "pattern": "一 + CL + 比 + 一 + CL + adjectif",
+   "examples": [
+    {
+     "zh": "他的汉语一天比一天好。",
+     "fr": "Son chinois s'améliore de jour en jour."
+    },
+    {
+     "zh": "孩子们一个比一个高。",
+     "fr": "Les enfants sont plus grands les uns que les autres."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "来这儿旅游的人一年（　）一年多。",
+     "options": [
+      "对",
+      "跟",
+      "比"
+     ],
+     "answer": 2,
+     "why": "La structure est 一年比一年 + adjectif."
+    }
+   ]
+  },
+  {
+   "id": "4-30",
+   "code": "四30",
+   "level": 4,
+   "no": 240,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "（自）……以来",
+   "title": "（自）……以来 : depuis",
+   "explanation": "(自 / 从) + moment + 以来 = depuis ce moment jusqu'à maintenant : 自去年以来 · 毕业以来.",
+   "pattern": "(自 / 从) + moment + 以来，…",
+   "examples": [
+    {
+     "zh": "自上个月以来，他一直在加班。",
+     "fr": "Depuis le mois dernier, il fait sans cesse des heures sup'."
+    },
+    {
+     "zh": "毕业以来，我们还没见过面。",
+     "fr": "Depuis le diplôme, on ne s'est pas revus."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "来中国（　），我认识了很多朋友。",
+     "options": [
+      "以来",
+      "以前",
+      "以上"
+     ],
+     "answer": 0,
+     "why": "Depuis un moment jusqu'à maintenant → 以来."
+    }
+   ]
+  },
+  {
+   "id": "4-31",
+   "code": "四31",
+   "level": 4,
+   "no": 241,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "由……组成",
+   "title": "由……组成 : être composé de",
+   "explanation": "A 由 B 组成 = A est composé de B : 我们班由二十个学生组成. 由 introduit les éléments.",
+   "pattern": "ensemble + 由 + éléments + 组成",
+   "examples": [
+    {
+     "zh": "这个代表团由十个人组成。",
+     "fr": "Cette délégation est composée de dix personnes."
+    },
+    {
+     "zh": "水由氢和氧组成。",
+     "fr": "L'eau est composée d'hydrogène et d'oxygène."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这本书（　）五个部分组成。",
+     "options": [
+      "把",
+      "被",
+      "由"
+     ],
+     "answer": 2,
+     "why": "La structure est 由……组成."
+    }
+   ]
+  },
+  {
+   "id": "4-32",
+   "code": "四32",
+   "level": 4,
+   "no": 242,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "在……方面",
+   "title": "在……方面 : dans le domaine de, sur le plan de",
+   "explanation": "在 + domaine + 方面 = sur le plan de, en matière de : 在学习方面 · 在经济方面.",
+   "pattern": "在 + domaine + 方面，…",
+   "examples": [
+    {
+     "zh": "在工作方面，他是我的老师。",
+     "fr": "Sur le plan professionnel, c'est mon maître."
+    },
+    {
+     "zh": "这个城市在交通方面还有很多问题。",
+     "fr": "Cette ville a encore beaucoup de problèmes de transport."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "在生活（　），我们应该多关心老人。",
+     "options": [
+      "方面",
+      "似的",
+      "以来"
+     ],
+     "answer": 0,
+     "why": "La structure est 在……方面."
+    }
+   ]
+  },
+  {
+   "id": "4-33",
+   "code": "四33",
+   "level": 4,
+   "no": 243,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "在……上/下/中",
+   "title": "在……上 / 下 / 中 : sur le plan, sous, dans (abstrait)",
+   "explanation": "Sens abstrait : 在……上 = sur le plan de (在学习上) ; 在……下 = sous (l'effet de) (在老师的帮助下) ; 在……中 = au cours de, dans (在讨论中).",
+   "pattern": "在 + nom + 上 / 下 / 中",
+   "examples": [
+    {
+     "zh": "在大家的帮助下，他很快适应了新工作。",
+     "fr": "Avec l'aide de tous, il s'est vite adapté à son nouveau travail."
+    },
+    {
+     "zh": "在学习中遇到问题，可以问老师。",
+     "fr": "Si tu rencontres un problème en étudiant, tu peux demander au professeur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "在父母的支持（　），她出国留学了。",
+     "options": [
+      "下",
+      "上",
+      "中"
+     ],
+     "answer": 0,
+     "why": "Sous l'effet d'un soutien → 在……下."
+    }
+   ]
+  },
+  {
+   "id": "4-34",
+   "code": "四34",
+   "level": 4,
+   "no": 244,
+   "item": "句子成分",
+   "category": "主语",
+   "detail": "",
+   "content": "主谓短语作主语",
+   "title": "Groupe sujet-prédicat employé comme sujet",
+   "explanation": "Une petite proposition peut servir de sujet : 他不来 + 没关系 → 他不来没关系. On juge, commente ou évalue tout un fait.",
+   "pattern": "[sujet + verbe…] + commentaire",
+   "examples": [
+    {
+     "zh": "你帮我这个忙太好了。",
+     "fr": "Que tu me rendes ce service, c'est formidable."
+    },
+    {
+     "zh": "孩子一个人出门不太安全。",
+     "fr": "Qu'un enfant sorte seul, ce n'est pas très sûr."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle phrase utilise une proposition comme sujet ?",
+     "options": [
+      "他每天跑步对身体很好。",
+      "他想去跑步。",
+      "他跑步跑得很快。"
+     ],
+     "answer": 0,
+     "why": "« 他每天跑步 » est le sujet de « 对身体很好 »."
+    }
+   ]
+  },
+  {
+   "id": "4-35",
+   "code": "四35",
+   "level": 4,
+   "no": 245,
+   "item": "句子成分",
+   "category": "主语",
+   "detail": "",
+   "content": "受事主语",
+   "title": "Sujet-patient (passif sans marque)",
+   "explanation": "La chose qui subit l'action peut être sujet sans 被 : 作业写完了 (les devoirs sont faits), 衣服洗干净了. Très courant à l'oral quand l'agent est évident.",
+   "pattern": "chose + verbe + résultat / 了",
+   "examples": [
+    {
+     "zh": "饭做好了，快来吃吧。",
+     "fr": "Le repas est prêt, venez manger."
+    },
+    {
+     "zh": "信已经寄出去了。",
+     "fr": "La lettre a déjà été envoyée."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "房间（　）打扫干净了。",
+     "options": [
+      "让被",
+      "已经",
+      "被把"
+     ],
+     "answer": 1,
+     "why": "Pas besoin de 被 : 房间已经打扫干净了."
+    }
+   ]
+  },
+  {
+   "id": "4-36",
+   "code": "四36",
+   "level": 4,
+   "no": 246,
+   "item": "句子成分",
+   "category": "定语",
+   "detail": "",
+   "content": "多项定语",
+   "title": "Plusieurs déterminants devant un nom",
+   "explanation": "Ordre habituel : possesseur + démonstratif + nombre-classificateur + groupe avec 的 + adjectif sans 的 + nom : 我的那两件漂亮的红衣服.",
+   "pattern": "possesseur + 这/那 + nombre-CL + …的 + adjectif + nom",
+   "examples": [
+    {
+     "zh": "我的那位新来的中国同事很热情。",
+     "fr": "Ma nouvelle collègue chinoise est très chaleureuse."
+    },
+    {
+     "zh": "他买了一辆很贵的黑色汽车。",
+     "fr": "Il a acheté une voiture noire très chère."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quel ordre est correct ?",
+     "options": [
+      "我的两个好朋友",
+      "好朋友我的两个",
+      "两个我的好朋友"
+     ],
+     "answer": 0,
+     "why": "Possesseur, puis nombre-classificateur, puis nom."
+    }
+   ]
+  },
+  {
+   "id": "4-37",
+   "code": "四37",
+   "level": 4,
+   "no": 247,
+   "item": "句子成分",
+   "category": "补语",
+   "detail": "趋向补语",
+   "content": "趋向补语3 \n表示结果意义（引申用法）：动词+上/出/起/下",
+   "title": "Compléments de direction au sens figuré : 上、出、起、下",
+   "explanation": "V + 上 = atteindre, se fixer (考上、爱上) · V + 出 = faire apparaître (想出、看出) · V + 起 = commencer, évoquer (想起、说起) · V + 下 = retenir, contenir (留下、坐得下).",
+   "pattern": "verbe + 上 / 出 / 起 / 下",
+   "examples": [
+    {
+     "zh": "他终于考上了大学。",
+     "fr": "Il a enfin été admis à l'université."
+    },
+    {
+     "zh": "我想出了一个好办法。",
+     "fr": "J'ai trouvé une bonne idée."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "看到这张照片，我想（　）了小时候的事。",
+     "options": [
+      "出",
+      "下",
+      "起"
+     ],
+     "answer": 2,
+     "why": "Faire revenir un souvenir → 想起."
+    }
+   ]
+  },
+  {
+   "id": "4-38",
+   "code": "四38",
+   "level": 4,
+   "no": 248,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "“把”字句",
+   "content": "“把”字句2：表处置（1） \n主语+把+宾语+动词（+一/了）+动词（2）主语+把+宾语（+给）+动词+了/着（3）主语+把+宾语+动词+动量补语/时量补语",
+   "title": "Phrase en 把 (2)",
+   "explanation": "Après 把 + objet, le verbe doit être « complet » : redoublé (把房间打扫打扫), avec 了 / 着 (把门开着), avec 给 (把钱给丢了), ou avec un complément de fréquence / durée (把课文读了三遍).",
+   "pattern": "sujet + 把 + objet + verbe redoublé / + 了 / 着 / + fréquence",
+   "examples": [
+    {
+     "zh": "你把这个问题再想一想。",
+     "fr": "Réfléchis encore un peu à cette question."
+    },
+    {
+     "zh": "我把课文读了三遍。",
+     "fr": "J'ai lu le texte trois fois."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle phrase est correcte ?",
+     "options": [
+      "他开把窗户着。",
+      "他把窗户开。",
+      "他把窗户开着。"
+     ],
+     "answer": 2,
+     "why": "Le verbe après 把 ne peut pas rester seul : 开着."
+    }
+   ]
+  },
+  {
+   "id": "4-39",
+   "code": "四39",
+   "level": 4,
+   "no": 249,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "被动句",
+   "content": "被动句2：主语+被+动词+其他成分",
+   "title": "Phrase passive en 被 (2)",
+   "explanation": "Sujet (qui subit) + 被 (+ agent) + verbe + autre élément (résultat, 了, durée…). Le verbe ne reste pas seul : 被他拿走了. L'agent peut être omis : 我的手机被偷了.",
+   "pattern": "sujet + 被 (+ agent) + verbe + complément",
+   "examples": [
+    {
+     "zh": "我的自行车被弟弟骑走了。",
+     "fr": "Mon vélo a été pris par mon petit frère."
+    },
+    {
+     "zh": "他被老师批评了一顿。",
+     "fr": "Il s'est fait gronder par le professeur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "蛋糕（　）孩子们吃完了。",
+     "options": [
+      "被",
+      "把",
+      "对"
+     ],
+     "answer": 0,
+     "why": "Le gâteau subit l'action → 被."
+    }
+   ]
+  },
+  {
+   "id": "4-40",
+   "code": "四40",
+   "level": 4,
+   "no": 250,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "存现句",
+   "content": "存现句2： \n（1）表示出现：处所词+动词+趋向补语/结果补语+动态助词（了）+数量短语+人/物（2）表示消失：处所词+动词+结果补语+动态助词（了）+数量短语+人/物",
+   "title": "Phrase existentielle (2) : apparition et disparition",
+   "explanation": "Lieu + verbe + complément + 了 + nombre + personne / chose : 前面走过来一个人 (apparition) ; 我们班走了两个学生 (disparition). L'élément nouveau vient APRÈS le verbe.",
+   "pattern": "lieu + verbe + complément + (了) + nombre-CL + nom",
+   "examples": [
+    {
+     "zh": "楼上搬来了一家新邻居。",
+     "fr": "Une nouvelle famille a emménagé à l'étage."
+    },
+    {
+     "zh": "树上飞走了两只鸟。",
+     "fr": "Deux oiseaux se sont envolés de l'arbre."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle phrase est correcte ?",
+     "options": [
+      "前面一辆车过来开。",
+      "一辆车前面开过来了在。",
+      "前面开过来一辆车。"
+     ],
+     "answer": 2,
+     "why": "Lieu + verbe + direction + nombre + nom."
+    }
+   ]
+  },
+  {
+   "id": "4-41",
+   "code": "四41",
+   "level": 4,
+   "no": 251,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "兼语句",
+   "content": "兼语句2 \n（1）表爱憎义：主语+表扬/批评+宾语1+动词+宾语2（2）表称谓或认定义：主语+叫/称（呼）/说/收/选+宾语1 +做/为/当/是+宾语2",
+   "title": "Phrases pivots (2) : louer, nommer, élire…",
+   "explanation": "Sujet + 表扬 / 批评 + personne + raison : 老师表扬他学习努力. Sujet + 叫 / 称 / 选 + personne + 做 / 为 / 当 + rôle : 大家选他当班长.",
+   "pattern": "sujet + 选 / 叫 + personne + 当 / 做 + rôle",
+   "examples": [
+    {
+     "zh": "同学们选小王当班长。",
+     "fr": "Les élèves ont élu Xiao Wang délégué de classe."
+    },
+    {
+     "zh": "经理表扬她工作认真。",
+     "fr": "Le directeur l'a félicitée pour son sérieux."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "大家都叫他（　）\"活字典\"。",
+     "options": [
+      "做",
+      "把",
+      "被"
+     ],
+     "answer": 0,
+     "why": "叫 + personne + 做 + nom = appeler quelqu'un…"
+    }
+   ]
+  },
+  {
+   "id": "4-42",
+   "code": "四42",
+   "level": 4,
+   "no": 252,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "“是……的”句",
+   "content": "“是……的”句2：强调说话人的看法或态度",
+   "title": "是……的 (2) : affirmer un point de vue",
+   "explanation": "是 + jugement + 的 renforce une opinion ou une certitude : 这个办法是可行的 · 你的想法是对的. Le ton est catégorique, rassurant ou convaincu.",
+   "pattern": "sujet + 是 + adjectif / verbe + 的",
+   "examples": [
+    {
+     "zh": "只要努力，你是能成功的。",
+     "fr": "Si tu fais des efforts, tu réussiras, c'est sûr."
+    },
+    {
+     "zh": "这样做是不对的。",
+     "fr": "Faire comme ça, ce n'est pas correct."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "别担心，他（　）会来的。",
+     "options": [
+      "是",
+      "把",
+      "被"
+     ],
+     "answer": 0,
+     "why": "是……的 souligne la certitude."
+    }
+   ]
+  },
+  {
+   "id": "4-43",
+   "code": "四43",
+   "level": 4,
+   "no": 253,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "并列复句",
+   "content": "不是……，而是……",
+   "title": "不是……，而是…… : pas…, mais…",
+   "explanation": "On rejette une idée pour poser la bonne : 不是 A，而是 B. 而是 (et non 但是) introduit la correction.",
+   "pattern": "不是 A，而是 B",
+   "examples": [
+    {
+     "zh": "他不是不想来，而是没有时间。",
+     "fr": "Ce n'est pas qu'il ne veut pas venir, c'est qu'il n'a pas le temps."
+    },
+    {
+     "zh": "问题不是钱，而是时间。",
+     "fr": "Le problème, ce n'est pas l'argent, c'est le temps."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "我不是生气，（　）担心你。",
+     "options": [
+      "而是",
+      "但是",
+      "所以"
+     ],
+     "answer": 0,
+     "why": "Après 不是, la correction s'introduit par 而是."
+    }
+   ]
+  },
+  {
+   "id": "4-44",
+   "code": "四44",
+   "level": 4,
+   "no": 254,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "并列复句",
+   "content": "既……，又/也……",
+   "title": "既……，又 / 也…… : à la fois… et…",
+   "explanation": "既 A 又 B = à la fois A et B (deux qualités ou actions). Avec 也, le ton est plus écrit : 既……也…….",
+   "pattern": "既 + A，又 / 也 + B",
+   "examples": [
+    {
+     "zh": "这家饭馆的菜既好吃又便宜。",
+     "fr": "La cuisine de ce restaurant est à la fois bonne et bon marché."
+    },
+    {
+     "zh": "运动既能锻炼身体，也能让人放松。",
+     "fr": "Le sport entretient le corps et détend aussi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "她既会唱歌，（　）会跳舞。",
+     "options": [
+      "才",
+      "而是",
+      "又"
+     ],
+     "answer": 2,
+     "why": "La structure est 既……又……."
+    }
+   ]
+  },
+  {
+   "id": "4-45",
+   "code": "四45",
+   "level": 4,
+   "no": 255,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "承接复句",
+   "content": "首先……，其次……",
+   "title": "首先……，其次…… : d'abord…, ensuite…",
+   "explanation": "首先 = tout d'abord ; 其次 = ensuite, en second lieu. Pour énumérer des étapes ou des raisons ; on peut finir par 最后.",
+   "pattern": "首先……，其次……（，最后……）",
+   "examples": [
+    {
+     "zh": "首先要了解客户的需要，其次要做好计划。",
+     "fr": "Il faut d'abord comprendre les besoins du client, ensuite bien planifier."
+    },
+    {
+     "zh": "我喜欢这里，首先是因为安静，其次是交通方便。",
+     "fr": "J'aime cet endroit, d'abord parce qu'il est calme, ensuite parce qu'il est bien desservi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "学好外语，首先要多听，（　）要多说。",
+     "options": [
+      "甚至",
+      "既然",
+      "其次"
+     ],
+     "answer": 2,
+     "why": "Deuxième point après 首先 → 其次."
+    }
+   ]
+  },
+  {
+   "id": "4-46",
+   "code": "四46",
+   "level": 4,
+   "no": 256,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "承接复句",
+   "content": "……，于是……",
+   "title": "……，于是…… : alors, du coup",
+   "explanation": "于是 relie deux faits qui se suivent, le second découlant du premier : 天下雨了，于是我们回家了. Plutôt pour raconter des faits passés.",
+   "pattern": "fait 1，于是 + fait 2",
+   "examples": [
+    {
+     "zh": "他觉得这份工作没意思，于是辞职了。",
+     "fr": "Il trouvait ce travail inintéressant, alors il a démissionné."
+    },
+    {
+     "zh": "大家都饿了，于是我们去吃饭了。",
+     "fr": "Tout le monde avait faim, alors on est allés manger."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "外面下起了大雨，（　）我们决定在家看电影。",
+     "options": [
+      "甚至",
+      "于是",
+      "否则"
+     ],
+     "answer": 1,
+     "why": "Conséquence d'un fait passé → 于是."
+    }
+   ]
+  },
+  {
+   "id": "4-47",
+   "code": "四47",
+   "level": 4,
+   "no": 257,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "递进复句",
+   "content": "……，甚至……",
+   "title": "……，甚至…… : et même",
+   "explanation": "甚至 introduit un cas extrême qui renforce ce qui précède : 他很忙，甚至连饭都没时间吃.",
+   "pattern": "…，甚至 + cas extrême",
+   "examples": [
+    {
+     "zh": "这首歌很流行，甚至老人都会唱。",
+     "fr": "Cette chanson est très populaire, même les personnes âgées la connaissent."
+    },
+    {
+     "zh": "他太累了，甚至站着都能睡着。",
+     "fr": "Il est si fatigué qu'il pourrait même dormir debout."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他很少运动，（　）上楼都要坐电梯。",
+     "options": [
+      "甚至",
+      "首先",
+      "于是"
+     ],
+     "answer": 0,
+     "why": "Un cas extrême → 甚至."
+    }
+   ]
+  },
+  {
+   "id": "4-48",
+   "code": "四48",
+   "level": 4,
+   "no": 258,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "选择复句",
+   "content": "或者……，或者……",
+   "title": "或者……，或者…… : soit… soit…",
+   "explanation": "或者 A，或者 B présente un choix dans une affirmation (pas dans une question, où l'on dit 还是).",
+   "pattern": "或者 A，或者 B",
+   "examples": [
+    {
+     "zh": "周末我或者在家看书，或者去公园散步。",
+     "fr": "Le week-end, soit je lis à la maison, soit je me promène au parc."
+    },
+    {
+     "zh": "你或者打电话，或者发邮件，都可以。",
+     "fr": "Tu peux appeler ou envoyer un mail, comme tu veux."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "明天的会，或者你去，（　）我去。",
+     "options": [
+      "或者",
+      "而是",
+      "还是"
+     ],
+     "answer": 0,
+     "why": "Choix dans une affirmation → 或者……或者……."
+    }
+   ]
+  },
+  {
+   "id": "4-49",
+   "code": "四49",
+   "level": 4,
+   "no": 259,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "转折复句",
+   "content": "……，然而……",
+   "title": "……，然而…… : cependant",
+   "explanation": "然而 = cependant, toutefois ; plus écrit que 但是. Il se place en tête de la seconde proposition.",
+   "pattern": "…，然而 + opposition",
+   "examples": [
+    {
+     "zh": "他很努力，然而结果并不理想。",
+     "fr": "Il a fait beaucoup d'efforts ; cependant le résultat n'est pas idéal."
+    },
+    {
+     "zh": "大家都以为他会来，然而他没来。",
+     "fr": "Tout le monde pensait qu'il viendrait ; pourtant il n'est pas venu."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "计划很好，（　）实行起来很困难。",
+     "options": [
+      "于是",
+      "然而",
+      "甚至"
+     ],
+     "answer": 1,
+     "why": "Opposition (style écrit) → 然而."
+    }
+   ]
+  },
+  {
+   "id": "4-50",
+   "code": "四50",
+   "level": 4,
+   "no": 260,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "假设复句",
+   "content": "……，否则……",
+   "title": "……，否则…… : sinon",
+   "explanation": "否则 = sinon, autrement : la conséquence si la condition n'est pas remplie. 快走，否则要迟到了.",
+   "pattern": "condition，否则 + conséquence",
+   "examples": [
+    {
+     "zh": "你得早点儿出发，否则会赶不上火车。",
+     "fr": "Pars plus tôt, sinon tu vas rater le train."
+    },
+    {
+     "zh": "多穿点儿，否则会感冒的。",
+     "fr": "Couvre-toi, sinon tu vas attraper froid."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "你最好提前订票，（　）可能买不到。",
+     "options": [
+      "于是",
+      "首先",
+      "否则"
+     ],
+     "answer": 2,
+     "why": "Ce qui arrive si on ne le fait pas → 否则."
+    }
+   ]
+  },
+  {
+   "id": "4-51",
+   "code": "四51",
+   "level": 4,
+   "no": 261,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "假设复句",
+   "content": "假如……，（就）……",
+   "title": "假如……，（就）…… : si (supposition)",
+   "explanation": "假如 = si, supposons que ; proche de 如果, un peu plus écrit. La conséquence peut commencer par 就.",
+   "pattern": "假如 + condition，(sujet +) 就 + conséquence",
+   "examples": [
+    {
+     "zh": "假如明天下雨，我们就不去了。",
+     "fr": "S'il pleut demain, on n'ira pas."
+    },
+    {
+     "zh": "假如你是我，你会怎么做？",
+     "fr": "Si tu étais à ma place, que ferais-tu ?"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）有时间，我就去看你。",
+     "options": [
+      "否则",
+      "假如",
+      "然而"
+     ],
+     "answer": 1,
+     "why": "Une supposition → 假如."
+    }
+   ]
+  },
+  {
+   "id": "4-52",
+   "code": "四52",
+   "level": 4,
+   "no": 262,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "假设复句",
+   "content": "万一……，（就）……",
+   "title": "万一……，（就）…… : au cas où",
+   "explanation": "万一 = au cas où, si par malheur : une éventualité peu probable et souvent fâcheuse. 万一下雨，就改到明天.",
+   "pattern": "万一 + éventualité，(就) + mesure",
+   "examples": [
+    {
+     "zh": "带上雨伞吧，万一下雨呢？",
+     "fr": "Prends un parapluie, au cas où il pleuvrait."
+    },
+    {
+     "zh": "万一迷路了，就给我打电话。",
+     "fr": "Si jamais tu te perds, appelle-moi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "多带点儿钱，（　）不够怎么办？",
+     "options": [
+      "既然",
+      "万一",
+      "然而"
+     ],
+     "answer": 1,
+     "why": "Une éventualité fâcheuse → 万一."
+    }
+   ]
+  },
+  {
+   "id": "4-53",
+   "code": "四53",
+   "level": 4,
+   "no": 263,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "条件复句",
+   "content": "不管……，都/也……",
+   "title": "不管……，都 / 也…… : quel que soit…",
+   "explanation": "不管 + question (疑问词, A不A, A还是B) + 都 / 也 : le résultat ne change pas, quelle que soit la condition. 不管多忙，他都去跑步.",
+   "pattern": "不管 + 谁 / 什么 / 多… / A不A，都 / 也 + résultat",
+   "examples": [
+    {
+     "zh": "不管天气怎么样，他每天都去跑步。",
+     "fr": "Quel que soit le temps, il va courir tous les jours."
+    },
+    {
+     "zh": "不管你去不去，我都要去。",
+     "fr": "Que tu y ailles ou non, moi j'y vais."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "不管遇到什么困难，他（　）不放弃。",
+     "options": [
+      "就",
+      "才",
+      "都"
+     ],
+     "answer": 2,
+     "why": "Après 不管, on utilise 都 / 也."
+    }
+   ]
+  },
+  {
+   "id": "4-54",
+   "code": "四54",
+   "level": 4,
+   "no": 264,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "条件复句",
+   "content": "无论……，都/也……",
+   "title": "无论……，都 / 也…… : quel que soit (écrit)",
+   "explanation": "Même sens que 不管, plus écrit. 无论 + question + 都 / 也 : 无论结果怎么样，我们都尽力了.",
+   "pattern": "无论 + question，都 / 也 + résultat",
+   "examples": [
+    {
+     "zh": "无论谁来，都要先登记。",
+     "fr": "Qui que ce soit, il faut d'abord s'enregistrer."
+    },
+    {
+     "zh": "无论多晚，妈妈都会等我回家。",
+     "fr": "Peu importe l'heure, maman attend que je rentre."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）做什么工作，都要认真。",
+     "options": [
+      "既然",
+      "无论",
+      "万一"
+     ],
+     "answer": 1,
+     "why": "Quel que soit… → 无论……都……."
+    }
+   ]
+  },
+  {
+   "id": "4-55",
+   "code": "四55",
+   "level": 4,
+   "no": 265,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "因果复句",
+   "content": "既然……，就……",
+   "title": "既然……，就…… : puisque…, alors…",
+   "explanation": "既然 pose un fait déjà admis, 就 en tire la conséquence : 既然你不舒服，就早点儿休息吧.",
+   "pattern": "既然 + fait admis，(sujet +) 就 + conséquence",
+   "examples": [
+    {
+     "zh": "既然来了，就多住几天吧。",
+     "fr": "Puisque tu es venu, reste quelques jours."
+    },
+    {
+     "zh": "既然你已经决定了，我就不说什么了。",
+     "fr": "Puisque tu as décidé, je ne dis plus rien."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "既然大家都同意，我们（　）这么办吧。",
+     "options": [
+      "都",
+      "就",
+      "才"
+     ],
+     "answer": 1,
+     "why": "La conséquence après 既然 → 就."
+    }
+   ]
+  },
+  {
+   "id": "4-56",
+   "code": "四56",
+   "level": 4,
+   "no": 266,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "因果复句",
+   "content": "……，可见……",
+   "title": "……，可见…… : on voit bien que",
+   "explanation": "可见 tire une conclusion des faits qui précèdent : 他连周末都在工作，可见有多忙.",
+   "pattern": "faits，可见 + conclusion",
+   "examples": [
+    {
+     "zh": "这么多人排队，可见这家店很受欢迎。",
+     "fr": "Tant de monde fait la queue : on voit que cette boutique a du succès."
+    },
+    {
+     "zh": "他三次都考了第一，可见学得很好。",
+     "fr": "Il a été premier trois fois : c'est qu'il travaille bien."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他一句话也没说，（　）他很不高兴。",
+     "options": [
+      "万一",
+      "否则",
+      "可见"
+     ],
+     "answer": 2,
+     "why": "Une conclusion tirée d'un fait → 可见."
+    }
+   ]
+  },
+  {
+   "id": "4-57",
+   "code": "四57",
+   "level": 4,
+   "no": 267,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "让步复句",
+   "content": "哪怕……，也/还……",
+   "title": "哪怕……，也 / 还…… : même si",
+   "explanation": "哪怕 = même si (concession sur une hypothèse, souvent extrême) ; suivi de 也 ou 还 : 哪怕再累，我也要做完.",
+   "pattern": "哪怕 + hypothèse，也 / 还 + résultat",
+   "examples": [
+    {
+     "zh": "哪怕只有一点儿希望，我们也要试试。",
+     "fr": "Même s'il n'y a qu'un petit espoir, il faut essayer."
+    },
+    {
+     "zh": "哪怕下大雨，比赛还是照常进行。",
+     "fr": "Même sous une grosse pluie, le match aura lieu."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "哪怕再忙，他（　）每天给妈妈打电话。",
+     "options": [
+      "也",
+      "就",
+      "才"
+     ],
+     "answer": 0,
+     "why": "Après 哪怕, on utilise 也 / 还."
+    }
+   ]
+  },
+  {
+   "id": "4-58",
+   "code": "四58",
+   "level": 4,
+   "no": 268,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "目的复句",
+   "content": "……，好……",
+   "title": "……，好…… : pour que, afin de (oral)",
+   "explanation": "好 + verbe dans la seconde proposition = pour pouvoir, afin de : 留个电话，好联系 (laisse ton numéro, qu'on puisse te joindre).",
+   "pattern": "action，好 + but",
+   "examples": [
+    {
+     "zh": "你早点儿睡，明天好早起。",
+     "fr": "Couche-toi tôt, pour pouvoir te lever tôt demain."
+    },
+    {
+     "zh": "把地址写下来，好找。",
+     "fr": "Note l'adresse, pour trouver facilement."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "你把作业带上，到时候（　）给老师看。",
+     "options": [
+      "好",
+      "却",
+      "就是"
+     ],
+     "answer": 0,
+     "why": "But oral → 好 + verbe."
+    }
+   ]
+  },
+  {
+   "id": "4-59",
+   "code": "四59",
+   "level": 4,
+   "no": 269,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "紧缩复句",
+   "content": "无标记",
+   "title": "Phrases complexes condensées (sans connecteur)",
+   "explanation": "À l'oral, deux propositions se collent sans virgule ni connecteur : 有问题问老师 (si tu as une question, demande au professeur) ; 吃完饭去散步. Le lien (condition, succession) se comprend par le sens.",
+   "pattern": "proposition 1 + proposition 2",
+   "examples": [
+    {
+     "zh": "不懂就问。",
+     "fr": "Si tu ne comprends pas, demande."
+    },
+    {
+     "zh": "下了课去吃饭吧。",
+     "fr": "Après le cours, allons manger."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle phrase est une phrase condensée ?",
+     "options": [
+      "有事给我打电话。",
+      "因为下雨，所以没去。",
+      "虽然很累，但是很开心。"
+     ],
+     "answer": 0,
+     "why": "Deux propositions sans connecteur → 有事给我打电话."
+    }
+   ]
+  },
+  {
+   "id": "4-60",
+   "code": "四60",
+   "level": 4,
+   "no": 270,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "紧缩复句",
+   "content": "不……也……",
+   "title": "不……也…… : même sans…, …quand même",
+   "explanation": "Phrase condensée : 不 A 也 B = même si on ne fait pas A, B reste vrai : 不说也知道 (même sans le dire, on le sait).",
+   "pattern": "不 + A + 也 + B",
+   "examples": [
+    {
+     "zh": "这么简单的事，不问也知道。",
+     "fr": "Une chose aussi simple, on la sait sans demander."
+    },
+    {
+     "zh": "你不去也得去。",
+     "fr": "Que tu veuilles ou non, tu dois y aller."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这个菜看起来就好吃，不尝（　）知道。",
+     "options": [
+      "就",
+      "才",
+      "也"
+     ],
+     "answer": 2,
+     "why": "La structure est 不……也……."
+    }
+   ]
+  },
+  {
+   "id": "4-61",
+   "code": "四61",
+   "level": 4,
+   "no": 271,
+   "item": "特殊表达法",
+   "category": "数的表示法",
+   "detail": "",
+   "content": "概数表示法3：数词+来+量词",
+   "title": "Nombre approximatif : nombre + 来 + classificateur",
+   "explanation": "来 après un nombre rond (10, 20, 100…) = « environ, un peu plus de » : 十来个人 (une dizaine), 三十来岁 (la trentaine).",
+   "pattern": "nombre rond + 来 + CL + nom",
+   "examples": [
+    {
+     "zh": "会议室里坐着二十来个人。",
+     "fr": "Une vingtaine de personnes sont assises dans la salle."
+    },
+    {
+     "zh": "他看起来四十来岁。",
+     "fr": "Il a l'air d'avoir la quarantaine."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "从这儿到车站，走路要十（　）分钟。",
+     "options": [
+      "来",
+      "左",
+      "多么"
+     ],
+     "answer": 0,
+     "why": "Nombre rond + 来 = environ."
+    }
+   ]
+  },
+  {
+   "id": "4-62",
+   "code": "四62",
+   "level": 4,
+   "no": 272,
+   "item": "特殊表达法",
+   "category": "数的表示法",
+   "detail": "",
+   "content": "小数、分数、百分数、倍数的表示法；",
+   "title": "Décimaux, fractions, pourcentages, multiples",
+   "explanation": "Décimal : 3.5 = 三点五 · Fraction : 三分之一 (un tiers ; le dénominateur d'abord) · Pourcentage : 百分之二十 (20 %) · Multiple : 两倍 (le double), 增加了一倍 (a doublé).",
+   "pattern": "X点Y · A分之B · 百分之N · N倍",
+   "examples": [
+    {
+     "zh": "全班三分之二的同学都去了。",
+     "fr": "Les deux tiers de la classe y sont allés."
+    },
+    {
+     "zh": "今年的收入比去年增加了百分之十。",
+     "fr": "Les revenus de cette année ont augmenté de 10 % par rapport à l'an dernier."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "« Un quart » se dit :",
+     "options": [
+      "一分之四",
+      "四分之一",
+      "百分之四"
+     ],
+     "answer": 1,
+     "why": "Dénominateur + 分之 + numérateur."
+    }
+   ]
+  },
+  {
+   "id": "4-63",
+   "code": "四63",
+   "level": 4,
+   "no": 273,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用反问句表示强调 \n反问句2：由疑问代词构成的反问句",
+   "title": "Question rhétorique avec un mot interrogatif",
+   "explanation": "Une question avec 谁、什么、哪儿、怎么 peut affirmer l'inverse : 谁不想休息？ = tout le monde veut se reposer ; 我哪儿知道？ = je n'en sais rien.",
+   "pattern": "谁 / 什么 / 哪儿 / 怎么 + … ？ (= affirmation)",
+   "examples": [
+    {
+     "zh": "这么好的机会，谁不想要？",
+     "fr": "Une si belle occasion, qui n'en voudrait pas ?"
+    },
+    {
+     "zh": "他都走了，我怎么知道他去哪儿了？",
+     "fr": "Il est parti, comment veux-tu que je sache où ?"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "« 我哪儿有时间？ » veut dire :",
+     "options": [
+      "我有很多时间。",
+      "我没有时间。",
+      "我的时间在哪儿？"
+     ],
+     "answer": 1,
+     "why": "Question rhétorique = « je n'ai pas le temps »."
+    }
+   ]
+  },
+  {
+   "id": "4-64",
+   "code": "四64",
+   "level": 4,
+   "no": 274,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用双重否定表示强调",
+   "title": "Double négation pour insister",
+   "explanation": "Deux négations = une affirmation renforcée : 不能不去 (on est obligé d'y aller), 没有人不知道 (tout le monde sait), 不得不 (être contraint de).",
+   "pattern": "不能不 / 不得不 / 没有……不……",
+   "examples": [
+    {
+     "zh": "这件事太重要了，我不能不管。",
+     "fr": "C'est trop important, je ne peux pas ne pas m'en occuper."
+    },
+    {
+     "zh": "没有一个人不喜欢她。",
+     "fr": "Il n'y a personne qui ne l'aime pas."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "雨太大了，我们（　）取消比赛。",
+     "options": [
+      "不用",
+      "不得不",
+      "不一定"
+     ],
+     "answer": 1,
+     "why": "Être contraint → 不得不."
+    }
+   ]
+  },
+  {
+   "id": "4-65",
+   "code": "四65",
+   "level": 4,
+   "no": 275,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用“一+量词（+名词）+也（都）/也没（不）……”表示强调",
+   "title": "一 + classificateur + 也 / 都 + négation : pas un seul",
+   "explanation": "一 + CL (+ nom) + 也 / 都 + 不 / 没 = pas un seul : 一个人也没来 · 一分钱都没有 · 一点儿也不累.",
+   "pattern": "一 + CL (+ nom) + 也 / 都 + 不 / 没 + verbe",
+   "examples": [
+    {
+     "zh": "我一个字也看不懂。",
+     "fr": "Je ne comprends pas un seul caractère."
+    },
+    {
+     "zh": "他一口饭都没吃就走了。",
+     "fr": "Il est parti sans manger une bouchée."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "教室里一个人（　）没有。",
+     "options": [
+      "也",
+      "才",
+      "就"
+     ],
+     "answer": 0,
+     "why": "一 + CL + 也 + négation."
+    }
+   ]
+  },
+  {
+   "id": "4-66",
+   "code": "四66",
+   "level": 4,
+   "no": 276,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用“连……也/都……”表示强调",
+   "title": "连……也 / 都…… : même",
+   "explanation": "连 + élément extrême + 也 / 都 + verbe : 连孩子都知道 (même les enfants le savent) · 他连饭也没吃.",
+   "pattern": "连 + X + 也 / 都 + verbe",
+   "examples": [
+    {
+     "zh": "这个问题连老师都回答不出来。",
+     "fr": "Même le professeur ne sait pas répondre à cette question."
+    },
+    {
+     "zh": "他忙得连周末也不休息。",
+     "fr": "Il est si occupé qu'il ne se repose même pas le week-end."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他太累了，连话（　）不想说。",
+     "options": [
+      "就",
+      "都",
+      "才"
+     ],
+     "answer": 1,
+     "why": "La structure est 连……都 / 也……."
+    }
+   ]
+  },
+  {
+   "id": "4-67",
+   "code": "四67",
+   "level": 4,
+   "no": 277,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "不X白不X",
+   "title": "不X白不X : autant en profiter",
+   "explanation": "不 + X + 白不 + X = si on ne le fait pas, c'est du gâchis ; autant en profiter (souvent pour ce qui est gratuit) : 不吃白不吃.",
+   "pattern": "不 + verbe + 白不 + verbe",
+   "examples": [
+    {
+     "zh": "票是免费的，不看白不看。",
+     "fr": "Les billets sont gratuits, autant en profiter."
+    },
+    {
+     "zh": "公司请客，不吃白不吃。",
+     "fr": "C'est l'entreprise qui invite, autant manger."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这些水果是送的，不拿（　）不拿。",
+     "options": [
+      "就",
+      "白",
+      "也"
+     ],
+     "answer": 1,
+     "why": "La structure est 不X白不X."
+    }
+   ]
+  },
+  {
+   "id": "4-68",
+   "code": "四68",
+   "level": 4,
+   "no": 278,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "动词+一X是一X",
+   "title": "verbe + 一X是一X : autant que possible",
+   "explanation": "V + 一 + CL + 是 + 一 + CL = faire autant que possible, chaque unité compte : 能省一分是一分 (chaque centime économisé compte), 能学一点儿是一点儿.",
+   "pattern": "(能) + verbe + 一 + CL + 是 + 一 + CL",
+   "examples": [
+    {
+     "zh": "时间不多了，能做一点儿是一点儿。",
+     "fr": "Il reste peu de temps, chaque petit bout fait compte."
+    },
+    {
+     "zh": "钱不多，能省一块是一块。",
+     "fr": "On n'a pas beaucoup d'argent, chaque yuan économisé compte."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "复习时间不够，能看一页（　）一页。",
+     "options": [
+      "是",
+      "也",
+      "就"
+     ],
+     "answer": 0,
+     "why": "La structure est V + 一X是一X."
+    }
+   ]
+  },
+  {
+   "id": "4-69",
+   "code": "四69",
+   "level": 4,
+   "no": 279,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "（没）有什么（好）X的",
+   "title": "（没）有什么（好）X的 : il n'y a pas de quoi X",
+   "explanation": "有什么 (好) + verbe + 的 ? ou 没什么 (好) + verbe + 的 = il n'y a pas de raison de : 有什么好怕的？ (de quoi avoir peur ?), 没什么好说的.",
+   "pattern": "有什么(好) + verbe + 的？ · 没什么(好) + verbe + 的",
+   "examples": [
+    {
+     "zh": "只是一次小考试，有什么好紧张的？",
+     "fr": "Ce n'est qu'un petit contrôle, pourquoi être stressé ?"
+    },
+    {
+     "zh": "这部电影没什么好看的。",
+     "fr": "Ce film n'a rien d'intéressant."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "不就是迟到五分钟吗？有什么好生气（　）？",
+     "options": [
+      "了",
+      "着",
+      "的"
+     ],
+     "answer": 2,
+     "why": "La structure se termine par 的."
+    }
+   ]
+  },
+  {
+   "id": "4-70",
+   "code": "四70",
+   "level": 4,
+   "no": 280,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X是X，Y是Y",
+   "title": "X是X，Y是Y : chaque chose à sa place",
+   "explanation": "X是X，Y是Y insiste sur le fait que deux choses sont différentes et ne doivent pas être mélangées : 工作是工作，生活是生活.",
+   "pattern": "X 是 X，Y 是 Y",
+   "examples": [
+    {
+     "zh": "朋友是朋友，生意是生意。",
+     "fr": "L'amitié c'est l'amitié, les affaires ce sont les affaires."
+    },
+    {
+     "zh": "我是我，他是他，你别把我们比来比去。",
+     "fr": "Moi c'est moi, lui c'est lui, arrête de nous comparer."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "你是你，我（　）我，我们的想法不一样。",
+     "options": [
+      "也",
+      "是",
+      "就"
+     ],
+     "answer": 1,
+     "why": "La structure est X是X，Y是Y."
+    }
+   ]
+  },
+  {
+   "id": "4-71",
+   "code": "四71",
+   "level": 4,
+   "no": 281,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X也得X，不X也得X",
+   "title": "X也得X，不X也得X : qu'on veuille ou non",
+   "explanation": "X 也得 X，不 X 也得 X = qu'on le veuille ou non, on doit le faire : 这药苦也得吃，不苦也得吃.",
+   "pattern": "X 也得 X，不 X 也得 X",
+   "examples": [
+    {
+     "zh": "这个会你想去也得去，不想去也得去。",
+     "fr": "Cette réunion, que tu le veuilles ou non, tu dois y aller."
+    },
+    {
+     "zh": "作业多也得写，不多也得写。",
+     "fr": "Beaucoup de devoirs ou pas, il faut les faire."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这件事你愿意也得做，不愿意也（　）做。",
+     "options": [
+      "要不",
+      "得",
+      "会"
+     ],
+     "answer": 1,
+     "why": "La structure répète 也得."
+    }
+   ]
+  },
+  {
+   "id": "4-72",
+   "code": "四72",
+   "level": 4,
+   "no": 282,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X就是了",
+   "title": "X就是了 : il suffit de, voilà tout",
+   "explanation": "En fin de phrase, 就是了 rassure ou tranche : « il n'y a qu'à… », « c'est tout » : 你放心，我去就是了.",
+   "pattern": "verbe… + 就是了",
+   "examples": [
+    {
+     "zh": "别担心，我明天还给你就是了。",
+     "fr": "Ne t'inquiète pas, je te le rendrai demain, voilà tout."
+    },
+    {
+     "zh": "不会就问老师就是了。",
+     "fr": "Si tu ne sais pas, il suffit de demander au professeur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "你不想去就别去（　）。",
+     "options": [
+      "就是了",
+      "似的",
+      "以来"
+     ],
+     "answer": 0,
+     "why": "Clore avec « voilà tout » → 就是了."
+    }
+   ]
+  },
+  {
+   "id": "4-73",
+   "code": "四73",
+   "level": 4,
+   "no": 283,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "还X呢",
+   "title": "还X呢 : et tu prétends être X !",
+   "explanation": "还 + nom / verbe + 呢 exprime un reproche : la personne n'est pas à la hauteur de ce qu'elle est censée être : 还大学生呢，这个字都不认识！",
+   "pattern": "还 + X + 呢，…",
+   "examples": [
+    {
+     "zh": "还老师呢，这么简单的题都做错了。",
+     "fr": "Et tu es professeur ! Tu t'es trompé sur un exercice si facile."
+    },
+    {
+     "zh": "还哥哥呢，一点儿也不让着妹妹。",
+     "fr": "Et tu es le grand frère ! Tu ne cèdes jamais à ta sœur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "还司机（　），连路都不认识。",
+     "options": [
+      "呢",
+      "了",
+      "吗"
+     ],
+     "answer": 0,
+     "why": "La structure est 还X呢."
+    }
+   ]
+  },
+  {
+   "id": "4-74",
+   "code": "四74",
+   "level": 4,
+   "no": 284,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "你X你的吧",
+   "title": "你X你的吧 : continue, ne t'occupe pas de moi",
+   "explanation": "你 + verbe + 你的 + 吧 = continue ce que tu fais, ne t'en fais pas pour moi : 你忙你的吧.",
+   "pattern": "你 + verbe + 你的 (吧)",
+   "examples": [
+    {
+     "zh": "我自己看看，你忙你的吧。",
+     "fr": "Je regarde tout seul, continue ton travail."
+    },
+    {
+     "zh": "别管我，你吃你的。",
+     "fr": "Ne t'occupe pas de moi, continue à manger."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "我没事，你看（　）书吧。",
+     "options": [
+      "我的",
+      "你的",
+      "他的"
+     ],
+     "answer": 1,
+     "why": "La structure est 你X你的吧."
+    }
+   ]
+  },
+  {
+   "id": "4-75",
+   "code": "四75",
+   "level": 4,
+   "no": 285,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "让/叫你X你就X",
+   "title": "让 / 叫你X你就X : fais ce qu'on te dit",
+   "explanation": "让 / 叫 + 你 + X + 你就 + X = fais ce qu'on te demande, sans discuter : 让你去你就去.",
+   "pattern": "让 / 叫 + 你 + verbe，你就 + verbe",
+   "examples": [
+    {
+     "zh": "医生让你休息你就休息，别再工作了。",
+     "fr": "Le médecin te dit de te reposer, alors repose-toi, arrête de travailler."
+    },
+    {
+     "zh": "叫你吃你就吃，别客气。",
+     "fr": "Je te dis de manger, alors mange, ne fais pas de manières."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "老师让你回答你（　）回答。",
+     "options": [
+      "都",
+      "才",
+      "就"
+     ],
+     "answer": 2,
+     "why": "La structure est 让你X你就X."
+    }
+   ]
+  },
+  {
+   "id": "4-76",
+   "code": "四76",
+   "level": 4,
+   "no": 286,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "说什么/怎么（着）也得X",
+   "title": "说什么 / 怎么（着）也得X : coûte que coûte",
+   "explanation": "说什么也得 / 怎么也得 + verbe = quoi qu'il arrive, il faut absolument : 今天说什么也得做完.",
+   "pattern": "说什么 / 怎么 (着) + 也得 + verbe",
+   "examples": [
+    {
+     "zh": "你来北京，我说什么也得请你吃饭。",
+     "fr": "Tu viens à Pékin, je dois absolument t'inviter à dîner."
+    },
+    {
+     "zh": "这次比赛怎么着也得拿个第一。",
+     "fr": "Cette compétition, il faut la gagner coûte que coûte."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "好不容易来一次，说什么（　）得多玩儿几天。",
+     "options": [
+      "就",
+      "也",
+      "才"
+     ],
+     "answer": 1,
+     "why": "La structure est 说什么也得."
+    }
+   ]
+  },
+  {
+   "id": "5-01",
+   "code": "五01",
+   "level": 5,
+   "no": 287,
+   "item": "词类",
+   "category": "代词",
+   "detail": "指示代词",
+   "content": "彼此、如此",
+   "title": "彼此、如此 : l'un l'autre / ainsi, tellement",
+   "explanation": "彼此 = l'un l'autre, mutuellement (互相帮助，不分彼此). 如此 = ainsi, tellement (écrit) : 如此美丽 · 原来如此 (c'était donc ça).",
+   "pattern": "彼此 + verbe · 如此 + adjectif",
+   "examples": [
+    {
+     "zh": "我们认识很多年了，彼此都很了解。",
+     "fr": "On se connaît depuis des années, on se comprend bien."
+    },
+    {
+     "zh": "没想到这里的风景如此美丽。",
+     "fr": "Je ne pensais pas que le paysage serait si beau."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "同事之间应该（　）尊重。",
+     "options": [
+      "大都",
+      "彼此",
+      "如此"
+     ],
+     "answer": 1,
+     "why": "L'un l'autre → 彼此."
+    }
+   ]
+  },
+  {
+   "id": "5-02",
+   "code": "五02",
+   "level": 5,
+   "no": 288,
+   "item": "词类",
+   "category": "量词",
+   "detail": "名量词",
+   "content": "册、朵、幅、届、颗、匹、扇",
+   "title": "Classificateurs : 册、朵、幅、届、颗、匹、扇",
+   "explanation": "册 = volume (一册书) · 朵 = fleurs, nuages (一朵花) · 幅 = tableaux, cartes (一幅画) · 届 = session, promotion (第十届、这届学生) · 颗 = petits objets ronds (一颗星、一颗糖) · 匹 = chevaux (一匹马) · 扇 = portes, fenêtres (一扇门).",
+   "pattern": "nombre + 册 / 朵 / 幅 / 届 / 颗 / 匹 / 扇 + nom",
+   "examples": [
+    {
+     "zh": "墙上挂着一幅山水画。",
+     "fr": "Un paysage peint est accroché au mur."
+    },
+    {
+     "zh": "天上有几朵白云。",
+     "fr": "Il y a quelques nuages blancs dans le ciel."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他打开那（　）窗户，让新鲜空气进来。",
+     "options": [
+      "幅",
+      "朵",
+      "扇"
+     ],
+     "answer": 2,
+     "why": "Fenêtres et portes → 扇."
+    }
+   ]
+  },
+  {
+   "id": "5-03",
+   "code": "五03",
+   "level": 5,
+   "no": 289,
+   "item": "词类",
+   "category": "副词",
+   "detail": "程度副词",
+   "content": "过于、可1、稍、稍微、尤其",
+   "title": "过于、可、稍、稍微、尤其 : degré",
+   "explanation": "过于 = trop (écrit, souvent négatif) · 可 = vraiment (oral, exclamatif : 可好了) · 稍 / 稍微 = un peu (souvent avec 一点儿 / 一下) · 尤其 = surtout, en particulier.",
+   "pattern": "过于 / 可 / 稍微 / 尤其 + adjectif / verbe",
+   "examples": [
+    {
+     "zh": "请稍微等一下，我马上来。",
+     "fr": "Attendez un petit instant, j'arrive."
+    },
+    {
+     "zh": "我喜欢运动，尤其是游泳。",
+     "fr": "J'aime le sport, surtout la natation."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "你不要（　）紧张，放松一点儿。",
+     "options": [
+      "尤其",
+      "大都",
+      "过于"
+     ],
+     "answer": 2,
+     "why": "Excessivement → 过于."
+    }
+   ]
+  },
+  {
+   "id": "5-04",
+   "code": "五04",
+   "level": 5,
+   "no": 290,
+   "item": "词类",
+   "category": "副词",
+   "detail": "范围、协同副词",
+   "content": "大都",
+   "title": "大都 : pour la plupart",
+   "explanation": "大都 (dàdū) = pour la plupart, en majorité ; adverbe devant le verbe : 这些学生大都来自南方.",
+   "pattern": "sujet (pluriel) + 大都 + verbe",
+   "examples": [
+    {
+     "zh": "来参观的人大都是年轻人。",
+     "fr": "Les visiteurs sont pour la plupart des jeunes."
+    },
+    {
+     "zh": "他的朋友大都住在北京。",
+     "fr": "La plupart de ses amis habitent à Pékin."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这个班的同学（　）喜欢踢足球。",
+     "options": [
+      "大都",
+      "过于",
+      "彼此"
+     ],
+     "answer": 0,
+     "why": "La majorité → 大都."
+    }
+   ]
+  },
+  {
+   "id": "5-05",
+   "code": "五05",
+   "level": 5,
+   "no": 291,
+   "item": "词类",
+   "category": "副词",
+   "detail": "时间副词",
+   "content": "不时、将、将要、仍旧、时常、时刻、依旧、一向",
+   "title": "不时、将、仍旧、时常、时刻、依旧、一向 : temps",
+   "explanation": "不时 = de temps en temps · 将 / 将要 = va, allait (futur, écrit) · 仍旧 / 依旧 = toujours, comme avant · 时常 = souvent · 时刻 = à tout moment · 一向 = depuis toujours.",
+   "pattern": "sujet + 一向 / 仍旧 / 将 + verbe",
+   "examples": [
+    {
+     "zh": "他一向很守时。",
+     "fr": "Il a toujours été ponctuel."
+    },
+    {
+     "zh": "十年过去了，这里依旧那么安静。",
+     "fr": "Dix ans ont passé, l'endroit est toujours aussi calme."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "会议（　）于下周一举行。",
+     "options": [
+      "不时",
+      "将",
+      "一向"
+     ],
+     "answer": 1,
+     "why": "Futur, style écrit → 将."
+    }
+   ]
+  },
+  {
+   "id": "5-06",
+   "code": "五06",
+   "level": 5,
+   "no": 292,
+   "item": "词类",
+   "category": "副词",
+   "detail": "频率、重复副词",
+   "content": "偶尔、再次",
+   "title": "偶尔、再次 : parfois / de nouveau",
+   "explanation": "偶尔 = parfois, de temps à autre (rarement) · 再次 = une nouvelle fois (écrit).",
+   "pattern": "偶尔 / 再次 + verbe",
+   "examples": [
+    {
+     "zh": "我平时不喝酒，偶尔喝一点儿。",
+     "fr": "D'habitude je ne bois pas, parfois un petit peu."
+    },
+    {
+     "zh": "欢迎大家再次来到这里。",
+     "fr": "Bienvenue à nouveau ici."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他工作很忙，只是（　）回家看看父母。",
+     "options": [
+      "偶尔",
+      "再次",
+      "时刻"
+     ],
+     "answer": 0,
+     "why": "Rarement, de temps à autre → 偶尔."
+    }
+   ]
+  },
+  {
+   "id": "5-07",
+   "code": "五07",
+   "level": 5,
+   "no": 293,
+   "item": "词类",
+   "category": "副词",
+   "detail": "方式副词",
+   "content": "偷偷",
+   "title": "偷偷 : en cachette",
+   "explanation": "偷偷 (地) + verbe = en cachette, discrètement : 他偷偷地笑了.",
+   "pattern": "偷偷 (地) + verbe",
+   "examples": [
+    {
+     "zh": "孩子偷偷地吃了一块蛋糕。",
+     "fr": "L'enfant a mangé un morceau de gâteau en cachette."
+    },
+    {
+     "zh": "她偷偷看了他一眼。",
+     "fr": "Elle lui a jeté un regard à la dérobée."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他上课的时候（　）玩儿手机，被老师发现了。",
+     "options": [
+      "大都",
+      "再次",
+      "偷偷"
+     ],
+     "answer": 2,
+     "why": "En cachette → 偷偷."
+    }
+   ]
+  },
+  {
+   "id": "5-08",
+   "code": "五08",
+   "level": 5,
+   "no": 294,
+   "item": "词类",
+   "category": "副词",
+   "detail": "语气副词",
+   "content": "毕竟、不免、差（一）点儿、倒是、干脆、就4、居然、可2、明明、总算",
+   "title": "毕竟、不免、差点儿、倒是、干脆、就、居然、可、明明、总算",
+   "explanation": "毕竟 = après tout · 不免 = inévitablement · 差（一）点儿 = faillir · 倒是 = pourtant, au contraire · 干脆 = carrément · 就 = justement (就是他) · 居然 = contre toute attente · 可 = (insistance) · 明明 = alors que manifestement · 总算 = enfin.",
+   "pattern": "sujet + 毕竟 / 居然 / 总算 / 明明 + verbe",
+   "examples": [
+    {
+     "zh": "别怪他了，他毕竟还是个孩子。",
+     "fr": "Ne lui en veux pas, après tout ce n'est qu'un enfant."
+    },
+    {
+     "zh": "等了一个小时，车总算来了。",
+     "fr": "Après une heure d'attente, le bus est enfin arrivé."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "路上很滑，我（　）摔倒了。",
+     "options": [
+      "干脆",
+      "毕竟",
+      "差点儿"
+     ],
+     "answer": 2,
+     "why": "Faillir → 差点儿."
+    }
+   ]
+  },
+  {
+   "id": "5-09",
+   "code": "五09",
+   "level": 5,
+   "no": 295,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出时间、处所",
+   "content": "随着",
+   "title": "随着 : avec, au fur et à mesure",
+   "explanation": "随着 + changement, … = avec, à mesure que : 随着经济的发展，人们的生活越来越好.",
+   "pattern": "随着 + nom (changement)，…",
+   "examples": [
+    {
+     "zh": "随着年龄的增长，他变得越来越成熟。",
+     "fr": "Avec l'âge, il devient de plus en plus mûr."
+    },
+    {
+     "zh": "随着科技的发展，生活越来越方便。",
+     "fr": "Avec le progrès technique, la vie devient plus pratique."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）天气变冷，来海边的人越来越少了。",
+     "options": [
+      "随着",
+      "依照",
+      "凭"
+     ],
+     "answer": 0,
+     "why": "À mesure d'un changement → 随着."
+    }
+   ]
+  },
+  {
+   "id": "5-10",
+   "code": "五10",
+   "level": 5,
+   "no": 296,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出目的、原因",
+   "content": "将",
+   "title": "将 (préposition) = 把 (écrit)",
+   "explanation": "En style écrit, 将 remplace 把 : 请将门关好 = 请把门关好.",
+   "pattern": "sujet + 将 + objet + verbe + complément",
+   "examples": [
+    {
+     "zh": "请将手机调成静音。",
+     "fr": "Veuillez mettre votre téléphone en mode silencieux."
+    },
+    {
+     "zh": "他将这件事告诉了经理。",
+     "fr": "Il a informé le directeur de cette affaire."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "请（　）表格填好后交给前台。",
+     "options": [
+      "被",
+      "将",
+      "由"
+     ],
+     "answer": 1,
+     "why": "将 = 把 en style écrit."
+    }
+   ]
+  },
+  {
+   "id": "5-11",
+   "code": "五11",
+   "level": 5,
+   "no": 297,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出施事、受事",
+   "content": "由2",
+   "title": "由 (2) : par (agent), à la charge de",
+   "explanation": "由 + personne + verbe = c'est à X de faire : 这件事由我负责 · 会议由王经理主持.",
+   "pattern": "chose + 由 + personne + verbe",
+   "examples": [
+    {
+     "zh": "晚会由学生会组织。",
+     "fr": "La soirée est organisée par le bureau des étudiants."
+    },
+    {
+     "zh": "你们的问题由我来回答。",
+     "fr": "C'est moi qui répondrai à vos questions."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这个项目（　）小李负责。",
+     "options": [
+      "由",
+      "随着",
+      "将"
+     ],
+     "answer": 0,
+     "why": "Qui en a la charge → 由."
+    }
+   ]
+  },
+  {
+   "id": "5-12",
+   "code": "五12",
+   "level": 5,
+   "no": 298,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出凭借、依据",
+   "content": "凭",
+   "title": "凭 : grâce à, sur présentation de",
+   "explanation": "凭 + moyen, document, qualité = en s'appuyant sur : 凭票入场 (entrée sur présentation du billet) · 凭自己的努力.",
+   "pattern": "凭 + nom + verbe",
+   "examples": [
+    {
+     "zh": "他凭自己的努力考上了大学。",
+     "fr": "Il a été admis à l'université grâce à ses propres efforts."
+    },
+    {
+     "zh": "请凭学生证领取。",
+     "fr": "À retirer sur présentation de la carte d'étudiant."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "观众（　）票入场。",
+     "options": [
+      "将",
+      "凭",
+      "由"
+     ],
+     "answer": 1,
+     "why": "Sur présentation du billet → 凭票."
+    }
+   ]
+  },
+  {
+   "id": "5-13",
+   "code": "五13",
+   "level": 5,
+   "no": 299,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出凭借、依据",
+   "content": "依据",
+   "title": "依据 : selon, en se fondant sur",
+   "explanation": "依据 = selon, d'après (écrit, documents, lois, faits) : 依据法律 · 依据调查结果.",
+   "pattern": "依据 + nom，…",
+   "examples": [
+    {
+     "zh": "依据调查结果，我们改变了计划。",
+     "fr": "D'après les résultats de l'enquête, nous avons modifié le plan."
+    },
+    {
+     "zh": "老师依据学生的水平分班。",
+     "fr": "Le professeur répartit les élèves en classes selon leur niveau."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）有关规定，这里不能停车。",
+     "options": [
+      "依据",
+      "偷偷",
+      "随着"
+     ],
+     "answer": 0,
+     "why": "Selon un règlement → 依据."
+    }
+   ]
+  },
+  {
+   "id": "5-14",
+   "code": "五14",
+   "level": 5,
+   "no": 300,
+   "item": "词类",
+   "category": "介词",
+   "detail": "引出凭借、依据",
+   "content": "依照",
+   "title": "依照 : conformément à",
+   "explanation": "依照 = conformément à, en suivant (une règle, un modèle) : 依照规定办理 · 依照顺序.",
+   "pattern": "依照 + règle / modèle + verbe",
+   "examples": [
+    {
+     "zh": "请大家依照顺序上车。",
+     "fr": "Montez dans le car dans l'ordre, s'il vous plaît."
+    },
+    {
+     "zh": "我们依照合同的要求完成了工作。",
+     "fr": "Nous avons terminé le travail conformément au contrat."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "请（　）说明书上的方法使用。",
+     "options": [
+      "大都",
+      "依照",
+      "偷偷"
+     ],
+     "answer": 1,
+     "why": "Suivre un mode d'emploi → 依照."
+    }
+   ]
+  },
+  {
+   "id": "5-15",
+   "code": "五15",
+   "level": 5,
+   "no": 301,
+   "item": "词类",
+   "category": "连词",
+   "detail": "连接分句或句子",
+   "content": "从而、加上、完了、一旦",
+   "title": "从而、加上、完了、一旦 : connecteurs",
+   "explanation": "从而 = et ainsi, par là même (résultat, écrit) · 加上 = en plus de cela · 完了 = et puis, après (oral) · 一旦 = une fois que, dès que.",
+   "pattern": "…，从而 + résultat · …，加上 + cause en plus",
+   "examples": [
+    {
+     "zh": "他改进了方法，从而提高了效率。",
+     "fr": "Il a amélioré sa méthode et a ainsi gagné en efficacité."
+    },
+    {
+     "zh": "天气不好，加上路远，我们就没去。",
+     "fr": "Il faisait mauvais, et en plus c'était loin, alors on n'y est pas allés."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他每天坚持练习，（　）取得了很大进步。",
+     "options": [
+      "从而",
+      "加上",
+      "一旦"
+     ],
+     "answer": 0,
+     "why": "Le résultat obtenu par là → 从而."
+    }
+   ]
+  },
+  {
+   "id": "5-16",
+   "code": "五16",
+   "level": 5,
+   "no": 302,
+   "item": "词类",
+   "category": "助词",
+   "detail": "其他助词",
+   "content": "也好",
+   "title": "也好 : soit… soit…, ça ne change rien",
+   "explanation": "A 也好，B 也好 = que ce soit A ou B (le résultat est le même) ; seul, 也好 = « ce n'est pas plus mal ».",
+   "pattern": "A 也好，B 也好，都 + …",
+   "examples": [
+    {
+     "zh": "你去也好，不去也好，都告诉我一声。",
+     "fr": "Que tu y ailles ou non, préviens-moi."
+    },
+    {
+     "zh": "下雨了，在家休息一天也好。",
+     "fr": "Il pleut ; se reposer une journée à la maison, ce n'est pas plus mal."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "喝茶也好，喝咖啡（　），我都可以。",
+     "options": [
+      "也好",
+      "从而",
+      "完了"
+     ],
+     "answer": 0,
+     "why": "La structure est A也好，B也好."
+    }
+   ]
+  },
+  {
+   "id": "5-17",
+   "code": "五17",
+   "level": 5,
+   "no": 303,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "A来A去",
+   "title": "A来A去 : faire et refaire",
+   "explanation": "Verbe + 来 + verbe + 去 = action répétée, souvent sans résultat : 想来想去 (réfléchir encore et encore), 走来走去 (faire les cent pas).",
+   "pattern": "verbe + 来 + verbe + 去",
+   "examples": [
+    {
+     "zh": "我想来想去，还是决定不去了。",
+     "fr": "J'ai tourné ça dans ma tête et j'ai finalement décidé de ne pas y aller."
+    },
+    {
+     "zh": "他着急地在门口走来走去。",
+     "fr": "Il faisait nerveusement les cent pas devant la porte."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这件衣服我看来（　）去，还是不知道买不买。",
+     "options": [
+      "看",
+      "想",
+      "走"
+     ],
+     "answer": 0,
+     "why": "Le même verbe est répété : 看来看去."
+    }
+   ]
+  },
+  {
+   "id": "5-18",
+   "code": "五18",
+   "level": 5,
+   "no": 304,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "A着A着",
+   "title": "A着A着 : à force de…, tout en…",
+   "explanation": "Verbe + 着 + verbe + 着 + autre événement : pendant qu'on fait quelque chose, une autre chose survient : 说着说着哭了 · 看着看着睡着了.",
+   "pattern": "verbe + 着 + verbe + 着 + événement",
+   "examples": [
+    {
+     "zh": "孩子听着听着就睡着了。",
+     "fr": "L'enfant s'est endormi en écoutant."
+    },
+    {
+     "zh": "她说着说着笑了起来。",
+     "fr": "Tout en parlant, elle s'est mise à rire."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他看着（　）着电视就睡着了。",
+     "options": [
+      "说",
+      "看",
+      "听"
+     ],
+     "answer": 1,
+     "why": "Le même verbe est répété : 看着看着."
+    }
+   ]
+  },
+  {
+   "id": "5-19",
+   "code": "五19",
+   "level": 5,
+   "no": 305,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "没A没B",
+   "title": "没A没B : sans… ni…",
+   "explanation": "没 + A + 没 + B : absence de deux choses liées, souvent négatif : 没大没小 (sans respect des aînés), 没完没了 (interminable), 没日没夜 (jour et nuit).",
+   "pattern": "没 + A + 没 + B",
+   "examples": [
+    {
+     "zh": "他说起话来没完没了。",
+     "fr": "Quand il se met à parler, ça n'en finit plus."
+    },
+    {
+     "zh": "为了完成项目，他们没日没夜地工作。",
+     "fr": "Pour finir le projet, ils ont travaillé jour et nuit."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "雨下了一个星期，真是没完（　）了。",
+     "options": [
+      "不",
+      "没",
+      "也"
+     ],
+     "answer": 1,
+     "why": "La structure est 没完没了."
+    }
+   ]
+  },
+  {
+   "id": "5-20",
+   "code": "五20",
+   "level": 5,
+   "no": 306,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "说A就A",
+   "title": "说A就A : aussitôt dit, aussitôt fait",
+   "explanation": "说 + verbe + 就 + verbe = dès qu'on en parle, c'est fait ; idée de rapidité, d'imprévu : 说走就走 · 说下雨就下雨.",
+   "pattern": "说 + verbe + 就 + verbe",
+   "examples": [
+    {
+     "zh": "他是个说走就走的人。",
+     "fr": "C'est quelqu'un qui part du jour au lendemain."
+    },
+    {
+     "zh": "这里的天气说变就变。",
+     "fr": "Ici, le temps change d'un coup."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "我们来一次说走（　）走的旅行吧！",
+     "options": [
+      "才",
+      "也",
+      "就"
+     ],
+     "answer": 2,
+     "why": "La structure est 说A就A."
+    }
+   ]
+  },
+  {
+   "id": "5-21",
+   "code": "五21",
+   "level": 5,
+   "no": 307,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "四字格",
+   "content": "有A有B",
+   "title": "有A有B : avec… et…",
+   "explanation": "有 + A + 有 + B : présence de deux éléments qui vont ensemble, souvent positif : 有说有笑 (bavarder et rire), 有吃有喝, 有山有水.",
+   "pattern": "有 + A + 有 + B",
+   "examples": [
+    {
+     "zh": "一路上大家有说有笑。",
+     "fr": "Tout le long du chemin, on a bavardé et ri."
+    },
+    {
+     "zh": "这个地方有山有水，风景很美。",
+     "fr": "Il y a des montagnes et de l'eau, le paysage est magnifique."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "晚会上，大家有说有（　），非常开心。",
+     "options": [
+      "哭",
+      "笑",
+      "吃"
+     ],
+     "answer": 1,
+     "why": "L'expression est 有说有笑."
+    }
+   ]
+  },
+  {
+   "id": "5-22",
+   "code": "五22",
+   "level": 5,
+   "no": 308,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "不得了",
+   "title": "不得了 : terrible, extrêmement",
+   "explanation": "不得了 = grave, terrible (这可不得了) ; après 得 = extrêmement : 高兴得不得了.",
+   "pattern": "adjectif + 得 + 不得了 · 不得了了！",
+   "examples": [
+    {
+     "zh": "听到这个消息，他高兴得不得了。",
+     "fr": "En apprenant la nouvelle, il était fou de joie."
+    },
+    {
+     "zh": "不得了了，着火了！",
+     "fr": "Au secours, il y a le feu !"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "今天热得（　），我一点儿都不想出门。",
+     "options": [
+      "不得了",
+      "用不着",
+      "不敢当"
+     ],
+     "answer": 0,
+     "why": "Adjectif + 得 + 不得了 = extrêmement."
+    }
+   ]
+  },
+  {
+   "id": "5-23",
+   "code": "五23",
+   "level": 5,
+   "no": 309,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "不敢当",
+   "title": "不敢当 : je ne mérite pas cela (modestie)",
+   "explanation": "不敢当 répond modestement à un compliment ou à un honneur : « vous me flattez ».",
+   "pattern": "— compliment — 不敢当",
+   "examples": [
+    {
+     "zh": "“您是这方面的专家。”“不敢当，不敢当。”",
+     "fr": "« Vous êtes un expert en la matière. » « Vous me flattez. »"
+    },
+    {
+     "zh": "“老师好！”“不敢当，叫我小王就行。”",
+     "fr": "« Bonjour, professeur ! » « Oh, je ne mérite pas ce titre, appelez-moi Xiao Wang. »"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "— 你的汉语说得跟中国人一样！ — （　）",
+     "options": [
+      "得了",
+      "不敢当",
+      "不得了"
+     ],
+     "answer": 1,
+     "why": "Réponse modeste à un compliment → 不敢当."
+    }
+   ]
+  },
+  {
+   "id": "5-24",
+   "code": "五24",
+   "level": 5,
+   "no": 310,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "得了",
+   "title": "得了 : ça suffit, bon",
+   "explanation": "得了 (déle), oral : « ça suffit, bon, ça va » ; pour arrêter, accepter ou conclure : 得了，别说了 · 你去就得了.",
+   "pattern": "得了，… · … + 就得了",
+   "examples": [
+    {
+     "zh": "得了，别再抱怨了。",
+     "fr": "Bon, ça suffit, arrête de te plaindre."
+    },
+    {
+     "zh": "不会做就问老师得了。",
+     "fr": "Si tu ne sais pas faire, demande au professeur, c'est tout."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　），你别再开玩笑了。",
+     "options": [
+      "不得了",
+      "得了",
+      "不敢当"
+     ],
+     "answer": 1,
+     "why": "« Ça suffit » → 得了."
+    }
+   ]
+  },
+  {
+   "id": "5-25",
+   "code": "五25",
+   "level": 5,
+   "no": 311,
+   "item": "短语",
+   "category": "固定短语",
+   "detail": "其他",
+   "content": "用不着",
+   "title": "用不着 : inutile de",
+   "explanation": "用不着 + verbe = ce n'est pas la peine de (oral) ; 用得着 = être utile, valoir la peine.",
+   "pattern": "用不着 + verbe",
+   "examples": [
+    {
+     "zh": "这么近，用不着打车。",
+     "fr": "C'est tout près, pas la peine de prendre un taxi."
+    },
+    {
+     "zh": "这些东西我都用不着了。",
+     "fr": "Je n'ai plus besoin de toutes ces choses."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这点儿小事，（　）麻烦你。",
+     "options": [
+      "不得了",
+      "用不着",
+      "得了"
+     ],
+     "answer": 1,
+     "why": "Pas la peine → 用不着."
+    }
+   ]
+  },
+  {
+   "id": "5-26",
+   "code": "五26",
+   "level": 5,
+   "no": 312,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "从……来看",
+   "title": "从……来看 : à en juger par",
+   "explanation": "从 + point de vue / indice + 来看 = à en juger par, du point de vue de : 从结果来看 · 从他的表情来看.",
+   "pattern": "从 + X + 来看，…",
+   "examples": [
+    {
+     "zh": "从他的表情来看，他很满意。",
+     "fr": "À en juger par son expression, il est très satisfait."
+    },
+    {
+     "zh": "从目前的情况来看，计划需要调整。",
+     "fr": "Vu la situation actuelle, il faut ajuster le plan."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "从这次考试的成绩（　），大家进步很大。",
+     "options": [
+      "为止",
+      "来看",
+      "来说"
+     ],
+     "answer": 1,
+     "why": "La structure est 从……来看."
+    }
+   ]
+  },
+  {
+   "id": "5-27",
+   "code": "五27",
+   "level": 5,
+   "no": 313,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "到……为止",
+   "title": "到……为止 : jusqu'à",
+   "explanation": "到 + moment / point + 为止 = jusqu'à (limite) : 到目前为止 (jusqu'à présent) · 今天就到这儿为止.",
+   "pattern": "到 + limite + 为止",
+   "examples": [
+    {
+     "zh": "到目前为止，已经有三百人报名了。",
+     "fr": "Jusqu'à présent, trois cents personnes se sont inscrites."
+    },
+    {
+     "zh": "今天的课就上到这儿为止。",
+     "fr": "Le cours d'aujourd'hui s'arrête ici."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "到昨天（　），我们一共卖出了五百本书。",
+     "options": [
+      "来看",
+      "以来",
+      "为止"
+     ],
+     "answer": 2,
+     "why": "La structure est 到……为止."
+    }
+   ]
+  },
+  {
+   "id": "5-28",
+   "code": "五28",
+   "level": 5,
+   "no": 314,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "够……的",
+   "title": "够……的 : vraiment, assez…",
+   "explanation": "够 + adjectif + 的 (oral) = vraiment, bien (souvent avec une nuance de plainte ou d'admiration) : 今天够冷的 · 你够忙的.",
+   "pattern": "够 + adjectif + 的",
+   "examples": [
+    {
+     "zh": "这道菜够辣的，我吃不了。",
+     "fr": "Ce plat est vraiment épicé, je ne peux pas le manger."
+    },
+    {
+     "zh": "你们公司的工作够辛苦的。",
+     "fr": "Le travail dans ton entreprise est sacrément dur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "走了三个小时，今天真够累（　）。",
+     "options": [
+      "着",
+      "了",
+      "的"
+     ],
+     "answer": 2,
+     "why": "La structure est 够……的."
+    }
+   ]
+  },
+  {
+   "id": "5-29",
+   "code": "五29",
+   "level": 5,
+   "no": 315,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "拿……来说",
+   "title": "拿……来说 : prenons l'exemple de",
+   "explanation": "拿 + exemple + 来说 introduit un exemple concret : 拿我来说 (prenons mon cas).",
+   "pattern": "拿 + exemple + 来说，…",
+   "examples": [
+    {
+     "zh": "现在很多人喜欢网购，拿我来说，几乎每天都买东西。",
+     "fr": "Beaucoup aiment acheter en ligne ; moi par exemple, j'achète presque tous les jours."
+    },
+    {
+     "zh": "城市变化很大，拿交通来说，地铁多了很多。",
+     "fr": "La ville a beaucoup changé ; prenons les transports : il y a bien plus de métros."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "学外语要多练习，（　）我来说，每天都听半个小时。",
+     "options": [
+      "到",
+      "从",
+      "拿"
+     ],
+     "answer": 2,
+     "why": "La structure est 拿……来说."
+    }
+   ]
+  },
+  {
+   "id": "5-30",
+   "code": "五30",
+   "level": 5,
+   "no": 316,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "A的A，B的B",
+   "title": "A的A，B的B : les uns…, les autres…",
+   "explanation": "Verbe + 的 + verbe, verbe + 的 + verbe = les uns font A, les autres B : 走的走，留的留 (certains partent, d'autres restent).",
+   "pattern": "A 的 A，B 的 B",
+   "examples": [
+    {
+     "zh": "下课了，同学们说的说，笑的笑。",
+     "fr": "Après le cours, les uns bavardent, les autres rient."
+    },
+    {
+     "zh": "晚会上，大家唱的唱，跳的跳。",
+     "fr": "À la soirée, les uns chantent, les autres dansent."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "毕业以后，同学们走的走，留的（　）。",
+     "options": [
+      "留",
+      "走",
+      "去"
+     ],
+     "answer": 0,
+     "why": "La structure est A的A，B的B."
+    }
+   ]
+  },
+  {
+   "id": "5-31",
+   "code": "五31",
+   "level": 5,
+   "no": 317,
+   "item": "固定格式",
+   "category": "",
+   "detail": "",
+   "content": "在……看来",
+   "title": "在……看来 : selon (l'avis de)",
+   "explanation": "在 + personne + 看来 = selon X, à son avis : 在我看来 · 在很多人看来.",
+   "pattern": "在 + personne + 看来，…",
+   "examples": [
+    {
+     "zh": "在我看来，健康比钱更重要。",
+     "fr": "À mon avis, la santé compte plus que l'argent."
+    },
+    {
+     "zh": "在父母看来，孩子永远长不大。",
+     "fr": "Aux yeux des parents, un enfant ne grandit jamais."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "在老师（　），他是个很有潜力的学生。",
+     "options": [
+      "看来",
+      "来看",
+      "来说"
+     ],
+     "answer": 0,
+     "why": "La structure est 在……看来."
+    }
+   ]
+  },
+  {
+   "id": "5-32",
+   "code": "五32",
+   "level": 5,
+   "no": 318,
+   "item": "句子成分",
+   "category": "宾语",
+   "detail": "",
+   "content": "宾语的语义类型1：（1）施事宾语；（2）受事宾语",
+   "title": "Objets d'agent et de patient",
+   "explanation": "L'objet peut être l'auteur de l'action (agent) : 来客人了 · 下雨了 · 住着三个学生 ; ou ce qui la subit (patient) : 吃饭、写信. Avec l'agent en objet, on présente une apparition ou une existence.",
+   "pattern": "(lieu +) verbe + agent · verbe + patient",
+   "examples": [
+    {
+     "zh": "家里来客人了。",
+     "fr": "Des invités sont arrivés à la maison."
+    },
+    {
+     "zh": "这个房间住着两个留学生。",
+     "fr": "Deux étudiants étrangers logent dans cette chambre."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Dans quelle phrase l'objet est-il celui qui fait l'action ?",
+     "options": [
+      "他吃了一碗饭。",
+      "家里来了几个客人。",
+      "我在写信。"
+     ],
+     "answer": 1,
+     "why": "客人 vient (c'est lui qui agit) : objet d'agent."
+    }
+   ]
+  },
+  {
+   "id": "5-33",
+   "code": "五33",
+   "level": 5,
+   "no": 319,
+   "item": "句子成分",
+   "category": "状语",
+   "detail": "",
+   "content": "多项状语",
+   "title": "Plusieurs compléments circonstanciels",
+   "explanation": "Ordre habituel : temps + lieu / manière (adverbe de degré, 地) + préposition + verbe : 他昨天在图书馆认真地看了一下午书.",
+   "pattern": "sujet + temps + lieu + manière + 跟/对… + verbe",
+   "examples": [
+    {
+     "zh": "她每天早上在公园里慢慢地跑步。",
+     "fr": "Elle court tranquillement au parc tous les matins."
+    },
+    {
+     "zh": "我昨天在网上跟朋友聊了很久。",
+     "fr": "Hier, j'ai longuement discuté en ligne avec un ami."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quel ordre est correct ?",
+     "options": [
+      "他在家明天好好休息。",
+      "他好好在家明天休息。",
+      "他明天在家好好休息。"
+     ],
+     "answer": 2,
+     "why": "Temps, puis lieu, puis manière."
+    }
+   ]
+  },
+  {
+   "id": "5-34",
+   "code": "五34",
+   "level": 5,
+   "no": 320,
+   "item": "句子成分",
+   "category": "补语",
+   "detail": "趋向补语",
+   "content": "趋向补语4 \n表示时间意义（引申用法） \n（1）表示动作行为的开始：动词+上/起来（2）表示动作行为的持续：动词+下去/下来",
+   "title": "Compléments de direction (sens temporel) : 起来、下去、下来",
+   "explanation": "V + 上 / 起来 = commencer (下起雨来、爱上) · V + 下去 = continuer (说下去、坚持下去) · V + 下来 = continuer jusqu'à maintenant (坚持下来).",
+   "pattern": "verbe + 起来 / 下去 / 下来",
+   "examples": [
+    {
+     "zh": "大家听了都笑了起来。",
+     "fr": "En l'entendant, tout le monde s'est mis à rire."
+    },
+    {
+     "zh": "别停，你接着说下去。",
+     "fr": "Ne t'arrête pas, continue."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "虽然很难，但是他还是坚持（　）了。",
+     "options": [
+      "出来",
+      "下来",
+      "起来"
+     ],
+     "answer": 1,
+     "why": "Avoir tenu jusqu'au bout → 坚持下来."
+    }
+   ]
+  },
+  {
+   "id": "5-35",
+   "code": "五35",
+   "level": 5,
+   "no": 321,
+   "item": "句子成分",
+   "category": "补语",
+   "detail": "可能补语",
+   "content": "可能补语2：动词+得/不得",
+   "title": "Complément potentiel : V + 得 / 不得",
+   "explanation": "Verbe + 不得 = on ne doit pas, on ne peut pas (à cause d'un danger ou d'une règle) : 这个东西吃不得 · 碰不得. Verbe + 得 = on peut.",
+   "pattern": "verbe + 得 / 不得",
+   "examples": [
+    {
+     "zh": "这种蘑菇有毒，吃不得。",
+     "fr": "Ce champignon est toxique, il ne faut pas le manger."
+    },
+    {
+     "zh": "这件事马虎不得。",
+     "fr": "Il ne faut pas bâcler cette affaire."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "电很危险，电线碰（　）。",
+     "options": [
+      "不得",
+      "不了",
+      "不起"
+     ],
+     "answer": 0,
+     "why": "Interdit à cause du danger → 碰不得."
+    }
+   ]
+  },
+  {
+   "id": "5-36",
+   "code": "五36",
+   "level": 5,
+   "no": 322,
+   "item": "句子成分",
+   "category": "补语",
+   "detail": "程度补语",
+   "content": "程度补语2： \n（1）形容词/心理动词+得+不得了/慌/厉害；（2）动词/形容词+坏/透+了",
+   "title": "Compléments de degré (2) : 得不得了、得慌、坏了、透了",
+   "explanation": "Adjectif / verbe de sentiment + 得 + 不得了 / 慌 / 厉害 = extrêmement (闷得慌, 疼得厉害). Verbe / adjectif + 坏了 / 透了 = à l'extrême (饿坏了、累坏了、坏透了).",
+   "pattern": "adjectif + 得 + 不得了 / 慌 / 厉害 · adjectif + 坏了 / 透了",
+   "examples": [
+    {
+     "zh": "一天没吃饭，我饿坏了。",
+     "fr": "Je n'ai rien mangé de la journée, je meurs de faim."
+    },
+    {
+     "zh": "他牙疼得厉害。",
+     "fr": "Il a terriblement mal aux dents."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "在家待了一个星期，我闷得（　）。",
+     "options": [
+      "透",
+      "坏",
+      "慌"
+     ],
+     "answer": 2,
+     "why": "闷得慌 = s'ennuyer terriblement."
+    }
+   ]
+  },
+  {
+   "id": "5-37",
+   "code": "五37",
+   "level": 5,
+   "no": 323,
+   "item": "句子成分",
+   "category": "补语",
+   "detail": "状态补语",
+   "content": "状态补语2：动词/形容词+得+短语 \n（1）动词/形容词+得+动词短语（2）动词/形容词+得+主谓短语（3）动词/形容词+得+固定短语",
+   "title": "Compléments d'état (2) : 得 + groupe",
+   "explanation": "Après 得, on peut avoir un groupe verbal (累得走不动了), une proposition (高兴得她跳了起来) ou une expression figée (急得像热锅上的蚂蚁).",
+   "pattern": "verbe / adjectif + 得 + groupe / proposition",
+   "examples": [
+    {
+     "zh": "他累得一句话也不想说。",
+     "fr": "Il est si fatigué qu'il ne veut pas dire un mot."
+    },
+    {
+     "zh": "孩子笑得眼泪都出来了。",
+     "fr": "L'enfant a ri aux larmes."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "她激动（　）说不出话来。",
+     "options": [
+      "得",
+      "地",
+      "的"
+     ],
+     "answer": 0,
+     "why": "Complément d'état → 得."
+    }
+   ]
+  },
+  {
+   "id": "5-38",
+   "code": "五38",
+   "level": 5,
+   "no": 324,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "“有”字句",
+   "content": "“有”字句3： \n（1）表示存在、具有：主语+有+着+宾语（2）表示附着：主语+动词+有+宾语",
+   "title": "Phrase en 有 (3) : 有着、V + 有",
+   "explanation": "Sujet + 有着 + objet (abstrait, écrit) = posséder : 有着悠久的历史. Sujet + verbe + 有 + objet = porter, avoir sur soi : 盒子上写有名字 · 墙上挂有地图.",
+   "pattern": "sujet + 有着 + objet · lieu + verbe + 有 + objet",
+   "examples": [
+    {
+     "zh": "这座城市有着两千多年的历史。",
+     "fr": "Cette ville a plus de deux mille ans d'histoire."
+    },
+    {
+     "zh": "信封上写有他的地址。",
+     "fr": "Son adresse est écrite sur l'enveloppe."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他们两个人有（　）共同的爱好。",
+     "options": [
+      "着",
+      "过",
+      "了"
+     ],
+     "answer": 0,
+     "why": "有着 = posséder (style écrit)."
+    }
+   ]
+  },
+  {
+   "id": "5-39",
+   "code": "五39",
+   "level": 5,
+   "no": 325,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "“把”字句",
+   "content": "“把”字句3：表处置 \n（1）主语+把+宾语+状语+动词 \n（2）主语+把+宾语+一+动词 \n（3）主语+把+宾语+动词+了 \n（4）主语+把+宾语1+动词+宾语2",
+   "title": "Phrase en 把 (3)",
+   "explanation": "把 + objet + adverbe + verbe (把衣服往床上一扔) · 把 + objet + 一 + verbe (把门一关) · 把 + objet + verbe + 了 (把钱花了) · 把 + objet 1 + verbe + objet 2 (把这件事告诉他).",
+   "pattern": "sujet + 把 + objet + (adverbe / 一) + verbe (+ 了 / objet 2)",
+   "examples": [
+    {
+     "zh": "他把书包往桌子上一放，就出去了。",
+     "fr": "Il a posé son cartable sur la table et il est sorti."
+    },
+    {
+     "zh": "请把这个消息告诉大家。",
+     "fr": "Annoncez cette nouvelle à tout le monde, s'il vous plaît."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他回到家，把门（　）关，就睡了。",
+     "options": [
+      "着",
+      "了",
+      "一"
+     ],
+     "answer": 2,
+     "why": "把 + objet + 一 + verbe."
+    }
+   ]
+  },
+  {
+   "id": "5-40",
+   "code": "五40",
+   "level": 5,
+   "no": 326,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "被动句",
+   "content": "被动句3：意念被动句",
+   "title": "Passif notionnel (sans 被)",
+   "explanation": "En style écrit comme oral, la chose subie peut être sujet sans 被 : 问题解决了 · 工作完成了 · 票卖完了. On ne précise pas l'agent.",
+   "pattern": "chose + verbe + résultat / 了",
+   "examples": [
+    {
+     "zh": "新的图书馆已经建好了。",
+     "fr": "La nouvelle bibliothèque est déjà construite."
+    },
+    {
+     "zh": "这个问题终于解决了。",
+     "fr": "Ce problème est enfin résolu."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle phrase est un passif sans 被 ?",
+     "options": [
+      "电影票都卖完了。",
+      "我被老师表扬了。",
+      "他把票卖完了。"
+     ],
+     "answer": 0,
+     "why": "Les billets subissent l'action, sans marque de passif."
+    }
+   ]
+  },
+  {
+   "id": "5-41",
+   "code": "五41",
+   "level": 5,
+   "no": 327,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "连动句",
+   "content": "连动句3：前后两个动词性词语具有因果、转折、条件关系",
+   "title": "Verbes en série (3) : cause, opposition, condition",
+   "explanation": "Deux groupes verbaux qui se suivent peuvent exprimer une cause (他听了很高兴), une opposition (有话不说) ou une condition (有问题找我).",
+   "pattern": "sujet + groupe verbal 1 + groupe verbal 2",
+   "examples": [
+    {
+     "zh": "他看了这封信很难过。",
+     "fr": "En lisant cette lettre, il a été très triste."
+    },
+    {
+     "zh": "你有话就说，别憋着。",
+     "fr": "Si tu as quelque chose à dire, dis-le, ne garde pas ça pour toi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle phrase exprime une cause entre les deux verbes ?",
+     "options": [
+      "他去商店买东西。",
+      "他拿着书走了。",
+      "他听了这个消息很高兴。"
+     ],
+     "answer": 2,
+     "why": "Il est content PARCE QU'il a entendu la nouvelle."
+    }
+   ]
+  },
+  {
+   "id": "5-42",
+   "code": "五42",
+   "level": 5,
+   "no": 328,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "兼语句",
+   "content": "兼语句3 \n表致使：主语+叫/令/使/让+人称代词+动词短语",
+   "title": "Phrases pivots (3) : faire faire (叫 / 令 / 使 / 让)",
+   "explanation": "Sujet + 叫 / 令 / 使 / 让 + personne + verbe / adjectif = rendre, faire que : 这件事令人感动 · 他的话使我很生气.",
+   "pattern": "cause + 使 / 令 / 让 + personne + effet",
+   "examples": [
+    {
+     "zh": "这个结果令大家很满意。",
+     "fr": "Ce résultat a satisfait tout le monde."
+    },
+    {
+     "zh": "运动使人快乐。",
+     "fr": "Le sport rend heureux."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他的进步（　）老师很高兴。",
+     "options": [
+      "被",
+      "使",
+      "把"
+     ],
+     "answer": 1,
+     "why": "Causatif → 使."
+    }
+   ]
+  },
+  {
+   "id": "5-43",
+   "code": "五43",
+   "level": 5,
+   "no": 329,
+   "item": "句子的类型",
+   "category": "特殊句型",
+   "detail": "比较句",
+   "content": "比较句5：（1）跟……相比 \n（2）A+形容词+B+数量补语",
+   "title": "Comparaison (5) : 跟……相比 ; A + adjectif + B + quantité",
+   "explanation": "跟 / 与 + B + 相比，A… = comparé à B, A… · A + adjectif + B + écart : 他大我三岁 (il a trois ans de plus que moi).",
+   "pattern": "跟 + B + 相比，A + … · A + adjectif + B + nombre",
+   "examples": [
+    {
+     "zh": "跟去年相比，今年的游客多了很多。",
+     "fr": "Par rapport à l'an dernier, il y a beaucoup plus de touristes cette année."
+    },
+    {
+     "zh": "姐姐大我五岁。",
+     "fr": "Ma sœur a cinq ans de plus que moi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "跟北京（　），上海的冬天暖和一些。",
+     "options": [
+      "相比",
+      "一样",
+      "比较"
+     ],
+     "answer": 0,
+     "why": "La structure est 跟……相比."
+    }
+   ]
+  },
+  {
+   "id": "5-44",
+   "code": "五44",
+   "level": 5,
+   "no": 330,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "选择复句",
+   "content": "或是……，或是……",
+   "title": "或是……，或是…… : soit… soit… (écrit)",
+   "explanation": "或是 A，或是 B = soit A, soit B ; plus écrit que 或者.",
+   "pattern": "或是 A，或是 B",
+   "examples": [
+    {
+     "zh": "周末他或是在家看书，或是去图书馆。",
+     "fr": "Le week-end, soit il lit chez lui, soit il va à la bibliothèque."
+    },
+    {
+     "zh": "你可以或是打电话，或是发邮件。",
+     "fr": "Tu peux soit appeler, soit écrire un mail."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "晚饭后，我们或是散步，（　）看电视。",
+     "options": [
+      "还是",
+      "或是",
+      "而是"
+     ],
+     "answer": 1,
+     "why": "Choix dans une affirmation → 或是……或是……."
+    }
+   ]
+  },
+  {
+   "id": "5-45",
+   "code": "五45",
+   "level": 5,
+   "no": 331,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "转折复句",
+   "content": "尽管……，但是/可是……",
+   "title": "尽管……，但是 / 可是…… : bien que",
+   "explanation": "尽管 A，但是 B = bien que A, B : on admet un fait mais le résultat est contraire. 尽管下雨，他还是来了.",
+   "pattern": "尽管 + fait，但是 / 可是 (+ 还是) + contraire",
+   "examples": [
+    {
+     "zh": "尽管他很努力，但是成绩还是不理想。",
+     "fr": "Bien qu'il travaille dur, ses notes ne sont toujours pas bonnes."
+    },
+    {
+     "zh": "尽管天气不好，比赛还是照常进行。",
+     "fr": "Malgré le mauvais temps, le match a eu lieu normalement."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　）工作很累，可是她每天都很开心。",
+     "options": [
+      "尽管",
+      "即使",
+      "除非"
+     ],
+     "answer": 0,
+     "why": "Concession sur un fait réel → 尽管."
+    }
+   ]
+  },
+  {
+   "id": "5-46",
+   "code": "五46",
+   "level": 5,
+   "no": 332,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "假设复句",
+   "content": "一旦……，就……",
+   "title": "一旦……，就…… : dès que, une fois que",
+   "explanation": "一旦 = une fois que, si jamais (condition qui déclenche une conséquence importante) : 一旦开始，就不能停.",
+   "pattern": "一旦 + condition，就 + conséquence",
+   "examples": [
+    {
+     "zh": "一旦养成坏习惯，就很难改了。",
+     "fr": "Une fois qu'on a pris une mauvaise habitude, c'est dur de s'en défaire."
+    },
+    {
+     "zh": "一旦有消息，我就通知你。",
+     "fr": "Dès que j'ai des nouvelles, je te préviens."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "一旦错过这次机会，（　）很难再有了。",
+     "options": [
+      "都",
+      "就",
+      "才"
+     ],
+     "answer": 1,
+     "why": "La conséquence après 一旦 → 就."
+    }
+   ]
+  },
+  {
+   "id": "5-47",
+   "code": "五47",
+   "level": 5,
+   "no": 333,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "假设复句",
+   "content": "要是……，（就）……，否则……",
+   "title": "要是……，（就）……，否则…… : si…, sinon…",
+   "explanation": "On pose deux possibilités : 要是 A，就 B ；否则 C = si A alors B ; sinon C.",
+   "pattern": "要是 A，就 B，否则 C",
+   "examples": [
+    {
+     "zh": "要是明天天晴，我们就去爬山，否则就在家看电影。",
+     "fr": "S'il fait beau demain, on va en montagne ; sinon on regarde un film à la maison."
+    },
+    {
+     "zh": "要是你同意，就签字，否则我们再谈谈。",
+     "fr": "Si tu es d'accord, signe ; sinon, on en reparle."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "要是有票，我们就看电影，（　）就去逛街。",
+     "options": [
+      "因而",
+      "否则",
+      "从而"
+     ],
+     "answer": 1,
+     "why": "L'autre possibilité → 否则."
+    }
+   ]
+  },
+  {
+   "id": "5-48",
+   "code": "五48",
+   "level": 5,
+   "no": 334,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "条件复句",
+   "content": "除非……，才……",
+   "title": "除非……，才…… : seulement si",
+   "explanation": "除非 A，才 B = B seulement si A (condition indispensable) : 除非你去，他才会去.",
+   "pattern": "除非 + condition unique，才 + résultat",
+   "examples": [
+    {
+     "zh": "除非你亲自去请，他才会来。",
+     "fr": "Il ne viendra que si tu vas l'inviter toi-même."
+    },
+    {
+     "zh": "除非下大雨，比赛才会取消。",
+     "fr": "Le match ne sera annulé qu'en cas de forte pluie."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "除非你答应我，我（　）告诉你。",
+     "options": [
+      "就",
+      "都",
+      "才"
+     ],
+     "answer": 2,
+     "why": "La structure est 除非……才……."
+    }
+   ]
+  },
+  {
+   "id": "5-49",
+   "code": "五49",
+   "level": 5,
+   "no": 335,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "条件复句",
+   "content": "除非……，否则/不然……",
+   "title": "除非……，否则 / 不然…… : à moins que",
+   "explanation": "除非 A，否则 B = à moins que A, B (sans A, B se produit) : 除非你帮我，否则我做不完.",
+   "pattern": "除非 + condition，否则 / 不然 + conséquence",
+   "examples": [
+    {
+     "zh": "除非有特殊情况，否则我们明天准时出发。",
+     "fr": "Sauf imprévu, nous partons à l'heure demain."
+    },
+    {
+     "zh": "除非你早点儿走，不然会赶不上车。",
+     "fr": "À moins de partir tôt, tu vas rater le bus."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "除非你亲自去，（　）问题解决不了。",
+     "options": [
+      "否则",
+      "因而",
+      "才"
+     ],
+     "answer": 0,
+     "why": "À moins que… sinon → 除非……否则……."
+    }
+   ]
+  },
+  {
+   "id": "5-50",
+   "code": "五50",
+   "level": 5,
+   "no": 336,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "因果复句",
+   "content": "……，因而……",
+   "title": "……，因而…… : par conséquent",
+   "explanation": "因而 = par conséquent, donc (écrit) ; introduit le résultat d'une cause : 他工作认真，因而得到了大家的信任.",
+   "pattern": "cause，因而 + résultat",
+   "examples": [
+    {
+     "zh": "这里交通方便，因而房价很高。",
+     "fr": "Les transports y sont pratiques, c'est pourquoi les prix sont élevés."
+    },
+    {
+     "zh": "他坚持锻炼，因而身体很好。",
+     "fr": "Il fait régulièrement du sport, aussi est-il en pleine forme."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这本书写得很生动，（　）很受读者欢迎。",
+     "options": [
+      "因而",
+      "即使",
+      "除非"
+     ],
+     "answer": 0,
+     "why": "Résultat d'une cause (écrit) → 因而."
+    }
+   ]
+  },
+  {
+   "id": "5-51",
+   "code": "五51",
+   "level": 5,
+   "no": 337,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "让步复句",
+   "content": "即使……，也……",
+   "title": "即使……，也…… : même si",
+   "explanation": "即使 A，也 B = même si A, B ; A est souvent une hypothèse : 即使下雨，我也去.",
+   "pattern": "即使 + hypothèse，也 + résultat",
+   "examples": [
+    {
+     "zh": "即使工作再忙，也要注意休息。",
+     "fr": "Même très occupé, il faut penser à se reposer."
+    },
+    {
+     "zh": "即使失败了，也是一次很好的经验。",
+     "fr": "Même en cas d'échec, ce sera une bonne expérience."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "即使别人都不支持你，我（　）支持你。",
+     "options": [
+      "才",
+      "也",
+      "就"
+     ],
+     "answer": 1,
+     "why": "Après 即使 → 也."
+    }
+   ]
+  },
+  {
+   "id": "5-52",
+   "code": "五52",
+   "level": 5,
+   "no": 338,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "目的复句",
+   "content": "……，为的是……",
+   "title": "……，为的是…… : c'est pour",
+   "explanation": "为的是 introduit le but d'une action déjà mentionnée : 他每天早起，为的是锻炼身体.",
+   "pattern": "action，为的是 + but",
+   "examples": [
+    {
+     "zh": "他努力工作，为的是给家人更好的生活。",
+     "fr": "Il travaille dur pour offrir une vie meilleure à sa famille."
+    },
+    {
+     "zh": "我来中国，为的是学好汉语。",
+     "fr": "Je suis venu en Chine pour bien apprendre le chinois."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他每天坚持跑步，（　）参加马拉松比赛。",
+     "options": [
+      "除非",
+      "为的是",
+      "因而"
+     ],
+     "answer": 1,
+     "why": "Le but → 为的是."
+    }
+   ]
+  },
+  {
+   "id": "5-53",
+   "code": "五53",
+   "level": 5,
+   "no": 339,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "目的复句",
+   "content": "……，以便……",
+   "title": "……，以便…… : afin de (écrit)",
+   "explanation": "以便 = afin de, pour faciliter : 请留下电话，以便联系.",
+   "pattern": "action，以便 + but",
+   "examples": [
+    {
+     "zh": "请提前预订，以便我们做好准备。",
+     "fr": "Merci de réserver à l'avance, afin que nous puissions nous préparer."
+    },
+    {
+     "zh": "把重要的内容记下来，以便以后复习。",
+     "fr": "Note l'essentiel pour pouvoir réviser plus tard."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "请写清楚地址，（　）我们把东西寄给您。",
+     "options": [
+      "因而",
+      "以便",
+      "尽管"
+     ],
+     "answer": 1,
+     "why": "Afin de (écrit) → 以便."
+    }
+   ]
+  },
+  {
+   "id": "5-54",
+   "code": "五54",
+   "level": 5,
+   "no": 340,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "紧缩复句",
+   "content": "没有……就没有……",
+   "title": "没有……就没有…… : sans… pas de…",
+   "explanation": "没有 A 就没有 B = sans A, B n'existerait pas (A est la condition de B) : 没有你的帮助，就没有我的今天.",
+   "pattern": "没有 A (，) 就没有 B",
+   "examples": [
+    {
+     "zh": "没有付出，就没有收获。",
+     "fr": "Pas de récolte sans effort."
+    },
+    {
+     "zh": "没有健康，就没有幸福。",
+     "fr": "Sans santé, pas de bonheur."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "没有老师的鼓励，就（　）我的成功。",
+     "options": [
+      "不会",
+      "不是",
+      "没有"
+     ],
+     "answer": 2,
+     "why": "La structure est 没有……就没有……."
+    }
+   ]
+  },
+  {
+   "id": "5-55",
+   "code": "五55",
+   "level": 5,
+   "no": 341,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "紧缩复句",
+   "content": "再……也……",
+   "title": "再……也…… : si… que ce soit",
+   "explanation": "再 + adjectif / verbe + 也 + … = si… que ce soit, quand bien même : 再忙也要吃饭 · 再贵也要买.",
+   "pattern": "再 + adjectif + 也 + verbe",
+   "examples": [
+    {
+     "zh": "工作再累，他也每天回家做饭。",
+     "fr": "Si fatigué soit-il, il rentre cuisiner tous les soirs."
+    },
+    {
+     "zh": "东西再好，不需要的话也别买。",
+     "fr": "Si bien que ce soit, si tu n'en as pas besoin, ne l'achète pas."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "路再远，我们（　）要去看看。",
+     "options": [
+      "就",
+      "也",
+      "才"
+     ],
+     "answer": 1,
+     "why": "La structure est 再……也……."
+    }
+   ]
+  },
+  {
+   "id": "5-56",
+   "code": "五56",
+   "level": 5,
+   "no": 342,
+   "item": "句子的类型",
+   "category": "复句",
+   "detail": "多重复句",
+   "content": "二重复句1：单句+复句；复句+单句",
+   "title": "Phrases complexes à deux niveaux",
+   "explanation": "Une phrase complexe peut en contenir une autre : 虽然……，但是因为……，所以…… Il faut repérer la relation principale (souvent marquée par le premier connecteur) et la relation secondaire.",
+   "pattern": "relation 1 [relation 2]",
+   "examples": [
+    {
+     "zh": "虽然他很聪明，但是因为不努力，所以成绩不好。",
+     "fr": "Bien qu'il soit intelligent, il ne travaille pas, donc ses notes sont mauvaises."
+    },
+    {
+     "zh": "如果明天不下雨，我们先去爬山，然后去吃饭。",
+     "fr": "S'il ne pleut pas demain, on ira d'abord en montagne, puis manger."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Dans « 虽然很累，但是因为喜欢，所以他坚持了下来 », la relation principale est :",
+     "options": [
+      "如果……就……",
+      "因为……所以……",
+      "虽然……但是……"
+     ],
+     "answer": 2,
+     "why": "La phrase entière repose sur l'opposition 虽然……但是……."
+    }
+   ]
+  },
+  {
+   "id": "5-57",
+   "code": "五57",
+   "level": 5,
+   "no": 343,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用“再也不/没”表示强调",
+   "title": "再也不 / 没 : plus jamais",
+   "explanation": "再也不 + verbe = ne plus jamais (avenir) ; 再也没 + verbe = ne plus jamais (depuis lors) : 我再也不迟到了 · 他走了以后再也没回来.",
+   "pattern": "再也不 / 再也没 + verbe",
+   "examples": [
+    {
+     "zh": "我保证再也不这样做了。",
+     "fr": "Je promets de ne plus jamais faire ça."
+    },
+    {
+     "zh": "毕业以后，我们再也没见过面。",
+     "fr": "Après le diplôme, on ne s'est plus jamais revus."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他十年前去了国外，以后再也（　）回来过。",
+     "options": [
+      "别",
+      "不",
+      "没"
+     ],
+     "answer": 2,
+     "why": "Fait passé → 再也没."
+    }
+   ]
+  },
+  {
+   "id": "5-58",
+   "code": "五58",
+   "level": 5,
+   "no": 344,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用副词“可”表示强调",
+   "title": "可 (adverbe d'insistance)",
+   "explanation": "可 + verbe / adjectif, à l'oral, renforce le ton : 这可不行 (ça, pas question !) · 你可来了！(te voilà enfin !) · 可别忘了.",
+   "pattern": "sujet + 可 + verbe / adjectif (+ 了)",
+   "examples": [
+    {
+     "zh": "这次你可要好好准备。",
+     "fr": "Cette fois, il faut vraiment bien te préparer."
+    },
+    {
+     "zh": "他做的菜可好吃了！",
+     "fr": "Les plats qu'il fait sont vraiment délicieux !"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "明天考试，你（　）别迟到啊！",
+     "options": [
+      "却",
+      "可",
+      "才"
+     ],
+     "answer": 1,
+     "why": "Insistance orale → 可."
+    }
+   ]
+  },
+  {
+   "id": "5-59",
+   "code": "五59",
+   "level": 5,
+   "no": 345,
+   "item": "强调的方法",
+   "category": "",
+   "detail": "",
+   "content": "用“怎么都/也+不/没”表示强调",
+   "title": "怎么都 / 也 + 不 / 没 : impossible de",
+   "explanation": "怎么 + 都 / 也 + négation = on a beau essayer, impossible : 怎么也想不起来 · 怎么都睡不着.",
+   "pattern": "怎么 + 也 / 都 + 不 / 没 + verbe",
+   "examples": [
+    {
+     "zh": "他的名字我怎么也想不起来了。",
+     "fr": "J'ai beau chercher, je ne retrouve pas son nom."
+    },
+    {
+     "zh": "这道题我怎么都做不出来。",
+     "fr": "Cet exercice, impossible de le résoudre."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "钥匙放哪儿了？我怎么（　）找不到。",
+     "options": [
+      "才",
+      "也",
+      "就"
+     ],
+     "answer": 1,
+     "why": "La structure est 怎么也 + négation."
+    }
+   ]
+  },
+  {
+   "id": "5-60",
+   "code": "五60",
+   "level": 5,
+   "no": 346,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X也不是，Y也不是",
+   "title": "X也不是，Y也不是 : ni l'un ni l'autre ne va",
+   "explanation": "X 也不是，Y 也不是 = embarras : quoi qu'on fasse, ça ne va pas : 站也不是，坐也不是 (ne pas savoir quelle contenance prendre).",
+   "pattern": "X 也不是，Y 也不是",
+   "examples": [
+    {
+     "zh": "他一个人都不认识，站也不是，坐也不是。",
+     "fr": "Il ne connaissait personne, il ne savait pas où se mettre."
+    },
+    {
+     "zh": "这件事说也不是，不说也不是。",
+     "fr": "Cette affaire, je ne sais pas s'il faut en parler ou non."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他很尴尬，笑也不是，哭（　）不是。",
+     "options": [
+      "就",
+      "也",
+      "都"
+     ],
+     "answer": 1,
+     "why": "La structure répète 也不是."
+    }
+   ]
+  },
+  {
+   "id": "5-61",
+   "code": "五61",
+   "level": 5,
+   "no": 347,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X也X不得，Y也Y不得",
+   "title": "X也X不得，Y也Y不得 : coincé de tous côtés",
+   "explanation": "X 也 X 不得，Y 也 Y 不得 = on ne peut faire ni X ni Y : 哭也哭不得，笑也笑不得 (ne savoir s'il faut en rire ou en pleurer).",
+   "pattern": "X 也 X 不得，Y 也 Y 不得",
+   "examples": [
+    {
+     "zh": "孩子病了，打也打不得，骂也骂不得。",
+     "fr": "L'enfant est malade : ni gronder ni punir, impossible."
+    },
+    {
+     "zh": "这件事让我哭也哭不得，笑也笑不得。",
+     "fr": "Cette histoire, je ne sais pas s'il faut en rire ou en pleurer."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "他是领导，说也说不得，管也管（　）。",
+     "options": [
+      "不起",
+      "不得",
+      "不了"
+     ],
+     "answer": 1,
+     "why": "La structure est X也X不得."
+    }
+   ]
+  },
+  {
+   "id": "5-62",
+   "code": "五62",
+   "level": 5,
+   "no": 348,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X是它，Y也是它",
+   "title": "X是它，Y也是它 : c'est la même chose qui…",
+   "explanation": "X 是它，Y 也是它 = la même chose a deux effets opposés : 成也是它，败也是它 (elle fait le succès comme l'échec).",
+   "pattern": "X 是它，Y 也是它",
+   "examples": [
+    {
+     "zh": "这个性格，让他成功的是它，让他失败的也是它。",
+     "fr": "Ce caractère l'a fait réussir, et c'est lui aussi qui l'a fait échouer."
+    },
+    {
+     "zh": "手机，带来方便的是它，浪费时间的也是它。",
+     "fr": "Le téléphone apporte du confort, et il fait aussi perdre du temps."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "钱，让人快乐的是它，让人烦恼的（　）是它。",
+     "options": [
+      "就",
+      "也",
+      "才"
+     ],
+     "answer": 1,
+     "why": "La structure est X是它，Y也是它."
+    }
+   ]
+  },
+  {
+   "id": "5-63",
+   "code": "五63",
+   "level": 5,
+   "no": 349,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X着也是X着",
+   "title": "X着也是X着 : de toute façon on ne fait que X",
+   "explanation": "X 着也是 X 着 = puisqu'on est en train de X sans rien faire d'autre, autant… : 闲着也是闲着，帮帮忙吧.",
+   "pattern": "X 着也是 X 着，…",
+   "examples": [
+    {
+     "zh": "坐着也是坐着，我们聊聊天儿吧。",
+     "fr": "On est assis à ne rien faire, autant bavarder."
+    },
+    {
+     "zh": "等着也是等着，我先看会儿书。",
+     "fr": "Tant qu'à attendre, je vais lire un peu."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "闲着（　）闲着，我来帮你吧。",
+     "options": [
+      "才是",
+      "也是",
+      "就是"
+     ],
+     "answer": 1,
+     "why": "La structure est X着也是X着."
+    }
+   ]
+  },
+  {
+   "id": "5-64",
+   "code": "五64",
+   "level": 5,
+   "no": 350,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X归X，Y归Y",
+   "title": "X归X，Y归Y : chaque chose de son côté",
+   "explanation": "X 归 X，Y 归 Y = X et Y sont deux choses distinctes, l'une n'empêche pas l'autre : 朋友归朋友，钱归钱.",
+   "pattern": "X 归 X，Y 归 Y",
+   "examples": [
+    {
+     "zh": "玩儿归玩儿，作业还是要写完。",
+     "fr": "Jouer, d'accord, mais il faut finir les devoirs."
+    },
+    {
+     "zh": "批评归批评，他还是很关心你的。",
+     "fr": "Il te critique, certes, mais il tient à toi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "喜欢归喜欢，贵（　）贵，我还是不买了。",
+     "options": [
+      "也",
+      "归",
+      "是"
+     ],
+     "answer": 1,
+     "why": "La structure est X归X，Y归Y."
+    }
+   ]
+  },
+  {
+   "id": "5-65",
+   "code": "五65",
+   "level": 5,
+   "no": 351,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "不管怎样说",
+   "title": "不管怎样说 : quoi qu'on en dise",
+   "explanation": "不管怎样（说）= quoi qu'il en soit, en tout cas ; ramène à l'essentiel : 不管怎样说，他是你的哥哥.",
+   "pattern": "不管怎样说，…",
+   "examples": [
+    {
+     "zh": "不管怎样说，你都应该先跟父母商量。",
+     "fr": "Quoi qu'il en soit, tu dois d'abord en parler à tes parents."
+    },
+    {
+     "zh": "不管怎样说，这次失败是一次教训。",
+     "fr": "En tout cas, cet échec est une leçon."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "（　），他也是为了你好。",
+     "options": [
+      "说不定",
+      "一般来说",
+      "不管怎样说"
+     ],
+     "answer": 2,
+     "why": "« Quoi qu'il en soit » → 不管怎样说."
+    }
+   ]
+  },
+  {
+   "id": "5-66",
+   "code": "五66",
+   "level": 5,
+   "no": 352,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "看你X的/瞧他X的",
+   "title": "看你X的 / 瞧他X的 : regarde comme tu es X",
+   "explanation": "看你 / 瞧他 + adjectif / verbe + 的 = reproche ou taquinerie affectueuse : 看你急的 (regarde comme tu t'énerves), 瞧他高兴的.",
+   "pattern": "看你 / 瞧他 + X + 的",
+   "examples": [
+    {
+     "zh": "看你累的，快坐下休息吧。",
+     "fr": "Regarde comme tu es fatigué, assieds-toi vite."
+    },
+    {
+     "zh": "瞧他得意的，不就是考了个第一吗？",
+     "fr": "Regarde comme il fait le fier, il n'a fait que finir premier !"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "看你急（　），慢慢说。",
+     "options": [
+      "的",
+      "了",
+      "着"
+     ],
+     "answer": 0,
+     "why": "La structure est 看你X的."
+    }
+   ]
+  },
+  {
+   "id": "5-67",
+   "code": "五67",
+   "level": 5,
+   "no": 353,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "真有你/他/她的",
+   "title": "真有你 / 他 / 她的 : chapeau ! (admiration ou ironie)",
+   "explanation": "真有你的 = « fallait le faire ! » : admiration (tu es vraiment doué) ou reproche ironique, selon le contexte.",
+   "pattern": "真有 + 你 / 他 / 她 + 的",
+   "examples": [
+    {
+     "zh": "这么难的题你都做出来了，真有你的！",
+     "fr": "Tu as résolu un exercice aussi dur, chapeau !"
+    },
+    {
+     "zh": "又把钥匙忘在家里了，真有你的。",
+     "fr": "Tu as encore oublié les clés à la maison, alors là bravo."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "一个星期就学会了游泳，真有他（　）！",
+     "options": [
+      "的",
+      "吗",
+      "了"
+     ],
+     "answer": 0,
+     "why": "La structure est 真有他的."
+    }
+   ]
+  },
+  {
+   "id": "5-68",
+   "code": "五68",
+   "level": 5,
+   "no": 354,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "X什么X",
+   "title": "X什么X : pas la peine de X !",
+   "explanation": "Verbe / adjectif + 什么 + même mot = rejet ou reproche : 哭什么哭 (arrête de pleurer !), 急什么急.",
+   "pattern": "X + 什么 + X",
+   "examples": [
+    {
+     "zh": "急什么急，时间还早呢。",
+     "fr": "Pas la peine de t'affoler, on a le temps."
+    },
+    {
+     "zh": "谢什么谢，我们是好朋友。",
+     "fr": "Pas besoin de me remercier, on est amis."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "哭什么（　），这点儿小事不值得。",
+     "options": [
+      "哭",
+      "笑",
+      "说"
+     ],
+     "answer": 0,
+     "why": "Le même mot est répété : 哭什么哭."
+    }
+   ]
+  },
+  {
+   "id": "5-69",
+   "code": "五69",
+   "level": 5,
+   "no": 355,
+   "item": "口语格式",
+   "category": "",
+   "detail": "",
+   "content": "什么X不X（的）",
+   "title": "什么X不X（的） : peu importe X",
+   "explanation": "什么 + X + 不 + X (+ 的) = peu importe X, X n'a pas d'importance : 什么钱不钱的 (ne parlons pas d'argent).",
+   "pattern": "什么 + X + 不 + X (+ 的)",
+   "examples": [
+    {
+     "zh": "什么谢不谢的，这是我应该做的。",
+     "fr": "Ne me remercie pas, c'est normal."
+    },
+    {
+     "zh": "什么好看不好看的，穿着舒服就行。",
+     "fr": "Peu importe que ce soit joli, l'important c'est d'être à l'aise."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "什么贵（　）贵的，喜欢就买吧。",
+     "options": [
+      "也",
+      "不",
+      "没"
+     ],
+     "answer": 1,
+     "why": "La structure est 什么X不X的."
+    }
+   ]
+  },
+  {
+   "id": "5-70",
+   "code": "五70",
+   "level": 5,
+   "no": 356,
+   "item": "句群",
+   "category": "形式分类",
+   "detail": "用代词复指",
+   "content": "（1）用人称代词复指（2）用指示代词复指（3）各种代词相间使用",
+   "title": "Groupes de phrases : reprise par pronom",
+   "explanation": "Dans un texte, on évite de répéter un nom en le reprenant par un pronom personnel (他、她、它), démonstratif (这、那、这样) ou d'autres pronoms : 我有一个朋友。他是医生。这件事……",
+   "pattern": "nom … 他 / 这 / 这样 …",
+   "examples": [
+    {
+     "zh": "我们家有一只猫，它特别喜欢晒太阳。",
+     "fr": "Nous avons un chat, il adore se chauffer au soleil."
+    },
+    {
+     "zh": "他每天跑步五公里，这让他身体越来越好。",
+     "fr": "Il court cinq kilomètres par jour, ce qui le rend de plus en plus en forme."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "我昨天买了一本书，（　）是一本小说。",
+     "options": [
+      "它",
+      "她",
+      "他"
+     ],
+     "answer": 0,
+     "why": "Une chose (le livre) → 它."
+    }
+   ]
+  },
+  {
+   "id": "5-71",
+   "code": "五71",
+   "level": 5,
+   "no": 357,
+   "item": "句群",
+   "category": "形式分类",
+   "detail": "带省略成分",
+   "content": "（1）省略主语（2）省略宾语",
+   "title": "Groupes de phrases : éléments sous-entendus",
+   "explanation": "Quand le sujet ou l'objet est évident d'après la phrase précédente, on l'omet : 小王来了，(他)带了很多水果. 你看过这本书吗？—看过(这本书).",
+   "pattern": "phrase 1 + phrase 2 (sans sujet / objet répété)",
+   "examples": [
+    {
+     "zh": "他回到家，洗了个澡，就睡了。",
+     "fr": "Il est rentré, a pris une douche et s'est couché."
+    },
+    {
+     "zh": "“这本书你看完了吗？”“看完了。”",
+     "fr": "« Tu as fini ce livre ? » « Oui, je l'ai fini. »"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quelle réponse est la plus naturelle à « 你吃饭了吗？ » ?",
+     "options": [
+      "我吃了饭了我。",
+      "吃了。",
+      "我吃饭吃了。"
+     ],
+     "answer": 1,
+     "why": "Le sujet et l'objet sont sous-entendus."
+    }
+   ]
   }
  ]
 }

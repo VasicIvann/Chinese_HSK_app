@@ -1,0 +1,418 @@
+# HSK 5 grammar points (official numbers 335-357), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+335:
+  title: "除非……，否则 / 不然…… : à moins que"
+  title_en: "除非……，否则 / 不然……: unless"
+  explanation: |-
+    除非 A，否则 B = à moins que A, B (sans A, B se produit) : 除非你帮我，否则我做不完.
+  explanation_en: |-
+    除非 A，否则 B = unless A, B (without A, B happens): 除非你帮我，否则我做不完.
+  pattern: "除非 + condition，否则 / 不然 + conséquence"
+  pattern_en: "除非 + condition，否则 / 不然 + consequence"
+  examples:
+    - ["除非有特殊情况，否则我们明天准时出发。", "Sauf imprévu, nous partons à l'heure demain.", "Unless something special comes up, we'll leave on time tomorrow."]
+    - ["除非你早点儿走，不然会赶不上车。", "À moins de partir tôt, tu vas rater le bus.", "Unless you leave early, you'll miss the bus."]
+  quiz:
+    - q: 除非你亲自去，（　）问题解决不了。
+      options: ["否则", "才", "因而"]
+      why: À moins que… sinon → 除非……否则…….
+      why_en: Unless… otherwise → 除非……否则…….
+
+336:
+  title: "……，因而…… : par conséquent"
+  title_en: "……，因而……: therefore"
+  explanation: |-
+    因而 = par conséquent, donc (écrit) ; introduit le résultat d'une cause : 他工作认真，因而得到了大家的信任.
+  explanation_en: |-
+    因而 = therefore, thus (formal); introduces the result of a cause: 他工作认真，因而得到了大家的信任.
+  pattern: "cause，因而 + résultat"
+  pattern_en: "cause，因而 + result"
+  examples:
+    - ["这里交通方便，因而房价很高。", "Les transports y sont pratiques, c'est pourquoi les prix sont élevés.", "Transport here is convenient; therefore housing prices are high."]
+    - ["他坚持锻炼，因而身体很好。", "Il fait régulièrement du sport, aussi est-il en pleine forme.", "He exercises regularly and is therefore very healthy."]
+  quiz:
+    - q: 这本书写得很生动，（　）很受读者欢迎。
+      options: ["因而", "除非", "即使"]
+      why: Résultat d'une cause (écrit) → 因而.
+      why_en: The result of a cause (formal) → 因而.
+
+337:
+  title: "即使……，也…… : même si"
+  title_en: "即使……，也……: even if"
+  explanation: |-
+    即使 A，也 B = même si A, B ; A est souvent une hypothèse : 即使下雨，我也去.
+  explanation_en: |-
+    即使 A，也 B = even if A, B; A is often a hypothesis: 即使下雨，我也去.
+  pattern: "即使 + hypothèse，也 + résultat"
+  pattern_en: "即使 + hypothesis，也 + result"
+  examples:
+    - ["即使工作再忙，也要注意休息。", "Même très occupé, il faut penser à se reposer.", "However busy you are at work, you must still rest."]
+    - ["即使失败了，也是一次很好的经验。", "Même en cas d'échec, ce sera une bonne expérience.", "Even if it fails, it'll be a good experience."]
+  quiz:
+    - q: 即使别人都不支持你，我（　）支持你。
+      options: ["也", "就", "才"]
+      why: Après 即使 → 也.
+      why_en: After 即使 → 也.
+
+338:
+  title: "……，为的是…… : c'est pour"
+  title_en: "……，为的是……: in order to"
+  explanation: |-
+    为的是 introduit le but d'une action déjà mentionnée : 他每天早起，为的是锻炼身体.
+  explanation_en: |-
+    为的是 introduces the purpose of an action already mentioned: 他每天早起，为的是锻炼身体.
+  pattern: "action，为的是 + but"
+  pattern_en: "action，为的是 + purpose"
+  examples:
+    - ["他努力工作，为的是给家人更好的生活。", "Il travaille dur pour offrir une vie meilleure à sa famille.", "He works hard in order to give his family a better life."]
+    - ["我来中国，为的是学好汉语。", "Je suis venu en Chine pour bien apprendre le chinois.", "I came to China in order to learn Chinese well."]
+  quiz:
+    - q: 他每天坚持跑步，（　）参加马拉松比赛。
+      options: ["为的是", "因而", "除非"]
+      why: Le but → 为的是.
+      why_en: The purpose → 为的是.
+
+339:
+  title: "……，以便…… : afin de (écrit)"
+  title_en: "……，以便……: so as to (formal)"
+  explanation: |-
+    以便 = afin de, pour faciliter : 请留下电话，以便联系.
+  explanation_en: |-
+    以便 = so as to, in order to make it easier: 请留下电话，以便联系.
+  pattern: "action，以便 + but"
+  pattern_en: "action，以便 + purpose"
+  examples:
+    - ["请提前预订，以便我们做好准备。", "Merci de réserver à l'avance, afin que nous puissions nous préparer.", "Please book in advance so that we can get ready."]
+    - ["把重要的内容记下来，以便以后复习。", "Note l'essentiel pour pouvoir réviser plus tard.", "Write down the important points so you can revise later."]
+  quiz:
+    - q: 请写清楚地址，（　）我们把东西寄给您。
+      options: ["以便", "因而", "尽管"]
+      why: Afin de (écrit) → 以便.
+      why_en: So as to (formal) → 以便.
+
+340:
+  title: "没有……就没有…… : sans… pas de…"
+  title_en: "没有……就没有……: without… there's no…"
+  explanation: |-
+    没有 A 就没有 B = sans A, B n'existerait pas (A est la condition de B) : 没有你的帮助，就没有我的今天.
+  explanation_en: |-
+    没有 A 就没有 B = without A there would be no B (A is the condition for B): 没有你的帮助，就没有我的今天.
+  pattern: "没有 A (，) 就没有 B"
+  pattern_en: "没有 A (，) 就没有 B"
+  examples:
+    - ["没有付出，就没有收获。", "Pas de récolte sans effort.", "No pain, no gain."]
+    - ["没有健康，就没有幸福。", "Sans santé, pas de bonheur.", "Without health there's no happiness."]
+  quiz:
+    - q: 没有老师的鼓励，就（　）我的成功。
+      options: ["没有", "不是", "不会"]
+      why: La structure est 没有……就没有…….
+      why_en: The pattern is 没有……就没有…….
+
+341:
+  title: "再……也…… : si… que ce soit"
+  title_en: "再……也……: no matter how"
+  explanation: |-
+    再 + adjectif / verbe + 也 + … = si… que ce soit, quand bien même : 再忙也要吃饭 · 再贵也要买.
+  explanation_en: |-
+    再 + adjective / verb + 也 + … = no matter how…: 再忙也要吃饭 · 再贵也要买.
+  pattern: "再 + adjectif + 也 + verbe"
+  pattern_en: "再 + adjective + 也 + verb"
+  examples:
+    - ["工作再累，他也每天回家做饭。", "Si fatigué soit-il, il rentre cuisiner tous les soirs.", "No matter how tired he is from work, he goes home and cooks every day."]
+    - ["东西再好，不需要的话也别买。", "Si bien que ce soit, si tu n'en as pas besoin, ne l'achète pas.", "However good something is, don't buy it if you don't need it."]
+  quiz:
+    - q: 路再远，我们（　）要去看看。
+      options: ["也", "就", "才"]
+      why: La structure est 再……也…….
+      why_en: The pattern is 再……也…….
+
+342:
+  title: "Phrases complexes à deux niveaux"
+  title_en: "Two-level complex sentences"
+  explanation: |-
+    Une phrase complexe peut en contenir une autre : 虽然……，但是因为……，所以…… Il faut repérer la relation principale (souvent marquée par le premier connecteur) et la relation secondaire.
+  explanation_en: |-
+    A complex sentence can contain another one: 虽然……，但是因为……，所以…… Spot the main relation (often marked by the first connective) and the secondary one.
+  pattern: "relation 1 [relation 2]"
+  pattern_en: "relation 1 [relation 2]"
+  examples:
+    - ["虽然他很聪明，但是因为不努力，所以成绩不好。", "Bien qu'il soit intelligent, il ne travaille pas, donc ses notes sont mauvaises.", "Although he's clever, he doesn't work hard, so his marks are poor."]
+    - ["如果明天不下雨，我们先去爬山，然后去吃饭。", "S'il ne pleut pas demain, on ira d'abord en montagne, puis manger.", "If it doesn't rain tomorrow, we'll go hiking first and then eat."]
+  quiz:
+    - q: "Dans « 虽然很累，但是因为喜欢，所以他坚持了下来 », la relation principale est :"
+      q_en: "In \"虽然很累，但是因为喜欢，所以他坚持了下来\", the main relation is:"
+      options: ["虽然……但是……", "因为……所以……", "如果……就……"]
+      why: La phrase entière repose sur l'opposition 虽然……但是…….
+      why_en: The whole sentence rests on the contrast 虽然……但是…….
+
+343:
+  title: "再也不 / 没 : plus jamais"
+  title_en: "再也不 / 没: never again"
+  explanation: |-
+    再也不 + verbe = ne plus jamais (avenir) ; 再也没 + verbe = ne plus jamais (depuis lors) : 我再也不迟到了 · 他走了以后再也没回来.
+  explanation_en: |-
+    再也不 + verb = never again (future); 再也没 + verb = never again (since then): 我再也不迟到了 · 他走了以后再也没回来.
+  pattern: "再也不 / 再也没 + verbe"
+  pattern_en: "再也不 / 再也没 + verb"
+  examples:
+    - ["我保证再也不这样做了。", "Je promets de ne plus jamais faire ça.", "I promise I'll never do this again."]
+    - ["毕业以后，我们再也没见过面。", "Après le diplôme, on ne s'est plus jamais revus.", "After graduation we never saw each other again."]
+  quiz:
+    - q: 他十年前去了国外，以后再也（　）回来过。
+      options: ["没", "不", "别"]
+      why: Fait passé → 再也没.
+      why_en: A past fact → 再也没.
+
+344:
+  title: "可 (adverbe d'insistance)"
+  title_en: "可 (emphatic adverb)"
+  explanation: |-
+    可 + verbe / adjectif, à l'oral, renforce le ton : 这可不行 (ça, pas question !) · 你可来了！(te voilà enfin !) · 可别忘了.
+  explanation_en: |-
+    可 + verb / adjective, in speech, strengthens the tone: 这可不行 ("that's out of the question!") · 你可来了！("you're here at last!") · 可别忘了.
+  pattern: "sujet + 可 + verbe / adjectif (+ 了)"
+  pattern_en: "subject + 可 + verb / adjective (+ 了)"
+  examples:
+    - ["这次你可要好好准备。", "Cette fois, il faut vraiment bien te préparer.", "This time you really must prepare properly."]
+    - ["他做的菜可好吃了！", "Les plats qu'il fait sont vraiment délicieux !", "The food he makes is really delicious!"]
+  quiz:
+    - q: 明天考试，你（　）别迟到啊！
+      options: ["可", "却", "才"]
+      why: Insistance orale → 可.
+      why_en: Spoken emphasis → 可.
+
+345:
+  title: "怎么都 / 也 + 不 / 没 : impossible de"
+  title_en: "怎么都 / 也 + 不 / 没: no matter how"
+  explanation: |-
+    怎么 + 都 / 也 + négation = on a beau essayer, impossible : 怎么也想不起来 · 怎么都睡不着.
+  explanation_en: |-
+    怎么 + 都 / 也 + negative = however hard you try, you can't: 怎么也想不起来 · 怎么都睡不着.
+  pattern: "怎么 + 也 / 都 + 不 / 没 + verbe"
+  pattern_en: "怎么 + 也 / 都 + 不 / 没 + verb"
+  examples:
+    - ["他的名字我怎么也想不起来了。", "J'ai beau chercher, je ne retrouve pas son nom.", "I just can't remember his name, however hard I try."]
+    - ["这道题我怎么都做不出来。", "Cet exercice, impossible de le résoudre.", "I can't do this question no matter what."]
+  quiz:
+    - q: 钥匙放哪儿了？我怎么（　）找不到。
+      options: ["也", "就", "才"]
+      why: La structure est 怎么也 + négation.
+      why_en: The pattern is 怎么也 + negative.
+
+346:
+  title: "X也不是，Y也不是 : ni l'un ni l'autre ne va"
+  title_en: "X也不是，Y也不是: neither works"
+  explanation: |-
+    X 也不是，Y 也不是 = embarras : quoi qu'on fasse, ça ne va pas : 站也不是，坐也不是 (ne pas savoir quelle contenance prendre).
+  explanation_en: |-
+    X 也不是，Y 也不是 = embarrassment: whatever you do, it's wrong: 站也不是，坐也不是 ("not knowing whether to stand or sit").
+  pattern: "X 也不是，Y 也不是"
+  pattern_en: "X 也不是，Y 也不是"
+  examples:
+    - ["他一个人都不认识，站也不是，坐也不是。", "Il ne connaissait personne, il ne savait pas où se mettre.", "He didn't know anyone and didn't know what to do with himself."]
+    - ["这件事说也不是，不说也不是。", "Cette affaire, je ne sais pas s'il faut en parler ou non.", "I can't decide whether to mention this or not."]
+  quiz:
+    - q: 他很尴尬，笑也不是，哭（　）不是。
+      options: ["也", "就", "都"]
+      why: La structure répète 也不是.
+      why_en: The pattern repeats 也不是.
+
+347:
+  title: "X也X不得，Y也Y不得 : coincé de tous côtés"
+  title_en: "X也X不得，Y也Y不得: stuck either way"
+  explanation: |-
+    X 也 X 不得，Y 也 Y 不得 = on ne peut faire ni X ni Y : 哭也哭不得，笑也笑不得 (ne savoir s'il faut en rire ou en pleurer).
+  explanation_en: |-
+    X 也 X 不得，Y 也 Y 不得 = you can do neither X nor Y: 哭也哭不得，笑也笑不得 ("not knowing whether to laugh or cry").
+  pattern: "X 也 X 不得，Y 也 Y 不得"
+  pattern_en: "X 也 X 不得，Y 也 Y 不得"
+  examples:
+    - ["孩子病了，打也打不得，骂也骂不得。", "L'enfant est malade : ni gronder ni punir, impossible.", "The child is ill; you can neither smack nor scold him."]
+    - ["这件事让我哭也哭不得，笑也笑不得。", "Cette histoire, je ne sais pas s'il faut en rire ou en pleurer.", "This affair leaves me not knowing whether to laugh or cry."]
+  quiz:
+    - q: 他是领导，说也说不得，管也管（　）。
+      options: ["不得", "不了", "不起"]
+      why: La structure est X也X不得.
+      why_en: The pattern is X也X不得.
+
+348:
+  title: "X是它，Y也是它 : c'est la même chose qui…"
+  title_en: "X是它，Y也是它: the same thing does both"
+  explanation: |-
+    X 是它，Y 也是它 = la même chose a deux effets opposés : 成也是它，败也是它 (elle fait le succès comme l'échec).
+  explanation_en: |-
+    X 是它，Y 也是它 = the same thing has two opposite effects: 成也是它，败也是它 ("it brings success and failure alike").
+  pattern: "X 是它，Y 也是它"
+  pattern_en: "X 是它，Y 也是它"
+  examples:
+    - ["这个性格，让他成功的是它，让他失败的也是它。", "Ce caractère l'a fait réussir, et c'est lui aussi qui l'a fait échouer.", "This character trait made him succeed, and it also made him fail."]
+    - ["手机，带来方便的是它，浪费时间的也是它。", "Le téléphone apporte du confort, et il fait aussi perdre du temps.", "The phone brings convenience, and it's also what wastes our time."]
+  quiz:
+    - q: 钱，让人快乐的是它，让人烦恼的（　）是它。
+      options: ["也", "就", "才"]
+      why: La structure est X是它，Y也是它.
+      why_en: The pattern is X是它，Y也是它.
+
+349:
+  title: "X着也是X着 : de toute façon on ne fait que X"
+  title_en: "X着也是X着: might as well, since you're just X-ing"
+  explanation: |-
+    X 着也是 X 着 = puisqu'on est en train de X sans rien faire d'autre, autant… : 闲着也是闲着，帮帮忙吧.
+  explanation_en: |-
+    X 着也是 X 着 = since you're just X-ing anyway, you might as well…: 闲着也是闲着，帮帮忙吧 ("you're idle anyway, so help out").
+  pattern: "X 着也是 X 着，…"
+  pattern_en: "X 着也是 X 着, …"
+  examples:
+    - ["坐着也是坐着，我们聊聊天儿吧。", "On est assis à ne rien faire, autant bavarder.", "We're just sitting here anyway; let's chat."]
+    - ["等着也是等着，我先看会儿书。", "Tant qu'à attendre, je vais lire un peu.", "Since I'm waiting anyway, I'll read for a bit."]
+  quiz:
+    - q: 闲着（　）闲着，我来帮你吧。
+      options: ["也是", "就是", "才是"]
+      why: La structure est X着也是X着.
+      why_en: The pattern is X着也是X着.
+
+350:
+  title: "X归X，Y归Y : chaque chose de son côté"
+  title_en: "X归X，Y归Y: X is one thing, Y is another"
+  explanation: |-
+    X 归 X，Y 归 Y = X et Y sont deux choses distinctes, l'une n'empêche pas l'autre : 朋友归朋友，钱归钱.
+  explanation_en: |-
+    X 归 X，Y 归 Y = X and Y are separate matters; one doesn't affect the other: 朋友归朋友，钱归钱.
+  pattern: "X 归 X，Y 归 Y"
+  pattern_en: "X 归 X，Y 归 Y"
+  examples:
+    - ["玩儿归玩儿，作业还是要写完。", "Jouer, d'accord, mais il faut finir les devoirs.", "Playing is one thing, but the homework still has to be done."]
+    - ["批评归批评，他还是很关心你的。", "Il te critique, certes, mais il tient à toi.", "Criticism aside, he still cares about you."]
+  quiz:
+    - q: 喜欢归喜欢，贵（　）贵，我还是不买了。
+      options: ["归", "是", "也"]
+      why: La structure est X归X，Y归Y.
+      why_en: The pattern is X归X，Y归Y.
+
+351:
+  title: "不管怎样说 : quoi qu'on en dise"
+  title_en: "不管怎样说: be that as it may"
+  explanation: |-
+    不管怎样（说）= quoi qu'il en soit, en tout cas ; ramène à l'essentiel : 不管怎样说，他是你的哥哥.
+  explanation_en: |-
+    不管怎样（说）= be that as it may, anyway; brings things back to the main point: 不管怎样说，他是你的哥哥.
+  pattern: "不管怎样说，…"
+  pattern_en: "不管怎样说, …"
+  examples:
+    - ["不管怎样说，你都应该先跟父母商量。", "Quoi qu'il en soit, tu dois d'abord en parler à tes parents.", "Be that as it may, you should talk to your parents first."]
+    - ["不管怎样说，这次失败是一次教训。", "En tout cas, cet échec est une leçon.", "Anyway, this failure is a lesson."]
+  quiz:
+    - q: （　），他也是为了你好。
+      options: ["不管怎样说", "说不定", "一般来说"]
+      why: « Quoi qu'il en soit » → 不管怎样说.
+      why_en: "\"Be that as it may\" → 不管怎样说."
+
+352:
+  title: "看你X的 / 瞧他X的 : regarde comme tu es X"
+  title_en: "看你X的 / 瞧他X的: look how X you are"
+  explanation: |-
+    看你 / 瞧他 + adjectif / verbe + 的 = reproche ou taquinerie affectueuse : 看你急的 (regarde comme tu t'énerves), 瞧他高兴的.
+  explanation_en: |-
+    看你 / 瞧他 + adjective / verb + 的 = a reproach or affectionate teasing: 看你急的 ("look how worked up you are"), 瞧他高兴的.
+  pattern: "看你 / 瞧他 + X + 的"
+  pattern_en: "看你 / 瞧他 + X + 的"
+  examples:
+    - ["看你累的，快坐下休息吧。", "Regarde comme tu es fatigué, assieds-toi vite.", "Look how tired you are; sit down and rest."]
+    - ["瞧他得意的，不就是考了个第一吗？", "Regarde comme il fait le fier, il n'a fait que finir premier !", "Look how smug he is; he only came first."]
+  quiz:
+    - q: 看你急（　），慢慢说。
+      options: ["的", "了", "着"]
+      why: La structure est 看你X的.
+      why_en: The pattern is 看你X的.
+
+353:
+  title: "真有你 / 他 / 她的 : chapeau ! (admiration ou ironie)"
+  title_en: "真有你 / 他 / 她的: you're something else!"
+  explanation: |-
+    真有你的 = « fallait le faire ! » : admiration (tu es vraiment doué) ou reproche ironique, selon le contexte.
+  explanation_en: |-
+    真有你的 = "you really are something!": admiration (you're really clever) or an ironic reproach, depending on context.
+  pattern: "真有 + 你 / 他 / 她 + 的"
+  pattern_en: "真有 + 你 / 他 / 她 + 的"
+  examples:
+    - ["这么难的题你都做出来了，真有你的！", "Tu as résolu un exercice aussi dur, chapeau !", "You solved such a hard problem — you're really something!"]
+    - ["又把钥匙忘在家里了，真有你的。", "Tu as encore oublié les clés à la maison, alors là bravo.", "You've left the keys at home again — honestly, you're something else."]
+  quiz:
+    - q: 一个星期就学会了游泳，真有他（　）！
+      options: ["的", "了", "吗"]
+      why: La structure est 真有他的.
+      why_en: The pattern is 真有他的.
+
+354:
+  title: "X什么X : pas la peine de X !"
+  title_en: "X什么X: what's the point of X-ing!"
+  explanation: |-
+    Verbe / adjectif + 什么 + même mot = rejet ou reproche : 哭什么哭 (arrête de pleurer !), 急什么急.
+  explanation_en: |-
+    Verb / adjective + 什么 + the same word = rejection or reproach: 哭什么哭 ("stop crying!"), 急什么急.
+  pattern: "X + 什么 + X"
+  pattern_en: "X + 什么 + X"
+  examples:
+    - ["急什么急，时间还早呢。", "Pas la peine de t'affoler, on a le temps.", "What's the rush? It's still early."]
+    - ["谢什么谢，我们是好朋友。", "Pas besoin de me remercier, on est amis.", "No need to thank me; we're good friends."]
+  quiz:
+    - q: 哭什么（　），这点儿小事不值得。
+      options: ["哭", "笑", "说"]
+      why: "Le même mot est répété : 哭什么哭."
+      why_en: "The same word is repeated: 哭什么哭."
+
+355:
+  title: "什么X不X（的） : peu importe X"
+  title_en: "什么X不X（的）: X or no X, it doesn't matter"
+  explanation: |-
+    什么 + X + 不 + X (+ 的) = peu importe X, X n'a pas d'importance : 什么钱不钱的 (ne parlons pas d'argent).
+  explanation_en: |-
+    什么 + X + 不 + X (+ 的) = X doesn't matter, never mind X: 什么钱不钱的 ("never mind the money").
+  pattern: "什么 + X + 不 + X (+ 的)"
+  pattern_en: "什么 + X + 不 + X (+ 的)"
+  examples:
+    - ["什么谢不谢的，这是我应该做的。", "Ne me remercie pas, c'est normal.", "Never mind thanks; it's what I should do."]
+    - ["什么好看不好看的，穿着舒服就行。", "Peu importe que ce soit joli, l'important c'est d'être à l'aise.", "Who cares if it looks good; as long as it's comfortable."]
+  quiz:
+    - q: 什么贵（　）贵的，喜欢就买吧。
+      options: ["不", "没", "也"]
+      why: La structure est 什么X不X的.
+      why_en: The pattern is 什么X不X的.
+
+356:
+  title: "Groupes de phrases : reprise par pronom"
+  title_en: "Linked sentences: referring back with pronouns"
+  explanation: |-
+    Dans un texte, on évite de répéter un nom en le reprenant par un pronom personnel (他、她、它), démonstratif (这、那、这样) ou d'autres pronoms : 我有一个朋友。他是医生。这件事……
+  explanation_en: |-
+    In a text, you avoid repeating a noun by referring back to it with a personal pronoun (他、她、它), a demonstrative (这、那、这样) or other pronouns: 我有一个朋友。他是医生。这件事……
+  pattern: "nom … 他 / 这 / 这样 …"
+  pattern_en: "noun … 他 / 这 / 这样 …"
+  examples:
+    - ["我们家有一只猫，它特别喜欢晒太阳。", "Nous avons un chat, il adore se chauffer au soleil.", "We have a cat; it loves lying in the sun."]
+    - ["他每天跑步五公里，这让他身体越来越好。", "Il court cinq kilomètres par jour, ce qui le rend de plus en plus en forme.", "He runs five kilometres every day, which is making him healthier and healthier."]
+  quiz:
+    - q: 我昨天买了一本书，（　）是一本小说。
+      options: ["它", "他", "她"]
+      why: Une chose (le livre) → 它.
+      why_en: A thing (the book) → 它.
+
+357:
+  title: "Groupes de phrases : éléments sous-entendus"
+  title_en: "Linked sentences: leaving things out"
+  explanation: |-
+    Quand le sujet ou l'objet est évident d'après la phrase précédente, on l'omet : 小王来了，(他)带了很多水果. 你看过这本书吗？—看过(这本书).
+  explanation_en: |-
+    When the subject or object is clear from the previous sentence, it's left out: 小王来了，(他)带了很多水果. 你看过这本书吗？—看过(这本书).
+  pattern: "phrase 1 + phrase 2 (sans sujet / objet répété)"
+  pattern_en: "sentence 1 + sentence 2 (without repeating subject / object)"
+  examples:
+    - ["他回到家，洗了个澡，就睡了。", "Il est rentré, a pris une douche et s'est couché.", "He got home, had a shower and went to bed."]
+    - ["“这本书你看完了吗？”“看完了。”", "« Tu as fini ce livre ? » « Oui, je l'ai fini. »", "\"Have you finished this book?\" \"Yes, I have.\""]
+  quiz:
+    - q: Quelle réponse est la plus naturelle à « 你吃饭了吗？ » ?
+      q_en: "Which is the most natural reply to \"你吃饭了吗？\"?"
+      options: ["吃了。", "我吃饭吃了。", "我吃了饭了我。"]
+      why: Le sujet et l'objet sont sous-entendus.
+      why_en: The subject and object are understood.

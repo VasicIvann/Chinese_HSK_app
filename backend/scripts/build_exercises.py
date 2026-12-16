@@ -31,8 +31,8 @@ import yaml
 BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
-from app.services.exercise_schema import InvalidItem, chinese_texts, normalize  # noqa: E402
-from app.services.exercise_service import GROUP_TYPES, part_slots  # noqa: E402
+from app.services.exercise_schema import InvalidItem, chinese_texts, normalize, shuffle_item  # noqa: E402
+from app.services.exercise_service import part_slots, questions_in  # noqa: E402
 
 DATA = BACKEND / "data"
 SRC = DATA / "exercises" / "src"
@@ -114,33 +114,35 @@ def oov(texts: list[str], version: str, level: int, extra: set[str]) -> list[str
     return [m[0] for m in missing]
 
 
+EN_FILE = DATA / "i18n" / "en" / "bank.json"
+
+
+def take_english(raw, table: dict[str, str]) -> None:
+    """Sources may give the English next to each French field (`fr` + `fr_en`,
+    `ofr` + `ofr_en`, `picture` + `picture_en`…): collect the pairs, drop the `_en` keys."""
+    if isinstance(raw, list):
+        for value in raw:
+            take_english(value, table)
+        return
+    if not isinstance(raw, dict):
+        return
+    for key in [k for k in raw if k.endswith("_en")]:
+        french, english = raw.get(key[:-3]), raw.pop(key)
+        if isinstance(french, list) and isinstance(english, list) and len(french) == len(english):
+            for f, e in zip(french, english):
+                table[str(f).strip()] = str(e).strip()
+        elif isinstance(french, str) and isinstance(english, str):
+            table[french.strip()] = english.strip()
+        else:
+            raise InvalidItem(f"« {key} » ne correspond pas à « {key[:-3]} »")
+    for value in raw.values():
+        take_english(value, table)
+
+
 def shuffle_options(item: dict) -> None:
     """Deterministic shuffle (seeded by the item id), so the right answer is not
     always where it was written."""
-    rng = random.Random(item["id"])
-    if item["type"] in ("pic_choice", "pic_answer", "short_mcq", "long_mcq", "passage_mcq", "read_mcq"):
-        order = list(range(len(item["options"])))
-        rng.shuffle(order)
-        item["options"] = [item["options"][i] for i in order]
-        if item.get("options_fr"):
-            item["options_fr"] = [item["options_fr"][i] for i in order]
-        item["answer"] = order.index(item["answer"])
-    elif item["type"] in ("pic_match", "word_match", "read_pic_match", "read_match", "word_fill"):
-        order = list(range(len(item["options"])))
-        rng.shuffle(order)
-        item["options"] = [item["options"][i] for i in order]
-        if item.get("options_fr"):
-            item["options_fr"] = [item["options_fr"][i] for i in order]
-        for q in item["items"]:
-            q["answer"] = order.index(q["answer"])
-        rng.shuffle(item["items"])
-    elif item["type"] == "read_passage":
-        for q in item["items"]:
-            order = list(range(len(q["options"])))
-            rng.shuffle(order)
-            q["options"] = [q["options"][i] for i in order]
-            q["options_fr"] = [q["options_fr"][i] for i in order]
-            q["answer"] = order.index(q["answer"])
+    shuffle_item(item, random.Random(item["id"]))
 
 
 def build(check_only: bool) -> int:
@@ -157,6 +159,7 @@ def build(check_only: bool) -> int:
 
     problems = 0
     items = []
+    english: dict[str, str] = {}
     misfits: list[str] = []
     oov_report: dict[str, Counter] = defaultdict(Counter)
     for path in sorted(SRC.glob("l*.yaml")):
@@ -166,15 +169,20 @@ def build(check_only: bool) -> int:
             for n, raw in enumerate(entries or [], start=1):
                 item_id = f"{level}-{item_type}-{n:03d}"
                 try:
+                    take_english(raw, english)
                     item = normalize(raw, item_type, level)
                 except InvalidItem as exc:
                     print(f"✗ {path.name} {item_id}: {exc}")
                     problems += 1
                     continue
                 extra = set(raw.get("extra") or [])
+                # `only: ["3.0"]`: an item written for one version's paper (an essay task, say).
+                only = set(raw.get("only") or ["2.0", "3.0"])
                 texts = chinese_texts(item)
                 versions = []
                 for version in ("2.0", "3.0"):
+                    if version not in only:
+                        continue
                     missing = oov(texts, version, level, extra)
                     if missing:
                         oov_report[f"{version} L{level}"].update(missing)
@@ -195,7 +203,7 @@ def build(check_only: bool) -> int:
                 for part in plist:
                     for item_type, count in part_slots(part):
                         have = sum(
-                            len(i["items"]) if i["type"] in GROUP_TYPES else 1
+                            questions_in(i)
                             for i in items
                             if i["type"] == item_type and i["level"] == int(level) and version in i["versions"]
                         )
@@ -215,6 +223,13 @@ def build(check_only: bool) -> int:
 
     counts = Counter(f"L{i['level']} {i['type']}" for i in items)
     print(f"\n{len(items)} items, {problems} problème(s)")
+    if english:
+        table = json.loads(EN_FILE.read_text(encoding="utf-8"))
+        added = {k: v for k, v in english.items() if table.get(k) != v}
+        print(f"Anglais pris dans les sources : {len(english)} ({len(added)} nouveaux ou changés)")
+        if added and not check_only:
+            table.update(added)
+            EN_FILE.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not check_only:
         OUT.write_text(
             json.dumps({"counts": dict(sorted(counts.items())), "items": items}, ensure_ascii=False, indent=1),

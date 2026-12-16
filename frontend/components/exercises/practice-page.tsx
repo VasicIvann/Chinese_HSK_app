@@ -53,28 +53,28 @@ function useSentenceWords(): [SentenceWords, (w: SentenceWords) => void] {
 const M = messages({
   en: {
     sources: {
-      seen: { label: "Words already seen", description: "A random word among those you have already seen (HSK 1 to 3).", short: "words already seen" },
+      seen: { label: "Words already seen", description: "A random word among those you have already seen (up to the chosen level).", short: "words already seen" },
       weak: { label: "Words to review", description: "A random word among your 50 lowest-scoring “To review” words.", short: "words to review" },
       structures: {
         label: "Grammar structures",
-        description: "A HSK 2–3 structure (e.g. 虽然……，但是……): write a sentence that uses it.",
+        description: "A grammar structure of the syllabus (e.g. 虽然……，但是……): write a sentence that uses it.",
         short: "grammar structures",
       },
     },
     sections: {
       listening: {
         title: "Listening",
-        intro: "The parts of the real HSK listening test, in the same order and format. Each recording is played twice, as in the exam.",
+        intro: "The parts of the real HSK listening test, in the same order and format. Each recording is played twice up to HSK 3 and once from HSK 4, as in the exam.",
         noun: "listening test",
       },
       reading: {
         title: "Reading",
-        intro: "The parts of the new HSK reading test (阅读): match sentences, fill in the right word, read a short text and answer the questions ★.",
+        intro: "The parts of the HSK reading test (阅读): match sentences, fill in the right word, put sentences in order, read texts and answer the questions ★.",
         noun: "reading test",
       },
       writing: {
         title: "HSK Writing",
-        intro: "The parts of the real HSK writing test (书写): character from pinyin, sentence to put in order or to write with a given word.",
+        intro: "The parts of the real HSK writing test (书写): characters from pinyin and sentences up to HSK 3, then sentences to build, pictures to describe and texts to write, corrected by Claude.",
         noun: "writing test",
       },
     },
@@ -85,30 +85,31 @@ const M = messages({
     loadSetFailed: "Could not load the set.",
     format: (label: string, hint: string) => `${label} format — ${hint}`,
     loadFailed: "Could not load the exercises.",
-    readingOnly: (label: string) => `Reading is only offered in the ${label} format. Switch format at the top right to practise.`,
+    readingOnly: (label: string) => `Up to HSK 3, reading is only offered in the ${label} format. Switch format at the top right to practise.`,
     noWriting: (level: number, label: string) =>
       `HSK ${level} (${label}) has no writing test: it starts at HSK 2 in the new format and at HSK 3 in the old one.`,
     doAll: (noun: string) => `Take the whole ${noun}`,
     allParts: (n: number) => `${n} questions, all parts in a row, as on exam day.`,
-    part2: (source: string) => ` Part 2: ${source}.`,
+    part2: (n: string, source: string) => ` Part ${n}: ${source}.`,
     start: "Start",
     part: (n: string) => `Part ${n}`,
-    questionsRange: (r: string) => `Questions ${r}`,
-    nQuestions: (n: number) => `${n} questions`,
+    questionsRange: (r: string) => (/[-–]/.test(r) ? `Questions ${r}` : `Question ${r}`),
+    nQuestions: (n: number) => (n === 1 ? "1 question" : `${n} questions`),
     best: "Best:",
     last: "Last:",
     notReproduced: "Not reproduced",
+    extraPart: "Off-exam practice",
     imposedWords: "Given words",
     structuresCount: (n: number, fresh: number) => `${n} structures · ${fresh} never practised`,
     wordsCount: (n: number, setOf: boolean) => `${n} word${n === 1 ? "" : "s"}${setOf ? ` · set of ${n}` : ""}`,
-    noWeak: "No “To review” words (score under 0.5) among your HSK 1 to 3 words. Choose “Words already seen”.",
-    noSeen: "You have not seen any HSK 1 to 3 word yet: do a few quizzes in Vocabulary first.",
+    noWeak: "No “To review” words (score under 0.5) among your words up to this level. Choose “Words already seen”.",
+    noSeen: "You have not seen any word up to this level yet: do a few quizzes in Vocabulary first.",
     practise: "Practise",
     structuresNote: "Never-practised structures first, then those missed last time. Claude corrects each sentence.",
     claudeCorrects: "Claude corrects each sentence.",
     claudeWriting: "Claude is writing the set…",
     newClaudeSet: "New set (Claude)",
-    inBank: (n: number) => `${n} questions in the bank`,
+    inBank: (n: number) => (n === 1 ? "1 question in the bank" : `${n} questions in the bank`),
     extra: "Beyond the exam",
     setsOf10: "Sets of 10 sentences",
     dictation: "Sentence dictation",
@@ -119,28 +120,28 @@ const M = messages({
   },
   fr: {
     sources: {
-      seen: { label: "Mots déjà vus", description: "Un mot au hasard parmi ceux que tu as déjà vus (HSK 1 à 3).", short: "mots déjà vus" },
+      seen: { label: "Mots déjà vus", description: "Un mot au hasard parmi ceux que tu as déjà vus (jusqu'au niveau choisi).", short: "mots déjà vus" },
       weak: { label: "Mots à revoir", description: "Un mot au hasard parmi tes 50 mots « À revoir » au score le plus bas.", short: "mots à revoir" },
       structures: {
         label: "Structures de grammaire",
-        description: "Une structure du HSK 2–3 (ex. 虽然……，但是……) : écris une phrase qui l'emploie.",
+        description: "Une structure de grammaire du programme (ex. 虽然……，但是……) : écris une phrase qui l'emploie.",
         short: "structures de grammaire",
       },
     },
     sections: {
       listening: {
         title: "Écoute",
-        intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois, comme à l'examen.",
+        intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois jusqu'au HSK 3 et une fois à partir du HSK 4, comme à l'examen.",
         noun: "l'épreuve d'écoute",
       },
       reading: {
         title: "Lecture",
-        intro: "Les parties de l'épreuve de compréhension écrite (阅读) du nouveau HSK : associer des phrases, compléter avec le bon mot, lire un petit texte et répondre aux questions ★.",
+        intro: "Les parties de l'épreuve de compréhension écrite (阅读) du HSK : associer des phrases, compléter avec le bon mot, remettre des phrases dans l'ordre, lire des textes et répondre aux questions ★.",
         noun: "l'épreuve de lecture",
       },
       writing: {
         title: "Écriture HSK",
-        intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractère d'après le pinyin, phrase à remettre dans l'ordre ou à écrire avec un mot imposé.",
+        intro: "Les parties de l'épreuve d'écriture (书写) du vrai HSK : caractères d'après le pinyin et phrases jusqu'au HSK 3, puis phrases à construire, images à décrire et textes à rédiger, corrigés par Claude.",
         noun: "l'épreuve d'écriture",
       },
     },
@@ -151,30 +152,31 @@ const M = messages({
     loadSetFailed: "Impossible de charger la série.",
     format: (label: string, hint: string) => `Format ${label} — ${hint}`,
     loadFailed: "Impossible de charger les exercices.",
-    readingOnly: (label: string) => `La lecture n'est proposée qu'au format ${label}. Change de format en haut à droite pour t'entraîner.`,
+    readingOnly: (label: string) => `Jusqu'au HSK 3, la lecture n'est proposée qu'au format ${label}. Change de format en haut à droite pour t'entraîner.`,
     noWriting: (level: number, label: string) =>
       `Le HSK ${level} (${label}) n'a pas d'épreuve d'écriture : elle commence au HSK 2 dans le nouveau format et au HSK 3 dans l'ancien.`,
     doAll: (noun: string) => `Faire toute ${noun}`,
     allParts: (n: number) => `${n} questions, toutes les parties à la suite, comme le jour de l'examen.`,
-    part2: (source: string) => ` Partie 2 : ${source}.`,
+    part2: (n: string, source: string) => ` Partie ${n} : ${source}.`,
     start: "Commencer",
     part: (n: string) => `Partie ${n}`,
-    questionsRange: (r: string) => `Questions ${r}`,
-    nQuestions: (n: number) => `${n} questions`,
+    questionsRange: (r: string) => (/[-–]/.test(r) ? `Questions ${r}` : `Question ${r}`),
+    nQuestions: (n: number) => (n === 1 ? "1 question" : `${n} questions`),
     best: "Meilleur :",
     last: "Dernier :",
     notReproduced: "Non reproduite",
+    extraPart: "Entraînement hors examen",
     imposedWords: "Mots imposés",
     structuresCount: (n: number, fresh: number) => `${n} structures · ${fresh} jamais travaillée${fresh > 1 ? "s" : ""}`,
     wordsCount: (n: number, setOf: boolean) => `${n} mot${n > 1 ? "s" : ""}${setOf ? ` · série de ${n}` : ""}`,
-    noWeak: "Aucun mot « À revoir » (score sous 0,5) dans tes mots des HSK 1 à 3. Choisis « Mots déjà vus ».",
-    noSeen: "Tu n'as encore vu aucun mot des HSK 1 à 3 : fais d'abord quelques quiz dans Compréhension.",
+    noWeak: "Aucun mot « À revoir » (score sous 0,5) dans tes mots jusqu'à ce niveau. Choisis « Mots déjà vus ».",
+    noSeen: "Tu n'as encore vu aucun mot jusqu'à ce niveau : fais d'abord quelques quiz dans Compréhension.",
     practise: "S'entraîner",
     structuresNote: "D'abord les structures jamais travaillées, puis celles ratées la dernière fois. Claude corrige chaque phrase.",
     claudeCorrects: "Claude corrige chaque phrase.",
     claudeWriting: "Claude écrit la série…",
     newClaudeSet: "Nouvelle série (Claude)",
-    inBank: (n: number) => `${n} questions dans la banque`,
+    inBank: (n: number) => (n === 1 ? "1 question dans la banque" : `${n} questions dans la banque`),
     extra: "En plus de l'examen",
     setsOf10: "Séries de 10 phrases",
     dictation: "Dictée de phrases",
@@ -240,9 +242,11 @@ export function PracticePage({ section }: { section: Section }) {
   }
 
   const parts = catalog.data?.parts ?? [];
+  // Practice parts that are not in the exam (`extra`) stay out of the full paper.
   const playable = parts.filter(
-    (p) => p.type !== "unavailable" && (p.word_counts ? p.word_counts[words] > 0 : p.available > 0)
+    (p) => !p.extra && p.type !== "unavailable" && (p.word_counts ? p.word_counts[words] > 0 : p.available > 0)
   );
+  const wordsPart = playable.find((p) => p.word_counts);
   const totalQuestions = playable.reduce((n, p) => n + p.count, 0);
 
   return (
@@ -288,7 +292,7 @@ export function PracticePage({ section }: { section: Section }) {
                   <CardTitle>{t.doAll(copy.noun)}</CardTitle>
                   <CardDescription>
                     {t.allParts(totalQuestions)}
-                    {parts.some((p) => p.word_counts) && t.part2(t.sources[words].short)}
+                    {wordsPart && t.part2(wordsPart.part.replace(/\D/g, ""), t.sources[words].short)}
                   </CardDescription>
                 </div>
                 <Button onClick={() => start.mutate({ part: "all", fresh: false })} disabled={start.isPending}>
@@ -346,7 +350,11 @@ function PartCard({
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           <span className="font-medium text-foreground">{t.part(part.part.slice(1))}</span>
-          <span>{t.questionsRange(part.numbers.replace("-", "–"))}</span>
+          {part.extra ? (
+            <span className="rounded bg-muted px-1.5 py-0.5 text-xs">{t.extraPart}</span>
+          ) : (
+            <span>{t.questionsRange(part.numbers.replace("-", "–"))}</span>
+          )}
           <span>{t.nQuestions(part.count)}</span>
           {part.best && (
             <span className="inline-flex items-center gap-1">

@@ -190,7 +190,7 @@
 - hanzi: 页
   pinyin: yè
   kind: nominal
-  level: {"3.0": 1, "2.0": null}
+  level: {"3.0": 1, "2.0": 4}
   usage: "Les pages d'un livre ou d'un cahier (第十页 = page 10)."
   explanation: >-
     页 compte les pages : 这本书有三百页. Avec 第, il indique un numéro de page : 请看第二十页.

@@ -1,0 +1,289 @@
+# Classificateurs du niveau 5 (HSK 3.0). Voir ../README.md pour le format.
+# L'anglais est écrit à côté du français (usage_en, explanation_en, traps_en,
+# noms « zh|fr|autres|en », exemples [zh, fr, en], phrases « … | en=… »).
+
+- hanzi: 册
+  pinyin: cè
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les volumes d'une collection, les exemplaires d'un livre (registre écrit)."
+  usage_en: "Volumes of a set, copies of a book (written style)."
+  explanation: >-
+    册 compte les volumes ou exemplaires, surtout à l'écrit : 上册 / 下册 (tome 1 / tome 2),
+    这本书卖了十万册 (ce livre s'est vendu à cent mille exemplaires).
+  explanation_en: >-
+    册 counts volumes or copies, mostly in writing: 上册 / 下册 (volume 1 / volume 2),
+    这本书卖了十万册 (this book has sold a hundred thousand copies).
+  nouns: ["书|livre (exemplaire, volume)|本|book (copy, volume)"]
+  examples:
+    - ["这本小说已经卖了二十万册。", "Ce roman s'est déjà vendu à deux cent mille exemplaires.", "This novel has already sold two hundred thousand copies."]
+    - ["这套书一共有三册。", "Cette collection compte trois volumes.", "This set has three volumes in all."]
+  traps: >-
+    Dans la vie courante, un livre se compte avec 本 ; 册 sert aux volumes et aux chiffres de vente.
+  traps_en: >-
+    In everyday speech a book is counted with 本; 册 is for volumes and sales figures.
+  sentences:
+    - "这本小说已经卖了二十万{册}。 | 张 条 件 双 辆 | Ce roman s'est déjà vendu à deux cent mille exemplaires. | en=This novel has already sold two hundred thousand copies."
+    - "这套书一共有三{册}。 | 张 条 件 双 辆 | Cette collection compte trois volumes. | en=This set has three volumes in all. | ok=本"
+    - "图书馆里有十多万{册}书。 | 张 条 件 双 辆 | La bibliothèque possède plus de cent mille volumes. | en=The library holds over a hundred thousand volumes. | ok=本"
+
+- hanzi: 朵
+  pinyin: duǒ
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les fleurs et les nuages."
+  usage_en: "Flowers and clouds."
+  explanation: >-
+    朵 compte les fleurs (une fleur, la corolle) et les nuages : 一朵花, 一朵白云.
+  explanation_en: >-
+    朵 counts flowers (the bloom) and clouds: 一朵花, 一朵白云.
+  nouns: ["花|fleur||flower", "云|nuage||cloud"]
+  examples:
+    - ["他送给我一朵红花。", "Il m'a offert une fleur rouge.", "He gave me a red flower."]
+    - ["天上有几朵白云。", "Il y a quelques nuages blancs dans le ciel.", "There are a few white clouds in the sky."]
+  traps: >-
+    Un bouquet : 一束花 ; une seule fleur : 一朵花 ; la plante entière : 一棵.
+  traps_en: >-
+    A bunch: 一束花; a single flower: 一朵花; the whole plant: 一棵.
+  sentences:
+    - "他送给我一{朵}红花。 | 本 张 件 条 双 | Il m'a offert une fleur rouge. | en=He gave me a red flower. | alt=束:« un bouquet de fleurs rouges »"
+    - "天上有几{朵}白云。 | 本 张 件 条 双 | Il y a quelques nuages blancs dans le ciel. | en=There are a few white clouds in the sky."
+    - "公园里开了很多{朵}花。 | 本 张 件 条 双 | Beaucoup de fleurs ont éclos dans le parc. | en=Lots of flowers have come out in the park."
+
+- hanzi: 届
+  pinyin: jiè
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les éditions d'un événement régulier et les promotions d'étudiants."
+  usage_en: "Editions of a recurring event and graduating classes."
+  explanation: >-
+    届 compte les sessions qui reviennent régulièrement : 第十届运动会 (les 10es jeux), 这届学生
+    (la promotion de cette année), 下一届 (la prochaine édition).
+  explanation_en: >-
+    届 counts sessions that come back regularly: 第十届运动会 (the 10th games), 这届学生 (this year's
+    class), 下一届 (the next edition).
+  nouns: ["学生|promotion (d'étudiants)||class (of students)", "比赛|édition (d'une compétition)||edition (of a competition)"]
+  examples:
+    - ["这是第三届中国电影节。", "C'est la troisième édition du festival du film chinois.", "This is the third Chinese film festival."]
+    - ["我们是同一届的学生。", "Nous sommes de la même promotion.", "We were in the same class (year)."]
+  traps: >-
+    次 = une fois (n'importe quand) ; 届 = une édition d'un événement organisé régulièrement.
+  traps_en: >-
+    次 = one time (whenever); 届 = an edition of a regularly organised event.
+  sentences:
+    - "这是第三{届}中国电影节。 | 本 张 件 条 双 | C'est la troisième édition du festival du film chinois. | en=This is the third Chinese film festival. | extra=节"
+    - "我们是同一{届}的学生。 | 本 张 件 条 双 | Nous sommes de la même promotion. | en=We were in the same class (year)."
+    - "下一{届}比赛在北京举行。 | 本 张 件 条 双 | La prochaine édition de la compétition aura lieu à Pékin. | en=The next edition of the competition will be held in Beijing."
+
+- hanzi: 颗
+  pinyin: kē
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les petites choses rondes : étoiles, dents, graines, perles, le cœur."
+  usage_en: "Small round things: stars, teeth, seeds, pearls, the heart."
+  explanation: >-
+    颗 compte ce qui est petit et rond : 一颗星星, 一颗牙, 一颗糖, 一颗心.
+  explanation_en: >-
+    颗 counts small, round things: 一颗星星, 一颗牙, 一颗糖, 一颗心.
+  nouns: ["星星|étoile||star", "牙|dent||tooth", "糖|bonbon|块|sweet"]
+  examples:
+    - ["今天晚上天上有很多颗星星。", "Ce soir il y a beaucoup d'étoiles dans le ciel.", "There are lots of stars in the sky tonight."]
+    - ["孩子掉了一颗牙。", "L'enfant a perdu une dent.", "The child has lost a tooth."]
+  traps: >-
+    Ne pas confondre 颗 (kē, petites choses rondes) et 棵 (kē, arbres) : même son, clés différentes.
+  traps_en: >-
+    Don't mix up 颗 (kē, small round things) and 棵 (kē, trees): same sound, different radicals.
+  sentences:
+    - "今天晚上天上有很多{颗}星星。 | 本 张 件 条 棵 | Ce soir il y a beaucoup d'étoiles dans le ciel. | en=There are lots of stars in the sky tonight."
+    - "孩子掉了一{颗}牙。 | 本 张 件 条 棵 | L'enfant a perdu une dent. | en=The child has lost a tooth."
+    - "他吃了一{颗}糖。 | 本 张 件 条 棵 | Il a mangé un bonbon. | en=He ate a sweet. | ok=块"
+    - "她有一{颗}善良的心。 | 本 张 件 条 棵 | Elle a un cœur généreux. | en=She has a kind heart."
+
+- hanzi: 匹
+  pinyin: pǐ
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les chevaux (et les rouleaux de tissu)."
+  usage_en: "Horses (and bolts of cloth)."
+  explanation: >-
+    匹 compte les chevaux : 一匹马. Il compte aussi les rouleaux de tissu (一匹布), plus rare.
+  explanation_en: >-
+    匹 counts horses: 一匹马. It also counts bolts of cloth (一匹布), more rarely.
+  nouns: ["马|cheval||horse"]
+  examples:
+    - ["草地上有一匹白马。", "Il y a un cheval blanc sur la prairie.", "There's a white horse in the meadow."]
+    - ["他家养了三匹马。", "Sa famille élève trois chevaux.", "His family keeps three horses."]
+  traps: >-
+    Les autres animaux : 只 (chat, oiseau), 条 (chien, poisson), 头 (vache) ; le cheval : 匹.
+  traps_en: >-
+    Other animals: 只 (cat, bird), 条 (dog, fish), 头 (cow); the horse: 匹.
+  sentences:
+    - "草地上有一{匹}白马。 | 本 张 件 双 辆 | Il y a un cheval blanc sur la prairie. | en=There's a white horse in the meadow."
+    - "他家养了三{匹}马。 | 本 张 件 双 辆 | Sa famille élève trois chevaux. | en=His family keeps three horses."
+    - "这{匹}马跑得非常快。 | 本 张 件 双 辆 | Ce cheval court très vite. | en=This horse runs very fast."
+
+- hanzi: 扇
+  pinyin: shàn
+  kind: nominal
+  level: {"3.0": 5, "2.0": null}
+  usage: "Les portes et les fenêtres (les battants)."
+  usage_en: "Doors and windows (the panels)."
+  explanation: >-
+    扇 compte les battants qui s'ouvrent : 一扇门, 一扇窗户.
+  explanation_en: >-
+    扇 counts panels that open: 一扇门, 一扇窗户.
+  nouns: ["门|porte|个 道|door", "窗户|fenêtre|个|window"]
+  examples:
+    - ["请把那扇窗户关上。", "Ferme cette fenêtre, s'il te plaît.", "Please close that window."]
+    - ["房间里只有一扇小窗户。", "La pièce n'a qu'une petite fenêtre.", "The room has only one small window."]
+  traps: >-
+    À l'oral, 个 est fréquent ; 扇 est la forme précise. 一道门 insiste sur le passage (une porte parmi plusieurs).
+  traps_en: >-
+    In speech 个 is common; 扇 is the precise form. 一道门 stresses the passage (one door among several).
+  sentences:
+    - "请把那{扇}窗户关上。 | 本 张 件 双 辆 | Ferme cette fenêtre, s'il te plaît. | en=Please close that window. | ok=个"
+    - "房间里只有一{扇}小窗户。 | 本 张 件 双 辆 | La pièce n'a qu'une petite fenêtre. | en=The room has only one small window. | ok=个"
+    - "这{扇}门坏了，打不开。 | 本 张 件 双 辆 | Cette porte est cassée, elle ne s'ouvre pas. | en=This door is broken and won't open. | ok=个,道"
+
+- hanzi: 副
+  pinyin: fù
+  kind: nominal
+  level: {"3.0": 5, "2.0": null}
+  usage: "Les objets qui vont par paire ou par jeu : lunettes, gants, cartes ; l'expression du visage."
+  usage_en: "Things in pairs or sets: glasses, gloves, cards; a facial expression."
+  explanation: >-
+    副 compte les ensembles qui forment un tout : 一副眼镜, 一副手套, 一副扑克. Il compte aussi une
+    expression : 一副笑脸, 一副不高兴的样子.
+  explanation_en: >-
+    副 counts sets that form a whole: 一副眼镜, 一副手套, 一副扑克. It also counts an expression:
+    一副笑脸, 一副不高兴的样子.
+  nouns: ["眼镜|lunettes||glasses", "手套|gants|双|gloves"]
+  examples:
+    - ["我想配一副新眼镜。", "Je voudrais faire faire une nouvelle paire de lunettes.", "I'd like to get a new pair of glasses."]
+    - ["他一副不高兴的样子。", "Il a l'air mécontent.", "He looks unhappy."]
+  traps: >-
+    Les chaussures, chaussettes, baguettes : 双 ; les lunettes : 副 (jamais 双).
+  traps_en: >-
+    Shoes, socks, chopsticks: 双; glasses: 副 (never 双).
+  sentences:
+    - "我想配一{副}新眼镜。 | 本 张 件 条 辆 | Je voudrais faire faire une nouvelle paire de lunettes. | en=I'd like to get a new pair of glasses. | extra=配"
+    - "天气冷了，买一{副}手套吧。 | 本 张 件 条 辆 | Il fait froid, achète une paire de gants. | en=It's getting cold; buy a pair of gloves. | ok=双"
+    - "他一{副}不高兴的样子。 | 本 张 件 条 辆 | Il a l'air mécontent. | en=He looks unhappy."
+
+- hanzi: 所
+  pinyin: suǒ
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les établissements et les maisons : écoles, hôpitaux, maisons."
+  usage_en: "Institutions and houses: schools, hospitals, houses."
+  explanation: >-
+    所 compte les établissements (一所学校, 一所大学, 一所医院) et les maisons (一所房子).
+  explanation_en: >-
+    所 counts institutions (一所学校, 一所大学, 一所医院) and houses (一所房子).
+  nouns: ["学校|école|个|school", "大学|université|个|university", "医院|hôpital|家 个|hospital"]
+  examples:
+    - ["他考上了一所很好的大学。", "Il a été admis dans une très bonne université.", "He got into a very good university."]
+    - ["这所学校有一百年的历史。", "Cette école a cent ans d'histoire.", "This school is a hundred years old."]
+  traps: >-
+    Une entreprise, un magasin : 家 ; une école, une université : 所 (个 aussi à l'oral).
+  traps_en: >-
+    A company, a shop: 家; a school, a university: 所 (个 too in speech).
+  sentences:
+    - "他考上了一{所}很好的大学。 | 本 张 件 条 双 | Il a été admis dans une très bonne université. | en=He got into a very good university. | ok=个"
+    - "这{所}学校有一百年的历史。 | 本 张 件 条 双 | Cette école a cent ans d'histoire. | en=This school is a hundred years old. | ok=个"
+    - "城市东边新开了一{所}医院。 | 本 张 件 条 双 | Un nouvel hôpital a ouvert à l'est de la ville. | en=A new hospital has opened on the east side of the city. | ok=家,个"
+
+- hanzi: 阵
+  pinyin: zhèn
+  kind: both
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Ce qui dure un moment puis s'arrête : une averse, un coup de vent, des applaudissements."
+  usage_en: "Something that lasts a while then stops: a shower, a gust, applause."
+  explanation: >-
+    阵 compte les phénomènes brefs : 一阵雨, 一阵风, 一阵掌声, 一阵笑声. 这阵子 = ces temps-ci.
+  explanation_en: >-
+    阵 counts brief bursts: 一阵雨, 一阵风, 一阵掌声, 一阵笑声. 这阵子 = these days.
+  nouns: ["雨|averse||shower", "风|coup de vent||gust of wind", "掌声|applaudissements||applause"]
+  examples:
+    - ["刚才下了一阵大雨。", "Il vient de tomber une grosse averse.", "There was a heavy shower just now."]
+    - ["他说完，大家给了他一阵掌声。", "Quand il a fini, tout le monde l'a applaudi.", "When he finished, everyone gave him a round of applause."]
+  traps: >-
+    一场雨 = une pluie (l'épisode entier) ; 一阵雨 = une averse brève.
+  traps_en: >-
+    一场雨 = a rainfall (the whole episode); 一阵雨 = a short shower.
+  sentences:
+    - "刚才下了一{阵}大雨。 | 本 张 件 双 辆 | Il vient de tomber une grosse averse. | en=There was a heavy shower just now. | alt=场:« une grosse pluie » (tout l'épisode, pas une averse brève)"
+    - "他说完，大家给了他一{阵}掌声。 | 本 张 件 双 辆 | Quand il a fini, tout le monde l'a applaudi. | en=When he finished, everyone gave him a round of applause."
+    - "外面突然刮起了一{阵}大风。 | 本 张 件 双 辆 | Un grand coup de vent s'est soudain levé dehors. | en=A strong gust of wind suddenly blew up outside."
+    - "房间里传来一{阵}笑声。 | 本 张 件 双 辆 | Des éclats de rire venaient de la pièce. | en=A burst of laughter came from the room."
+
+- hanzi: 套
+  pinyin: tào
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Les ensembles complets : un appartement, un costume, une collection de livres, un système."
+  usage_en: "Complete sets: a flat, a suit, a set of books, a system."
+  explanation: >-
+    套 compte ce qui forme un ensemble complet : 一套房子 (un logement), 一套衣服 (un costume, une
+    tenue), 一套书, 一套办法.
+  explanation_en: >-
+    套 counts complete sets: 一套房子 (a home), 一套衣服 (a suit, an outfit), 一套书, 一套办法.
+  nouns: ["房子|logement, appartement|个 所|flat, house", "衣服|tenue complète|件|outfit", "书|collection (de livres)||set (of books)"]
+  examples:
+    - ["他们在上海买了一套房子。", "Ils ont acheté un appartement à Shanghai.", "They bought a flat in Shanghai."]
+    - ["面试那天他穿了一套新衣服。", "Le jour de l'entretien, il portait une tenue neuve.", "He wore a new outfit on the day of the interview."]
+  traps: >-
+    Un vêtement seul : 件 ; une tenue complète (veste + pantalon) : 套.
+  traps_en: >-
+    One piece of clothing: 件; a complete outfit (jacket + trousers): 套.
+  sentences:
+    - "他们在上海买了一{套}房子。 | 本 张 条 双 辆 | Ils ont acheté un appartement à Shanghai. | en=They bought a flat in Shanghai. | ok=所,个"
+    - "面试那天他穿了一{套}新衣服。 | 本 张 条 双 辆 | Le jour de l'entretien, il portait une tenue neuve. | en=He wore a new outfit on the day of the interview. | alt=件:« un nouveau vêtement » (une seule pièce)"
+    - "这{套}书一共有十本。 | 本 张 条 双 辆 | Cette collection compte dix livres. | en=This set of books has ten volumes."
+    - "公司有一{套}很完整的管理办法。 | 本 张 条 双 辆 | L'entreprise a un système de gestion très complet. | en=The company has a very complete management system."
+
+- hanzi: 堆
+  pinyin: duī
+  kind: nominal
+  level: {"3.0": 5, "2.0": 5}
+  usage: "Un tas : de choses empilées, de travail, de gens."
+  usage_en: "A pile: of things heaped up, of work, of people."
+  explanation: >-
+    堆 compte ce qui est entassé : 一堆书, 一堆衣服, 一堆问题, 一堆人.
+  explanation_en: >-
+    堆 counts what is heaped up: 一堆书, 一堆衣服, 一堆问题, 一堆人.
+  nouns: ["衣服|vêtements (un tas de)||clothes (a pile of)", "问题|problèmes (un tas de)||problems (a pile of)"]
+  examples:
+    - ["桌子上放着一堆书。", "Il y a une pile de livres sur la table.", "There's a pile of books on the table."]
+    - ["我还有一大堆工作没做完。", "J'ai encore un tas de travail à finir.", "I've still got a pile of work to finish."]
+  traps: >-
+    群 = un groupe (de personnes, d'animaux) qui bouge ensemble ; 堆 = un tas, sans ordre.
+  traps_en: >-
+    群 = a group (of people, animals) moving together; 堆 = a heap, in no order.
+  sentences:
+    - "桌子上放着一{堆}书。 | 本 张 件 双 辆 | Il y a une pile de livres sur la table. | en=There's a pile of books on the table."
+    - "我还有一大{堆}工作没做完。 | 本 张 件 双 辆 | J'ai encore un tas de travail à finir. | en=I've still got a pile of work to finish."
+    - "床上有一{堆}脏衣服。 | 本 张 杯 双 辆 | Il y a un tas de vêtements sales sur le lit. | en=There's a pile of dirty clothes on the bed. | alt=件:« un vêtement sale »"
+
+- hanzi: 集
+  pinyin: jí
+  kind: nominal
+  level: {"3.0": 5, "2.0": null}
+  usage: "Les épisodes d'une série."
+  usage_en: "Episodes of a series."
+  explanation: >-
+    集 compte les épisodes : 这个电视剧一共有四十集, 我昨天看了三集.
+  explanation_en: >-
+    集 counts episodes: 这个电视剧一共有四十集, 我昨天看了三集.
+  nouns: ["电视剧|épisode (de série)||episode (of a series)"]
+  examples:
+    - ["这个电视剧一共有四十集。", "Cette série compte quarante épisodes.", "This TV series has forty episodes."]
+    - ["我昨天晚上一口气看了五集。", "Hier soir j'ai regardé cinq épisodes d'affilée.", "Last night I watched five episodes in a row."]
+  traps: >-
+    Une série entière : 一部电视剧 ; un épisode : 一集.
+  traps_en: >-
+    A whole series: 一部电视剧; an episode: 一集.
+  sentences:
+    - "这个电视剧一共有四十{集}。 | 本 张 件 双 辆 | Cette série compte quarante épisodes. | en=This TV series has forty episodes."
+    - "我昨天晚上一口气看了五{集}。 | 本 张 件 双 辆 | Hier soir j'ai regardé cinq épisodes d'affilée. | en=Last night I watched five episodes in a row."
+    - "下一{集}什么时候播？ | 本 张 件 双 辆 | Quand passe le prochain épisode ? | en=When is the next episode on?"

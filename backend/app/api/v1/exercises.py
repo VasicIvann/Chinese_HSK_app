@@ -14,7 +14,7 @@ from app.api.deps import enforce_quota, get_current_user, quota_remaining
 from app.db.session import get_db
 from app.models import User
 from app.services import dictation_service, exercise_service, expression_service, grammar_service, llm_service
-from app.services.exercise_schema import GROUP_SIZES, InvalidItem, normalize
+from app.services.exercise_schema import GROUP_SIZES, InvalidItem, normalize, shuffle_item
 from app.services.version_service import get_user_version
 from app.services.content_i18n import localize
 from app.core.language import tr
@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 router = APIRouter(tags=["exercises"])
 
 Section = Literal["listening", "reading", "writing"]
-Level = Literal[1, 2, 3]
+Level = Literal[1, 2, 3, 4, 5]
 Version = Literal["2.0", "3.0"]
 
 
@@ -84,7 +84,7 @@ def _llm_ready() -> None:
 @router.get("/exercises/catalog", summary="Parts of the paper (user's HSK version) with availability and scores.")
 def get_catalog(
     section: Section = Query(...),
-    level: int = Query(..., ge=1, le=3),
+    level: int = Query(..., ge=1, le=5),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
@@ -103,7 +103,7 @@ def get_catalog(
 
 @router.get("/exercises/dictation", summary="A series of sentences to write down from the recording.")
 def get_dictation(
-    level: int = Query(..., ge=1, le=3),
+    level: int = Query(..., ge=1, le=5),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
@@ -114,7 +114,7 @@ def get_dictation(
 @router.get("/exercises/set", summary="A practice set for one part (or part=all for the whole section).")
 def get_set(
     section: Section = Query(...),
-    level: int = Query(..., ge=1, le=3),
+    level: int = Query(..., ge=1, le=5),
     part: str = Query(..., max_length=8),
     version: Version | None = Query(None),
     words: Literal["seen", "weak", "structures"] = Query(
@@ -171,9 +171,13 @@ def post_generate(
 
     items: list[dict[str, Any]] = []
     tokens_in = tokens_out = 0
-    for item_type, count in exercise_service.part_slots(part):
+    for (item_type, count), kind in zip(exercise_service.part_slots(part), exercise_service.slot_kinds(part)):
         group = GROUP_SIZES.get(item_type)
+        if item_type == "order":
+            # Five paragraphs = five questions (HSK 3.0 level 5); three sentences = one.
+            group = 5 if count % 5 == 0 and payload.level >= 5 and version == "3.0" else None
         wanted = max(1, count // group) if group else count
+        wanted = min(wanted, 10)
         existing = exercise_service.pool(db, user.id, version, payload.level, item_type)
         try:
             raw_items, usage = llm_service.generate_exercises(
@@ -183,6 +187,7 @@ def post_generate(
                 count=wanted,
                 vocabulary=list(exercise_service.vocabulary(version, payload.level)),
                 avoid=exercise_service.recent_texts(existing),
+                kind=kind,
             )
         except RuntimeError as exc:
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
@@ -192,11 +197,14 @@ def post_generate(
         for raw in raw_items[:wanted]:
             try:
                 item = normalize(raw, item_type, payload.level)
+                shuffle_item(item, random.Random())
             except InvalidItem as exc:
                 log.info("generated %s item dropped: %s", item_type, exc)
                 continue
             # At most one character outside the level's lists (a name, a rare word).
             if len(exercise_service.unknown_chars(item, version, payload.level)) > 1:
+                continue
+            if kind and item.get("kind") != kind:
                 continue
             valid.append(item)
         items += exercise_service.save_generated(
@@ -310,7 +318,7 @@ def post_check_structure(
 
 @router.get("/grammar", summary="Official grammar points of a level, with explanations and the user's progress.")
 def get_grammar(
-    level: int = Query(..., ge=1, le=3),
+    level: int = Query(..., ge=1, le=5),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),

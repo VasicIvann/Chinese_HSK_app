@@ -1,0 +1,456 @@
+# HSK 4 grammar points (official numbers 237-261), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+237:
+  title: "说不定 : peut-être, qui sait"
+  title_en: "说不定: maybe, perhaps"
+  explanation: |-
+    说不定 = il est possible que, qui sait si : 说不定他已经走了. Il exprime une supposition, souvent en tête de proposition.
+  explanation_en: |-
+    说不定 = it's possible that, who knows: 说不定他已经走了. It expresses a guess, often at the start of the clause.
+  pattern: "说不定 + proposition"
+  pattern_en: "说不定 + clause"
+  examples:
+    - ["别等了，说不定他今天不来了。", "N'attendons plus, il ne viendra peut-être pas aujourd'hui.", "Let's not wait; maybe he isn't coming today."]
+    - ["你去问问，说不定还有票。", "Va demander, il reste peut-être des billets.", "Go and ask; there may still be tickets."]
+  quiz:
+    - q: 天这么阴，（　）一会儿要下雨。
+      options: ["说不定", "来不及", "作为"]
+      why: Une supposition → 说不定.
+      why_en: A guess → 说不定.
+
+238:
+  title: "一般来说 : en général"
+  title_en: "一般来说: generally speaking"
+  explanation: |-
+    一般来说 introduit une règle générale, souvent en tête de phrase : 一般来说，南方比北方暖和.
+  explanation_en: |-
+    一般来说 introduces a general rule, usually at the start of the sentence: 一般来说，南方比北方暖和.
+  pattern: "一般来说，…"
+  pattern_en: "一般来说, …"
+  examples:
+    - ["一般来说，周末超市的人比较多。", "En général, il y a plus de monde au supermarché le week-end.", "Generally speaking, supermarkets are busier at weekends."]
+    - ["一般来说，孩子学语言比大人快。", "En règle générale, les enfants apprennent les langues plus vite que les adultes.", "Generally, children learn languages faster than adults."]
+  quiz:
+    - q: （　），早上的空气比较新鲜。
+      options: ["一般来说", "说不定", "来得及"]
+      why: Une règle générale → 一般来说.
+      why_en: A general rule → 一般来说.
+
+239:
+  title: "一 + classificateur + 比 + 一 + classificateur : de plus en plus"
+  title_en: "一 + measure word + 比 + 一 + measure word: more and more"
+  explanation: |-
+    一天比一天、一年比一年、一次比一次… = de jour en jour, d'année en année : la qualité progresse à chaque fois. Suivi d'un adjectif : 天气一天比一天冷.
+  explanation_en: |-
+    一天比一天、一年比一年、一次比一次… = day by day, year by year: the quality increases each time. Followed by an adjective: 天气一天比一天冷.
+  pattern: "一 + CL + 比 + 一 + CL + adjectif"
+  pattern_en: "一 + MW + 比 + 一 + MW + adjective"
+  examples:
+    - ["他的汉语一天比一天好。", "Son chinois s'améliore de jour en jour.", "His Chinese is getting better day by day."]
+    - ["孩子们一个比一个高。", "Les enfants sont plus grands les uns que les autres.", "Each child is taller than the last."]
+  quiz:
+    - q: 来这儿旅游的人一年（　）一年多。
+      options: ["比", "跟", "对"]
+      why: La structure est 一年比一年 + adjectif.
+      why_en: The pattern is 一年比一年 + adjective.
+
+240:
+  title: "（自）……以来 : depuis"
+  title_en: "（自）……以来: since"
+  explanation: |-
+    (自 / 从) + moment + 以来 = depuis ce moment jusqu'à maintenant : 自去年以来 · 毕业以来.
+  explanation_en: |-
+    (自 / 从) + point in time + 以来 = since then up to now: 自去年以来 · 毕业以来.
+  pattern: "(自 / 从) + moment + 以来，…"
+  pattern_en: "(自 / 从) + time + 以来, …"
+  examples:
+    - ["自上个月以来，他一直在加班。", "Depuis le mois dernier, il fait sans cesse des heures sup'.", "Since last month he's been working overtime all the time."]
+    - ["毕业以来，我们还没见过面。", "Depuis le diplôme, on ne s'est pas revus.", "We haven't met since graduation."]
+  quiz:
+    - q: 来中国（　），我认识了很多朋友。
+      options: ["以来", "以上", "以前"]
+      why: Depuis un moment jusqu'à maintenant → 以来.
+      why_en: From a point until now → 以来.
+
+241:
+  title: "由……组成 : être composé de"
+  title_en: "由……组成: be made up of"
+  explanation: |-
+    A 由 B 组成 = A est composé de B : 我们班由二十个学生组成. 由 introduit les éléments.
+  explanation_en: |-
+    A 由 B 组成 = A is made up of B: 我们班由二十个学生组成. 由 introduces the parts.
+  pattern: "ensemble + 由 + éléments + 组成"
+  pattern_en: "whole + 由 + parts + 组成"
+  examples:
+    - ["这个代表团由十个人组成。", "Cette délégation est composée de dix personnes.", "This delegation is made up of ten people."]
+    - ["水由氢和氧组成。", "L'eau est composée d'hydrogène et d'oxygène.", "Water is made up of hydrogen and oxygen."]
+  quiz:
+    - q: 这本书（　）五个部分组成。
+      options: ["由", "被", "把"]
+      why: La structure est 由……组成.
+      why_en: The pattern is 由……组成.
+
+242:
+  title: "在……方面 : dans le domaine de, sur le plan de"
+  title_en: "在……方面: in terms of, in the area of"
+  explanation: |-
+    在 + domaine + 方面 = sur le plan de, en matière de : 在学习方面 · 在经济方面.
+  explanation_en: |-
+    在 + area + 方面 = in terms of, as regards: 在学习方面 · 在经济方面.
+  pattern: "在 + domaine + 方面，…"
+  pattern_en: "在 + area + 方面, …"
+  examples:
+    - ["在工作方面，他是我的老师。", "Sur le plan professionnel, c'est mon maître.", "When it comes to work, he's my teacher."]
+    - ["这个城市在交通方面还有很多问题。", "Cette ville a encore beaucoup de problèmes de transport.", "This city still has many problems in terms of transport."]
+  quiz:
+    - q: 在生活（　），我们应该多关心老人。
+      options: ["方面", "以来", "似的"]
+      why: La structure est 在……方面.
+      why_en: The pattern is 在……方面.
+
+243:
+  title: "在……上 / 下 / 中 : sur le plan, sous, dans (abstrait)"
+  title_en: "在……上 / 下 / 中: abstract \"in / under / during\""
+  explanation: |-
+    Sens abstrait : 在……上 = sur le plan de (在学习上) ; 在……下 = sous (l'effet de) (在老师的帮助下) ; 在……中 = au cours de, dans (在讨论中).
+  explanation_en: |-
+    Abstract meanings: 在……上 = as regards (在学习上); 在……下 = under (the effect of) (在老师的帮助下); 在……中 = during, in (在讨论中).
+  pattern: "在 + nom + 上 / 下 / 中"
+  pattern_en: "在 + noun + 上 / 下 / 中"
+  examples:
+    - ["在大家的帮助下，他很快适应了新工作。", "Avec l'aide de tous, il s'est vite adapté à son nouveau travail.", "With everyone's help he quickly adapted to his new job."]
+    - ["在学习中遇到问题，可以问老师。", "Si tu rencontres un problème en étudiant, tu peux demander au professeur.", "If you meet problems while studying, you can ask the teacher."]
+  quiz:
+    - q: 在父母的支持（　），她出国留学了。
+      options: ["下", "上", "中"]
+      why: Sous l'effet d'un soutien → 在……下.
+      why_en: Under the effect of support → 在……下.
+
+244:
+  title: "Groupe sujet-prédicat employé comme sujet"
+  title_en: "A subject-predicate phrase as the subject"
+  explanation: |-
+    Une petite proposition peut servir de sujet : 他不来 + 没关系 → 他不来没关系. On juge, commente ou évalue tout un fait.
+  explanation_en: |-
+    A small clause can be the subject: 他不来 + 没关系 → 他不来没关系. You judge or comment on a whole fact.
+  pattern: "[sujet + verbe…] + commentaire"
+  pattern_en: "[subject + verb…] + comment"
+  examples:
+    - ["你帮我这个忙太好了。", "Que tu me rendes ce service, c'est formidable.", "It's great that you're helping me with this."]
+    - ["孩子一个人出门不太安全。", "Qu'un enfant sorte seul, ce n'est pas très sûr.", "A child going out alone isn't very safe."]
+  quiz:
+    - q: Quelle phrase utilise une proposition comme sujet ?
+      q_en: Which sentence uses a clause as its subject?
+      options: ["他每天跑步对身体很好。", "他跑步跑得很快。", "他想去跑步。"]
+      why: "« 他每天跑步 » est le sujet de « 对身体很好 »."
+      why_en: "\"他每天跑步\" is the subject of \"对身体很好\"."
+
+245:
+  title: "Sujet-patient (passif sans marque)"
+  title_en: "Notional passive (patient as subject)"
+  explanation: |-
+    La chose qui subit l'action peut être sujet sans 被 : 作业写完了 (les devoirs sont faits), 衣服洗干净了. Très courant à l'oral quand l'agent est évident.
+  explanation_en: |-
+    The thing acted on can be the subject without 被: 作业写完了 (the homework is done), 衣服洗干净了. Very common in speech when the doer is obvious.
+  pattern: "chose + verbe + résultat / 了"
+  pattern_en: "thing + verb + result / 了"
+  examples:
+    - ["饭做好了，快来吃吧。", "Le repas est prêt, venez manger.", "The food's ready; come and eat."]
+    - ["信已经寄出去了。", "La lettre a déjà été envoyée.", "The letter has already been sent."]
+  quiz:
+    - q: 房间（　）打扫干净了。
+      options: ["已经", "被把", "让被"]
+      why: "Pas besoin de 被 : 房间已经打扫干净了."
+      why_en: "No 被 needed: 房间已经打扫干净了."
+
+246:
+  title: "Plusieurs déterminants devant un nom"
+  title_en: "Several attributives before a noun"
+  explanation: |-
+    Ordre habituel : possesseur + démonstratif + nombre-classificateur + groupe avec 的 + adjectif sans 的 + nom : 我的那两件漂亮的红衣服.
+  explanation_en: |-
+    Usual order: owner + demonstrative + number-measure word + phrase with 的 + bare adjective + noun: 我的那两件漂亮的红衣服.
+  pattern: "possesseur + 这/那 + nombre-CL + …的 + adjectif + nom"
+  pattern_en: "owner + 这/那 + number-MW + …的 + adjective + noun"
+  examples:
+    - ["我的那位新来的中国同事很热情。", "Ma nouvelle collègue chinoise est très chaleureuse.", "That new Chinese colleague of mine is very friendly."]
+    - ["他买了一辆很贵的黑色汽车。", "Il a acheté une voiture noire très chère.", "He bought a very expensive black car."]
+  quiz:
+    - q: Quel ordre est correct ?
+      q_en: Which order is correct?
+      options: ["我的两个好朋友", "两个我的好朋友", "好朋友我的两个"]
+      why: Possesseur, puis nombre-classificateur, puis nom.
+      why_en: Owner, then number-measure word, then noun.
+
+247:
+  title: "Compléments de direction au sens figuré : 上、出、起、下"
+  title_en: "Directional complements, figurative: 上、出、起、下"
+  explanation: |-
+    V + 上 = atteindre, se fixer (考上、爱上) · V + 出 = faire apparaître (想出、看出) · V + 起 = commencer, évoquer (想起、说起) · V + 下 = retenir, contenir (留下、坐得下).
+  explanation_en: |-
+    V + 上 = reach, attach (考上、爱上) · V + 出 = bring out (想出、看出) · V + 起 = start, bring up (想起、说起) · V + 下 = keep, hold (留下、坐得下).
+  pattern: "verbe + 上 / 出 / 起 / 下"
+  pattern_en: "verb + 上 / 出 / 起 / 下"
+  examples:
+    - ["他终于考上了大学。", "Il a enfin été admis à l'université.", "He finally got into university."]
+    - ["我想出了一个好办法。", "J'ai trouvé une bonne idée.", "I've come up with a good idea."]
+  quiz:
+    - q: 看到这张照片，我想（　）了小时候的事。
+      options: ["起", "出", "下"]
+      why: Faire revenir un souvenir → 想起.
+      why_en: Bringing back a memory → 想起.
+
+248:
+  title: "Phrase en 把 (2)"
+  title_en: "把 sentences (2)"
+  explanation: |-
+    Après 把 + objet, le verbe doit être « complet » : redoublé (把房间打扫打扫), avec 了 / 着 (把门开着), avec 给 (把钱给丢了), ou avec un complément de fréquence / durée (把课文读了三遍).
+  explanation_en: |-
+    After 把 + object, the verb must be "complete": reduplicated (把房间打扫打扫), with 了 / 着 (把门开着), with 给 (把钱给丢了), or with a frequency / duration complement (把课文读了三遍).
+  pattern: "sujet + 把 + objet + verbe redoublé / + 了 / 着 / + fréquence"
+  pattern_en: "subject + 把 + object + reduplicated verb / + 了 / 着 / + frequency"
+  examples:
+    - ["你把这个问题再想一想。", "Réfléchis encore un peu à cette question.", "Think about this question a bit more."]
+    - ["我把课文读了三遍。", "J'ai lu le texte trois fois.", "I read the text three times."]
+  quiz:
+    - q: Quelle phrase est correcte ?
+      q_en: Which sentence is correct?
+      options: ["他把窗户开着。", "他把窗户开。", "他开把窗户着。"]
+      why: "Le verbe après 把 ne peut pas rester seul : 开着."
+      why_en: "The verb after 把 can't stand alone: 开着."
+
+249:
+  title: "Phrase passive en 被 (2)"
+  title_en: "被 passive sentences (2)"
+  explanation: |-
+    Sujet (qui subit) + 被 (+ agent) + verbe + autre élément (résultat, 了, durée…). Le verbe ne reste pas seul : 被他拿走了. L'agent peut être omis : 我的手机被偷了.
+  explanation_en: |-
+    Subject (the patient) + 被 (+ agent) + verb + something else (result, 了, duration…). The verb doesn't stand alone: 被他拿走了. The agent can be left out: 我的手机被偷了.
+  pattern: "sujet + 被 (+ agent) + verbe + complément"
+  pattern_en: "subject + 被 (+ agent) + verb + complement"
+  examples:
+    - ["我的自行车被弟弟骑走了。", "Mon vélo a été pris par mon petit frère.", "My bike was ridden off by my younger brother."]
+    - ["他被老师批评了一顿。", "Il s'est fait gronder par le professeur.", "He got told off by the teacher."]
+  quiz:
+    - q: 蛋糕（　）孩子们吃完了。
+      options: ["被", "把", "对"]
+      why: Le gâteau subit l'action → 被.
+      why_en: The cake undergoes the action → 被.
+
+250:
+  title: "Phrase existentielle (2) : apparition et disparition"
+  title_en: "Existential sentences (2): appearing and disappearing"
+  explanation: |-
+    Lieu + verbe + complément + 了 + nombre + personne / chose : 前面走过来一个人 (apparition) ; 我们班走了两个学生 (disparition). L'élément nouveau vient APRÈS le verbe.
+  explanation_en: |-
+    Place + verb + complement + 了 + number + person / thing: 前面走过来一个人 (appearing); 我们班走了两个学生 (disappearing). The new element comes AFTER the verb.
+  pattern: "lieu + verbe + complément + (了) + nombre-CL + nom"
+  pattern_en: "place + verb + complement + (了) + number-MW + noun"
+  examples:
+    - ["楼上搬来了一家新邻居。", "Une nouvelle famille a emménagé à l'étage.", "A new family has moved in upstairs."]
+    - ["树上飞走了两只鸟。", "Deux oiseaux se sont envolés de l'arbre.", "Two birds flew away from the tree."]
+  quiz:
+    - q: Quelle phrase est correcte ?
+      q_en: Which sentence is correct?
+      options: ["前面开过来一辆车。", "一辆车前面开过来了在。", "前面一辆车过来开。"]
+      why: Lieu + verbe + direction + nombre + nom.
+      why_en: Place + verb + direction + number + noun.
+
+251:
+  title: "Phrases pivots (2) : louer, nommer, élire…"
+  title_en: "Pivotal sentences (2): praising, naming, electing…"
+  explanation: |-
+    Sujet + 表扬 / 批评 + personne + raison : 老师表扬他学习努力. Sujet + 叫 / 称 / 选 + personne + 做 / 为 / 当 + rôle : 大家选他当班长.
+  explanation_en: |-
+    Subject + 表扬 / 批评 + person + reason: 老师表扬他学习努力. Subject + 叫 / 称 / 选 + person + 做 / 为 / 当 + role: 大家选他当班长.
+  pattern: "sujet + 选 / 叫 + personne + 当 / 做 + rôle"
+  pattern_en: "subject + 选 / 叫 + person + 当 / 做 + role"
+  examples:
+    - ["同学们选小王当班长。", "Les élèves ont élu Xiao Wang délégué de classe.", "The classmates chose Xiao Wang as class monitor."]
+    - ["经理表扬她工作认真。", "Le directeur l'a félicitée pour son sérieux.", "The manager praised her for working conscientiously."]
+  quiz:
+    - q: 大家都叫他（　）"活字典"。
+      options: ["做", "被", "把"]
+      why: 叫 + personne + 做 + nom = appeler quelqu'un…
+      why_en: 叫 + person + 做 + name = call someone…
+
+252:
+  title: "是……的 (2) : affirmer un point de vue"
+  title_en: "是……的 (2): stressing the speaker's view"
+  explanation: |-
+    是 + jugement + 的 renforce une opinion ou une certitude : 这个办法是可行的 · 你的想法是对的. Le ton est catégorique, rassurant ou convaincu.
+  explanation_en: |-
+    是 + judgement + 的 strengthens an opinion or certainty: 这个办法是可行的 · 你的想法是对的. The tone is firm, reassuring or convinced.
+  pattern: "sujet + 是 + adjectif / verbe + 的"
+  pattern_en: "subject + 是 + adjective / verb + 的"
+  examples:
+    - ["只要努力，你是能成功的。", "Si tu fais des efforts, tu réussiras, c'est sûr.", "As long as you work hard, you can succeed."]
+    - ["这样做是不对的。", "Faire comme ça, ce n'est pas correct.", "Doing it this way is wrong."]
+  quiz:
+    - q: 别担心，他（　）会来的。
+      options: ["是", "把", "被"]
+      why: 是……的 souligne la certitude.
+      why_en: 是……的 stresses certainty.
+
+253:
+  title: "不是……，而是…… : pas…, mais…"
+  title_en: "不是……，而是……: not…, but…"
+  explanation: |-
+    On rejette une idée pour poser la bonne : 不是 A，而是 B. 而是 (et non 但是) introduit la correction.
+  explanation_en: |-
+    You reject one idea and give the right one: 不是 A，而是 B. 而是 (not 但是) introduces the correction.
+  pattern: "不是 A，而是 B"
+  pattern_en: "不是 A，而是 B"
+  examples:
+    - ["他不是不想来，而是没有时间。", "Ce n'est pas qu'il ne veut pas venir, c'est qu'il n'a pas le temps.", "It's not that he doesn't want to come; he just doesn't have time."]
+    - ["问题不是钱，而是时间。", "Le problème, ce n'est pas l'argent, c'est le temps.", "The problem isn't money but time."]
+  quiz:
+    - q: 我不是生气，（　）担心你。
+      options: ["而是", "但是", "所以"]
+      why: Après 不是, la correction s'introduit par 而是.
+      why_en: After 不是, the correction is introduced by 而是.
+
+254:
+  title: "既……，又 / 也…… : à la fois… et…"
+  title_en: "既……，又 / 也……: both… and…"
+  explanation: |-
+    既 A 又 B = à la fois A et B (deux qualités ou actions). Avec 也, le ton est plus écrit : 既……也…….
+  explanation_en: |-
+    既 A 又 B = both A and B (two qualities or actions). With 也 the tone is more formal: 既……也…….
+  pattern: "既 + A，又 / 也 + B"
+  pattern_en: "既 + A，又 / 也 + B"
+  examples:
+    - ["这家饭馆的菜既好吃又便宜。", "La cuisine de ce restaurant est à la fois bonne et bon marché.", "The food here is both tasty and cheap."]
+    - ["运动既能锻炼身体，也能让人放松。", "Le sport entretient le corps et détend aussi.", "Exercise both keeps you fit and helps you relax."]
+  quiz:
+    - q: 她既会唱歌，（　）会跳舞。
+      options: ["又", "而是", "才"]
+      why: La structure est 既……又…….
+      why_en: The pattern is 既……又…….
+
+255:
+  title: "首先……，其次…… : d'abord…, ensuite…"
+  title_en: "首先……，其次……: first…, second…"
+  explanation: |-
+    首先 = tout d'abord ; 其次 = ensuite, en second lieu. Pour énumérer des étapes ou des raisons ; on peut finir par 最后.
+  explanation_en: |-
+    首先 = first of all; 其次 = secondly, next. Used to list steps or reasons; you can end with 最后.
+  pattern: "首先……，其次……（，最后……）"
+  pattern_en: "首先……，其次……（，最后……）"
+  examples:
+    - ["首先要了解客户的需要，其次要做好计划。", "Il faut d'abord comprendre les besoins du client, ensuite bien planifier.", "First understand the customer's needs; second, make a good plan."]
+    - ["我喜欢这里，首先是因为安静，其次是交通方便。", "J'aime cet endroit, d'abord parce qu'il est calme, ensuite parce qu'il est bien desservi.", "I like it here, first because it's quiet and second because transport is convenient."]
+  quiz:
+    - q: 学好外语，首先要多听，（　）要多说。
+      options: ["其次", "既然", "甚至"]
+      why: Deuxième point après 首先 → 其次.
+      why_en: The second point after 首先 → 其次.
+
+256:
+  title: "……，于是…… : alors, du coup"
+  title_en: "……，于是……: so, thereupon"
+  explanation: |-
+    于是 relie deux faits qui se suivent, le second découlant du premier : 天下雨了，于是我们回家了. Plutôt pour raconter des faits passés.
+  explanation_en: |-
+    于是 links two events in sequence, the second following from the first: 天下雨了，于是我们回家了. Mostly for narrating past events.
+  pattern: "fait 1，于是 + fait 2"
+  pattern_en: "event 1，于是 + event 2"
+  examples:
+    - ["他觉得这份工作没意思，于是辞职了。", "Il trouvait ce travail inintéressant, alors il a démissionné.", "He found the job boring, so he quit."]
+    - ["大家都饿了，于是我们去吃饭了。", "Tout le monde avait faim, alors on est allés manger.", "Everyone was hungry, so we went to eat."]
+  quiz:
+    - q: 外面下起了大雨，（　）我们决定在家看电影。
+      options: ["于是", "甚至", "否则"]
+      why: Conséquence d'un fait passé → 于是.
+      why_en: The consequence of a past event → 于是.
+
+257:
+  title: "……，甚至…… : et même"
+  title_en: "……，甚至……: even"
+  explanation: |-
+    甚至 introduit un cas extrême qui renforce ce qui précède : 他很忙，甚至连饭都没时间吃.
+  explanation_en: |-
+    甚至 introduces an extreme case that strengthens what came before: 他很忙，甚至连饭都没时间吃.
+  pattern: "…，甚至 + cas extrême"
+  pattern_en: "…，甚至 + extreme case"
+  examples:
+    - ["这首歌很流行，甚至老人都会唱。", "Cette chanson est très populaire, même les personnes âgées la connaissent.", "This song is very popular; even old people can sing it."]
+    - ["他太累了，甚至站着都能睡着。", "Il est si fatigué qu'il pourrait même dormir debout.", "He's so tired he could even fall asleep standing up."]
+  quiz:
+    - q: 他很少运动，（　）上楼都要坐电梯。
+      options: ["甚至", "于是", "首先"]
+      why: Un cas extrême → 甚至.
+      why_en: An extreme case → 甚至.
+
+258:
+  title: "或者……，或者…… : soit… soit…"
+  title_en: "或者……，或者……: either… or…"
+  explanation: |-
+    或者 A，或者 B présente un choix dans une affirmation (pas dans une question, où l'on dit 还是).
+  explanation_en: |-
+    或者 A，或者 B presents a choice in a statement (not in a question, where you use 还是).
+  pattern: "或者 A，或者 B"
+  pattern_en: "或者 A，或者 B"
+  examples:
+    - ["周末我或者在家看书，或者去公园散步。", "Le week-end, soit je lis à la maison, soit je me promène au parc.", "At weekends I either read at home or walk in the park."]
+    - ["你或者打电话，或者发邮件，都可以。", "Tu peux appeler ou envoyer un mail, comme tu veux.", "You can either phone or e-mail; either is fine."]
+  quiz:
+    - q: 明天的会，或者你去，（　）我去。
+      options: ["或者", "还是", "而是"]
+      why: Choix dans une affirmation → 或者……或者…….
+      why_en: A choice in a statement → 或者……或者…….
+
+259:
+  title: "……，然而…… : cependant"
+  title_en: "……，然而……: however"
+  explanation: |-
+    然而 = cependant, toutefois ; plus écrit que 但是. Il se place en tête de la seconde proposition.
+  explanation_en: |-
+    然而 = however, yet; more formal than 但是. It starts the second clause.
+  pattern: "…，然而 + opposition"
+  pattern_en: "…，然而 + contrast"
+  examples:
+    - ["他很努力，然而结果并不理想。", "Il a fait beaucoup d'efforts ; cependant le résultat n'est pas idéal.", "He worked hard; however, the result wasn't ideal."]
+    - ["大家都以为他会来，然而他没来。", "Tout le monde pensait qu'il viendrait ; pourtant il n'est pas venu.", "Everyone thought he'd come; however, he didn't."]
+  quiz:
+    - q: 计划很好，（　）实行起来很困难。
+      options: ["然而", "于是", "甚至"]
+      why: Opposition (style écrit) → 然而.
+      why_en: Contrast (formal) → 然而.
+
+260:
+  title: "……，否则…… : sinon"
+  title_en: "……，否则……: otherwise"
+  explanation: |-
+    否则 = sinon, autrement : la conséquence si la condition n'est pas remplie. 快走，否则要迟到了.
+  explanation_en: |-
+    否则 = otherwise: the consequence if the condition isn't met. 快走，否则要迟到了.
+  pattern: "condition，否则 + conséquence"
+  pattern_en: "condition，否则 + consequence"
+  examples:
+    - ["你得早点儿出发，否则会赶不上火车。", "Pars plus tôt, sinon tu vas rater le train.", "You'd better leave early, otherwise you'll miss the train."]
+    - ["多穿点儿，否则会感冒的。", "Couvre-toi, sinon tu vas attraper froid.", "Wear more, otherwise you'll catch a cold."]
+  quiz:
+    - q: 你最好提前订票，（　）可能买不到。
+      options: ["否则", "于是", "首先"]
+      why: Ce qui arrive si on ne le fait pas → 否则.
+      why_en: What happens if you don't → 否则.
+
+261:
+  title: "假如……，（就）…… : si (supposition)"
+  title_en: "假如……，（就）……: if (supposition)"
+  explanation: |-
+    假如 = si, supposons que ; proche de 如果, un peu plus écrit. La conséquence peut commencer par 就.
+  explanation_en: |-
+    假如 = if, suppose; close to 如果, a little more formal. The result can start with 就.
+  pattern: "假如 + condition，(sujet +) 就 + conséquence"
+  pattern_en: "假如 + condition，(subject +) 就 + result"
+  examples:
+    - ["假如明天下雨，我们就不去了。", "S'il pleut demain, on n'ira pas.", "If it rains tomorrow, we won't go."]
+    - ["假如你是我，你会怎么做？", "Si tu étais à ma place, que ferais-tu ?", "If you were me, what would you do?"]
+  quiz:
+    - q: （　）有时间，我就去看你。
+      options: ["假如", "否则", "然而"]
+      why: Une supposition → 假如.
+      why_en: A supposition → 假如.

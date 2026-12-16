@@ -1,0 +1,452 @@
+# HSK 5 grammar points (official numbers 287-311), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+287:
+  title: "彼此、如此 : l'un l'autre / ainsi, tellement"
+  title_en: "彼此、如此: each other / so, such"
+  explanation: |-
+    彼此 = l'un l'autre, mutuellement (互相帮助，不分彼此). 如此 = ainsi, tellement (écrit) : 如此美丽 · 原来如此 (c'était donc ça).
+  explanation_en: |-
+    彼此 = each other, mutually (互相帮助，不分彼此). 如此 = so, like this (formal): 如此美丽 · 原来如此 ("so that's how it is").
+  pattern: "彼此 + verbe · 如此 + adjectif"
+  pattern_en: "彼此 + verb · 如此 + adjective"
+  examples:
+    - ["我们认识很多年了，彼此都很了解。", "On se connaît depuis des années, on se comprend bien.", "We've known each other for years and understand each other well."]
+    - ["没想到这里的风景如此美丽。", "Je ne pensais pas que le paysage serait si beau.", "I didn't expect the scenery here to be so beautiful."]
+  quiz:
+    - q: 同事之间应该（　）尊重。
+      options: ["彼此", "如此", "大都"]
+      why: L'un l'autre → 彼此.
+      why_en: Each other → 彼此.
+
+288:
+  title: "Classificateurs : 册、朵、幅、届、颗、匹、扇"
+  title_en: "Measure words: 册、朵、幅、届、颗、匹、扇"
+  explanation: |-
+    册 = volume (一册书) · 朵 = fleurs, nuages (一朵花) · 幅 = tableaux, cartes (一幅画) · 届 = session, promotion (第十届、这届学生) · 颗 = petits objets ronds (一颗星、一颗糖) · 匹 = chevaux (一匹马) · 扇 = portes, fenêtres (一扇门).
+  explanation_en: |-
+    册 = volume (一册书) · 朵 = flowers, clouds (一朵花) · 幅 = paintings, maps (一幅画) · 届 = session, year group (第十届、这届学生) · 颗 = small round things (一颗星、一颗糖) · 匹 = horses (一匹马) · 扇 = doors, windows (一扇门).
+  pattern: "nombre + 册 / 朵 / 幅 / 届 / 颗 / 匹 / 扇 + nom"
+  pattern_en: "number + 册 / 朵 / 幅 / 届 / 颗 / 匹 / 扇 + noun"
+  examples:
+    - ["墙上挂着一幅山水画。", "Un paysage peint est accroché au mur.", "A landscape painting hangs on the wall."]
+    - ["天上有几朵白云。", "Il y a quelques nuages blancs dans le ciel.", "There are a few white clouds in the sky."]
+  quiz:
+    - q: 他打开那（　）窗户，让新鲜空气进来。
+      options: ["扇", "幅", "朵"]
+      why: Fenêtres et portes → 扇.
+      why_en: Windows and doors → 扇.
+
+289:
+  title: "过于、可、稍、稍微、尤其 : degré"
+  title_en: "过于、可、稍、稍微、尤其: degree adverbs"
+  explanation: |-
+    过于 = trop (écrit, souvent négatif) · 可 = vraiment (oral, exclamatif : 可好了) · 稍 / 稍微 = un peu (souvent avec 一点儿 / 一下) · 尤其 = surtout, en particulier.
+  explanation_en: |-
+    过于 = too, overly (formal, often negative) · 可 = really (spoken, exclamatory: 可好了) · 稍 / 稍微 = a little (often with 一点儿 / 一下) · 尤其 = especially.
+  pattern: "过于 / 可 / 稍微 / 尤其 + adjectif / verbe"
+  pattern_en: "过于 / 可 / 稍微 / 尤其 + adjective / verb"
+  examples:
+    - ["请稍微等一下，我马上来。", "Attendez un petit instant, j'arrive.", "Please wait a moment; I'll be right there."]
+    - ["我喜欢运动，尤其是游泳。", "J'aime le sport, surtout la natation.", "I like sport, especially swimming."]
+  quiz:
+    - q: 你不要（　）紧张，放松一点儿。
+      options: ["过于", "尤其", "大都"]
+      why: Excessivement → 过于.
+      why_en: Overly → 过于.
+
+290:
+  title: "大都 : pour la plupart"
+  title_en: "大都: mostly"
+  explanation: |-
+    大都 (dàdū) = pour la plupart, en majorité ; adverbe devant le verbe : 这些学生大都来自南方.
+  explanation_en: |-
+    大都 (dàdū) = mostly, for the most part; an adverb before the verb: 这些学生大都来自南方.
+  pattern: "sujet (pluriel) + 大都 + verbe"
+  pattern_en: "subject (plural) + 大都 + verb"
+  examples:
+    - ["来参观的人大都是年轻人。", "Les visiteurs sont pour la plupart des jeunes.", "Most of the visitors are young people."]
+    - ["他的朋友大都住在北京。", "La plupart de ses amis habitent à Pékin.", "Most of his friends live in Beijing."]
+  quiz:
+    - q: 这个班的同学（　）喜欢踢足球。
+      options: ["大都", "彼此", "过于"]
+      why: La majorité → 大都.
+      why_en: The majority → 大都.
+
+291:
+  title: "不时、将、仍旧、时常、时刻、依旧、一向 : temps"
+  title_en: "不时、将、仍旧、时常、时刻、依旧、一向: time adverbs"
+  explanation: |-
+    不时 = de temps en temps · 将 / 将要 = va, allait (futur, écrit) · 仍旧 / 依旧 = toujours, comme avant · 时常 = souvent · 时刻 = à tout moment · 一向 = depuis toujours.
+  explanation_en: |-
+    不时 = now and then · 将 / 将要 = will, is about to (future, formal) · 仍旧 / 依旧 = still, as before · 时常 = often · 时刻 = at every moment · 一向 = always (all along).
+  pattern: "sujet + 一向 / 仍旧 / 将 + verbe"
+  pattern_en: "subject + 一向 / 仍旧 / 将 + verb"
+  examples:
+    - ["他一向很守时。", "Il a toujours été ponctuel.", "He has always been punctual."]
+    - ["十年过去了，这里依旧那么安静。", "Dix ans ont passé, l'endroit est toujours aussi calme.", "Ten years have passed and it's still just as quiet here."]
+  quiz:
+    - q: 会议（　）于下周一举行。
+      options: ["将", "一向", "不时"]
+      why: Futur, style écrit → 将.
+      why_en: Future, formal style → 将.
+
+292:
+  title: "偶尔、再次 : parfois / de nouveau"
+  title_en: "偶尔、再次: occasionally / once again"
+  explanation: |-
+    偶尔 = parfois, de temps à autre (rarement) · 再次 = une nouvelle fois (écrit).
+  explanation_en: |-
+    偶尔 = occasionally, now and then (rarely) · 再次 = once again (formal).
+  pattern: "偶尔 / 再次 + verbe"
+  pattern_en: "偶尔 / 再次 + verb"
+  examples:
+    - ["我平时不喝酒，偶尔喝一点儿。", "D'habitude je ne bois pas, parfois un petit peu.", "I don't usually drink, just a little occasionally."]
+    - ["欢迎大家再次来到这里。", "Bienvenue à nouveau ici.", "Welcome here once again."]
+  quiz:
+    - q: 他工作很忙，只是（　）回家看看父母。
+      options: ["偶尔", "再次", "时刻"]
+      why: Rarement, de temps à autre → 偶尔.
+      why_en: Rarely, now and then → 偶尔.
+
+293:
+  title: "偷偷 : en cachette"
+  title_en: "偷偷: secretly"
+  explanation: |-
+    偷偷 (地) + verbe = en cachette, discrètement : 他偷偷地笑了.
+  explanation_en: |-
+    偷偷 (地) + verb = secretly, on the quiet: 他偷偷地笑了.
+  pattern: "偷偷 (地) + verbe"
+  pattern_en: "偷偷 (地) + verb"
+  examples:
+    - ["孩子偷偷地吃了一块蛋糕。", "L'enfant a mangé un morceau de gâteau en cachette.", "The child secretly ate a piece of cake."]
+    - ["她偷偷看了他一眼。", "Elle lui a jeté un regard à la dérobée.", "She stole a glance at him."]
+  quiz:
+    - q: 他上课的时候（　）玩儿手机，被老师发现了。
+      options: ["偷偷", "再次", "大都"]
+      why: En cachette → 偷偷.
+      why_en: Secretly → 偷偷.
+
+294:
+  title: "毕竟、不免、差点儿、倒是、干脆、就、居然、可、明明、总算"
+  title_en: "毕竟、不免、差点儿、倒是、干脆、就、居然、可、明明、总算"
+  explanation: |-
+    毕竟 = après tout · 不免 = inévitablement · 差（一）点儿 = faillir · 倒是 = pourtant, au contraire · 干脆 = carrément · 就 = justement (就是他) · 居然 = contre toute attente · 可 = (insistance) · 明明 = alors que manifestement · 总算 = enfin.
+  explanation_en: |-
+    毕竟 = after all · 不免 = inevitably · 差（一）点儿 = almost · 倒是 = actually, on the contrary · 干脆 = simply, just · 就 = precisely (就是他) · 居然 = unexpectedly · 可 = (emphasis) · 明明 = obviously (yet…) · 总算 = finally.
+  pattern: "sujet + 毕竟 / 居然 / 总算 / 明明 + verbe"
+  pattern_en: "subject + 毕竟 / 居然 / 总算 / 明明 + verb"
+  examples:
+    - ["别怪他了，他毕竟还是个孩子。", "Ne lui en veux pas, après tout ce n'est qu'un enfant.", "Don't blame him; after all, he's still a child."]
+    - ["等了一个小时，车总算来了。", "Après une heure d'attente, le bus est enfin arrivé.", "After waiting an hour, the bus finally came."]
+  quiz:
+    - q: 路上很滑，我（　）摔倒了。
+      options: ["差点儿", "毕竟", "干脆"]
+      why: Faillir → 差点儿.
+      why_en: Almost → 差点儿.
+
+295:
+  title: "随着 : avec, au fur et à mesure"
+  title_en: "随着: along with, as"
+  explanation: |-
+    随着 + changement, … = avec, à mesure que : 随着经济的发展，人们的生活越来越好.
+  explanation_en: |-
+    随着 + change, … = along with, as: 随着经济的发展，人们的生活越来越好.
+  pattern: "随着 + nom (changement)，…"
+  pattern_en: "随着 + noun (change), …"
+  examples:
+    - ["随着年龄的增长，他变得越来越成熟。", "Avec l'âge, il devient de plus en plus mûr.", "As he gets older, he's becoming more and more mature."]
+    - ["随着科技的发展，生活越来越方便。", "Avec le progrès technique, la vie devient plus pratique.", "With the development of technology, life is getting more convenient."]
+  quiz:
+    - q: （　）天气变冷，来海边的人越来越少了。
+      options: ["随着", "凭", "依照"]
+      why: À mesure d'un changement → 随着.
+      why_en: Along with a change → 随着.
+
+296:
+  title: "将 (préposition) = 把 (écrit)"
+  title_en: "将 (preposition) = 把 (formal)"
+  explanation: |-
+    En style écrit, 将 remplace 把 : 请将门关好 = 请把门关好.
+  explanation_en: |-
+    In formal style, 将 replaces 把: 请将门关好 = 请把门关好.
+  pattern: "sujet + 将 + objet + verbe + complément"
+  pattern_en: "subject + 将 + object + verb + complement"
+  examples:
+    - ["请将手机调成静音。", "Veuillez mettre votre téléphone en mode silencieux.", "Please switch your phone to silent."]
+    - ["他将这件事告诉了经理。", "Il a informé le directeur de cette affaire.", "He told the manager about this."]
+  quiz:
+    - q: 请（　）表格填好后交给前台。
+      options: ["将", "被", "由"]
+      why: 将 = 把 en style écrit.
+      why_en: 将 = 把 in formal style.
+
+297:
+  title: "由 (2) : par (agent), à la charge de"
+  title_en: "由 (2): by (agent), in charge of"
+  explanation: |-
+    由 + personne + verbe = c'est à X de faire : 这件事由我负责 · 会议由王经理主持.
+  explanation_en: |-
+    由 + person + verb = it's up to X to do it: 这件事由我负责 · 会议由王经理主持.
+  pattern: "chose + 由 + personne + verbe"
+  pattern_en: "thing + 由 + person + verb"
+  examples:
+    - ["晚会由学生会组织。", "La soirée est organisée par le bureau des étudiants.", "The party is organised by the student union."]
+    - ["你们的问题由我来回答。", "C'est moi qui répondrai à vos questions.", "I'll answer your questions."]
+  quiz:
+    - q: 这个项目（　）小李负责。
+      options: ["由", "将", "随着"]
+      why: Qui en a la charge → 由.
+      why_en: Who's in charge → 由.
+
+298:
+  title: "凭 : grâce à, sur présentation de"
+  title_en: "凭: by virtue of, on presentation of"
+  explanation: |-
+    凭 + moyen, document, qualité = en s'appuyant sur : 凭票入场 (entrée sur présentation du billet) · 凭自己的努力.
+  explanation_en: |-
+    凭 + means, document or quality = relying on: 凭票入场 (admission by ticket) · 凭自己的努力.
+  pattern: "凭 + nom + verbe"
+  pattern_en: "凭 + noun + verb"
+  examples:
+    - ["他凭自己的努力考上了大学。", "Il a été admis à l'université grâce à ses propres efforts.", "He got into university through his own efforts."]
+    - ["请凭学生证领取。", "À retirer sur présentation de la carte d'étudiant.", "Please collect it by showing your student card."]
+  quiz:
+    - q: 观众（　）票入场。
+      options: ["凭", "由", "将"]
+      why: Sur présentation du billet → 凭票.
+      why_en: On showing a ticket → 凭票.
+
+299:
+  title: "依据 : selon, en se fondant sur"
+  title_en: "依据: on the basis of"
+  explanation: |-
+    依据 = selon, d'après (écrit, documents, lois, faits) : 依据法律 · 依据调查结果.
+  explanation_en: |-
+    依据 = on the basis of, according to (formal: documents, laws, facts): 依据法律 · 依据调查结果.
+  pattern: "依据 + nom，…"
+  pattern_en: "依据 + noun, …"
+  examples:
+    - ["依据调查结果，我们改变了计划。", "D'après les résultats de l'enquête, nous avons modifié le plan.", "On the basis of the survey results, we changed the plan."]
+    - ["老师依据学生的水平分班。", "Le professeur répartit les élèves en classes selon leur niveau.", "The teacher divides students into classes according to their level."]
+  quiz:
+    - q: （　）有关规定，这里不能停车。
+      options: ["依据", "随着", "偷偷"]
+      why: Selon un règlement → 依据.
+      why_en: According to a rule → 依据.
+
+300:
+  title: "依照 : conformément à"
+  title_en: "依照: in accordance with"
+  explanation: |-
+    依照 = conformément à, en suivant (une règle, un modèle) : 依照规定办理 · 依照顺序.
+  explanation_en: |-
+    依照 = in accordance with, following (a rule or model): 依照规定办理 · 依照顺序.
+  pattern: "依照 + règle / modèle + verbe"
+  pattern_en: "依照 + rule / model + verb"
+  examples:
+    - ["请大家依照顺序上车。", "Montez dans le car dans l'ordre, s'il vous plaît.", "Please get on in order."]
+    - ["我们依照合同的要求完成了工作。", "Nous avons terminé le travail conformément au contrat.", "We finished the work in accordance with the contract."]
+  quiz:
+    - q: 请（　）说明书上的方法使用。
+      options: ["依照", "偷偷", "大都"]
+      why: Suivre un mode d'emploi → 依照.
+      why_en: Following instructions → 依照.
+
+301:
+  title: "从而、加上、完了、一旦 : connecteurs"
+  title_en: "从而、加上、完了、一旦: connectives"
+  explanation: |-
+    从而 = et ainsi, par là même (résultat, écrit) · 加上 = en plus de cela · 完了 = et puis, après (oral) · 一旦 = une fois que, dès que.
+  explanation_en: |-
+    从而 = thereby (result, formal) · 加上 = on top of that · 完了 = and then (spoken) · 一旦 = once, as soon as.
+  pattern: "…，从而 + résultat · …，加上 + cause en plus"
+  pattern_en: "…，从而 + result · …，加上 + extra cause"
+  examples:
+    - ["他改进了方法，从而提高了效率。", "Il a amélioré sa méthode et a ainsi gagné en efficacité.", "He improved his method and thereby raised efficiency."]
+    - ["天气不好，加上路远，我们就没去。", "Il faisait mauvais, et en plus c'était loin, alors on n'y est pas allés.", "The weather was bad and on top of that it was far, so we didn't go."]
+  quiz:
+    - q: 他每天坚持练习，（　）取得了很大进步。
+      options: ["从而", "加上", "一旦"]
+      why: Le résultat obtenu par là → 从而.
+      why_en: The result achieved thereby → 从而.
+
+302:
+  title: "也好 : soit… soit…, ça ne change rien"
+  title_en: "也好: whether… or…"
+  explanation: |-
+    A 也好，B 也好 = que ce soit A ou B (le résultat est le même) ; seul, 也好 = « ce n'est pas plus mal ».
+  explanation_en: |-
+    A 也好，B 也好 = whether A or B (the result is the same); alone, 也好 = "that's fine too".
+  pattern: "A 也好，B 也好，都 + …"
+  pattern_en: "A 也好，B 也好，都 + …"
+  examples:
+    - ["你去也好，不去也好，都告诉我一声。", "Que tu y ailles ou non, préviens-moi.", "Whether you go or not, let me know."]
+    - ["下雨了，在家休息一天也好。", "Il pleut ; se reposer une journée à la maison, ce n'est pas plus mal.", "It's raining; a day's rest at home isn't a bad thing."]
+  quiz:
+    - q: 喝茶也好，喝咖啡（　），我都可以。
+      options: ["也好", "完了", "从而"]
+      why: La structure est A也好，B也好.
+      why_en: The pattern is A也好，B也好.
+
+303:
+  title: "A来A去 : faire et refaire"
+  title_en: "A来A去: over and over"
+  explanation: |-
+    Verbe + 来 + verbe + 去 = action répétée, souvent sans résultat : 想来想去 (réfléchir encore et encore), 走来走去 (faire les cent pas).
+  explanation_en: |-
+    Verb + 来 + verb + 去 = an action repeated, often without result: 想来想去 (think it over and over), 走来走去 (pace up and down).
+  pattern: "verbe + 来 + verbe + 去"
+  pattern_en: "verb + 来 + verb + 去"
+  examples:
+    - ["我想来想去，还是决定不去了。", "J'ai tourné ça dans ma tête et j'ai finalement décidé de ne pas y aller.", "I thought it over and over and in the end decided not to go."]
+    - ["他着急地在门口走来走去。", "Il faisait nerveusement les cent pas devant la porte.", "He paced anxiously up and down by the door."]
+  quiz:
+    - q: 这件衣服我看来（　）去，还是不知道买不买。
+      options: ["看", "走", "想"]
+      why: "Le même verbe est répété : 看来看去."
+      why_en: "The same verb is repeated: 看来看去."
+
+304:
+  title: "A着A着 : à force de…, tout en…"
+  title_en: "A着A着: while doing… (and then)"
+  explanation: |-
+    Verbe + 着 + verbe + 着 + autre événement : pendant qu'on fait quelque chose, une autre chose survient : 说着说着哭了 · 看着看着睡着了.
+  explanation_en: |-
+    Verb + 着 + verb + 着 + another event: something happens while you're doing it: 说着说着哭了 · 看着看着睡着了.
+  pattern: "verbe + 着 + verbe + 着 + événement"
+  pattern_en: "verb + 着 + verb + 着 + event"
+  examples:
+    - ["孩子听着听着就睡着了。", "L'enfant s'est endormi en écoutant.", "The child fell asleep while listening."]
+    - ["她说着说着笑了起来。", "Tout en parlant, elle s'est mise à rire.", "As she talked, she started laughing."]
+  quiz:
+    - q: 他看着（　）着电视就睡着了。
+      options: ["看", "听", "说"]
+      why: "Le même verbe est répété : 看着看着."
+      why_en: "The same verb is repeated: 看着看着."
+
+305:
+  title: "没A没B : sans… ni…"
+  title_en: "没A没B: without… or…"
+  explanation: |-
+    没 + A + 没 + B : absence de deux choses liées, souvent négatif : 没大没小 (sans respect des aînés), 没完没了 (interminable), 没日没夜 (jour et nuit).
+  explanation_en: |-
+    没 + A + 没 + B: lacking two related things, often negative: 没大没小 (disrespectful to elders), 没完没了 (endless), 没日没夜 (day and night).
+  pattern: "没 + A + 没 + B"
+  pattern_en: "没 + A + 没 + B"
+  examples:
+    - ["他说起话来没完没了。", "Quand il se met à parler, ça n'en finit plus.", "Once he starts talking, it goes on and on."]
+    - ["为了完成项目，他们没日没夜地工作。", "Pour finir le projet, ils ont travaillé jour et nuit.", "To finish the project, they worked day and night."]
+  quiz:
+    - q: 雨下了一个星期，真是没完（　）了。
+      options: ["没", "不", "也"]
+      why: La structure est 没完没了.
+      why_en: The pattern is 没完没了.
+
+306:
+  title: "说A就A : aussitôt dit, aussitôt fait"
+  title_en: "说A就A: no sooner said than done"
+  explanation: |-
+    说 + verbe + 就 + verbe = dès qu'on en parle, c'est fait ; idée de rapidité, d'imprévu : 说走就走 · 说下雨就下雨.
+  explanation_en: |-
+    说 + verb + 就 + verb = as soon as it's said, it happens; quick or sudden: 说走就走 · 说下雨就下雨.
+  pattern: "说 + verbe + 就 + verbe"
+  pattern_en: "说 + verb + 就 + verb"
+  examples:
+    - ["他是个说走就走的人。", "C'est quelqu'un qui part du jour au lendemain.", "He's the kind of person who just packs up and leaves."]
+    - ["这里的天气说变就变。", "Ici, le temps change d'un coup.", "The weather here changes in an instant."]
+  quiz:
+    - q: 我们来一次说走（　）走的旅行吧！
+      options: ["就", "也", "才"]
+      why: La structure est 说A就A.
+      why_en: The pattern is 说A就A.
+
+307:
+  title: "有A有B : avec… et…"
+  title_en: "有A有B: with… and…"
+  explanation: |-
+    有 + A + 有 + B : présence de deux éléments qui vont ensemble, souvent positif : 有说有笑 (bavarder et rire), 有吃有喝, 有山有水.
+  explanation_en: |-
+    有 + A + 有 + B: two things present together, often positive: 有说有笑 (chat and laugh), 有吃有喝, 有山有水.
+  pattern: "有 + A + 有 + B"
+  pattern_en: "有 + A + 有 + B"
+  examples:
+    - ["一路上大家有说有笑。", "Tout le long du chemin, on a bavardé et ri.", "Everyone chatted and laughed all the way."]
+    - ["这个地方有山有水，风景很美。", "Il y a des montagnes et de l'eau, le paysage est magnifique.", "This place has mountains and water; the scenery is beautiful."]
+  quiz:
+    - q: 晚会上，大家有说有（　），非常开心。
+      options: ["笑", "哭", "吃"]
+      why: L'expression est 有说有笑.
+      why_en: The expression is 有说有笑.
+
+308:
+  title: "不得了 : terrible, extrêmement"
+  title_en: "不得了: terrible, extremely"
+  explanation: |-
+    不得了 = grave, terrible (这可不得了) ; après 得 = extrêmement : 高兴得不得了.
+  explanation_en: |-
+    不得了 = serious, terrible (这可不得了); after 得 = extremely: 高兴得不得了.
+  pattern: "adjectif + 得 + 不得了 · 不得了了！"
+  pattern_en: "adjective + 得 + 不得了 · 不得了了！"
+  examples:
+    - ["听到这个消息，他高兴得不得了。", "En apprenant la nouvelle, il était fou de joie.", "When he heard the news he was overjoyed."]
+    - ["不得了了，着火了！", "Au secours, il y a le feu !", "Oh no, there's a fire!"]
+  quiz:
+    - q: 今天热得（　），我一点儿都不想出门。
+      options: ["不得了", "不敢当", "用不着"]
+      why: Adjectif + 得 + 不得了 = extrêmement.
+      why_en: Adjective + 得 + 不得了 = extremely.
+
+309:
+  title: "不敢当 : je ne mérite pas cela (modestie)"
+  title_en: "不敢当: I don't deserve it (modesty)"
+  explanation: |-
+    不敢当 répond modestement à un compliment ou à un honneur : « vous me flattez ».
+  explanation_en: |-
+    不敢当 is a modest reply to praise or an honour: "you flatter me".
+  pattern: "— compliment — 不敢当"
+  pattern_en: "— compliment — 不敢当"
+  examples:
+    - ["“您是这方面的专家。”“不敢当，不敢当。”", "« Vous êtes un expert en la matière. » « Vous me flattez. »", "\"You're an expert in this field.\" \"Oh, you flatter me.\""]
+    - ["“老师好！”“不敢当，叫我小王就行。”", "« Bonjour, professeur ! » « Oh, je ne mérite pas ce titre, appelez-moi Xiao Wang. »", "\"Hello, teacher!\" \"Oh, I don't deserve that; just call me Xiao Wang.\""]
+  quiz:
+    - q: "— 你的汉语说得跟中国人一样！ — （　）"
+      options: ["不敢当", "不得了", "得了"]
+      why: Réponse modeste à un compliment → 不敢当.
+      why_en: A modest reply to praise → 不敢当.
+
+310:
+  title: "得了 : ça suffit, bon"
+  title_en: "得了: that's enough, OK"
+  explanation: |-
+    得了 (déle), oral : « ça suffit, bon, ça va » ; pour arrêter, accepter ou conclure : 得了，别说了 · 你去就得了.
+  explanation_en: |-
+    得了 (déle), spoken: "that's enough, fine, OK"; to stop, accept or conclude: 得了，别说了 · 你去就得了.
+  pattern: "得了，… · … + 就得了"
+  pattern_en: "得了，… · … + 就得了"
+  examples:
+    - ["得了，别再抱怨了。", "Bon, ça suffit, arrête de te plaindre.", "That's enough; stop complaining."]
+    - ["不会做就问老师得了。", "Si tu ne sais pas faire, demande au professeur, c'est tout.", "If you can't do it, just ask the teacher."]
+  quiz:
+    - q: （　），你别再开玩笑了。
+      options: ["得了", "不敢当", "不得了"]
+      why: « Ça suffit » → 得了.
+      why_en: "\"That's enough\" → 得了."
+
+311:
+  title: "用不着 : inutile de"
+  title_en: "用不着: no need to"
+  explanation: |-
+    用不着 + verbe = ce n'est pas la peine de (oral) ; 用得着 = être utile, valoir la peine.
+  explanation_en: |-
+    用不着 + verb = there's no need to (spoken); 用得着 = be useful, be needed.
+  pattern: "用不着 + verbe"
+  pattern_en: "用不着 + verb"
+  examples:
+    - ["这么近，用不着打车。", "C'est tout près, pas la peine de prendre un taxi.", "It's so close; there's no need to take a taxi."]
+    - ["这些东西我都用不着了。", "Je n'ai plus besoin de toutes ces choses.", "I don't need any of these things any more."]
+  quiz:
+    - q: 这点儿小事，（　）麻烦你。
+      options: ["用不着", "不得了", "得了"]
+      why: Pas la peine → 用不着.
+      why_en: No need → 用不着.

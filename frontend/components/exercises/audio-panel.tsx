@@ -11,10 +11,20 @@ import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
- * The recording of one question. Like the real paper, it plays twice on its own
- * when the question appears; "Réécouter" plays it once more.
+ * The recording of one question. Like the real paper, it plays on its own when the
+ * question appears (twice up to HSK 3, once from HSK 4); "Réécouter" plays it once more.
  */
-export function AudioPanel({ script, autoPlay = true, className }: { script: AudioLine[]; autoPlay?: boolean; className?: string }) {
+export function AudioPanel({
+  script,
+  autoPlay = true,
+  times = 2,
+  className,
+}: {
+  script: AudioLine[];
+  autoPlay?: boolean;
+  times?: number;
+  className?: string;
+}) {
   const { play, stop, playing, supported } = useScriptPlayer();
   const started = useRef(false);
   const t = useTr();
@@ -24,11 +34,11 @@ export function AudioPanel({ script, autoPlay = true, className }: { script: Aud
     started.current = true;
     // Let the voices load (first question of a set) before speaking.
     const timer = window.setTimeout(() => {
-      const error = play(script, { times: 2 });
+      const error = play(script, { times });
       if (error) toast.error(error);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [autoPlay, play, script]);
+  }, [autoPlay, play, script, times]);
 
   const replay = () => {
     const error = play(script, { times: 1 });

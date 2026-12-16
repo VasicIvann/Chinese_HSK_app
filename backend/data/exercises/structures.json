@@ -792,6 +792,578 @@
     "zh": "我下了课就去找你。",
     "fr": "Je viens te voir dès que j'ai fini les cours."
    }
+  },
+  {
+   "id": "bushi-ershi",
+   "level": 4,
+   "code": "四43",
+   "point": "4-43",
+   "structure": "不是……，而是……",
+   "meaning": "pas…, mais plutôt…",
+   "pattern": "不是 + A，而是 + B",
+   "example": {
+    "zh": "他不是不想来，而是没有时间。",
+    "fr": "Ce n'est pas qu'il ne veut pas venir, c'est qu'il n'a pas le temps."
+   }
+  },
+  {
+   "id": "ji-you",
+   "level": 4,
+   "code": "四44",
+   "point": "4-44",
+   "structure": "既……，又／也……",
+   "meaning": "à la fois… et…",
+   "pattern": "既 + A，又 / 也 + B",
+   "example": {
+    "zh": "这家饭馆的菜既好吃又便宜。",
+    "fr": "Ce restaurant est à la fois bon et pas cher."
+   }
+  },
+  {
+   "id": "shouxian-qici",
+   "level": 4,
+   "code": "四45",
+   "point": "4-45",
+   "structure": "首先……，其次……",
+   "meaning": "d'abord…, ensuite…",
+   "pattern": "首先 + étape 1，其次 + étape 2",
+   "example": {
+    "zh": "学好外语，首先要多听，其次要多说。",
+    "fr": "Pour bien apprendre une langue, il faut d'abord beaucoup écouter, ensuite beaucoup parler."
+   }
+  },
+  {
+   "id": "yushi",
+   "level": 4,
+   "code": "四46",
+   "point": "4-46",
+   "structure": "……，于是……",
+   "meaning": "alors, du coup (conséquence d'un fait passé)",
+   "pattern": "fait，于是 + conséquence",
+   "example": {
+    "zh": "外面下起了大雨，于是我们决定在家看电影。",
+    "fr": "Il s'est mis à pleuvoir à verse, alors on a décidé de regarder un film à la maison."
+   }
+  },
+  {
+   "id": "shenzhi",
+   "level": 4,
+   "code": "四47",
+   "point": "4-47",
+   "structure": "……，甚至……",
+   "meaning": "et même (cas extrême)",
+   "pattern": "…，甚至 + cas extrême",
+   "example": {
+    "zh": "他很忙，甚至连吃饭的时间都没有。",
+    "fr": "Il est très occupé, il n'a même pas le temps de manger."
+   }
+  },
+  {
+   "id": "ran-er",
+   "level": 4,
+   "code": "四49",
+   "point": "4-49",
+   "structure": "……，然而……",
+   "meaning": "cependant (opposition, style écrit)",
+   "pattern": "…，然而 + opposition",
+   "example": {
+    "zh": "他很努力，然而结果并不理想。",
+    "fr": "Il a fait beaucoup d'efforts, cependant le résultat n'est pas idéal."
+   }
+  },
+  {
+   "id": "fouze",
+   "level": 4,
+   "code": "四50",
+   "point": "4-50",
+   "structure": "……，否则……",
+   "meaning": "sinon",
+   "pattern": "condition，否则 + conséquence",
+   "example": {
+    "zh": "你得早点儿出发，否则会迟到的。",
+    "fr": "Tu dois partir plus tôt, sinon tu seras en retard."
+   }
+  },
+  {
+   "id": "jiaru",
+   "level": 4,
+   "code": "四51",
+   "point": "4-51",
+   "structure": "假如……，就……",
+   "meaning": "si (supposition)",
+   "pattern": "假如 + condition，(sujet +) 就 + conséquence",
+   "example": {
+    "zh": "假如明天下雨，我们就不去公园了。",
+    "fr": "S'il pleut demain, on n'ira pas au parc."
+   }
+  },
+  {
+   "id": "wanyi",
+   "level": 4,
+   "code": "四52",
+   "point": "4-52",
+   "structure": "万一……，就……",
+   "meaning": "au cas où, si jamais (éventualité fâcheuse)",
+   "pattern": "万一 + éventualité，就 + mesure",
+   "example": {
+    "zh": "万一迷路了，你就给我打电话。",
+    "fr": "Si jamais tu te perds, appelle-moi."
+   }
+  },
+  {
+   "id": "buguan-dou",
+   "level": 4,
+   "code": "四53",
+   "point": "4-53",
+   "structure": "不管……，都／也……",
+   "meaning": "quel que soit…, (le résultat ne change pas)",
+   "pattern": "不管 + question，都 / 也 + résultat",
+   "example": {
+    "zh": "不管天气怎么样，他每天都去跑步。",
+    "fr": "Quel que soit le temps, il va courir tous les jours."
+   }
+  },
+  {
+   "id": "wulun-dou",
+   "level": 4,
+   "code": "四54",
+   "point": "4-54",
+   "structure": "无论……，都／也……",
+   "meaning": "quel que soit… (style écrit)",
+   "pattern": "无论 + question，都 / 也 + résultat",
+   "example": {
+    "zh": "无论遇到什么困难，我们都不能放弃。",
+    "fr": "Quelles que soient les difficultés, nous ne devons pas abandonner."
+   }
+  },
+  {
+   "id": "jiran-jiu",
+   "level": 4,
+   "code": "四55",
+   "point": "4-55",
+   "structure": "既然……，就……",
+   "meaning": "puisque…, alors…",
+   "pattern": "既然 + fait admis，就 + conséquence",
+   "example": {
+    "zh": "既然你不舒服，就早点儿回家休息吧。",
+    "fr": "Puisque tu ne te sens pas bien, rentre te reposer."
+   }
+  },
+  {
+   "id": "kejian",
+   "level": 4,
+   "code": "四56",
+   "point": "4-56",
+   "structure": "……，可见……",
+   "meaning": "on voit bien que (conclusion tirée des faits)",
+   "pattern": "faits，可见 + conclusion",
+   "example": {
+    "zh": "这么多人排队，可见这家店很受欢迎。",
+    "fr": "Tant de monde fait la queue : on voit que cette boutique a du succès."
+   }
+  },
+  {
+   "id": "napa-ye",
+   "level": 4,
+   "code": "四57",
+   "point": "4-57",
+   "structure": "哪怕……，也……",
+   "meaning": "même si (hypothèse, souvent extrême)",
+   "pattern": "哪怕 + hypothèse，也 + résultat",
+   "example": {
+    "zh": "哪怕只有一点儿希望，我们也要试试。",
+    "fr": "Même s'il n'y a qu'un petit espoir, il faut essayer."
+   }
+  },
+  {
+   "id": "lian-dou",
+   "level": 4,
+   "code": "四66",
+   "point": "4-66",
+   "structure": "连……都／也……",
+   "meaning": "même (élément extrême)",
+   "pattern": "连 + X + 都 / 也 + verbe",
+   "example": {
+    "zh": "这个问题连老师都回答不出来。",
+    "fr": "Même le professeur ne sait pas répondre à cette question."
+   }
+  },
+  {
+   "id": "you-zucheng",
+   "level": 4,
+   "code": "四31",
+   "point": "4-31",
+   "structure": "由……组成",
+   "meaning": "être composé de",
+   "pattern": "ensemble + 由 + éléments + 组成",
+   "example": {
+    "zh": "我们班由二十个学生组成。",
+    "fr": "Notre classe est composée de vingt élèves."
+   }
+  },
+  {
+   "id": "zai-fangmian",
+   "level": 4,
+   "code": "四32",
+   "point": "4-32",
+   "structure": "在……方面",
+   "meaning": "sur le plan de, en matière de",
+   "pattern": "在 + domaine + 方面，…",
+   "example": {
+    "zh": "在学习方面，他一直很认真。",
+    "fr": "Pour ce qui est des études, il a toujours été sérieux."
+   }
+  },
+  {
+   "id": "zai-xia",
+   "level": 4,
+   "code": "四33",
+   "point": "4-33",
+   "structure": "在……下",
+   "meaning": "sous (l'effet de), avec (l'aide de)",
+   "pattern": "在 + nom + 的 + 帮助 / 支持… + 下，…",
+   "example": {
+    "zh": "在大家的帮助下，他很快适应了新工作。",
+    "fr": "Avec l'aide de tous, il s'est vite adapté à son nouveau travail."
+   }
+  },
+  {
+   "id": "zi-yilai",
+   "level": 4,
+   "code": "四30",
+   "point": "4-30",
+   "structure": "自……以来",
+   "meaning": "depuis (jusqu'à maintenant)",
+   "pattern": "自 / 从 + moment + 以来，…",
+   "example": {
+    "zh": "自上个月以来，他一直在加班。",
+    "fr": "Depuis le mois dernier, il fait sans cesse des heures sup'."
+   }
+  },
+  {
+   "id": "yitian-biyitian",
+   "level": 4,
+   "code": "四29",
+   "point": "4-29",
+   "structure": "一……比一……",
+   "meaning": "de plus en plus (一天比一天, 一年比一年…)",
+   "pattern": "一 + CL + 比 + 一 + CL + adjectif",
+   "example": {
+    "zh": "他的汉语一天比一天好。",
+    "fr": "Son chinois s'améliore de jour en jour."
+   }
+  },
+  {
+   "id": "xiang-shide",
+   "level": 4,
+   "code": "四21",
+   "point": "4-21",
+   "structure": "像……似的",
+   "meaning": "comme, comme si",
+   "pattern": "(像 / 好像) + X + 似的",
+   "example": {
+    "zh": "他高兴得像个孩子似的。",
+    "fr": "Il est content comme un enfant."
+   }
+  },
+  {
+   "id": "duiyu",
+   "level": 4,
+   "code": "四14",
+   "point": "4-14",
+   "structure": "对于……",
+   "meaning": "quant à, à l'égard de",
+   "pattern": "对于 + nom，…",
+   "example": {
+    "zh": "对于这个问题，大家的看法不一样。",
+    "fr": "Sur cette question, les avis divergent."
+   }
+  },
+  {
+   "id": "zuowei",
+   "level": 4,
+   "code": "四18",
+   "point": "4-18",
+   "structure": "作为……",
+   "meaning": "en tant que",
+   "pattern": "作为 + rôle，…",
+   "example": {
+    "zh": "作为学生，学习是最重要的。",
+    "fr": "En tant qu'étudiant, l'étude est ce qu'il y a de plus important."
+   }
+  },
+  {
+   "id": "bei-2",
+   "level": 4,
+   "code": "四39",
+   "point": "4-39",
+   "structure": "……被……",
+   "meaning": "être (+ participe) par… (passif)",
+   "pattern": "sujet + 被 (+ agent) + verbe + complément",
+   "example": {
+    "zh": "我的自行车被弟弟骑走了。",
+    "fr": "Mon vélo a été pris par mon petit frère."
+   }
+  },
+  {
+   "id": "jinguan-danshi",
+   "level": 5,
+   "code": "五45",
+   "point": "5-45",
+   "structure": "尽管……，但是／可是……",
+   "meaning": "bien que…, (pourtant)…",
+   "pattern": "尽管 + fait，但是 / 可是 + contraire",
+   "example": {
+    "zh": "尽管他很努力，但是成绩还是不理想。",
+    "fr": "Bien qu'il travaille dur, ses notes ne sont toujours pas bonnes."
+   }
+  },
+  {
+   "id": "yidan-jiu",
+   "level": 5,
+   "code": "五46",
+   "point": "5-46",
+   "structure": "一旦……，就……",
+   "meaning": "une fois que, dès que",
+   "pattern": "一旦 + condition，就 + conséquence",
+   "example": {
+    "zh": "一旦养成坏习惯，就很难改了。",
+    "fr": "Une fois qu'on a pris une mauvaise habitude, c'est dur de s'en défaire."
+   }
+  },
+  {
+   "id": "chufei-cai",
+   "level": 5,
+   "code": "五48",
+   "point": "5-48",
+   "structure": "除非……，才……",
+   "meaning": "seulement si (condition indispensable)",
+   "pattern": "除非 + condition，才 + résultat",
+   "example": {
+    "zh": "除非你亲自去请，他才会来。",
+    "fr": "Il ne viendra que si tu vas l'inviter toi-même."
+   }
+  },
+  {
+   "id": "chufei-fouze",
+   "level": 5,
+   "code": "五49",
+   "point": "5-49",
+   "structure": "除非……，否则／不然……",
+   "meaning": "à moins que…, sinon…",
+   "pattern": "除非 + condition，否则 / 不然 + conséquence",
+   "example": {
+    "zh": "除非有特殊情况，否则我们明天准时出发。",
+    "fr": "Sauf imprévu, nous partons à l'heure demain."
+   }
+  },
+  {
+   "id": "yin-er",
+   "level": 5,
+   "code": "五50",
+   "point": "5-50",
+   "structure": "……，因而……",
+   "meaning": "par conséquent (style écrit)",
+   "pattern": "cause，因而 + résultat",
+   "example": {
+    "zh": "这里交通方便，因而房价很高。",
+    "fr": "Les transports y sont pratiques, c'est pourquoi les prix sont élevés."
+   }
+  },
+  {
+   "id": "jishi-ye",
+   "level": 5,
+   "code": "五51",
+   "point": "5-51",
+   "structure": "即使……，也……",
+   "meaning": "même si",
+   "pattern": "即使 + hypothèse，也 + résultat",
+   "example": {
+    "zh": "即使工作再忙，也要注意休息。",
+    "fr": "Même très occupé, il faut penser à se reposer."
+   }
+  },
+  {
+   "id": "weideshi",
+   "level": 5,
+   "code": "五52",
+   "point": "5-52",
+   "structure": "……，为的是……",
+   "meaning": "c'est pour (le but)",
+   "pattern": "action，为的是 + but",
+   "example": {
+    "zh": "他努力工作，为的是给家人更好的生活。",
+    "fr": "Il travaille dur pour offrir une vie meilleure à sa famille."
+   }
+  },
+  {
+   "id": "yibian",
+   "level": 5,
+   "code": "五53",
+   "point": "5-53",
+   "structure": "……，以便……",
+   "meaning": "afin de (style écrit)",
+   "pattern": "action，以便 + but",
+   "example": {
+    "zh": "请留下你的电话，以便我们联系你。",
+    "fr": "Laissez votre numéro afin que nous puissions vous contacter."
+   }
+  },
+  {
+   "id": "meiyou-jiumeiyou",
+   "level": 5,
+   "code": "五54",
+   "point": "5-54",
+   "structure": "没有……就没有……",
+   "meaning": "sans… il n'y a pas de…",
+   "pattern": "没有 + A + 就没有 + B",
+   "example": {
+    "zh": "没有你的帮助，就没有我的今天。",
+    "fr": "Sans ton aide, je ne serais pas là où j'en suis."
+   }
+  },
+  {
+   "id": "zai-ye",
+   "level": 5,
+   "code": "五55",
+   "point": "5-55",
+   "structure": "再……也……",
+   "meaning": "si… que ce soit",
+   "pattern": "再 + adjectif + 也 + verbe",
+   "example": {
+    "zh": "工作再累，他也每天回家做饭。",
+    "fr": "Si fatigué soit-il, il rentre cuisiner tous les soirs."
+   }
+  },
+  {
+   "id": "zaiyebu",
+   "level": 5,
+   "code": "五57",
+   "point": "5-57",
+   "structure": "再也不／没……",
+   "meaning": "ne plus jamais",
+   "pattern": "再也不 / 再也没 + verbe",
+   "example": {
+    "zh": "毕业以后，我们再也没见过面。",
+    "fr": "Après le diplôme, on ne s'est plus jamais revus."
+   }
+  },
+  {
+   "id": "zenme-yebu",
+   "level": 5,
+   "code": "五59",
+   "point": "5-59",
+   "structure": "怎么也……",
+   "meaning": "impossible de…, on a beau essayer",
+   "pattern": "怎么 + 也 + 不 / 没 / 动词 + 不 + complément",
+   "example": {
+    "zh": "他的名字我怎么也想不起来了。",
+    "fr": "J'ai beau chercher, je ne retrouve pas son nom."
+   }
+  },
+  {
+   "id": "suizhe",
+   "level": 5,
+   "code": "五09",
+   "point": "5-09",
+   "structure": "随着……",
+   "meaning": "avec, à mesure que (un changement)",
+   "pattern": "随着 + changement，…",
+   "example": {
+    "zh": "随着科技的发展，生活越来越方便。",
+    "fr": "Avec le progrès technique, la vie devient plus pratique."
+   }
+  },
+  {
+   "id": "cong-laikan",
+   "level": 5,
+   "code": "五26",
+   "point": "5-26",
+   "structure": "从……来看",
+   "meaning": "à en juger par",
+   "pattern": "从 + indice / point de vue + 来看，…",
+   "example": {
+    "zh": "从他的表情来看，他很满意。",
+    "fr": "À en juger par son expression, il est très satisfait."
+   }
+  },
+  {
+   "id": "dao-weizhi",
+   "level": 5,
+   "code": "五27",
+   "point": "5-27",
+   "structure": "到……为止",
+   "meaning": "jusqu'à (limite)",
+   "pattern": "到 + limite + 为止",
+   "example": {
+    "zh": "到目前为止，已经有三百人报名了。",
+    "fr": "Jusqu'à présent, trois cents personnes se sont inscrites."
+   }
+  },
+  {
+   "id": "na-laishuo",
+   "level": 5,
+   "code": "五29",
+   "point": "5-29",
+   "structure": "拿……来说",
+   "meaning": "prenons l'exemple de",
+   "pattern": "拿 + exemple + 来说，…",
+   "example": {
+    "zh": "现在很多人喜欢网上购物，拿我来说，几乎每天都买东西。",
+    "fr": "Beaucoup aiment acheter en ligne ; moi par exemple, j'achète presque tous les jours."
+   }
+  },
+  {
+   "id": "zai-kanlai",
+   "level": 5,
+   "code": "五31",
+   "point": "5-31",
+   "structure": "在……看来",
+   "meaning": "selon (l'avis de), aux yeux de",
+   "pattern": "在 + personne + 看来，…",
+   "example": {
+    "zh": "在我看来，健康比钱更重要。",
+    "fr": "À mon avis, la santé compte plus que l'argent."
+   }
+  },
+  {
+   "id": "gen-xiangbi",
+   "level": 5,
+   "code": "五43",
+   "point": "5-43",
+   "structure": "跟……相比",
+   "meaning": "comparé à",
+   "pattern": "跟 + B + 相比，A + …",
+   "example": {
+    "zh": "跟去年相比，今年的游客多了很多。",
+    "fr": "Par rapport à l'an dernier, il y a beaucoup plus de touristes cette année."
+   }
+  },
+  {
+   "id": "shi-causative",
+   "level": 5,
+   "code": "五42",
+   "point": "5-42",
+   "structure": "……使……",
+   "meaning": "rendre, faire que (cause → effet sur quelqu'un)",
+   "pattern": "cause + 使 + personne + effet",
+   "example": {
+    "zh": "他的进步使老师很高兴。",
+    "fr": "Ses progrès ont rendu le professeur très content."
+   }
+  },
+  {
+   "id": "cong-er",
+   "level": 5,
+   "code": "五15",
+   "point": "5-15",
+   "structure": "……，从而……",
+   "meaning": "et ainsi, par là même (résultat, style écrit)",
+   "pattern": "moyen，从而 + résultat",
+   "example": {
+    "zh": "他改进了学习方法，从而提高了成绩。",
+    "fr": "Il a amélioré sa méthode de travail et a ainsi amélioré ses notes."
+   }
   }
  ]
 }

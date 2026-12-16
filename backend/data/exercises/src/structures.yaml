@@ -430,3 +430,403 @@
   meaning: "après avoir fait…, (aussitôt)…"
   pattern: verbe 1 + 了 + objet，(就) + verbe 2
   example: [我下了课就去找你。, "Je viens te voir dès que j'ai fini les cours."]
+
+# ---- HSK 4 (structures of the official level 4 list; English next to the French)
+
+- id: bushi-ershi
+  code: 四43
+  structure: 不是……，而是……
+  meaning: pas…, mais plutôt…
+  meaning_en: not…, but rather…
+  pattern: 不是 + A，而是 + B
+  pattern_en: 不是 + A，而是 + B
+  example: [他不是不想来，而是没有时间。, "Ce n'est pas qu'il ne veut pas venir, c'est qu'il n'a pas le temps.", "It's not that he doesn't want to come; he just doesn't have time."]
+
+- id: ji-you
+  code: 四44
+  structure: 既……，又／也……
+  meaning: à la fois… et…
+  meaning_en: both… and…
+  pattern: 既 + A，又 / 也 + B
+  pattern_en: 既 + A，又 / 也 + B
+  example: [这家饭馆的菜既好吃又便宜。, "Ce restaurant est à la fois bon et pas cher.", "This restaurant's food is both tasty and cheap."]
+
+- id: shouxian-qici
+  code: 四45
+  structure: 首先……，其次……
+  meaning: d'abord…, ensuite…
+  meaning_en: first…, second…
+  pattern: 首先 + étape 1，其次 + étape 2
+  pattern_en: 首先 + step 1，其次 + step 2
+  example: [学好外语，首先要多听，其次要多说。, "Pour bien apprendre une langue, il faut d'abord beaucoup écouter, ensuite beaucoup parler.", "To learn a language well, first listen a lot, then speak a lot."]
+
+- id: yushi
+  code: 四46
+  structure: ……，于是……
+  meaning: alors, du coup (conséquence d'un fait passé)
+  meaning_en: so, thereupon (result of a past event)
+  pattern: fait，于是 + conséquence
+  pattern_en: event，于是 + result
+  example: [外面下起了大雨，于是我们决定在家看电影。, "Il s'est mis à pleuvoir à verse, alors on a décidé de regarder un film à la maison.", "It started pouring outside, so we decided to watch a film at home."]
+
+- id: shenzhi
+  code: 四47
+  structure: ……，甚至……
+  meaning: et même (cas extrême)
+  meaning_en: even (an extreme case)
+  pattern: …，甚至 + cas extrême
+  pattern_en: …，甚至 + extreme case
+  example: [他很忙，甚至连吃饭的时间都没有。, "Il est très occupé, il n'a même pas le temps de manger.", "He's very busy; he doesn't even have time to eat."]
+
+- id: ran-er
+  code: 四49
+  structure: ……，然而……
+  meaning: cependant (opposition, style écrit)
+  meaning_en: however (contrast, formal)
+  pattern: …，然而 + opposition
+  pattern_en: …，然而 + contrast
+  example: [他很努力，然而结果并不理想。, "Il a fait beaucoup d'efforts, cependant le résultat n'est pas idéal.", "He worked hard; however, the result wasn't ideal."]
+
+- id: fouze
+  code: 四50
+  structure: ……，否则……
+  meaning: sinon
+  meaning_en: otherwise
+  pattern: condition，否则 + conséquence
+  pattern_en: condition，否则 + consequence
+  example: [你得早点儿出发，否则会迟到的。, "Tu dois partir plus tôt, sinon tu seras en retard.", "You have to leave earlier, otherwise you'll be late."]
+
+- id: jiaru
+  code: 四51
+  structure: 假如……，就……
+  meaning: si (supposition)
+  meaning_en: if (supposition)
+  pattern: 假如 + condition，(sujet +) 就 + conséquence
+  pattern_en: 假如 + condition，(subject +) 就 + result
+  example: [假如明天下雨，我们就不去公园了。, "S'il pleut demain, on n'ira pas au parc.", "If it rains tomorrow, we won't go to the park."]
+
+- id: wanyi
+  code: 四52
+  structure: 万一……，就……
+  meaning: au cas où, si jamais (éventualité fâcheuse)
+  meaning_en: in case, if by any chance (an unwelcome possibility)
+  pattern: 万一 + éventualité，就 + mesure
+  pattern_en: 万一 + possibility，就 + measure
+  example: [万一迷路了，你就给我打电话。, "Si jamais tu te perds, appelle-moi.", "If by any chance you get lost, call me."]
+
+- id: buguan-dou
+  code: 四53
+  structure: 不管……，都／也……
+  meaning: quel que soit…, (le résultat ne change pas)
+  meaning_en: no matter…, (the result stays the same)
+  pattern: 不管 + question，都 / 也 + résultat
+  pattern_en: 不管 + open question，都 / 也 + result
+  example: [不管天气怎么样，他每天都去跑步。, "Quel que soit le temps, il va courir tous les jours.", "Whatever the weather, he goes running every day."]
+
+- id: wulun-dou
+  code: 四54
+  structure: 无论……，都／也……
+  meaning: quel que soit… (style écrit)
+  meaning_en: no matter… (formal)
+  pattern: 无论 + question，都 / 也 + résultat
+  pattern_en: 无论 + open question，都 / 也 + result
+  example: [无论遇到什么困难，我们都不能放弃。, "Quelles que soient les difficultés, nous ne devons pas abandonner.", "Whatever difficulties we meet, we mustn't give up."]
+
+- id: jiran-jiu
+  code: 四55
+  structure: 既然……，就……
+  meaning: puisque…, alors…
+  meaning_en: since…, then…
+  pattern: 既然 + fait admis，就 + conséquence
+  pattern_en: 既然 + accepted fact，就 + conclusion
+  example: [既然你不舒服，就早点儿回家休息吧。, "Puisque tu ne te sens pas bien, rentre te reposer.", "Since you're not feeling well, go home early and rest."]
+
+- id: kejian
+  code: 四56
+  structure: ……，可见……
+  meaning: on voit bien que (conclusion tirée des faits)
+  meaning_en: this shows that (a conclusion from the facts)
+  pattern: faits，可见 + conclusion
+  pattern_en: facts，可见 + conclusion
+  example: [这么多人排队，可见这家店很受欢迎。, "Tant de monde fait la queue : on voit que cette boutique a du succès.", "So many people are queuing; this shows the shop is very popular."]
+
+- id: napa-ye
+  code: 四57
+  structure: 哪怕……，也……
+  meaning: même si (hypothèse, souvent extrême)
+  meaning_en: even if (a hypothesis, often extreme)
+  pattern: 哪怕 + hypothèse，也 + résultat
+  pattern_en: 哪怕 + hypothesis，也 + result
+  example: [哪怕只有一点儿希望，我们也要试试。, "Même s'il n'y a qu'un petit espoir, il faut essayer.", "Even if there's only a little hope, we must try."]
+
+- id: lian-dou
+  code: 四66
+  structure: 连……都／也……
+  meaning: même (élément extrême)
+  meaning_en: even (an extreme element)
+  pattern: 连 + X + 都 / 也 + verbe
+  pattern_en: 连 + X + 都 / 也 + verb
+  example: [这个问题连老师都回答不出来。, "Même le professeur ne sait pas répondre à cette question.", "Even the teacher can't answer this question."]
+
+- id: you-zucheng
+  code: 四31
+  structure: 由……组成
+  meaning: être composé de
+  meaning_en: be made up of
+  pattern: ensemble + 由 + éléments + 组成
+  pattern_en: whole + 由 + parts + 组成
+  example: [我们班由二十个学生组成。, "Notre classe est composée de vingt élèves.", "Our class is made up of twenty students."]
+
+- id: zai-fangmian
+  code: 四32
+  structure: 在……方面
+  meaning: sur le plan de, en matière de
+  meaning_en: in terms of, as regards
+  pattern: 在 + domaine + 方面，…
+  pattern_en: 在 + area + 方面，…
+  example: [在学习方面，他一直很认真。, "Pour ce qui est des études, il a toujours été sérieux.", "When it comes to studying, he's always been conscientious."]
+
+- id: zai-xia
+  code: 四33
+  structure: 在……下
+  meaning: sous (l'effet de), avec (l'aide de)
+  meaning_en: under, with (someone's help)
+  pattern: 在 + nom + 的 + 帮助 / 支持… + 下，…
+  pattern_en: 在 + noun + 的 + 帮助 / 支持… + 下，…
+  example: [在大家的帮助下，他很快适应了新工作。, "Avec l'aide de tous, il s'est vite adapté à son nouveau travail.", "With everyone's help he quickly adapted to his new job."]
+
+- id: zi-yilai
+  code: 四30
+  structure: 自……以来
+  meaning: depuis (jusqu'à maintenant)
+  meaning_en: since (up to now)
+  pattern: 自 / 从 + moment + 以来，…
+  pattern_en: 自 / 从 + time + 以来，…
+  example: [自上个月以来，他一直在加班。, "Depuis le mois dernier, il fait sans cesse des heures sup'.", "Since last month he's been working overtime all the time."]
+
+- id: yitian-biyitian
+  code: 四29
+  structure: 一……比一……
+  meaning: de plus en plus (一天比一天, 一年比一年…)
+  meaning_en: more and more (一天比一天, 一年比一年…)
+  pattern: 一 + CL + 比 + 一 + CL + adjectif
+  pattern_en: 一 + MW + 比 + 一 + MW + adjective
+  example: [他的汉语一天比一天好。, "Son chinois s'améliore de jour en jour.", "His Chinese is getting better day by day."]
+
+- id: xiang-shide
+  code: 四21
+  structure: 像……似的
+  meaning: comme, comme si
+  meaning_en: like, as if
+  pattern: (像 / 好像) + X + 似的
+  pattern_en: (像 / 好像) + X + 似的
+  example: [他高兴得像个孩子似的。, "Il est content comme un enfant.", "He's as happy as a child."]
+
+- id: duiyu
+  code: 四14
+  structure: 对于……
+  meaning: quant à, à l'égard de
+  meaning_en: as for, regarding
+  pattern: 对于 + nom，…
+  pattern_en: 对于 + noun，…
+  example: [对于这个问题，大家的看法不一样。, "Sur cette question, les avis divergent.", "People have different views on this question."]
+
+- id: zuowei
+  code: 四18
+  structure: 作为……
+  meaning: en tant que
+  meaning_en: as (in the role of)
+  pattern: 作为 + rôle，…
+  pattern_en: 作为 + role，…
+  example: [作为学生，学习是最重要的。, "En tant qu'étudiant, l'étude est ce qu'il y a de plus important.", "As a student, studying is the most important thing."]
+
+- id: bei-2
+  code: 四39
+  structure: ……被……
+  meaning: être (+ participe) par… (passif)
+  meaning_en: be (+ past participle) by… (passive)
+  pattern: sujet + 被 (+ agent) + verbe + complément
+  pattern_en: subject + 被 (+ agent) + verb + complement
+  example: [我的自行车被弟弟骑走了。, "Mon vélo a été pris par mon petit frère.", "My bike was ridden off by my younger brother."]
+
+# ---- HSK 5
+
+- id: jinguan-danshi
+  code: 五45
+  structure: 尽管……，但是／可是……
+  meaning: bien que…, (pourtant)…
+  meaning_en: although…, (still)…
+  pattern: 尽管 + fait，但是 / 可是 + contraire
+  pattern_en: 尽管 + fact，但是 / 可是 + contrary outcome
+  example: [尽管他很努力，但是成绩还是不理想。, "Bien qu'il travaille dur, ses notes ne sont toujours pas bonnes.", "Although he works hard, his results still aren't ideal."]
+
+- id: yidan-jiu
+  code: 五46
+  structure: 一旦……，就……
+  meaning: une fois que, dès que
+  meaning_en: once, as soon as
+  pattern: 一旦 + condition，就 + conséquence
+  pattern_en: 一旦 + condition，就 + consequence
+  example: [一旦养成坏习惯，就很难改了。, "Une fois qu'on a pris une mauvaise habitude, c'est dur de s'en défaire.", "Once you form a bad habit, it's very hard to change."]
+
+- id: chufei-cai
+  code: 五48
+  structure: 除非……，才……
+  meaning: seulement si (condition indispensable)
+  meaning_en: only if (an essential condition)
+  pattern: 除非 + condition，才 + résultat
+  pattern_en: 除非 + condition，才 + result
+  example: [除非你亲自去请，他才会来。, "Il ne viendra que si tu vas l'inviter toi-même.", "He'll only come if you go and invite him yourself."]
+
+- id: chufei-fouze
+  code: 五49
+  structure: 除非……，否则／不然……
+  meaning: à moins que…, sinon…
+  meaning_en: unless…, otherwise…
+  pattern: 除非 + condition，否则 / 不然 + conséquence
+  pattern_en: 除非 + condition，否则 / 不然 + consequence
+  example: [除非有特殊情况，否则我们明天准时出发。, "Sauf imprévu, nous partons à l'heure demain.", "Unless something special comes up, we'll leave on time tomorrow."]
+
+- id: yin-er
+  code: 五50
+  structure: ……，因而……
+  meaning: par conséquent (style écrit)
+  meaning_en: therefore (formal)
+  pattern: cause，因而 + résultat
+  pattern_en: cause，因而 + result
+  example: [这里交通方便，因而房价很高。, "Les transports y sont pratiques, c'est pourquoi les prix sont élevés.", "Transport here is convenient; therefore housing prices are high."]
+
+- id: jishi-ye
+  code: 五51
+  structure: 即使……，也……
+  meaning: même si
+  meaning_en: even if
+  pattern: 即使 + hypothèse，也 + résultat
+  pattern_en: 即使 + hypothesis，也 + result
+  example: [即使工作再忙，也要注意休息。, "Même très occupé, il faut penser à se reposer.", "However busy you are at work, you must still rest."]
+
+- id: weideshi
+  code: 五52
+  structure: ……，为的是……
+  meaning: c'est pour (le but)
+  meaning_en: in order to (the purpose)
+  pattern: action，为的是 + but
+  pattern_en: action，为的是 + purpose
+  example: [他努力工作，为的是给家人更好的生活。, "Il travaille dur pour offrir une vie meilleure à sa famille.", "He works hard in order to give his family a better life."]
+
+- id: yibian
+  code: 五53
+  structure: ……，以便……
+  meaning: afin de (style écrit)
+  meaning_en: so as to (formal)
+  pattern: action，以便 + but
+  pattern_en: action，以便 + purpose
+  example: [请留下你的电话，以便我们联系你。, "Laissez votre numéro afin que nous puissions vous contacter.", "Please leave your phone number so that we can contact you."]
+
+- id: meiyou-jiumeiyou
+  code: 五54
+  structure: 没有……就没有……
+  meaning: sans… il n'y a pas de…
+  meaning_en: without… there's no…
+  pattern: 没有 + A + 就没有 + B
+  pattern_en: 没有 + A + 就没有 + B
+  example: [没有你的帮助，就没有我的今天。, "Sans ton aide, je ne serais pas là où j'en suis.", "Without your help, I wouldn't be where I am today."]
+
+- id: zai-ye
+  code: 五55
+  structure: 再……也……
+  meaning: si… que ce soit
+  meaning_en: no matter how…
+  pattern: 再 + adjectif + 也 + verbe
+  pattern_en: 再 + adjective + 也 + verb
+  example: [工作再累，他也每天回家做饭。, "Si fatigué soit-il, il rentre cuisiner tous les soirs.", "No matter how tired he is from work, he goes home and cooks every day."]
+
+- id: zaiyebu
+  code: 五57
+  structure: 再也不／没……
+  meaning: ne plus jamais
+  meaning_en: never again
+  pattern: 再也不 / 再也没 + verbe
+  pattern_en: 再也不 / 再也没 + verb
+  example: [毕业以后，我们再也没见过面。, "Après le diplôme, on ne s'est plus jamais revus.", "After graduation we never saw each other again."]
+
+- id: zenme-yebu
+  code: 五59
+  structure: 怎么也……
+  meaning: impossible de…, on a beau essayer
+  meaning_en: can't…, however hard you try
+  pattern: 怎么 + 也 + 不 / 没 / 动词 + 不 + complément
+  pattern_en: 怎么 + 也 + 不 / 没 / verb + 不 + complement
+  example: [他的名字我怎么也想不起来了。, "J'ai beau chercher, je ne retrouve pas son nom.", "I just can't remember his name, however hard I try."]
+
+- id: suizhe
+  code: 五09
+  structure: 随着……
+  meaning: avec, à mesure que (un changement)
+  meaning_en: along with, as (a change)
+  pattern: 随着 + changement，…
+  pattern_en: 随着 + change，…
+  example: [随着科技的发展，生活越来越方便。, "Avec le progrès technique, la vie devient plus pratique.", "With the development of technology, life is getting more convenient."]
+
+- id: cong-laikan
+  code: 五26
+  structure: 从……来看
+  meaning: à en juger par
+  meaning_en: judging from
+  pattern: 从 + indice / point de vue + 来看，…
+  pattern_en: 从 + clue / viewpoint + 来看，…
+  example: [从他的表情来看，他很满意。, "À en juger par son expression, il est très satisfait.", "Judging from his expression, he's very satisfied."]
+
+- id: dao-weizhi
+  code: 五27
+  structure: 到……为止
+  meaning: jusqu'à (limite)
+  meaning_en: up to, until (a limit)
+  pattern: 到 + limite + 为止
+  pattern_en: 到 + limit + 为止
+  example: [到目前为止，已经有三百人报名了。, "Jusqu'à présent, trois cents personnes se sont inscrites.", "So far, three hundred people have signed up."]
+
+- id: na-laishuo
+  code: 五29
+  structure: 拿……来说
+  meaning: prenons l'exemple de
+  meaning_en: take… for example
+  pattern: 拿 + exemple + 来说，…
+  pattern_en: 拿 + example + 来说，…
+  example: [现在很多人喜欢网上购物，拿我来说，几乎每天都买东西。, "Beaucoup aiment acheter en ligne ; moi par exemple, j'achète presque tous les jours.", "Many people like shopping online; take me, for example: I buy things almost every day."]
+
+- id: zai-kanlai
+  code: 五31
+  structure: 在……看来
+  meaning: selon (l'avis de), aux yeux de
+  meaning_en: in someone's view
+  pattern: 在 + personne + 看来，…
+  pattern_en: 在 + person + 看来，…
+  example: [在我看来，健康比钱更重要。, "À mon avis, la santé compte plus que l'argent.", "In my view, health matters more than money."]
+
+- id: gen-xiangbi
+  code: 五43
+  structure: 跟……相比
+  meaning: comparé à
+  meaning_en: compared with
+  pattern: 跟 + B + 相比，A + …
+  pattern_en: 跟 + B + 相比，A + …
+  example: [跟去年相比，今年的游客多了很多。, "Par rapport à l'an dernier, il y a beaucoup plus de touristes cette année.", "Compared with last year, there are many more tourists this year."]
+
+- id: shi-causative
+  code: 五42
+  structure: ……使……
+  meaning: rendre, faire que (cause → effet sur quelqu'un)
+  meaning_en: make (cause → effect on someone)
+  pattern: cause + 使 + personne + effet
+  pattern_en: cause + 使 + person + effect
+  example: [他的进步使老师很高兴。, "Ses progrès ont rendu le professeur très content.", "His progress made the teacher very happy."]
+
+- id: cong-er
+  code: 五15
+  structure: ……，从而……
+  meaning: et ainsi, par là même (résultat, style écrit)
+  meaning_en: thereby (result, formal)
+  pattern: moyen，从而 + résultat
+  pattern_en: means，从而 + result
+  example: [他改进了学习方法，从而提高了成绩。, "Il a amélioré sa méthode de travail et a ainsi amélioré ses notes.", "He improved his study method and thereby raised his marks."]

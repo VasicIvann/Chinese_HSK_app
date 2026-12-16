@@ -1,9 +1,12 @@
 "use client";
 
-import { PictureChoices, TextChoices } from "@/components/exercises/choices";
+import { useState } from "react";
+
+import { LETTERS, PictureChoices, TextChoices } from "@/components/exercises/choices";
 import { Verdict, type QuestionResult } from "@/components/exercises/questions";
 import { ZhText } from "@/components/exercises/zh-text";
-import type { ReadingItem, ReadQuestion } from "@/lib/api/exercises";
+import { Button } from "@/components/ui/button";
+import { orderQuestions, type ClozeItem, type OrderItem, type ReadingItem, type ReadQuestion } from "@/lib/api/exercises";
 import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +16,7 @@ type Props = {
   showPinyin: boolean;
   result?: QuestionResult;
   onAnswer: (result: QuestionResult) => void;
+  onAnswerAll?: (results: QuestionResult[]) => void;
 };
 
 /** Chinese text kept line by line (dialogues are written "A：…" one turn per line). */
@@ -112,7 +116,7 @@ function StarQuestion({
 }
 
 /** The reading parts of the paper (阅读): read, then answer. */
-export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer }: Props) {
+export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer, onAnswerAll }: Props) {
   const t = useTr();
   const choose = (given: number, answer: number) => onAnswer({ correct: given === answer, given });
 
@@ -171,7 +175,7 @@ export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer }: Pro
             <Verdict correct={result.correct}>
               {!result.correct && (
                 <span className="ml-1">
-                  — il fallait <span className="hanzi text-lg">{item.options[q.answer]}</span>
+                  — {t("the answer was", "il fallait")} <span className="hanzi text-lg">{item.options[q.answer]}</span>
                 </span>
               )}
             </Verdict>
@@ -215,5 +219,167 @@ export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer }: Pro
         </div>
       );
     }
+    case "cloze":
+      return <ClozeQuestion item={item} sub={sub} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />;
+    case "order":
+      return <OrderQuestion item={item} result={result} onAnswer={onAnswer} onAnswerAll={onAnswerAll} />;
   }
+}
+
+/** HSK 4-5: a text with numbered blanks; one blank per question, the current one framed. */
+function ClozeQuestion({
+  item,
+  sub,
+  showPinyin,
+  result,
+  onAnswer,
+}: {
+  item: ClozeItem;
+  sub: number;
+  showPinyin: boolean;
+  result?: QuestionResult;
+  onAnswer: (result: QuestionResult) => void;
+}) {
+  const t = useTr();
+  const q = item.items[sub];
+  const pieces = item.text.split(/\{(\d+)\}/);
+  const given = result ? q.options[result.given as number] : undefined;
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted-foreground">
+        {t(`Blank ${sub + 1} / ${item.items.length} of this text`, `Trou ${sub + 1} / ${item.items.length} de ce texte`)}
+      </p>
+      <div className="rounded-xl border border-border bg-card px-4 py-5 text-lg leading-loose">
+        {pieces.map((piece, i) => {
+          if (i % 2 === 0) return piece ? <ZhText key={i} text={piece} showPinyin={showPinyin} /> : null;
+          const n = Number(piece);
+          const current = n === sub + 1;
+          return (
+            <span
+              key={i}
+              data-testid={current ? "blank" : undefined}
+              className={cn(
+                "mx-1 inline-block min-w-10 rounded px-1.5 text-center text-base",
+                !current && "bg-muted text-muted-foreground",
+                current && given === undefined && "border-b-2 border-primary font-semibold text-primary",
+                current && given !== undefined && (result?.correct ? "hanzi text-emerald-600 dark:text-emerald-400" : "hanzi text-destructive")
+              )}
+            >
+              {current && given !== undefined ? given : `（${n}）`}
+            </span>
+          );
+        })}
+      </div>
+      <TextChoices
+        list
+        options={q.options}
+        translations={q.options_fr}
+        state={{ given: (result?.given as number) ?? null, answer: q.answer }}
+        onPick={(i) => onAnswer({ correct: i === q.answer, given: i })}
+        showPinyin={showPinyin}
+      />
+      {result && (
+        <Verdict correct={result.correct}>
+          {!result.correct && (
+            <span className="ml-1">
+              — {t("the answer was", "il fallait")} <span className="hanzi">{q.options[q.answer]}</span>
+            </span>
+          )}
+        </Verdict>
+      )}
+      {result && sub === item.items.length - 1 && <Translation lines={[item.fr]} />}
+    </div>
+  );
+}
+
+/** HSK 4-5: put sentences / paragraphs in order by tapping them one after another. */
+function OrderQuestion({
+  item,
+  result,
+  onAnswer,
+  onAnswerAll,
+}: {
+  item: OrderItem;
+  result?: QuestionResult;
+  onAnswer: (result: QuestionResult) => void;
+  onAnswerAll?: (results: QuestionResult[]) => void;
+}) {
+  const t = useTr();
+  const [picked, setPicked] = useState<number[]>([]);
+  const perPosition = orderQuestions(item) > 1;
+  const letters = (order: number[]) => order.map((i) => LETTERS[i]).join(" ");
+  const submit = () => {
+    const given = letters(picked);
+    if (perPosition && onAnswerAll) {
+      onAnswerAll(item.answer.map((right, pos) => ({ correct: picked[pos] === right, given })));
+    } else {
+      onAnswer({ correct: picked.every((v, pos) => v === item.answer[pos]), given });
+    }
+  };
+  const done = !!result;
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted-foreground">
+        {perPosition
+          ? t("Tap the paragraphs in the order of the text (each position counts as one question).", "Touche les paragraphes dans l'ordre du texte (chaque place compte pour une question).")
+          : t("Tap the sentences in the right order.", "Touche les phrases dans le bon ordre.")}
+      </p>
+      <ol className="flex flex-col gap-2">
+        {item.segments.map((segment, i) => {
+          const position = picked.indexOf(i);
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                disabled={done || position >= 0}
+                onClick={() => setPicked((p) => [...p, i])}
+                className={cn(
+                  "flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors",
+                  position >= 0 ? "border-primary/50 bg-primary/5" : "border-input bg-card hover:border-primary",
+                  "disabled:cursor-default"
+                )}
+              >
+                <span className="mt-0.5 text-sm font-semibold text-primary">{LETTERS[i]}</span>
+                <span className="hanzi flex-1 text-lg leading-relaxed">{segment}</span>
+                {position >= 0 && (
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                    {position + 1}
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="flex min-h-12 items-center gap-2 rounded-lg border-2 border-dashed border-primary/40 px-4 py-2">
+        <span className="flex-1 font-mono text-lg tracking-widest">
+          {picked.length ? letters(picked) : <span className="font-sans text-base tracking-normal text-muted-foreground">{t("Your order…", "Ton ordre…")}</span>}
+        </span>
+        {!done && picked.length > 0 && (
+          <Button type="button" variant="ghost" size="sm" onClick={() => setPicked([])}>
+            {t("Start again", "Recommencer")}
+          </Button>
+        )}
+      </div>
+      {!done ? (
+        <Button type="button" onClick={submit} disabled={picked.length !== item.segments.length}>
+          {t("Submit", "Valider")}
+        </Button>
+      ) : (
+        <>
+          <Verdict correct={perPosition ? result.given === letters(item.answer) : result.correct}>
+            <span className="ml-1">
+              — {t("right order:", "bon ordre :")} <span className="font-mono">{letters(item.answer)}</span>
+            </span>
+          </Verdict>
+          <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/40 p-4">
+            {item.answer.map((i) => (
+              <ZhText key={i} text={item.segments[i]} showPinyin className="text-lg" />
+            ))}
+            <p className="text-sm italic">{item.fr}</p>
+          </div>
+        </>
+      )}
+    </div>
+  );
 }

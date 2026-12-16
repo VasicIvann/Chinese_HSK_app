@@ -40,5 +40,33 @@
     {"subject": "Présentez un projet futur (études, voyage, carrière) en justifiant vos choix.", "keywords": ["打算", "希望", "因为", "以后"]},
     {"subject": "Racontez une rencontre qui vous a marqué.", "keywords": ["认识", "聊天", "感觉", "朋友"]},
     {"subject": "Décrivez votre saison préférée et expliquez pourquoi.", "keywords": ["季节", "天气", "喜欢", "因为"]}
+  ],
+  "4": [
+    {"subject": "Décrivez un ami qui a beaucoup compté pour vous et expliquez pourquoi.", "keywords": ["朋友", "影响", "理解", "感动"]},
+    {"subject": "Racontez une difficulté que vous avez rencontrée et comment vous l'avez surmontée.", "keywords": ["困难", "解决", "坚持", "最后"]},
+    {"subject": "Selon vous, quels sont les avantages et les inconvénients du téléphone portable ?", "keywords": ["手机", "方便", "缺点", "影响"]},
+    {"subject": "Présentez votre ville natale à quelqu'un qui ne la connaît pas.", "keywords": ["家乡", "有名", "环境", "值得"]},
+    {"subject": "Comment organisez-vous votre temps quand vous avez beaucoup de travail ?", "keywords": ["计划", "安排", "压力", "时间"]},
+    {"subject": "Racontez un voyage où quelque chose ne s'est pas passé comme prévu.", "keywords": ["旅行", "突然", "麻烦", "结果"]},
+    {"subject": "Faut-il faire du sport tous les jours ? Donnez votre avis.", "keywords": ["运动", "健康", "习惯", "坚持"]},
+    {"subject": "Décrivez le travail que vous aimeriez faire plus tard et pourquoi.", "keywords": ["工作", "理想", "收入", "兴趣"]},
+    {"subject": "Apprendre une langue étrangère : vos conseils pour progresser.", "keywords": ["语言", "练习", "提高", "方法"]},
+    {"subject": "Racontez une fête ou une tradition de votre pays.", "keywords": ["节日", "文化", "热闹", "庆祝"]},
+    {"subject": "Vaut-il mieux vivre seul ou en colocation ? Expliquez.", "keywords": ["自己", "租", "安静", "互相"]},
+    {"subject": "Racontez un achat en ligne qui vous a surpris (en bien ou en mal).", "keywords": ["网上", "购物", "质量", "满意"]}
+  ],
+  "5": [
+    {"subject": "Le progrès technologique rend-il les gens plus heureux ? Argumentez.", "keywords": ["科技", "发展", "幸福", "观点"]},
+    {"subject": "Racontez une décision importante que vous avez prise et ce qu'elle a changé.", "keywords": ["决定", "选择", "后悔", "经历"]},
+    {"subject": "Comment protéger l'environnement dans la vie de tous les jours ?", "keywords": ["环境", "保护", "节约", "污染"]},
+    {"subject": "Que pensez-vous du travail à domicile ? Avantages et limites.", "keywords": ["办公", "高效", "交流", "优势"]},
+    {"subject": "Décrivez une personne que vous admirez et ce qu'elle vous a appris.", "keywords": ["尊敬", "性格", "欣赏", "道理"]},
+    {"subject": "L'argent fait-il le bonheur ? Donnez votre opinion avec des exemples.", "keywords": ["钱", "幸福", "满足", "例如"]},
+    {"subject": "Les études à l'étranger : une expérience indispensable ? Expliquez.", "keywords": ["留学", "文化", "独立", "适应"]},
+    {"subject": "Comment gérer le stress au travail ou pendant les études ?", "keywords": ["压力", "放松", "心理", "调整"]},
+    {"subject": "Racontez un échec qui vous a finalement été utile.", "keywords": ["失败", "经验", "成功", "勇气"]},
+    {"subject": "Les réseaux sociaux rapprochent-ils ou éloignent-ils les gens ?", "keywords": ["网络", "交流", "距离", "现象"]},
+    {"subject": "Quelle place doit avoir la tradition dans la société moderne ?", "keywords": ["传统", "现代", "文化", "保持"]},
+    {"subject": "Décrivez la ville idéale où vous aimeriez vivre dans dix ans.", "keywords": ["理想", "交通", "环境", "生活"]}
   ]
 }

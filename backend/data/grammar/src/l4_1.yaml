@@ -1,0 +1,470 @@
+# HSK 4 grammar points (official numbers 211-236), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+211:
+  title: "得 (děi) : devoir, il faut"
+  title_en: "得 (děi): must, have to"
+  explanation: |-
+    Prononcé děi, 得 est un verbe modal oral : « il faut, devoir ». 得 + verbe. La négation n'est pas 不得 mais 不用 ou 不必.
+  explanation_en: |-
+    Pronounced děi, 得 is a spoken modal verb meaning "must, have to": 得 + verb. Its negative is not 不得 but 不用 or 不必.
+  pattern: "sujet + 得 (děi) + verbe"
+  pattern_en: "subject + 得 (děi) + verb"
+  examples:
+    - ["时间不早了，我得走了。", "Il est tard, je dois y aller.", "It's getting late; I have to go."]
+    - ["这件事你得自己决定。", "Cette affaire, tu dois la décider toi-même.", "You have to decide this yourself."]
+  quiz:
+    - q: 明天考试，今天晚上我（　）好好复习。
+      options: ["得", "敢", "肯"]
+      why: Une obligation → 得 (děi).
+      why_en: An obligation → 得 (děi).
+
+212:
+  title: "人家 : les autres / moi (pronom)"
+  title_en: "人家: other people / I (pronoun)"
+  explanation: |-
+    人家 désigne « les autres, autrui » (人家都去了). À l'oral, il peut aussi désigner une personne précise déjà mentionnée, ou même le locuteur lui-même, avec une nuance affective : 人家不想去嘛 (moi, je ne veux pas !).
+  explanation_en: |-
+    人家 means "others, other people" (人家都去了). In speech it can also refer to a specific person already mentioned, or even to the speaker, with an emotional tone: 人家不想去嘛 ("I don't want to go!").
+  pattern: "人家 + verbe…"
+  pattern_en: "人家 + verb…"
+  examples:
+    - ["你看人家小王，工作多认真！", "Regarde Xiao Wang, comme il travaille sérieusement !", "Look at Xiao Wang, how conscientiously he works!"]
+    - ["别总拿人家的东西。", "Ne prends pas toujours les affaires des autres.", "Don't keep taking other people's things."]
+  quiz:
+    - q: 你别生气了，（　）也不是故意的。
+      options: ["人家", "自己", "大家"]
+      why: Il s'agit d'une autre personne déjà connue → 人家.
+      why_en: It refers to another person already known → 人家.
+
+213:
+  title: "Classificateurs : 打、袋、根、卷、棵、批"
+  title_en: "Measure words: 打、袋、根、卷、棵、批"
+  explanation: |-
+    打 (dá) = douzaine (一打鸡蛋) · 袋 = sac, sachet (一袋米) · 根 = objets longs et fins (一根筷子、一根香蕉) · 卷 = rouleau (一卷纸) · 棵 = arbres et plantes (一棵树) · 批 = lot, groupe (一批货、一批学生).
+  explanation_en: |-
+    打 (dá) = dozen (一打鸡蛋) · 袋 = bag, packet (一袋米) · 根 = long thin things (一根筷子、一根香蕉) · 卷 = roll (一卷纸) · 棵 = trees and plants (一棵树) · 批 = batch, group (一批货、一批学生).
+  pattern: "nombre + 打 / 袋 / 根 / 卷 / 棵 / 批 + nom"
+  pattern_en: "number + 打 / 袋 / 根 / 卷 / 棵 / 批 + noun"
+  examples:
+    - ["院子里有两棵苹果树。", "Il y a deux pommiers dans la cour.", "There are two apple trees in the yard."]
+    - ["这批产品下周就能送到。", "Ce lot de produits arrivera la semaine prochaine.", "This batch of products will arrive next week."]
+  quiz:
+    - q: 他一顿饭能吃三（　）香蕉。
+      options: ["根", "棵", "卷"]
+      why: Une banane est longue et fine → 根.
+      why_en: A banana is long and thin → 根.
+
+214:
+  title: "Noms et verbes empruntés comme classificateurs : 一碗、一脸、一刀…"
+  title_en: "Borrowed measure words: 一碗、一脸、一刀…"
+  explanation: |-
+    Un nom de contenant ou de surface sert de classificateur : 一碗饭、一桌子菜、一屋子人、一脸汗、一手油 (souvent avec l'idée de « plein de »). Certains noms d'instruments comptent une action : 打了一针 (une piqûre), 砍了一刀 (un coup de couteau).
+  explanation_en: |-
+    A container or surface noun serves as a measure word: 一碗饭、一桌子菜、一屋子人、一脸汗、一手油 (often meaning "full of"). Some instrument nouns count an action: 打了一针 (one injection), 砍了一刀 (one cut).
+  pattern: "一 + 碗 / 脸 / 手 / 屋子 / 桌子 + nom · verbe + 一刀 / 一针"
+  pattern_en: "一 + 碗 / 脸 / 手 / 屋子 / 桌子 + noun · verb + 一刀 / 一针"
+  examples:
+    - ["妈妈做了一桌子菜。", "Maman a préparé toute une table de plats.", "Mum made a whole table of dishes."]
+    - ["他跑回来，一脸的汗。", "Il est revenu en courant, le visage couvert de sueur.", "He ran back with his face covered in sweat."]
+  quiz:
+    - q: 生日那天，家里来了一（　）客人，特别热闹。
+      options: ["屋子", "棵", "根"]
+      why: "« Une pièce pleine d'invités » → 一屋子."
+      why_en: "\"A room full of guests\" → 一屋子."
+
+215:
+  title: "格外、极、极其 : extrêmement"
+  title_en: "格外、极、极其: extremely"
+  explanation: |-
+    格外 = particulièrement, plus que d'habitude (今天格外冷). 极 = extrêmement, devant l'adjectif (极少) ou en complément 好极了. 极其 = extrêmement, plus écrit, devant des mots de deux syllabes (极其重要).
+  explanation_en: |-
+    格外 = especially, more than usual (今天格外冷). 极 = extremely, before an adjective (极少) or as a complement in 好极了. 极其 = extremely, more formal, before two-syllable words (极其重要).
+  pattern: "格外 / 极 / 极其 + adjectif · adjectif + 极了"
+  pattern_en: "格外 / 极 / 极其 + adjective · adjective + 极了"
+  examples:
+    - ["雪后的公园格外安静。", "Après la neige, le parc est particulièrement calme.", "After the snow the park is especially quiet."]
+    - ["这个问题极其复杂。", "Ce problème est extrêmement complexe.", "This problem is extremely complicated."]
+  quiz:
+    - q: 好久没见到老朋友，大家都（　）高兴。
+      options: ["格外", "共", "未必"]
+      why: Plus que d'habitude → 格外.
+      why_en: More than usual → 格外.
+
+216:
+  title: "共 : en tout, ensemble"
+  title_en: "共: in all, altogether"
+  explanation: |-
+    共 (souvent 一共 ou 总共) donne un total : 共三十人. Plus écrit, il peut aussi vouloir dire « ensemble » : 共同、共有.
+  explanation_en: |-
+    共 (often 一共 or 总共) gives a total: 共三十人. In more formal style it can also mean "together": 共同、共有.
+  pattern: "共 + nombre (+ classificateur + nom)"
+  pattern_en: "共 + number (+ measure word + noun)"
+  examples:
+    - ["这本书共有十二章。", "Ce livre compte douze chapitres en tout.", "This book has twelve chapters in all."]
+    - ["这次活动共来了两百多人。", "Plus de deux cents personnes sont venues en tout.", "Over two hundred people came to the event altogether."]
+  quiz:
+    - q: 我们班（　）有三十五个学生。
+      options: ["共", "却", "极"]
+      why: Un total → 共.
+      why_en: A total → 共.
+
+217:
+  title: "按时、即将、急忙、渐渐、尽快 : adverbes de temps"
+  title_en: "按时、即将、急忙、渐渐、尽快: time adverbs"
+  explanation: |-
+    按时 = à l'heure prévue · 即将 = sur le point de (écrit) · 急忙 = en hâte · 渐渐 = peu à peu · 尽快 = le plus vite possible.
+  explanation_en: |-
+    按时 = on time, as scheduled · 即将 = about to (formal) · 急忙 = hurriedly · 渐渐 = gradually · 尽快 = as soon as possible.
+  pattern: "按时 / 即将 / 急忙 / 渐渐 / 尽快 + verbe"
+  pattern_en: "按时 / 即将 / 急忙 / 渐渐 / 尽快 + verb"
+  examples:
+    - ["天渐渐黑了。", "La nuit tombe peu à peu.", "It's gradually getting dark."]
+    - ["请尽快给我回复。", "Répondez-moi le plus vite possible, s'il vous plaît.", "Please reply to me as soon as possible."]
+  quiz:
+    - q: 比赛（　）开始，请大家回到座位上。
+      options: ["即将", "渐渐", "按时"]
+      why: Sur le point de commencer → 即将.
+      why_en: About to start → 即将.
+
+218:
+  title: "一再、再三 : à plusieurs reprises"
+  title_en: "一再、再三: again and again"
+  explanation: |-
+    一再 et 再三 = à maintes reprises, avec insistance : 他一再道歉 · 我再三考虑. 再三 peut aussi suivre le verbe : 考虑再三.
+  explanation_en: |-
+    一再 and 再三 = repeatedly, insistently: 他一再道歉 · 我再三考虑. 再三 can also follow the verb: 考虑再三.
+  pattern: "一再 / 再三 + verbe · verbe + 再三"
+  pattern_en: "一再 / 再三 + verb · verb + 再三"
+  examples:
+    - ["医生一再提醒他少喝酒。", "Le médecin lui a rappelé à maintes reprises de boire moins.", "The doctor reminded him again and again to drink less."]
+    - ["经过再三考虑，我决定留下来。", "Après mûre réflexion, j'ai décidé de rester.", "After thinking it over many times, I decided to stay."]
+  quiz:
+    - q: 妈妈（　）叮嘱我路上注意安全。
+      options: ["再三", "共", "却"]
+      why: À plusieurs reprises → 再三.
+      why_en: Repeatedly → 再三.
+
+219:
+  title: "却 : pourtant, mais"
+  title_en: "却: yet, but"
+  explanation: |-
+    却 marque une opposition ; c'est un adverbe, placé APRÈS le sujet, devant le verbe : 他很累，却不想睡. Il peut s'ajouter à 但是 / 可是.
+  explanation_en: |-
+    却 marks contrast; it's an adverb placed AFTER the subject, before the verb: 他很累，却不想睡. It can be combined with 但是 / 可是.
+  pattern: "…，sujet + 却 + verbe / adjectif"
+  pattern_en: "…, subject + 却 + verb / adjective"
+  examples:
+    - ["天气很冷，他却只穿了一件衬衫。", "Il fait très froid, pourtant il ne porte qu'une chemise.", "It's very cold, yet he's only wearing a shirt."]
+    - ["东西不多，价格却很贵。", "Il n'y a pas grand-chose, mais c'est très cher.", "There isn't much, yet it's very expensive."]
+  quiz:
+    - q: 他学了三年汉语，（　）还不敢跟中国人说话。
+      options: ["却", "共", "极"]
+      why: Opposition entre les deux parties → 却.
+      why_en: Contrast between the two parts → 却.
+
+220:
+  title: "未必 : pas forcément"
+  title_en: "未必: not necessarily"
+  explanation: |-
+    未必 = pas nécessairement, il n'est pas sûr que : 贵的东西未必好. Plus écrit que 不一定.
+  explanation_en: |-
+    未必 = not necessarily, not sure that: 贵的东西未必好. More formal than 不一定.
+  pattern: "sujet + 未必 + verbe / adjectif"
+  pattern_en: "subject + 未必 + verb / adjective"
+  examples:
+    - ["他说的未必是真的。", "Ce qu'il dit n'est pas forcément vrai.", "What he says isn't necessarily true."]
+    - ["成绩好的学生未必能力强。", "Un élève qui a de bonnes notes n'est pas forcément très capable.", "Students with good marks aren't necessarily very capable."]
+  quiz:
+    - q: 外国的月亮（　）比中国的圆。
+      options: ["未必", "竟然", "共"]
+      why: "« Pas forcément » → 未必."
+      why_en: "\"Not necessarily\" → 未必."
+
+221:
+  title: "几乎、似乎 : presque / il semble"
+  title_en: "几乎、似乎: almost / seemingly"
+  explanation: |-
+    几乎 = presque, à peu près (几乎每天) ; 几乎 + 没 = « presque pas ». 似乎 = il semble que, on dirait (他似乎不高兴).
+  explanation_en: |-
+    几乎 = almost, nearly (几乎每天); 几乎 + 没 = "hardly". 似乎 = it seems that, apparently (他似乎不高兴).
+  pattern: "几乎 + verbe / nombre · 似乎 + verbe / adjectif"
+  pattern_en: "几乎 + verb / number · 似乎 + verb / adjective"
+  examples:
+    - ["我几乎每天都去跑步。", "Je vais courir presque tous les jours.", "I go running almost every day."]
+    - ["他似乎知道了这件事。", "Il semble qu'il soit au courant.", "He seems to know about this."]
+  quiz:
+    - q: 他看起来很累，（　）一夜没睡。
+      options: ["似乎", "几乎", "共"]
+      why: Une impression → 似乎 (« on dirait que »).
+      why_en: An impression → 似乎 ("it seems").
+
+222:
+  title: "的确、反而、还、竟然、究竟 : adverbes de modalité"
+  title_en: "的确、反而、还、竟然、究竟: modal adverbs"
+  explanation: |-
+    的确 = vraiment, effectivement · 反而 = au contraire (contre l'attente) · 还 = (ton) quand même, même (他还是老师呢！) · 竟然 = contre toute attente · 究竟 = au juste, finalement (dans une question).
+  explanation_en: |-
+    的确 = really, indeed · 反而 = on the contrary (against expectation) · 还 = (tone) even, after all (他还是老师呢！) · 竟然 = unexpectedly · 究竟 = exactly, after all (in questions).
+  pattern: "sujet + 的确 / 反而 / 竟然 / 究竟 + verbe"
+  pattern_en: "subject + 的确 / 反而 / 竟然 / 究竟 + verb"
+  examples:
+    - ["吃了药，病不但没好，反而更重了。", "Après le médicament, il ne va pas mieux, au contraire c'est pire.", "After the medicine, the illness didn't get better; on the contrary it got worse."]
+    - ["你究竟想说什么？", "Qu'est-ce que tu veux dire au juste ?", "What exactly are you trying to say?"]
+  quiz:
+    - q: 这么简单的题，他（　）做错了。
+      options: ["竟然", "究竟", "的确"]
+      why: Contre toute attente → 竟然.
+      why_en: Unexpectedly → 竟然.
+
+223:
+  title: "自 : depuis, de (écrit)"
+  title_en: "自: since, from (formal)"
+  explanation: |-
+    自 = 从 en style écrit : origine dans le temps ou l'espace. 自……以来 (depuis), 来自 (venir de).
+  explanation_en: |-
+    自 = 从 in written style: a starting point in time or space. 自……以来 (since), 来自 (come from).
+  pattern: "自 + temps / lieu · 来自 + lieu"
+  pattern_en: "自 + time / place · 来自 + place"
+  examples:
+    - ["这些学生来自世界各地。", "Ces étudiants viennent du monde entier.", "These students come from all over the world."]
+    - ["本规定自下月一日起实行。", "Ce règlement s'applique à partir du premier du mois prochain.", "This rule takes effect from the first of next month."]
+  quiz:
+    - q: 他来（　）一个小城市。
+      options: ["自", "对", "替"]
+      why: 来自 = venir de.
+      why_en: 来自 = come from.
+
+224:
+  title: "对于 : quant à, à l'égard de"
+  title_en: "对于: as for, regarding"
+  explanation: |-
+    对于 introduit la chose dont on parle ou envers laquelle on a une attitude ; plus écrit que 对. Il peut se placer en tête de phrase : 对于这个问题，……
+  explanation_en: |-
+    对于 introduces what you're talking about or have an attitude towards; more formal than 对. It can start the sentence: 对于这个问题，……
+  pattern: "对于 + nom，… · sujet + 对于 + nom + verbe"
+  pattern_en: "对于 + noun, … · subject + 对于 + noun + verb"
+  examples:
+    - ["对于这个问题，大家的看法不一样。", "Sur cette question, les avis divergent.", "People have different views on this question."]
+    - ["对于留学生来说，适应环境很重要。", "Pour les étudiants étrangers, s'adapter est important.", "For international students, adapting to the environment is important."]
+  quiz:
+    - q: （　）你的建议，我们会认真考虑。
+      options: ["对于", "关于", "替"]
+      why: L'attitude envers la proposition → 对于.
+      why_en: An attitude towards the suggestion → 对于.
+
+225:
+  title: "关于 : au sujet de, concernant"
+  title_en: "关于: about, concerning"
+  explanation: |-
+    关于 indique le sujet, le thème : 关于中国历史的书. En tête de phrase, 关于 + thème ; il ne se place pas entre le sujet et le verbe (contrairement à 对于).
+  explanation_en: |-
+    关于 indicates a topic: 关于中国历史的书. At the start of a sentence it's 关于 + topic; it doesn't go between subject and verb (unlike 对于).
+  pattern: "关于 + thème (+ 的 + nom)"
+  pattern_en: "关于 + topic (+ 的 + noun)"
+  examples:
+    - ["我买了一本关于中国文化的书。", "J'ai acheté un livre sur la culture chinoise.", "I bought a book about Chinese culture."]
+    - ["关于放假的安排，明天再通知。", "Pour les vacances, on vous préviendra demain.", "As for the holiday arrangements, we'll let you know tomorrow."]
+  quiz:
+    - q: 这是一部（　）友谊的电影。
+      options: ["关于", "对于", "自"]
+      why: Le thème du film → 关于.
+      why_en: The film's topic → 关于.
+
+226:
+  title: "替 : à la place de, pour"
+  title_en: "替: for, in place of"
+  explanation: |-
+    替 + personne + verbe = faire quelque chose pour quelqu'un, à sa place : 我替你去 · 替你高兴 (être content pour toi).
+  explanation_en: |-
+    替 + person + verb = do something for someone, in their place: 我替你去 · 替你高兴 (be happy for you).
+  pattern: "替 + personne + verbe"
+  pattern_en: "替 + person + verb"
+  examples:
+    - ["你忙的话，我替你去开会。", "Si tu es occupé, j'irai à la réunion à ta place.", "If you're busy, I'll go to the meeting for you."]
+    - ["听说你考上了，我真替你高兴。", "J'ai appris que tu as réussi, je suis vraiment content pour toi.", "I heard you passed; I'm really happy for you."]
+  quiz:
+    - q: 他病了，今天我（　）他上课。
+      options: ["替", "对于", "关于"]
+      why: À sa place → 替.
+      why_en: In his place → 替.
+
+227:
+  title: "根据 : d'après, selon"
+  title_en: "根据: according to, based on"
+  explanation: |-
+    根据 + base, source = d'après, en se fondant sur : 根据天气预报 · 根据大家的意见.
+  explanation_en: |-
+    根据 + basis or source = according to, based on: 根据天气预报 · 根据大家的意见.
+  pattern: "根据 + nom，…"
+  pattern_en: "根据 + noun, …"
+  examples:
+    - ["根据天气预报，明天有大雨。", "D'après la météo, il y aura de fortes pluies demain.", "According to the forecast, there'll be heavy rain tomorrow."]
+    - ["这部电影是根据一本小说改编的。", "Ce film est adapté d'un roman.", "This film is adapted from a novel."]
+  quiz:
+    - q: （　）调查，大部分人每天上网超过三个小时。
+      options: ["根据", "替", "自"]
+      why: La source de l'information → 根据.
+      why_en: The source of the information → 根据.
+
+228:
+  title: "作为 : en tant que"
+  title_en: "作为: as (in the role of)"
+  explanation: |-
+    作为 + rôle, identité = en tant que : 作为老师，…… Il peut aussi être un verbe : 把……作为…… (considérer comme).
+  explanation_en: |-
+    作为 + role or identity = as: 作为老师，…… It can also be a verb: 把……作为…… (take as, regard as).
+  pattern: "作为 + rôle，…"
+  pattern_en: "作为 + role, …"
+  examples:
+    - ["作为学生，学习是最重要的。", "En tant qu'étudiant, l'étude est ce qu'il y a de plus important.", "As a student, studying is the most important thing."]
+    - ["作为父母，应该多陪孩子。", "En tant que parents, il faut passer du temps avec ses enfants.", "As parents, you should spend more time with your children."]
+  quiz:
+    - q: （　）一名医生，他每天都很忙。
+      options: ["作为", "根据", "关于"]
+      why: Une identité, un rôle → 作为.
+      why_en: A role or identity → 作为.
+
+229:
+  title: "并、以及 : et (écrit)"
+  title_en: "并、以及: and (formal)"
+  explanation: |-
+    并 relie deux verbes ou propositions : « et (en plus) » (讨论并通过了). 以及 relie des noms ou groupes, souvent pour le dernier élément d'une liste : 老师、学生以及家长.
+  explanation_en: |-
+    并 links two verbs or clauses: "and (also)" (讨论并通过了). 以及 links nouns or phrases, often before the last item of a list: 老师、学生以及家长.
+  pattern: "verbe 1 + 并 + verbe 2 · A、B 以及 C"
+  pattern_en: "verb 1 + 并 + verb 2 · A、B 以及 C"
+  examples:
+    - ["会议讨论并通过了这个计划。", "La réunion a discuté et adopté ce plan.", "The meeting discussed and approved the plan."]
+    - ["请写下你的姓名、地址以及电话。", "Écrivez votre nom, votre adresse et votre téléphone.", "Please write your name, address and phone number."]
+  quiz:
+    - q: 公司的员工、领导（　）他们的家人都参加了晚会。
+      options: ["以及", "却", "替"]
+      why: Dernier élément d'une liste de noms → 以及.
+      why_en: The last item in a list of nouns → 以及.
+
+230:
+  title: "此外、而、而是、既然、可见、甚至、假如、总之 : connecteurs"
+  title_en: "此外、而、而是、既然、可见、甚至、假如、总之: connectives"
+  explanation: |-
+    此外 = en outre · 而 = et / mais (opposition légère) · 而是 = mais plutôt (après 不是) · 既然 = puisque · 可见 = on voit donc que · 甚至 = et même · 假如 = si (supposition) · 总之 = bref, en somme.
+  explanation_en: |-
+    此外 = besides · 而 = and / whereas (mild contrast) · 而是 = but rather (after 不是) · 既然 = since (given that) · 可见 = this shows that · 甚至 = even · 假如 = if (supposition) · 总之 = in short.
+  pattern: "…，此外 / 可见 / 总之，…"
+  pattern_en: "…, 此外 / 可见 / 总之, …"
+  examples:
+    - ["这里交通方便，此外，房租也不贵。", "Ici, les transports sont pratiques ; en outre, le loyer n'est pas cher.", "Transport is convenient here; besides, the rent isn't expensive."]
+    - ["他连饭都没吃，可见有多忙。", "Il n'a même pas mangé : on voit à quel point il est occupé.", "He didn't even eat, which shows how busy he is."]
+  quiz:
+    - q: 有的人喜欢热闹，（　）有的人喜欢安静。
+      options: ["而", "此外", "总之"]
+      why: Opposition légère entre deux cas → 而.
+      why_en: A mild contrast between two cases → 而.
+
+231:
+  title: "似的 : comme, on dirait"
+  title_en: "似的: as if, like"
+  explanation: |-
+    (像 / 好像) + nom / proposition + 似的 = comme, comme si : 像孩子似的 · 好像什么都没发生似的.
+  explanation_en: |-
+    (像 / 好像) + noun / clause + 似的 = like, as if: 像孩子似的 · 好像什么都没发生似的.
+  pattern: "(像 / 好像) + X + 似的"
+  pattern_en: "(像 / 好像) + X + 似的"
+  examples:
+    - ["他高兴得像个孩子似的。", "Il est content comme un enfant.", "He's as happy as a child."]
+    - ["她好像什么都知道似的。", "On dirait qu'elle sait tout.", "She acts as if she knows everything."]
+  quiz:
+    - q: 外面下着大雨，天黑得像晚上（　）。
+      options: ["似的", "以及", "却"]
+      why: Une comparaison → 像……似的.
+      why_en: A comparison → 像……似的.
+
+232:
+  title: "啊 (interjection) : ah !, hein ?"
+  title_en: "啊 (interjection): ah!, eh?"
+  explanation: |-
+    啊 en tête de phrase exprime l'étonnement, la compréhension ou la demande de répétition ; le ton change le sens : 啊 (á) ? = « hein ? » ; 啊 (à) = « ah, d'accord ».
+  explanation_en: |-
+    啊 at the start of a sentence expresses surprise, understanding or a request to repeat; the tone changes the meaning: 啊 (á)? = "eh?"; 啊 (à) = "oh, I see".
+  pattern: "啊，… / 啊？"
+  pattern_en: "啊，… / 啊？"
+  examples:
+    - ["啊？你说什么？我没听清楚。", "Hein ? Tu dis quoi ? Je n'ai pas bien entendu.", "Eh? What did you say? I didn't catch it."]
+    - ["啊，原来是你！", "Ah, c'est toi !", "Oh, it's you!"]
+  quiz:
+    - q: （　）？明天就考试？我还没复习呢！
+      options: ["啊", "似的", "却"]
+      why: L'étonnement en tête de phrase → 啊.
+      why_en: Surprise at the start of a sentence → 啊.
+
+233:
+  title: "大A大B : expression à quatre caractères"
+  title_en: "大A大B: four-character pattern"
+  explanation: |-
+    大 + A + 大 + B, avec deux mots de sens proche, insiste sur l'ampleur : 大吃大喝 (faire bombance), 大鱼大肉 (des plats riches), 大红大紫 (très en vogue).
+  explanation_en: |-
+    大 + A + 大 + B, with two words of similar meaning, stresses scale or excess: 大吃大喝 (eat and drink lavishly), 大鱼大肉 (rich food), 大红大紫 (hugely popular).
+  pattern: "大 + A + 大 + B"
+  pattern_en: "大 + A + 大 + B"
+  examples:
+    - ["过年的时候大家常常大吃大喝。", "Au Nouvel An, on fait souvent bombance.", "At New Year people often eat and drink lavishly."]
+    - ["医生说他不能再吃大鱼大肉了。", "Le médecin dit qu'il ne doit plus manger aussi riche.", "The doctor says he can't eat such rich food any more."]
+  quiz:
+    - q: 周末朋友聚会，我们（　），花了不少钱。
+      options: ["大吃大喝", "一来一去", "一上一下"]
+      why: 大吃大喝 = manger et boire avec excès.
+      why_en: 大吃大喝 = eat and drink to excess.
+
+234:
+  title: "一A一B : expression à quatre caractères"
+  title_en: "一A一B: four-character pattern"
+  explanation: |-
+    一 + A + 一 + B : deux actions qui alternent (一问一答, 一来一去), deux éléments opposés ou complémentaires (一上一下), ou une petite quantité (一草一木).
+  explanation_en: |-
+    一 + A + 一 + B: two alternating actions (一问一答, 一来一去), two opposite or complementary elements (一上一下), or something small and specific (一草一木).
+  pattern: "一 + A + 一 + B"
+  pattern_en: "一 + A + 一 + B"
+  examples:
+    - ["老师和学生一问一答，课堂气氛很好。", "Le professeur et les élèves se répondent, l'ambiance est bonne.", "Teacher and students exchanged questions and answers; the class atmosphere was great."]
+    - ["一来一去要花两个小时。", "L'aller-retour prend deux heures.", "The round trip takes two hours."]
+  quiz:
+    - q: 从家到公司，（　）要三个小时，太远了。
+      options: ["一来一去", "大吃大喝", "一问一答"]
+      why: L'aller et le retour → 一来一去.
+      why_en: Going and coming back → 一来一去.
+
+235:
+  title: "看来 : apparemment, on dirait que"
+  title_en: "看来: it seems, apparently"
+  explanation: |-
+    看来 introduit une conclusion tirée de ce qu'on voit : 看来要下雨了. Souvent en tête de phrase.
+  explanation_en: |-
+    看来 introduces a conclusion drawn from what you see: 看来要下雨了. Usually at the start of the sentence.
+  pattern: "看来，… / 看来 + proposition"
+  pattern_en: "看来，… / 看来 + clause"
+  examples:
+    - ["天这么黑，看来要下雨了。", "Le ciel est si sombre, on dirait qu'il va pleuvoir.", "It's so dark; it looks like it's going to rain."]
+    - ["他还没来，看来是忘了。", "Il n'est toujours pas là, il a dû oublier.", "He still hasn't come; apparently he's forgotten."]
+  quiz:
+    - q: 他一直笑，（　）心情不错。
+      options: ["看来", "未必", "替"]
+      why: Une déduction à partir d'un indice → 看来.
+      why_en: A conclusion from a clue → 看来.
+
+236:
+  title: "来得及 / 来不及 : avoir / ne pas avoir le temps"
+  title_en: "来得及 / 来不及: there is / isn't time"
+  explanation: |-
+    来得及 = il est encore temps ; 来不及 = c'est trop tard, pas le temps. Suivis d'un verbe : 来不及吃早饭.
+  explanation_en: |-
+    来得及 = there's still time; 来不及 = it's too late, no time. Followed by a verb: 来不及吃早饭.
+  pattern: "来得及 / 来不及 (+ verbe)"
+  pattern_en: "来得及 / 来不及 (+ verb)"
+  examples:
+    - ["别着急，现在出发还来得及。", "Pas de panique, si on part maintenant on a encore le temps.", "Don't worry, there's still time if we leave now."]
+    - ["我起晚了，来不及吃早饭。", "Je me suis levé tard, je n'ai pas eu le temps de prendre le petit-déjeuner.", "I got up late and didn't have time for breakfast."]
+  quiz:
+    - q: 火车十分钟后就开了，我们恐怕（　）了。
+      options: ["来不及", "来得及", "看来"]
+      why: Il n'y a plus le temps → 来不及.
+      why_en: There's no time left → 来不及.

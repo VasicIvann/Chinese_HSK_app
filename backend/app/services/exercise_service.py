@@ -26,12 +26,12 @@ from sqlalchemy.orm import Session
 
 from app.core.language import current_language
 from app.models import Entry, ExerciseResult, GeneratedExercise, UserVocabMastery
-from app.services.exercise_schema import GROUP_SIZES, chinese_texts
+from app.services.exercise_schema import GROUP_SIZES, chinese_texts, order_questions
 from app.services.version_service import version_entries
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "exercises"
 SECTIONS = ("listening", "reading", "writing")
-LEVELS = (1, 2, 3)
+LEVELS = (1, 2, 3, 4, 5)
 # One item = several questions sharing options (6 options, 5 questions) or a text (2 questions).
 GROUP_TYPES = set(GROUP_SIZES)
 GROUP_SIZE = 5
@@ -71,7 +71,20 @@ def part_slots(part: dict[str, Any]) -> list[tuple[str, int]]:
     return [(part["type"], part["count"])]
 
 
+def slot_kinds(part: dict[str, Any]) -> list[str | None]:
+    """Essay slots may ask for one kind (topic / words / pictures), aligned with part_slots."""
+    if part["type"] == "mix":
+        return [m.get("kind") for m in part["mix"]]
+    return [part.get("kind")]
+
+
+def of_kind(items: list[dict[str, Any]], kind: str | None) -> list[dict[str, Any]]:
+    return [i for i in items if kind is None or i.get("kind") == kind]
+
+
 def questions_in(item: dict[str, Any]) -> int:
+    if item["type"] == "order":
+        return order_questions(item)
     return len(item["items"]) if item["type"] in GROUP_TYPES else 1
 
 
@@ -230,14 +243,24 @@ def structure_history(db: Session, user_id: int) -> dict[str, bool]:
     return last
 
 
-def structure_items(db: Session, user_id: int, count: int, rng: random.Random) -> list[dict[str, Any]]:
-    """Structures never practised first, then those failed the last time, then the others (random within each)."""
+def structures_up_to(level: int) -> list[dict[str, Any]]:
+    """Structures a learner of `level` can be asked for (levels 2-3 structures from HSK 1)."""
+    return [s for s in structures() if s["level"] <= max(level, 3)]
+
+
+def structure_items(
+    db: Session, user_id: int, count: int, rng: random.Random, level: int = 3
+) -> list[dict[str, Any]]:
+    """Structures never practised first, then those failed the last time, then the others
+    (random within each, the set's own level first)."""
     history = structure_history(db, user_id)
-    never = [s for s in structures() if s["id"] not in history]
-    failed = [s for s in structures() if history.get(s["id"]) is False]
-    passed = [s for s in structures() if history.get(s["id"]) is True]
+    pool_ = structures_up_to(level)
+    never = [s for s in pool_ if s["id"] not in history]
+    failed = [s for s in pool_ if history.get(s["id"]) is False]
+    passed = [s for s in pool_ if history.get(s["id"]) is True]
     for group in (never, failed, passed):
         rng.shuffle(group)
+        group.sort(key=lambda s: s["level"] != level)
     chosen = (never + failed + passed)[:count]
     return [
         {
@@ -291,7 +314,7 @@ def replacement_item(
 ) -> dict[str, Any] | None:
     """Another word / structure for the imposed-word part, none of `exclude` (the series' items)."""
     if words == "structures":
-        ranked = structure_items(db, user_id, len(structures()), rng)  # already in priority order
+        ranked = structure_items(db, user_id, len(structures()), rng, level)  # already in priority order
         return next((i for i in ranked if i["id"] not in exclude), None)
     candidates = sentence_items(db, user_id, version, level, words, 10_000, rng)
     candidates = [i for i in candidates if i["id"] not in exclude]
@@ -313,15 +336,15 @@ def catalog(db: Session, user_id: int, version: str, level: int, section: str) -
     for part in parts(version, level, section):
         available = 0
         word_counts = None
-        for item_type, _ in part_slots(part):
+        for (item_type, _), kind in zip(part_slots(part), slot_kinds(part)):
             if item_type == SENTENCE_TYPE:
                 word_counts = {s: len(sentence_words(db, user_id, version, level, s)) for s in VOCAB_SOURCES}
                 history = structure_history(db, user_id)
-                word_counts["structures"] = len(structures())
-                word_counts["structures_new"] = sum(1 for s in structures() if s["id"] not in history)
+                word_counts["structures"] = len(structures_up_to(level))
+                word_counts["structures_new"] = sum(1 for s in structures_up_to(level) if s["id"] not in history)
                 available += word_counts["seen"]
             else:
-                available += sum(questions_in(i) for i in pool(db, user_id, version, level, item_type))
+                available += sum(questions_in(i) for i in of_kind(pool(db, user_id, version, level, item_type), kind))
         mine = [r for r in results if r.part_key == part["part"]]
         out.append(
             {
@@ -351,7 +374,12 @@ def build_set(
 
     `words` picks the imposed words of the make-sentence part: "seen" or "weak".
     """
-    chosen_parts = parts(version, level, section) if part_key == "all" else [find_part(version, level, section, part_key)]
+    # A full paper leaves out the practice parts that are not in the exam (`extra`).
+    chosen_parts = (
+        [p for p in parts(version, level, section) if not p.get("extra")]
+        if part_key == "all"
+        else [find_part(version, level, section, part_key)]
+    )
     if not chosen_parts or chosen_parts[0] is None:
         raise KeyError(part_key)
     rng = random.Random(seed)
@@ -363,16 +391,16 @@ def build_set(
             continue
         items: list[dict[str, Any]] = []
         extra: dict[str, Any] = {}
-        for item_type, count in slots:
+        for (item_type, count), kind in zip(slots, slot_kinds(part)):
             if item_type == SENTENCE_TYPE and words == "structures":
-                items += structure_items(db, user_id, count, rng)
-                extra = {"word_source": words, "word_pool": len(structures())}
+                items += structure_items(db, user_id, count, rng, level)
+                extra = {"word_source": words, "word_pool": len(structures_up_to(level))}
             elif item_type == SENTENCE_TYPE:
                 chosen = sentence_items(db, user_id, version, level, words, count, rng)
                 items += chosen
                 extra = {"word_source": words, "word_pool": len(sentence_words(db, user_id, version, level, words))}
             else:
-                items += pick(pool(db, user_id, version, level, item_type), count, seen, rng)
+                items += pick(of_kind(pool(db, user_id, version, level, item_type), kind), count, seen, rng)
         if not items:
             continue
         out.append({**part, **extra, "items": items})
@@ -462,6 +490,10 @@ def recent_texts(items: list[dict[str, Any]], limit: int = 30) -> list[str]:
             out.append(" / ".join(line["t"] for line in item["audio"])[:60])
         elif item.get("text"):
             out.append(item["text"][:60])
+        elif item.get("segments"):
+            out.append(" ".join(item["segments"])[:60])
+        elif item.get("prompt"):
+            out.append((item["prompt"] + " " + "、".join(item.get("words", [])))[:60])
         elif item.get("items"):
             out.append(" / ".join(q["audio"][0]["t"] if q.get("audio") else q.get("text", "") for q in item["items"])[:60])
         elif item.get("before") is not None:

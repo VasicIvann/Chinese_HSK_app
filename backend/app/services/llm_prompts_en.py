@@ -11,13 +11,15 @@ LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
     1: "1 to 2 short sentences (10 to 30 Chinese characters in total).",
     2: "2 to 4 sentences (30 to 70 Chinese characters in total).",
     3: "4 to 7 sentences forming a short paragraph (70 to 150 Chinese characters).",
+    4: "A structured paragraph (80 to 200 Chinese characters) with linking words.",
+    5: "One or two paragraphs (100 to 300 Chinese characters), well organised and argued.",
 }
 
 SUBJECT_SYSTEM_PROMPT = """You are an experienced Mandarin Chinese teacher who writes free-writing topics for English-speaking learners preparing for the official HSK exams.
 
 For each request, you write ONE short, motivating writing topic that follows these rules:
 - The topic fits the requested HSK level (vocabulary and grammar of that level only).
-- The topic is concrete, rooted in everyday life, not abstract.
+- The topic is concrete, rooted in everyday life, not abstract. From HSK 4 on, it may ask for an opinion, a comparison or an argued choice on a social topic, as the exam does.
 - The topic is written in English, with a suggestion of 3 to 5 useful HSK keywords.
 - You NEVER give a sample answer — only the instructions.
 - You answer only in valid JSON, in this strict format: {"subject": "<topic>", "keywords": ["<word1>", "<word2>", ...]}
@@ -157,7 +159,46 @@ EXERCISE_FORMAT_GUIDE: dict[str, str] = {
         'A given word to write a sentence with. JSON: {"word": "<word of the level>", "reference": "<model sentence that '
         'contains it>", "fr": "<English translation of the model sentence>"}.'
     ),
+    # HSK 4-5
+    "passage_group": (
+        'One recording (a text spoken by one person, or a dialogue "男：…\\n女：…" of 5 to 8 lines) then 2 or 3 questions. '
+        'JSON: {"audio": "<text or dialogue>", "fr": "<English translation>", "items": [{"q": "<question in Chinese>", '
+        '"qfr": "<English translation>", "options": ["<A>", "<B>", "<C>", "<D>"], "answer": "A-D"} × 2 or 3]}. The '
+        "questions are about different parts of the recording; the right answer paraphrases it."
+    ),
+    "cloze": (
+        'Reading. A text of 5 to 8 sentences with 3 or 4 numbered blanks （1）（2）（3）… in order. JSON: {"text": "<text '
+        'with （1）, （2）…>", "fr": "<English translation of the complete text>", "items": [{"options": ["<A>", "<B>", '
+        '"<C>", "<D>"], "answer": "A-D"} for each blank, in order]}. The options are words or parts of sentences (at '
+        "HSK 4: three clauses A, B, C); only one fits the meaning and the grammar."
+    ),
+    "order": (
+        'Reading. A short coherent text cut into pieces to put back in order. JSON: {"segments": ["<piece 1>", '
+        '"<piece 2>", …] IN THE RIGHT ORDER, "fr": "<English translation of the text>"}. The order must be the only '
+        "possible one (linking words, pronouns, chronology); no piece but the first can start the text."
+    ),
+    "pic_sentence": (
+        'Writing. A picture (described in English) and a word of the level: the learner writes a sentence with the word '
+        'about the picture. JSON: {"picture": "<concrete scene described in English, 8 to 15 words>", "word": "<word>", '
+        '"reference": "<model sentence containing the word and describing the picture>", "fr": "<English translation of '
+        'the model sentence>"}.'
+    ),
+    "essay": (
+        'Writing. An essay task. JSON: {"kind": "topic|words|pictures", "prompt": "<instruction in English, one sentence>", '
+        '"words": ["<word>", …] (5 words of the level if kind = words, otherwise []), "scenes": ["<picture described in '
+        'English>", …] (if kind = pictures: 4 pictures telling a story, or 1 picture; otherwise []), "min_chars": '
+        "<minimum number of characters>}. Everyday or opinion topics suited to the level."
+    ),
 }
+
+LEVEL45_NOTE = "Levels 4–5: four answers A, B, C, D (instead of three); longer, richer texts than at HSK 3."
+ORDER_FIVE = "Five paragraphs of 2 to 3 sentences (a short story or an article)."
+ORDER_THREE = "Three sentences (or parts of sentences) that make a short text."
+CLOZE_L4 = "HSK 4: three clauses A, B, C per blank (no D)."
+
+
+def essay_note(kind: str, min_chars: int) -> str:
+    return f"kind = {kind}, min_chars = {min_chars}."
 
 EXERCISE_SYSTEM_PROMPT = """You are an HSK (汉语水平考试) exam writer who writes practice questions for English-speaking learners.
 
@@ -180,12 +221,12 @@ You are given the level, the given word and the learner's sentence. Answer ONLY 
 - If the sentence isn't in Chinese or doesn't use the word: correct = false.
 - "model" (only if correct = false): a short, natural sentence at the given HSK level that uses the given word with its given meaning; a different sentence from the correction if that one strays too far from what was asked."""
 
-STRUCTURE_CHECK_PROMPT = """You mark practice for the HSK 3 writing paper (new HSK 3.0 format) for an English-speaking learner preparing for the exam.
+STRUCTURE_CHECK_PROMPT = """You mark practice for the HSK writing paper (new HSK 3.0 format) for an English-speaking learner preparing for the exam.
 
-They were given a grammar structure from the official HSK syllabus (e.g. “虽然……，但是……”, “把……”, “只有……，才……”) and wrote a sentence with it. Judge above all the USE OF THE STRUCTURE: elements in the right place, the right meaning (what the structure expresses), a complete, grammatical and natural sentence at the level expected for HSK 3.
+They were given a grammar structure from the official HSK syllabus (e.g. “虽然……，但是……”, “把……”, “只有……，才……”) and wrote a sentence with it. Judge above all the USE OF THE STRUCTURE: elements in the right place, the right meaning (what the structure expresses), a complete, grammatical and natural sentence at the HSK level given.
 
 Answer ONLY in JSON:
-{"correct": true|false, "uses_structure": true|false, "corrected": "<the corrected sentence (identical if correct)>", "pinyin": "<pinyin of the corrected sentence, tones as diacritics>", "translation": "<English translation of the corrected sentence>", "explanation": "<in English, 2 to 4 sentences: whether the structure is used correctly or not and why (word order, meaning, missing element); a useful tip for the exam>", "model": "<if correct = false: a short HSK 3 model sentence using the structure, otherwise an empty string>", "model_pinyin": "<pinyin of the model sentence, or empty>", "model_translation": "<English translation of the model sentence, or empty>"}
+{"correct": true|false, "uses_structure": true|false, "corrected": "<the corrected sentence (identical if correct)>", "pinyin": "<pinyin of the corrected sentence, tones as diacritics>", "translation": "<English translation of the corrected sentence>", "explanation": "<in English, 2 to 4 sentences: whether the structure is used correctly or not and why (word order, meaning, missing element); a useful tip for the exam>", "model": "<if correct = false: a short model sentence at the HSK level given, using the structure, otherwise an empty string>", "model_pinyin": "<pinyin of the model sentence, or empty>", "model_translation": "<English translation of the model sentence, or empty>"}
 
 - "correct" = the structure is present, complete (all its parts, e.g. 虽然 AND 但是/可是), in the right place, used with its real meaning, and the sentence is correct.
 - The variants allowed by the structure are accepted (但是/可是, 才/就…), as is leaving out a part when it is truly optional.

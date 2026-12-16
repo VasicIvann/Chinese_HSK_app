@@ -315,8 +315,8 @@
      "fr": "magazine",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     }
    ],
@@ -726,7 +726,7 @@
      "also": [],
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -1548,7 +1548,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 1,
-    "2.0": null
+    "2.0": 4
    },
    "usage": "Les pages d'un livre ou d'un cahier (第十页 = page 10).",
    "explanation": "页 compte les pages : 这本书有三百页. Avec 第, il indique un numéro de page : 请看第二十页.",
@@ -1579,7 +1579,7 @@
      "fr": "Ouvrez le livre à la page dix.",
      "levels": {
       "3.0": 1,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -1596,7 +1596,7 @@
      "fr": "Ce livre a plus de deux cents pages.",
      "levels": {
       "3.0": 1,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -1613,7 +1613,7 @@
      "fr": "J'ai lu trente pages aujourd'hui.",
      "levels": {
       "3.0": 1,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -1630,7 +1630,7 @@
      "fr": "Les devoirs sont à la page cinq.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -1647,7 +1647,7 @@
      "fr": "Je n'ai lu que quelques pages de ce livre.",
      "levels": {
       "3.0": 1,
-      "2.0": null
+      "2.0": 4
      }
     }
    ]
@@ -2224,7 +2224,7 @@
      "also": [],
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -2232,8 +2232,8 @@
      "fr": "cigarettes",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     }
    ],
@@ -2300,7 +2300,7 @@
      "fr": "Il y a deux paquets de bonbons sur la table.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      },
      "alt": {
       "块": "« deux morceaux de sucre / bonbons »"
@@ -2448,8 +2448,8 @@
      "fr": "miroir",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     },
     {
@@ -2457,8 +2457,8 @@
      "fr": "mur",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 5,
+      "2.0": 5
      }
     },
     {
@@ -2900,7 +2900,7 @@
      "fr": "Je viens de recevoir un SMS.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -2917,7 +2917,7 @@
      "fr": "J'ai un petit chien.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "只"
@@ -2951,8 +2951,8 @@
      "fr": "cochon",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 5,
+      "2.0": 5
      }
     },
     {
@@ -2962,8 +2962,8 @@
       "只"
      ],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     }
    ],
@@ -3666,7 +3666,7 @@
    "kind": "verbal",
    "levels": {
     "3.0": 2,
-    "2.0": null
+    "2.0": 4
    },
    "usage": "Une fois du début à la fin (lire, écouter, répéter en entier) : 再说一遍.",
    "explanation": "遍 compte une action faite entièrement, d'un bout à l'autre : 这本书我看了三遍 (je l'ai lu trois fois en entier), 请再说一遍 (répétez, s'il vous plaît).",
@@ -3697,7 +3697,7 @@
      "fr": "Répétez, s'il vous plaît.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3717,7 +3717,7 @@
      "fr": "J'ai lu ce livre trois fois.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3737,7 +3737,7 @@
      "fr": "Le professeur nous a fait lire le texte deux fois.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3757,7 +3757,7 @@
      "fr": "Ce film est trop bien, je veux le revoir.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3777,7 +3777,7 @@
      "fr": "Écris ce caractère dix fois.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3791,7 +3791,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 2,
-    "2.0": null
+    "2.0": 4
    },
    "usage": "Les événements qui durent : séance de film, match, examen, spectacle, averse (一场雨).",
    "explanation": "场 compte ce qui se déroule dans le temps : 一场电影 (une séance), 一场比赛, 一场考试, 一场雨, 一场大病.",
@@ -3850,7 +3850,7 @@
      "fr": "Hier, il a plu à verse.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -3867,7 +3867,7 @@
      "fr": "Allons voir un film ensemble.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -3884,7 +3884,7 @@
      "fr": "Ce match était vraiment beau.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3904,7 +3904,7 @@
      "fr": "Il a eu une grave maladie.",
      "levels": {
       "3.0": 2,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -3921,7 +3921,7 @@
      "fr": "Demain il y a un match de football.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      },
      "ok": [
       "次"
@@ -3966,8 +3966,8 @@
      "fr": "clé",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     },
     {
@@ -3975,8 +3975,8 @@
      "fr": "couteau",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     }
    ],
@@ -4233,7 +4233,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 3,
-    "2.0": null
+    "2.0": 4
    },
    "usage": "Les cours (一节课) ; les sections, les wagons.",
    "explanation": "节 compte les séances de cours : 我今天有四节课. Il compte aussi les parties d'un tout découpé : 一节车厢 (un wagon). C'est aussi « fête » (春节).",
@@ -4270,7 +4270,7 @@
      "fr": "J'ai deux cours ce matin.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -4287,7 +4287,7 @@
      "fr": "Un cours dure quarante-cinq minutes.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -4304,7 +4304,7 @@
      "fr": "Le prochain cours est un cours de maths.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -4321,7 +4321,7 @@
      "fr": "Le dernier cours de la journée, c'est le sport.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     }
    ]
@@ -4704,8 +4704,8 @@
      "fr": "chaussettes",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     },
     {
@@ -5055,7 +5055,7 @@
      "also": [],
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     }
    ],
@@ -5100,7 +5100,7 @@
      "fr": "Je parle trois langues.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5239,7 +5239,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 3,
-    "2.0": null
+    "2.0": 4
    },
    "usage": "Les lignes d'un texte, les rangées : 一行字.",
    "explanation": "行 (prononcé háng) compte les lignes : 两行字 (deux lignes de caractères), 第三行 (la troisième ligne).",
@@ -5276,7 +5276,7 @@
      "fr": "Regarde la troisième ligne.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5293,7 +5293,7 @@
      "fr": "Deux lignes de caractères sont écrites au tableau.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5310,7 +5310,7 @@
      "fr": "Je ne sais pas lire cette ligne de caractères.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     }
    ]
@@ -5341,8 +5341,8 @@
      "fr": "piano",
      "also": [],
      "levels": {
-      "3.0": null,
-      "2.0": null
+      "3.0": 4,
+      "2.0": 4
      }
     }
    ],
@@ -5432,7 +5432,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 3,
-    "2.0": null
+    "2.0": 5
    },
    "usage": "Un groupe, une foule, un troupeau : 一群人, 一群孩子, 一群鸟.",
    "explanation": "群 compte un ensemble de personnes ou d'animaux réunis : 一群学生, 一群孩子, 一群鸟, 一群羊.",
@@ -5487,7 +5487,7 @@
      "fr": "Un groupe d'enfants joue dans le parc.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      },
      "alt": {
       "个": "« un enfant » (un seul)"
@@ -5507,7 +5507,7 @@
      "fr": "Une volée d'oiseaux passe dans le ciel.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      },
      "alt": {
       "只": "« un oiseau » (un seul)"
@@ -5527,7 +5527,7 @@
      "fr": "Un groupe de gens se tient à l'entrée.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      },
      "alt": {
       "个": "« une personne » (une seule)"
@@ -5547,7 +5547,7 @@
      "fr": "Un groupe d'élèves attend le professeur devant la salle.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      },
      "alt": {
       "个": "« un élève » (un seul)"
@@ -5654,7 +5654,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 3,
-    "2.0": null
+    "2.0": 4
    },
    "usage": "Les machines et appareils : ordinateur, télévision, climatiseur, réfrigérateur.",
    "explanation": "台 compte les appareils : 一台电脑, 一台电视, 一台空调, 一台冰箱.",
@@ -5718,7 +5718,7 @@
      "fr": "J'ai acheté un nouvel ordinateur.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5735,7 +5735,7 @@
      "fr": "Il y a deux télévisions à la maison.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5752,7 +5752,7 @@
      "fr": "Ce climatiseur est trop vieux.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5769,7 +5769,7 @@
      "fr": "Nous avons besoin d'un nouveau réfrigérateur.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     },
     {
@@ -5786,7 +5786,7 @@
      "fr": "J'ai acheté cet ordinateur le mois dernier.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 4
      }
     }
    ]
@@ -5797,7 +5797,7 @@
    "kind": "nominal",
    "levels": {
     "3.0": 3,
-    "2.0": null
+    "2.0": 5
    },
    "usage": "Les objets longs et fins (stylos, crayons) ; une chanson, une équipe.",
    "explanation": "支 compte les objets fins comme des bâtons : 一支笔, 一支铅笔, 一支烟. Aussi : 一支歌 (une chanson), 一支球队 (une équipe).",
@@ -5852,7 +5852,7 @@
      "fr": "Je te prête un stylo.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     },
     {
@@ -5869,7 +5869,7 @@
      "fr": "Il a chanté une chanson.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      },
      "ok": [
       "首"
@@ -5889,7 +5889,7 @@
      "fr": "Il y a trois crayons sur la table.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     },
     {
@@ -5906,7 +5906,7 @@
      "fr": "Je ne retrouve plus mon stylo.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     }
    ]
@@ -5917,7 +5917,7 @@
    "kind": "verbal",
    "levels": {
     "3.0": 3,
-    "2.0": null
+    "2.0": 5
    },
    "usage": "Les repas (吃一顿饭) ; une réprimande (说了他一顿).",
    "explanation": "顿 compte les repas : 一天吃三顿饭, 我请你吃一顿饭. Il compte aussi une série de reproches ou de coups : 被妈妈说了一顿 (se faire gronder).",
@@ -5954,7 +5954,7 @@
      "fr": "Nous mangeons trois repas par jour.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     },
     {
@@ -5971,7 +5971,7 @@
      "fr": "Aujourd'hui, je t'invite à manger.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     },
     {
@@ -5988,7 +5988,7 @@
      "fr": "Ce repas était vraiment bon.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     },
     {
@@ -6005,7 +6005,7 @@
      "fr": "Il s'est fait gronder par sa mère.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     },
     {
@@ -6022,7 +6022,7 @@
      "fr": "Je n'ai pas déjeuné, ce soir je vais faire un bon repas.",
      "levels": {
       "3.0": 3,
-      "2.0": null
+      "2.0": 5
      }
     }
    ]
@@ -6122,6 +6122,3036 @@
      "ok": [
       "下"
      ]
+    }
+   ]
+  },
+  {
+   "hanzi": "部",
+   "pinyin": "bù",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": null
+   },
+   "usage": "Les films, les livres en plusieurs volumes, les téléphones et machines.",
+   "explanation": "部 compte les œuvres longues (一部电影, 一部小说) et certains appareils (一部手机, 一部电话).",
+   "traps": "Un livre en tant qu'objet : 一本书 ; une œuvre : 一部小说 (本 est aussi accepté). Un film : 部 ou 个, jamais 张.",
+   "nouns": [
+    {
+     "zh": "电影",
+     "fr": "film",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "小说",
+     "fr": "roman",
+     "also": [
+      "本"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "手机",
+     "fr": "téléphone portable",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这部电影我看过两遍。",
+     "fr": "J'ai vu ce film deux fois."
+    },
+    {
+     "zh": "他写了一部很有名的小说。",
+     "fr": "Il a écrit un roman très célèbre."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "部-01",
+     "zh": "这{部}电影我看过两遍。",
+     "answer": "部",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "J'ai vu ce film deux fois.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "部-02",
+     "zh": "最近有一{部}新电影很受欢迎。",
+     "answer": "部",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Un nouveau film a beaucoup de succès en ce moment.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "部-03",
+     "zh": "他写了一{部}很有名的小说。",
+     "answer": "部",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Il a écrit un roman très célèbre.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "本"
+     ]
+    },
+    {
+     "id": "部-04",
+     "zh": "我想换一{部}新手机。",
+     "answer": "部",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Je voudrais changer de téléphone.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "道",
+   "pinyin": "dào",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": null
+   },
+   "usage": "Les questions d'examen, les plats d'un repas, les portes et les traits de lumière.",
+   "explanation": "道 compte les questions ou exercices (一道题), les plats (一道菜), et certaines choses longues ou successives : 一道门, 一道光.",
+   "traps": "Une question qu'on pose à l'oral : 一个问题 ; une question d'exercice : 一道题.",
+   "nouns": [
+    {
+     "zh": "题",
+     "fr": "question (d'examen)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "菜",
+     "fr": "plat",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这道题太难了，我不会做。",
+     "fr": "Cette question est trop difficile, je n'y arrive pas."
+    },
+    {
+     "zh": "今天晚上妈妈做了五道菜。",
+     "fr": "Ce soir maman a préparé cinq plats."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "道-01",
+     "zh": "这{道}题太难了，我不会做。",
+     "answer": "道",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Cette question est trop difficile, je n'y arrive pas.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     }
+    },
+    {
+     "id": "道-02",
+     "zh": "考试一共有一百{道}题。",
+     "answer": "道",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "L'examen compte cent questions en tout.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     }
+    },
+    {
+     "id": "道-03",
+     "zh": "今天晚上妈妈做了五{道}菜。",
+     "answer": "道",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ce soir maman a préparé cinq plats.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "道-04",
+     "zh": "这{道}菜是我们饭店最有名的。",
+     "answer": "道",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ce plat est le plus célèbre de notre restaurant.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "份",
+   "pinyin": "fèn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 4
+   },
+   "usage": "Une portion, un exemplaire, un emploi, un cadeau : 一份饭, 一份报纸, 一份工作.",
+   "explanation": "份 compte les portions (一份米饭), les exemplaires de documents ou journaux (一份报纸, 一份合同), les emplois (一份工作) et les choses qu'on offre (一份礼物).",
+   "traps": "Un emploi : 一份工作 (jamais 一个工作 à l'écrit soigné). Un journal : 一份 ou 一张报纸.",
+   "nouns": [
+    {
+     "zh": "工作",
+     "fr": "emploi",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "报纸",
+     "fr": "journal",
+     "also": [
+      "张"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "礼物",
+     "fr": "cadeau",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "米饭",
+     "fr": "portion de riz",
+     "also": [
+      "碗"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他找到了一份新工作。",
+     "fr": "Il a trouvé un nouvel emploi."
+    },
+    {
+     "zh": "请给我来一份米饭。",
+     "fr": "Une portion de riz, s'il vous plaît."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "份-01",
+     "zh": "他找到了一{份}新工作。",
+     "answer": "份",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Il a trouvé un nouvel emploi.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "份-02",
+     "zh": "请给我来一{份}米饭。",
+     "answer": "份",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Une portion de riz, s'il vous plaît.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "碗"
+     ]
+    },
+    {
+     "id": "份-03",
+     "zh": "这是我送给你的一{份}礼物。",
+     "answer": "份",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Voici un cadeau que je t'offre.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "份-04",
+     "zh": "这{份}材料请复印二十份。",
+     "answer": "份",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Photocopiez ce document en vingt exemplaires.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "篇",
+   "pinyin": "piān",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 4
+   },
+   "usage": "Les textes : articles, rédactions, essais.",
+   "explanation": "篇 compte les textes écrits d'une certaine longueur : 一篇文章, 一篇作文, 一篇日记.",
+   "traps": "Un livre : 本 ; un texte (dans un livre ou un journal) : 篇. Une phrase : 句.",
+   "nouns": [
+    {
+     "zh": "文章",
+     "fr": "article, texte",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "作文",
+     "fr": "rédaction",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "日记",
+     "fr": "page de journal intime",
+     "also": [],
+     "levels": {
+      "3.0": 2,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我写了一篇关于旅游的文章。",
+     "fr": "J'ai écrit un article sur le voyage."
+    },
+    {
+     "zh": "老师让我们写一篇作文。",
+     "fr": "Le professeur nous a demandé d'écrire une rédaction."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "篇-01",
+     "zh": "我写了一{篇}关于旅游的文章。",
+     "answer": "篇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "J'ai écrit un article sur le voyage.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "篇-02",
+     "zh": "老师让我们写一{篇}作文。",
+     "answer": "篇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Le professeur nous a demandé d'écrire une rédaction.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "篇-03",
+     "zh": "这{篇}文章写得非常好。",
+     "answer": "篇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Cet article est très bien écrit.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "篇-04",
+     "zh": "他每天睡觉前写一{篇}日记。",
+     "answer": "篇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Il écrit une page de journal chaque soir avant de dormir.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "片",
+   "pinyin": "piàn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 5
+   },
+   "usage": "Les choses plates et fines (tranches, comprimés, feuilles) et les étendues (forêt, ciel).",
+   "explanation": "片 compte ce qui est plat et fin : 一片面包, 一片药, 一片树叶 ; et une étendue qu'on embrasse du regard : 一片树林, 一片蓝天.",
+   "traps": "Un morceau épais : 块 (一块蛋糕) ; une tranche fine : 片 (一片面包).",
+   "nouns": [
+    {
+     "zh": "面包",
+     "fr": "tranche de pain",
+     "also": [
+      "块"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "药",
+     "fr": "comprimé",
+     "also": [],
+     "levels": {
+      "3.0": 2,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "树叶",
+     "fr": "feuille d'arbre",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "早上我只吃了一片面包。",
+     "fr": "Ce matin je n'ai mangé qu'une tranche de pain."
+    },
+    {
+     "zh": "医生让我每天吃两片药。",
+     "fr": "Le médecin m'a dit de prendre deux comprimés par jour."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "片-01",
+     "zh": "早上我只吃了一{片}面包。",
+     "answer": "片",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Ce matin je n'ai mangé qu'une tranche de pain.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "块"
+     ]
+    },
+    {
+     "id": "片-02",
+     "zh": "医生让我每天吃两{片}药。",
+     "answer": "片",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Le médecin m'a dit de prendre deux comprimés par jour.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "片-03",
+     "zh": "地上有一{片}树叶。",
+     "answer": "片",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Il y a une feuille par terre.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "片-04",
+     "zh": "山上是一大{片}树林。",
+     "answer": "片",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Sur la montagne s'étend une grande forêt.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "首",
+   "pinyin": "shǒu",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 5
+   },
+   "usage": "Les chansons et les poèmes.",
+   "explanation": "首 compte les chansons (一首歌) et les poèmes (一首诗).",
+   "traps": "À l'oral on entend 一个歌, mais 一首歌 est la forme correcte attendue à l'examen.",
+   "nouns": [
+    {
+     "zh": "歌",
+     "fr": "chanson",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "诗",
+     "fr": "poème",
+     "also": [],
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这首歌我听过很多次。",
+     "fr": "J'ai écouté cette chanson de nombreuses fois."
+    },
+    {
+     "zh": "他给女朋友写了一首诗。",
+     "fr": "Il a écrit un poème pour sa copine."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "首-01",
+     "zh": "这{首}歌我听过很多次。",
+     "answer": "首",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "J'ai écouté cette chanson de nombreuses fois.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "首-02",
+     "zh": "你会唱这{首}中文歌吗？",
+     "answer": "首",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Tu sais chanter cette chanson chinoise ?",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "首-03",
+     "zh": "他给女朋友写了一{首}诗。",
+     "answer": "首",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Il a écrit un poème pour sa copine.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "首-04",
+     "zh": "晚会上她唱了两{首}歌。",
+     "answer": "首",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "À la soirée, elle a chanté deux chansons.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "趟",
+   "pinyin": "tàng",
+   "kind": "verbal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 4
+   },
+   "usage": "Un aller-retour, un déplacement : 去一趟, 跑一趟.",
+   "explanation": "趟 compte les allers-retours : 我去一趟银行 (je fais un saut à la banque). Il compte aussi les passages d'un train ou d'un bus : 这趟车.",
+   "traps": "次 compte les fois en général ; 趟 insiste sur l'aller et le retour. 遍 = d'un bout à l'autre.",
+   "nouns": [
+    {
+     "zh": "火车",
+     "fr": "(passage d'un) train",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我下午要去一趟银行。",
+     "fr": "Cet après-midi je dois faire un saut à la banque."
+    },
+    {
+     "zh": "为了这件事，我跑了三趟。",
+     "fr": "Pour cette affaire, j'ai fait trois allers-retours."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "趟-01",
+     "zh": "我下午要去一{趟}银行。",
+     "answer": "趟",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "遍"
+     ],
+     "fr": "Cet après-midi je dois faire un saut à la banque.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "次"
+     ]
+    },
+    {
+     "id": "趟-02",
+     "zh": "为了这件事，我跑了三{趟}。",
+     "answer": "趟",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "遍"
+     ],
+     "fr": "Pour cette affaire, j'ai fait trois allers-retours.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "次"
+     ]
+    },
+    {
+     "id": "趟-03",
+     "zh": "这{趟}火车开往上海。",
+     "answer": "趟",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "遍"
+     ],
+     "fr": "Ce train va à Shanghai.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "趟-04",
+     "zh": "你能陪我去一{趟}医院吗？",
+     "answer": "趟",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "遍"
+     ],
+     "fr": "Tu peux m'accompagner à l'hôpital ?",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "次"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "项",
+   "pinyin": "xiàng",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 5
+   },
+   "usage": "Les éléments d'une liste officielle : tâches, projets, règlements, épreuves.",
+   "explanation": "项 compte des éléments abstraits qu'on énumère, surtout à l'écrit : 一项工作, 一项任务, 一项规定, 一项运动.",
+   "traps": "À l'oral, 个 remplace souvent 项 ; à l'écrit et à l'examen, 项 est plus soutenu.",
+   "nouns": [
+    {
+     "zh": "任务",
+     "fr": "mission, tâche",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "运动",
+     "fr": "sport (une discipline)",
+     "also": [
+      "种"
+     ],
+     "levels": {
+      "3.0": 2,
+      "2.0": 2
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这是一项很重要的任务。",
+     "fr": "C'est une mission très importante."
+    },
+    {
+     "zh": "游泳是一项很好的运动。",
+     "fr": "La natation est un très bon sport."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "项-01",
+     "zh": "这是一{项}很重要的任务。",
+     "answer": "项",
+     "wrong": [
+      "本",
+      "张",
+      "双",
+      "辆",
+      "杯"
+     ],
+     "fr": "C'est une mission très importante.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "项-02",
+     "zh": "游泳是一{项}很好的运动。",
+     "answer": "项",
+     "wrong": [
+      "本",
+      "张",
+      "双",
+      "辆",
+      "杯"
+     ],
+     "fr": "La natation est un très bon sport.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "种"
+     ]
+    },
+    {
+     "id": "项-03",
+     "zh": "公司今年完成了三{项}大工作。",
+     "answer": "项",
+     "wrong": [
+      "本",
+      "张",
+      "双",
+      "辆",
+      "杯"
+     ],
+     "fr": "Cette année, l'entreprise a mené à bien trois grands chantiers.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "座",
+   "pinyin": "zuò",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 4
+   },
+   "usage": "Les grandes constructions fixes et les montagnes : immeubles, ponts, villes, montagnes.",
+   "explanation": "座 compte ce qui est grand et ancré au sol : 一座山, 一座桥, 一座楼, 一座城市.",
+   "traps": "Une ville : 座 ou 个. Une maison (un logement) : 套 ou 个 ; un bâtiment : 座.",
+   "nouns": [
+    {
+     "zh": "山",
+     "fr": "montagne",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "桥",
+     "fr": "pont",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "城市",
+     "fr": "ville",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "楼",
+     "fr": "immeuble, bâtiment",
+     "also": [],
+     "levels": {
+      "3.0": 2,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "那座桥有八百年的历史了。",
+     "fr": "Ce pont a huit cents ans d'histoire."
+    },
+    {
+     "zh": "我们的城市有很多座高楼。",
+     "fr": "Notre ville a beaucoup de tours."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "座-01",
+     "zh": "那{座}桥有八百年的历史了。",
+     "answer": "座",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Ce pont a huit cents ans d'histoire.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "座-02",
+     "zh": "我家后面有一{座}山。",
+     "answer": "座",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Il y a une montagne derrière chez moi.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "座-03",
+     "zh": "这是一{座}很美的城市。",
+     "answer": "座",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "C'est une très belle ville.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "座-04",
+     "zh": "学校旁边新建了一{座}图书馆。",
+     "answer": "座",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Une bibliothèque a été construite à côté de l'école.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     },
+     "ok": [
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "棵",
+   "pinyin": "kē",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 4
+   },
+   "usage": "Les arbres et les plantes.",
+   "explanation": "棵 compte les arbres et les plantes : 一棵树, 一棵草, 一棵白菜.",
+   "traps": "Une fleur : 朵 (la fleur elle-même) ; la plante entière : 棵.",
+   "nouns": [
+    {
+     "zh": "树",
+     "fr": "arbre",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "草",
+     "fr": "brin d'herbe",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "院子里有两棵苹果树。",
+     "fr": "Il y a deux pommiers dans la cour."
+    },
+    {
+     "zh": "这棵树已经一百多岁了。",
+     "fr": "Cet arbre a plus de cent ans."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "棵-01",
+     "zh": "院子里有两{棵}苹果树。",
+     "answer": "棵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Il y a deux pommiers dans la cour.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "棵-02",
+     "zh": "这{棵}树已经一百多岁了。",
+     "answer": "棵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Cet arbre a plus de cent ans.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "棵-03",
+     "zh": "我们在学校门口种了十{棵}树。",
+     "answer": "棵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Nous avons planté dix arbres devant l'école.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "棵-04",
+     "zh": "路两边有很多{棵}大树。",
+     "answer": "棵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "杯"
+     ],
+     "fr": "Il y a beaucoup de grands arbres des deux côtés de la route.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "根",
+   "pinyin": "gēn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 5
+   },
+   "usage": "Les objets longs et fins : baguettes, bananes, cheveux, cordes.",
+   "explanation": "根 compte ce qui est long et fin : 一根筷子, 一根香蕉, 一根头发, 一根绳子.",
+   "traps": "Une paire de baguettes : 一双筷子 ; une seule : 一根筷子. Long et plat (route, rivière) : 条.",
+   "nouns": [
+    {
+     "zh": "香蕉",
+     "fr": "banane",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "筷子",
+     "fr": "baguette (une)",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "头发",
+     "fr": "cheveu",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他一顿饭能吃三根香蕉。",
+     "fr": "Il peut manger trois bananes en un repas."
+    },
+    {
+     "zh": "我只有一根筷子，怎么吃饭？",
+     "fr": "Je n'ai qu'une baguette, comment manger ?"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "根-01",
+     "zh": "他一顿饭能吃三{根}香蕉。",
+     "answer": "根",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "杯",
+      "辆"
+     ],
+     "fr": "Il peut manger trois bananes en un repas.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "根-02",
+     "zh": "我只有一{根}筷子，怎么吃饭？",
+     "answer": "根",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "杯",
+      "辆"
+     ],
+     "fr": "Je n'ai qu'une baguette, comment manger ?",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "只"
+     ]
+    },
+    {
+     "id": "根-03",
+     "zh": "你头上有一{根}白头发。",
+     "answer": "根",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "杯",
+      "辆"
+     ],
+     "fr": "Tu as un cheveu blanc sur la tête.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "根-04",
+     "zh": "桌子上有几{根}香蕉，你吃吧。",
+     "answer": "根",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "杯",
+      "辆"
+     ],
+     "fr": "Il y a quelques bananes sur la table, sers-toi.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "袋",
+   "pinyin": "dài",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": null
+   },
+   "usage": "Le contenu d'un sac ou d'un sachet : 一袋米, 一袋苹果.",
+   "explanation": "袋 (« sac ») sert de classificateur pour ce qu'on vend ou porte en sac : 一袋米, 一袋面包, 一袋垃圾.",
+   "traps": "Une seule pomme : 一个苹果 ; un sac de pommes : 一袋苹果.",
+   "nouns": [
+    {
+     "zh": "米",
+     "fr": "riz (cru)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "苹果",
+     "fr": "pommes (un sac de)",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我去超市买了一袋米。",
+     "fr": "Je suis allé acheter un sac de riz au supermarché."
+    },
+    {
+     "zh": "这袋苹果是妈妈买的。",
+     "fr": "Ce sac de pommes, c'est maman qui l'a acheté."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "袋-01",
+     "zh": "我去超市买了一{袋}米。",
+     "answer": "袋",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Je suis allé acheter un sac de riz au supermarché.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     },
+     "ok": [
+      "包"
+     ]
+    },
+    {
+     "id": "袋-02",
+     "zh": "这{袋}苹果是妈妈买的。",
+     "answer": "袋",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ce sac de pommes, c'est maman qui l'a acheté.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     }
+    },
+    {
+     "id": "袋-03",
+     "zh": "出门的时候把这{袋}垃圾带下去。",
+     "answer": "袋",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "En sortant, descends ce sac de poubelle.",
+     "levels": {
+      "3.0": 4,
+      "2.0": null
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "批",
+   "pinyin": "pī",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 5
+   },
+   "usage": "Un lot, un groupe arrivé ou traité ensemble : marchandises, personnes.",
+   "explanation": "批 compte un ensemble traité en une fois : 一批货 (un lot de marchandises), 一批学生 (une promotion, un groupe), 第一批.",
+   "traps": "群 = une foule, un groupe réuni ; 批 = un groupe qui arrive ou est traité en même temps.",
+   "nouns": [
+    {
+     "zh": "学生",
+     "fr": "élèves (un groupe d')",
+     "also": [
+      "群"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这批产品下周就能送到。",
+     "fr": "Ce lot de produits arrivera la semaine prochaine."
+    },
+    {
+     "zh": "今年学校来了一批新老师。",
+     "fr": "Cette année, un groupe de nouveaux professeurs est arrivé à l'école."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "批-01",
+     "zh": "这{批}产品下周就能送到。",
+     "answer": "批",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ce lot de produits arrivera la semaine prochaine.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "批-02",
+     "zh": "今年学校来了一{批}新老师。",
+     "answer": "批",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Cette année, un groupe de nouveaux professeurs est arrivé à l'école.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "批-03",
+     "zh": "第一{批}客人已经到了。",
+     "answer": "批",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Le premier groupe d'invités est déjà arrivé.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "碗",
+   "pinyin": "wǎn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 3
+   },
+   "usage": "Le contenu d'un bol : riz, soupe, nouilles.",
+   "explanation": "碗 (« bol ») est un classificateur emprunté : 一碗米饭, 一碗汤, 一碗面条.",
+   "traps": "Un verre : 杯 ; un bol : 碗 ; une assiette : 盘.",
+   "nouns": [
+    {
+     "zh": "米饭",
+     "fr": "riz (cuit)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "汤",
+     "fr": "soupe",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "面条",
+     "fr": "nouilles",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我饿了，想吃一碗面条。",
+     "fr": "J'ai faim, je voudrais un bol de nouilles."
+    },
+    {
+     "zh": "他一口气喝了两碗汤。",
+     "fr": "Il a bu deux bols de soupe d'un trait."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "碗-01",
+     "zh": "我饿了，想吃一{碗}面条。",
+     "answer": "碗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "J'ai faim, je voudrais un bol de nouilles.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 3
+     }
+    },
+    {
+     "id": "碗-02",
+     "zh": "他一口气喝了两{碗}汤。",
+     "answer": "碗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Il a bu deux bols de soupe d'un trait.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "id": "碗-03",
+     "zh": "再来一{碗}米饭吧。",
+     "answer": "碗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Encore un bol de riz, s'il vous plaît.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 3
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "幅",
+   "pinyin": "fú",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 4,
+    "2.0": 5
+   },
+   "usage": "Les tableaux, dessins, cartes, photos encadrées.",
+   "explanation": "幅 compte les images sur une surface : 一幅画, 一幅地图, 一幅照片.",
+   "traps": "Une photo ordinaire : 张 ; une image encadrée ou une œuvre : 幅 (张 reste possible).",
+   "nouns": [
+    {
+     "zh": "画",
+     "fr": "tableau, dessin",
+     "also": [
+      "张"
+     ],
+     "levels": {
+      "3.0": 2,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "地图",
+     "fr": "carte",
+     "also": [
+      "张"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "墙上挂着一幅中国画。",
+     "fr": "Un tableau chinois est accroché au mur."
+    },
+    {
+     "zh": "这幅画是我爷爷画的。",
+     "fr": "C'est mon grand-père qui a peint ce tableau."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "幅-01",
+     "zh": "墙上挂着一{幅}中国画。",
+     "answer": "幅",
+     "wrong": [
+      "本",
+      "件",
+      "条",
+      "双",
+      "杯"
+     ],
+     "fr": "Un tableau chinois est accroché au mur.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "张"
+     ]
+    },
+    {
+     "id": "幅-02",
+     "zh": "这{幅}画是我爷爷画的。",
+     "answer": "幅",
+     "wrong": [
+      "本",
+      "件",
+      "条",
+      "双",
+      "杯"
+     ],
+     "fr": "C'est mon grand-père qui a peint ce tableau.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "张"
+     ]
+    },
+    {
+     "id": "幅-03",
+     "zh": "教室里有一{幅}世界地图。",
+     "answer": "幅",
+     "wrong": [
+      "本",
+      "件",
+      "条",
+      "双",
+      "杯"
+     ],
+     "fr": "Il y a une carte du monde dans la classe.",
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     },
+     "ok": [
+      "张"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "册",
+   "pinyin": "cè",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les volumes d'une collection, les exemplaires d'un livre (registre écrit).",
+   "explanation": "册 compte les volumes ou exemplaires, surtout à l'écrit : 上册 / 下册 (tome 1 / tome 2), 这本书卖了十万册 (ce livre s'est vendu à cent mille exemplaires).",
+   "traps": "Dans la vie courante, un livre se compte avec 本 ; 册 sert aux volumes et aux chiffres de vente.",
+   "nouns": [
+    {
+     "zh": "书",
+     "fr": "livre (exemplaire, volume)",
+     "also": [
+      "本"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这本小说已经卖了二十万册。",
+     "fr": "Ce roman s'est déjà vendu à deux cent mille exemplaires."
+    },
+    {
+     "zh": "这套书一共有三册。",
+     "fr": "Cette collection compte trois volumes."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "册-01",
+     "zh": "这本小说已经卖了二十万{册}。",
+     "answer": "册",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ce roman s'est déjà vendu à deux cent mille exemplaires.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "册-02",
+     "zh": "这套书一共有三{册}。",
+     "answer": "册",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Cette collection compte trois volumes.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "本"
+     ]
+    },
+    {
+     "id": "册-03",
+     "zh": "图书馆里有十多万{册}书。",
+     "answer": "册",
+     "wrong": [
+      "张",
+      "条",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "La bibliothèque possède plus de cent mille volumes.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "本"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "朵",
+   "pinyin": "duǒ",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les fleurs et les nuages.",
+   "explanation": "朵 compte les fleurs (une fleur, la corolle) et les nuages : 一朵花, 一朵白云.",
+   "traps": "Un bouquet : 一束花 ; une seule fleur : 一朵花 ; la plante entière : 一棵.",
+   "nouns": [
+    {
+     "zh": "花",
+     "fr": "fleur",
+     "also": [],
+     "levels": {
+      "3.0": 2,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "云",
+     "fr": "nuage",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他送给我一朵红花。",
+     "fr": "Il m'a offert une fleur rouge."
+    },
+    {
+     "zh": "天上有几朵白云。",
+     "fr": "Il y a quelques nuages blancs dans le ciel."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "朵-01",
+     "zh": "他送给我一{朵}红花。",
+     "answer": "朵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Il m'a offert une fleur rouge.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "alt": {
+      "束": "« un bouquet de fleurs rouges »"
+     }
+    },
+    {
+     "id": "朵-02",
+     "zh": "天上有几{朵}白云。",
+     "answer": "朵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Il y a quelques nuages blancs dans le ciel.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "朵-03",
+     "zh": "公园里开了很多{朵}花。",
+     "answer": "朵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Beaucoup de fleurs ont éclos dans le parc.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "届",
+   "pinyin": "jiè",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les éditions d'un événement régulier et les promotions d'étudiants.",
+   "explanation": "届 compte les sessions qui reviennent régulièrement : 第十届运动会 (les 10es jeux), 这届学生 (la promotion de cette année), 下一届 (la prochaine édition).",
+   "traps": "次 = une fois (n'importe quand) ; 届 = une édition d'un événement organisé régulièrement.",
+   "nouns": [
+    {
+     "zh": "学生",
+     "fr": "promotion (d'étudiants)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "比赛",
+     "fr": "édition (d'une compétition)",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这是第三届中国电影节。",
+     "fr": "C'est la troisième édition du festival du film chinois."
+    },
+    {
+     "zh": "我们是同一届的学生。",
+     "fr": "Nous sommes de la même promotion."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "届-01",
+     "zh": "这是第三{届}中国电影节。",
+     "answer": "届",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "C'est la troisième édition du festival du film chinois.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "届-02",
+     "zh": "我们是同一{届}的学生。",
+     "answer": "届",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Nous sommes de la même promotion.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "届-03",
+     "zh": "下一{届}比赛在北京举行。",
+     "answer": "届",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "La prochaine édition de la compétition aura lieu à Pékin.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "颗",
+   "pinyin": "kē",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les petites choses rondes : étoiles, dents, graines, perles, le cœur.",
+   "explanation": "颗 compte ce qui est petit et rond : 一颗星星, 一颗牙, 一颗糖, 一颗心.",
+   "traps": "Ne pas confondre 颗 (kē, petites choses rondes) et 棵 (kē, arbres) : même son, clés différentes.",
+   "nouns": [
+    {
+     "zh": "星星",
+     "fr": "étoile",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "牙",
+     "fr": "dent",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "糖",
+     "fr": "bonbon",
+     "also": [
+      "块"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "今天晚上天上有很多颗星星。",
+     "fr": "Ce soir il y a beaucoup d'étoiles dans le ciel."
+    },
+    {
+     "zh": "孩子掉了一颗牙。",
+     "fr": "L'enfant a perdu une dent."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "颗-01",
+     "zh": "今天晚上天上有很多{颗}星星。",
+     "answer": "颗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "棵"
+     ],
+     "fr": "Ce soir il y a beaucoup d'étoiles dans le ciel.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "颗-02",
+     "zh": "孩子掉了一{颗}牙。",
+     "answer": "颗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "棵"
+     ],
+     "fr": "L'enfant a perdu une dent.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "颗-03",
+     "zh": "他吃了一{颗}糖。",
+     "answer": "颗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "棵"
+     ],
+     "fr": "Il a mangé un bonbon.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "块"
+     ]
+    },
+    {
+     "id": "颗-04",
+     "zh": "她有一{颗}善良的心。",
+     "answer": "颗",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "棵"
+     ],
+     "fr": "Elle a un cœur généreux.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "匹",
+   "pinyin": "pǐ",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les chevaux (et les rouleaux de tissu).",
+   "explanation": "匹 compte les chevaux : 一匹马. Il compte aussi les rouleaux de tissu (一匹布), plus rare.",
+   "traps": "Les autres animaux : 只 (chat, oiseau), 条 (chien, poisson), 头 (vache) ; le cheval : 匹.",
+   "nouns": [
+    {
+     "zh": "马",
+     "fr": "cheval",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "草地上有一匹白马。",
+     "fr": "Il y a un cheval blanc sur la prairie."
+    },
+    {
+     "zh": "他家养了三匹马。",
+     "fr": "Sa famille élève trois chevaux."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "匹-01",
+     "zh": "草地上有一{匹}白马。",
+     "answer": "匹",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Il y a un cheval blanc sur la prairie.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "匹-02",
+     "zh": "他家养了三{匹}马。",
+     "answer": "匹",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Sa famille élève trois chevaux.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "匹-03",
+     "zh": "这{匹}马跑得非常快。",
+     "answer": "匹",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ce cheval court très vite.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "扇",
+   "pinyin": "shàn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": null
+   },
+   "usage": "Les portes et les fenêtres (les battants).",
+   "explanation": "扇 compte les battants qui s'ouvrent : 一扇门, 一扇窗户.",
+   "traps": "À l'oral, 个 est fréquent ; 扇 est la forme précise. 一道门 insiste sur le passage (une porte parmi plusieurs).",
+   "nouns": [
+    {
+     "zh": "门",
+     "fr": "porte",
+     "also": [
+      "个",
+      "道"
+     ],
+     "levels": {
+      "3.0": 2,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "窗户",
+     "fr": "fenêtre",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "请把那扇窗户关上。",
+     "fr": "Ferme cette fenêtre, s'il te plaît."
+    },
+    {
+     "zh": "房间里只有一扇小窗户。",
+     "fr": "La pièce n'a qu'une petite fenêtre."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "扇-01",
+     "zh": "请把那{扇}窗户关上。",
+     "answer": "扇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Ferme cette fenêtre, s'il te plaît.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "扇-02",
+     "zh": "房间里只有一{扇}小窗户。",
+     "answer": "扇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "La pièce n'a qu'une petite fenêtre.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "扇-03",
+     "zh": "这{扇}门坏了，打不开。",
+     "answer": "扇",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Cette porte est cassée, elle ne s'ouvre pas.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     },
+     "ok": [
+      "个",
+      "道"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "副",
+   "pinyin": "fù",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": null
+   },
+   "usage": "Les objets qui vont par paire ou par jeu : lunettes, gants, cartes ; l'expression du visage.",
+   "explanation": "副 compte les ensembles qui forment un tout : 一副眼镜, 一副手套, 一副扑克. Il compte aussi une expression : 一副笑脸, 一副不高兴的样子.",
+   "traps": "Les chaussures, chaussettes, baguettes : 双 ; les lunettes : 副 (jamais 双).",
+   "nouns": [
+    {
+     "zh": "眼镜",
+     "fr": "lunettes",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "手套",
+     "fr": "gants",
+     "also": [
+      "双"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 5
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我想配一副新眼镜。",
+     "fr": "Je voudrais faire faire une nouvelle paire de lunettes."
+    },
+    {
+     "zh": "他一副不高兴的样子。",
+     "fr": "Il a l'air mécontent."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "副-01",
+     "zh": "我想配一{副}新眼镜。",
+     "answer": "副",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "辆"
+     ],
+     "fr": "Je voudrais faire faire une nouvelle paire de lunettes.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     }
+    },
+    {
+     "id": "副-02",
+     "zh": "天气冷了，买一{副}手套吧。",
+     "answer": "副",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "辆"
+     ],
+     "fr": "Il fait froid, achète une paire de gants.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     },
+     "ok": [
+      "双"
+     ]
+    },
+    {
+     "id": "副-03",
+     "zh": "他一{副}不高兴的样子。",
+     "answer": "副",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "辆"
+     ],
+     "fr": "Il a l'air mécontent.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "所",
+   "pinyin": "suǒ",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les établissements et les maisons : écoles, hôpitaux, maisons.",
+   "explanation": "所 compte les établissements (一所学校, 一所大学, 一所医院) et les maisons (一所房子).",
+   "traps": "Une entreprise, un magasin : 家 ; une école, une université : 所 (个 aussi à l'oral).",
+   "nouns": [
+    {
+     "zh": "学校",
+     "fr": "école",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "大学",
+     "fr": "université",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "医院",
+     "fr": "hôpital",
+     "also": [
+      "家",
+      "个"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他考上了一所很好的大学。",
+     "fr": "Il a été admis dans une très bonne université."
+    },
+    {
+     "zh": "这所学校有一百年的历史。",
+     "fr": "Cette école a cent ans d'histoire."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "所-01",
+     "zh": "他考上了一{所}很好的大学。",
+     "answer": "所",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Il a été admis dans une très bonne université.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "所-02",
+     "zh": "这{所}学校有一百年的历史。",
+     "answer": "所",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Cette école a cent ans d'histoire.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "所-03",
+     "zh": "城市东边新开了一{所}医院。",
+     "answer": "所",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "条",
+      "双"
+     ],
+     "fr": "Un nouvel hôpital a ouvert à l'est de la ville.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "家",
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "阵",
+   "pinyin": "zhèn",
+   "kind": "both",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Ce qui dure un moment puis s'arrête : une averse, un coup de vent, des applaudissements.",
+   "explanation": "阵 compte les phénomènes brefs : 一阵雨, 一阵风, 一阵掌声, 一阵笑声. 这阵子 = ces temps-ci.",
+   "traps": "一场雨 = une pluie (l'épisode entier) ; 一阵雨 = une averse brève.",
+   "nouns": [
+    {
+     "zh": "雨",
+     "fr": "averse",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "风",
+     "fr": "coup de vent",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "掌声",
+     "fr": "applaudissements",
+     "also": [],
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "刚才下了一阵大雨。",
+     "fr": "Il vient de tomber une grosse averse."
+    },
+    {
+     "zh": "他说完，大家给了他一阵掌声。",
+     "fr": "Quand il a fini, tout le monde l'a applaudi."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "阵-01",
+     "zh": "刚才下了一{阵}大雨。",
+     "answer": "阵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Il vient de tomber une grosse averse.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "alt": {
+      "场": "« une grosse pluie » (tout l'épisode, pas une averse brève)"
+     }
+    },
+    {
+     "id": "阵-02",
+     "zh": "他说完，大家给了他一{阵}掌声。",
+     "answer": "阵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Quand il a fini, tout le monde l'a applaudi.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "阵-03",
+     "zh": "外面突然刮起了一{阵}大风。",
+     "answer": "阵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Un grand coup de vent s'est soudain levé dehors.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "阵-04",
+     "zh": "房间里传来一{阵}笑声。",
+     "answer": "阵",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Des éclats de rire venaient de la pièce.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "套",
+   "pinyin": "tào",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Les ensembles complets : un appartement, un costume, une collection de livres, un système.",
+   "explanation": "套 compte ce qui forme un ensemble complet : 一套房子 (un logement), 一套衣服 (un costume, une tenue), 一套书, 一套办法.",
+   "traps": "Un vêtement seul : 件 ; une tenue complète (veste + pantalon) : 套.",
+   "nouns": [
+    {
+     "zh": "房子",
+     "fr": "logement, appartement",
+     "also": [
+      "个",
+      "所"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "衣服",
+     "fr": "tenue complète",
+     "also": [
+      "件"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "书",
+     "fr": "collection (de livres)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他们在上海买了一套房子。",
+     "fr": "Ils ont acheté un appartement à Shanghai."
+    },
+    {
+     "zh": "面试那天他穿了一套新衣服。",
+     "fr": "Le jour de l'entretien, il portait une tenue neuve."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "套-01",
+     "zh": "他们在上海买了一{套}房子。",
+     "answer": "套",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Ils ont acheté un appartement à Shanghai.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "ok": [
+      "所",
+      "个"
+     ]
+    },
+    {
+     "id": "套-02",
+     "zh": "面试那天他穿了一{套}新衣服。",
+     "answer": "套",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Le jour de l'entretien, il portait une tenue neuve.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "alt": {
+      "件": "« un nouveau vêtement » (une seule pièce)"
+     }
+    },
+    {
+     "id": "套-03",
+     "zh": "这{套}书一共有十本。",
+     "answer": "套",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "Cette collection compte dix livres.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "套-04",
+     "zh": "公司有一{套}很完整的管理办法。",
+     "answer": "套",
+     "wrong": [
+      "本",
+      "张",
+      "条",
+      "双",
+      "辆"
+     ],
+     "fr": "L'entreprise a un système de gestion très complet.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "堆",
+   "pinyin": "duī",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": 5
+   },
+   "usage": "Un tas : de choses empilées, de travail, de gens.",
+   "explanation": "堆 compte ce qui est entassé : 一堆书, 一堆衣服, 一堆问题, 一堆人.",
+   "traps": "群 = un groupe (de personnes, d'animaux) qui bouge ensemble ; 堆 = un tas, sans ordre.",
+   "nouns": [
+    {
+     "zh": "衣服",
+     "fr": "vêtements (un tas de)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "问题",
+     "fr": "problèmes (un tas de)",
+     "also": [],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "桌子上放着一堆书。",
+     "fr": "Il y a une pile de livres sur la table."
+    },
+    {
+     "zh": "我还有一大堆工作没做完。",
+     "fr": "J'ai encore un tas de travail à finir."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "堆-01",
+     "zh": "桌子上放着一{堆}书。",
+     "answer": "堆",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Il y a une pile de livres sur la table.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "堆-02",
+     "zh": "我还有一大{堆}工作没做完。",
+     "answer": "堆",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "J'ai encore un tas de travail à finir.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "id": "堆-03",
+     "zh": "床上有一{堆}脏衣服。",
+     "answer": "堆",
+     "wrong": [
+      "本",
+      "张",
+      "杯",
+      "双",
+      "辆"
+     ],
+     "fr": "Il y a un tas de vêtements sales sur le lit.",
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     },
+     "alt": {
+      "件": "« un vêtement sale »"
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "集",
+   "pinyin": "jí",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 5,
+    "2.0": null
+   },
+   "usage": "Les épisodes d'une série.",
+   "explanation": "集 compte les épisodes : 这个电视剧一共有四十集, 我昨天看了三集.",
+   "traps": "Une série entière : 一部电视剧 ; un épisode : 一集.",
+   "nouns": [
+    {
+     "zh": "电视剧",
+     "fr": "épisode (de série)",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这个电视剧一共有四十集。",
+     "fr": "Cette série compte quarante épisodes."
+    },
+    {
+     "zh": "我昨天晚上一口气看了五集。",
+     "fr": "Hier soir j'ai regardé cinq épisodes d'affilée."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "集-01",
+     "zh": "这个电视剧一共有四十{集}。",
+     "answer": "集",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Cette série compte quarante épisodes.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     }
+    },
+    {
+     "id": "集-02",
+     "zh": "我昨天晚上一口气看了五{集}。",
+     "answer": "集",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Hier soir j'ai regardé cinq épisodes d'affilée.",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     }
+    },
+    {
+     "id": "集-03",
+     "zh": "下一{集}什么时候播？",
+     "answer": "集",
+     "wrong": [
+      "本",
+      "张",
+      "件",
+      "双",
+      "辆"
+     ],
+     "fr": "Quand passe le prochain épisode ?",
+     "levels": {
+      "3.0": 5,
+      "2.0": null
+     }
     }
    ]
   }

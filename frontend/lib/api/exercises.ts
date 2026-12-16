@@ -4,7 +4,7 @@ import { apiRequest } from "@/lib/api/client";
 import type { HskVersion } from "@/lib/api/types";
 
 export type Section = "listening" | "reading" | "writing";
-export type ExerciseLevel = 1 | 2 | 3;
+export type ExerciseLevel = 1 | 2 | 3 | 4 | 5;
 
 /** One spoken turn: m = man, f = woman, n = narrator / single speaker. */
 export type AudioLine = { s: "m" | "f" | "n"; t: string };
@@ -104,7 +104,42 @@ export type ReadMcqItem = Base & ReadQuestion & { type: "read_mcq"; text: string
 /** A longer text and two ★ questions. */
 export type ReadPassageItem = Base & { type: "read_passage"; text: string; fr: string; items: ReadQuestion[] };
 
-export type ReadingItem = ReadPicMatchItem | ReadMatchItem | WordFillItem | ReadMcqItem | ReadPassageItem;
+/** HSK 4-5: a text with numbered blanks written {1}, {2}…; options per blank (words or clauses). */
+export type ClozeItem = Base & {
+  type: "cloze";
+  text: string;
+  fr: string;
+  items: { options: string[]; options_fr: string[]; answer: number }[];
+};
+/**
+ * HSK 4-5: sentences / paragraphs shown shuffled; `answer` = indices of `segments` in the right
+ * order. Five or more segments: one question per position (HSK 3.0 level 5), else one question.
+ */
+export type OrderItem = Base & { type: "order"; segments: string[]; answer: number[]; fr: string };
+
+export type ReadingItem = ReadPicMatchItem | ReadMatchItem | WordFillItem | ReadMcqItem | ReadPassageItem | ClozeItem | OrderItem;
+
+/** Five or more segments are scored one question per position. */
+export const orderQuestions = (item: OrderItem) => (item.segments.length >= 5 ? item.segments.length : 1);
+
+/** HSK 4-5 listening: one recording (a talk or a dialogue), two to four questions. */
+export type PassageGroupItem = Base & {
+  type: "passage_group";
+  audio: AudioLine[];
+  fr: string;
+  items: ReadQuestion[];
+};
+/** HSK 4-5 writing: a picture (described) and a word → write a sentence; Claude grades it. */
+export type PicSentenceItem = Base & { type: "pic_sentence"; picture: string; word: string; reference: string; fr: string };
+/** HSK 4-5 writing: a short essay, graded and corrected by Claude (free-writing correction). */
+export type EssayItem = Base & {
+  type: "essay";
+  kind: "topic" | "words" | "pictures";
+  prompt: string;
+  words: string[];
+  scenes: string[];
+  min_chars: number;
+};
 
 /** Dictation (listening tab): a sentence from the bank to write down from the recording. */
 export type DictationItem = Base & {
@@ -116,7 +151,7 @@ export type DictationItem = Base & {
 
 /**
  * What is imposed: any already-seen word, one of the 50 weakest "À revoir" words,
- * or a grammar structure of HSK 2-3.
+ * or a grammar structure of the syllabus (up to the set's level).
  */
 export type SentenceWords = "seen" | "weak" | "structures";
 
@@ -130,7 +165,10 @@ export type ExerciseItem =
   | ReorderItem
   | MakeSentenceItem
   | DictationItem
-  | ReadingItem;
+  | ReadingItem
+  | PassageGroupItem
+  | PicSentenceItem
+  | EssayItem;
 
 export type PartInfo = {
   part: string;
@@ -140,7 +178,11 @@ export type PartInfo = {
   pinyin: boolean;
   title: string;
   how: string;
-  mix?: { type: string; count: number }[];
+  mix?: { type: string; count: number; kind?: string }[];
+  /** Essay parts: the kind of task asked (topic, words to use, pictures). */
+  kind?: string;
+  /** A practice part that is not in the exam (left out of the full paper). */
+  extra?: boolean;
 };
 
 export type CatalogPart = PartInfo & {
