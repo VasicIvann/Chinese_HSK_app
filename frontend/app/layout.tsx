@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_SC } from "next/font/google";
+import { Inter, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import { Toaster } from "sonner";
 
 import { Providers } from "@/components/providers";
@@ -16,6 +16,15 @@ const inter = Inter({
 const notoSansSC = Noto_Sans_SC({
   variable: "--font-noto-sc",
   weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+// Song typeface, as printed on HSK exam papers: used for the landing page's showcase words.
+const notoSerifSC = Noto_Serif_SC({
+  variable: "--font-noto-serif-sc",
+  weight: ["500", "600"],
   subsets: ["latin"],
   display: "swap",
   preload: false,
@@ -60,6 +69,7 @@ export default function RootLayout({
       className={cn(
         inter.variable,
         notoSansSC.variable,
+        notoSerifSC.variable,
         "h-full antialiased"
       )}
     >

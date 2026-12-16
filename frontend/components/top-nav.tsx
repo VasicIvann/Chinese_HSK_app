@@ -145,7 +145,8 @@ export function TopNav() {
               <Button asChild variant="ghost" size="sm">
                 <Link href="/signin">{t.signIn}</Link>
               </Button>
-              <Button asChild size="sm">
+              {/* On phones the page itself carries the sign-up button. */}
+              <Button asChild size="sm" className="hidden sm:inline-flex">
                 <Link href="/signup">{t.signUp}</Link>
               </Button>
             </div>
