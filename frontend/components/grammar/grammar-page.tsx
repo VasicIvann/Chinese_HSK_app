@@ -33,6 +33,7 @@ const M = messages({
       强调的方法: "Emphasis",
       提问的方法: "Asking questions",
       口语格式: "Spoken patterns",
+      句群: "Linking sentences",
     } as Record<string, string>,
     title: "Grammar",
     intro:
@@ -68,6 +69,7 @@ const M = messages({
       强调的方法: "Mettre en relief",
       提问的方法: "Poser des questions",
       口语格式: "Tournures de l'oral",
+      句群: "Enchaîner les phrases",
     } as Record<string, string>,
     title: "Grammaire",
     intro:

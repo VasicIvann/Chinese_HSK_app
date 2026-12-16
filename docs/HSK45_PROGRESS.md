@@ -45,7 +45,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 - [x] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
 - [x] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
 - [x] 4. Claude generation guides for the new types (FR + EN prompts)
-- [ ] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
+- [x] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
 - [ ] 6. Writing structures L4/L5 (make_sentence) FR + EN
 - [ ] 7. Measure words L4/L5 (fiches + sentences) FR + EN
 - [ ] 8. Free writing: topics L4/L5, length guidance, picker 1–5, FR + EN
@@ -92,3 +92,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   Sources: data/grammar/src/l4_1.yaml (211–236), l4_2.yaml (237–261), l4_3.yaml (262–286),
   l5_1.yaml (287–310), l5_2.yaml (311–334), l5_3.yaml (335–357). `build_grammar.py --check`
   lists the points still without content.
+- 2026-12-16: step 5 done — 147 official points (76 + 71) written FR + EN in
+  data/grammar/src/l4_{1,2,3}.yaml and l5_{1,2,3}.yaml; points.json = 357 points, 0 problems;
+  English complete. Grammar page: label for 句群. Test: API grammar L4/L5 in both languages.
+  Next: step 6 (writing structures L4/L5 for the make_sentence "structures" source).

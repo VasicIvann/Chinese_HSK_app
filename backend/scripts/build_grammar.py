@@ -2,10 +2,10 @@
 
     python scripts/build_grammar.py [--check]
 
-- data/grammar/official.csv: the official list (语法等级大纲, levels 1-3: 48 + 81 + 81
-  points), from 《国际中文教育中文水平等级标准》 as transcribed by
+- data/grammar/official.csv: the official list (语法等级大纲, levels 1-5: 48 + 81 + 81
+  + 76 + 71 points), from 《国际中文教育中文水平等级标准》 as transcribed by
   github.com/shawkynasr/HSK-official-Query-System (MIT).
-- data/grammar/src/l{1,2,3}.yaml: for each official number, the French title,
+- data/grammar/src/l*.yaml: for each official number, the French title,
   explanation, pattern, examples and quiz written for this app.
 """
 
