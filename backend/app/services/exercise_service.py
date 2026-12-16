@@ -71,6 +71,17 @@ def part_slots(part: dict[str, Any]) -> list[tuple[str, int]]:
     return [(part["type"], part["count"])]
 
 
+def slot_kinds(part: dict[str, Any]) -> list[str | None]:
+    """Essay slots may ask for one kind (topic / words / pictures), aligned with part_slots."""
+    if part["type"] == "mix":
+        return [m.get("kind") for m in part["mix"]]
+    return [part.get("kind")]
+
+
+def of_kind(items: list[dict[str, Any]], kind: str | None) -> list[dict[str, Any]]:
+    return [i for i in items if kind is None or i.get("kind") == kind]
+
+
 def questions_in(item: dict[str, Any]) -> int:
     if item["type"] == "order":
         return order_questions(item)
@@ -315,7 +326,7 @@ def catalog(db: Session, user_id: int, version: str, level: int, section: str) -
     for part in parts(version, level, section):
         available = 0
         word_counts = None
-        for item_type, _ in part_slots(part):
+        for (item_type, _), kind in zip(part_slots(part), slot_kinds(part)):
             if item_type == SENTENCE_TYPE:
                 word_counts = {s: len(sentence_words(db, user_id, version, level, s)) for s in VOCAB_SOURCES}
                 history = structure_history(db, user_id)
@@ -323,7 +334,7 @@ def catalog(db: Session, user_id: int, version: str, level: int, section: str) -
                 word_counts["structures_new"] = sum(1 for s in structures() if s["id"] not in history)
                 available += word_counts["seen"]
             else:
-                available += sum(questions_in(i) for i in pool(db, user_id, version, level, item_type))
+                available += sum(questions_in(i) for i in of_kind(pool(db, user_id, version, level, item_type), kind))
         mine = [r for r in results if r.part_key == part["part"]]
         out.append(
             {
@@ -365,7 +376,7 @@ def build_set(
             continue
         items: list[dict[str, Any]] = []
         extra: dict[str, Any] = {}
-        for item_type, count in slots:
+        for (item_type, count), kind in zip(slots, slot_kinds(part)):
             if item_type == SENTENCE_TYPE and words == "structures":
                 items += structure_items(db, user_id, count, rng)
                 extra = {"word_source": words, "word_pool": len(structures())}
@@ -374,7 +385,7 @@ def build_set(
                 items += chosen
                 extra = {"word_source": words, "word_pool": len(sentence_words(db, user_id, version, level, words))}
             else:
-                items += pick(pool(db, user_id, version, level, item_type), count, seen, rng)
+                items += pick(of_kind(pool(db, user_id, version, level, item_type), kind), count, seen, rng)
         if not items:
             continue
         out.append({**part, **extra, "items": items})

@@ -68,3 +68,11 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   free-writing correction stream, right from 60/100). Free writing: levels 1–5 + L4/L5 guidance +
   max chars. Fixed a French-only "il fallait". tests/hsk45-questions.test.tsx (5). 148 pass.
   Note: tests/quiz-finish-early is flaky under load (passes on rerun), not related.
+- 2026-12-16: step 3 in progress — build_exercises.py reads `*_en` twins in sources and merges
+  them into i18n/en/bank.json; `only: [...]` restricts an item to one version; essay slots can ask
+  for a `kind` (formats.json; `slot_kinds`/`of_kind` in exercise_service). HSK 4 DONE: src/l4.yaml
+  (listening + writing) and src/l4_reading.yaml, 0 problems, every part ≥ 1 set (most ≥ 2).
+  Next: src/l5.yaml (short_mcq, long_mcq, passage_group, reorder, essay) then src/l5_reading.yaml
+  (cloze, order ×5 paragraphs, read_mcq, read_passage). Helper: /home/claude/work/hsk45/fixyaml.py
+  quotes YAML values containing ": " (copy it back if the workspace was reset: it only wraps such
+  values in double quotes).

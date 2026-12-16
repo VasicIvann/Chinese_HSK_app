@@ -366,7 +366,8 @@
           "count": 1,
           "pinyin": false,
           "title": "Écris un court texte (80 caractères ou plus)",
-          "how": "Un sujet de la vie courante (ex. ton voyage le plus mémorable) : écris au moins 80 caractères. Claude corrige ton texte et le note."
+          "how": "Un sujet de la vie courante (ex. ton voyage le plus mémorable) : écris au moins 80 caractères. Claude corrige ton texte et le note.",
+          "kind": "topic"
         }
       ]
     },
@@ -438,7 +439,8 @@
           "count": 1,
           "pinyin": false,
           "title": "Raconte l'histoire des images (100 caractères ou plus)",
-          "how": "Quatre images (décrites ici) racontent une histoire : écris-la en au moins 100 caractères. Claude corrige ton texte et le note."
+          "how": "Quatre images (décrites ici) racontent une histoire : écris-la en au moins 100 caractères. Claude corrige ton texte et le note.",
+          "kind": "pictures"
         },
         {
           "part": "W2",
@@ -447,7 +449,8 @@
           "count": 1,
           "pinyin": false,
           "title": "Écris un texte (200 caractères ou plus)",
-          "how": "Un sujet personnel (ex. une chose que tu as essayée et ce que tu as ressenti) : écris au moins 200 caractères. Claude corrige ton texte et le note."
+          "how": "Un sujet personnel (ex. une chose que tu as essayée et ce que tu as ressenti) : écris au moins 200 caractères. Claude corrige ton texte et le note.",
+          "kind": "topic"
         }
       ]
     }
@@ -768,11 +771,23 @@
         {
           "part": "W2",
           "numbers": "99-100",
-          "type": "essay",
+          "type": "mix",
           "count": 2,
           "pinyin": false,
           "title": "Écris un court texte (environ 80 caractères)",
-          "how": "99 : utilise les cinq mots donnés (ex. 元旦、放松、礼物、表演、善良) ; 100 : écris sur une image (décrite ici). Environ 80 caractères ; Claude corrige ton texte et le note."
+          "how": "99 : utilise les cinq mots donnés (ex. 元旦、放松、礼物、表演、善良) ; 100 : écris sur une image (décrite ici). Environ 80 caractères ; Claude corrige ton texte et le note.",
+          "mix": [
+            {
+              "type": "essay",
+              "count": 1,
+              "kind": "words"
+            },
+            {
+              "type": "essay",
+              "count": 1,
+              "kind": "pictures"
+            }
+          ]
         }
       ]
     }

@@ -176,9 +176,13 @@ def build(check_only: bool) -> int:
                     problems += 1
                     continue
                 extra = set(raw.get("extra") or [])
+                # `only: ["3.0"]`: an item written for one version's paper (an essay task, say).
+                only = set(raw.get("only") or ["2.0", "3.0"])
                 texts = chinese_texts(item)
                 versions = []
                 for version in ("2.0", "3.0"):
+                    if version not in only:
+                        continue
                     missing = oov(texts, version, level, extra)
                     if missing:
                         oov_report[f"{version} L{level}"].update(missing)
