@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 
 import { AudioPanel } from "@/components/exercises/audio-panel";
 import { DictationQuestion } from "@/components/exercises/dictation-question";
+import { EssayQuestion } from "@/components/exercises/essay-question";
 import { ReadingQuestion } from "@/components/exercises/reading-questions";
 import { JudgeChoices, PictureChoices, TextChoices } from "@/components/exercises/choices";
 import { toPinyin, ZhText } from "@/components/exercises/zh-text";
@@ -21,6 +22,7 @@ import {
   type ExerciseItem,
   type ExerciseLevel,
   type MakeSentenceItem,
+  type PassageGroupItem,
   type ReorderItem,
   type SentenceCheck,
 } from "@/lib/api/exercises";
@@ -37,6 +39,8 @@ type Props = {
   showPinyin: boolean;
   result?: QuestionResult;
   onAnswer: (result: QuestionResult) => void;
+  /** Items scored as several questions at once (an order of five paragraphs). */
+  onAnswerAll?: (results: QuestionResult[]) => void;
 };
 
 const SPEAKER = { m: "男", f: "女", n: "" } as const;
@@ -82,7 +86,9 @@ export function Verdict({ correct, children }: { correct: boolean; children?: Re
   );
 }
 
-export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswer }: Props) {
+export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswer, onAnswerAll }: Props) {
+  // The real paper plays each recording twice up to HSK 3, once from HSK 4.
+  const plays = level >= 4 ? 1 : 2;
   const choose = (given: number, answer: number) => onAnswer({ correct: given === answer, given });
   const judge = (given: boolean, answer: boolean) => onAnswer({ correct: given === answer, given });
 
@@ -91,7 +97,7 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
     case "pic_answer":
       return (
         <div className="flex flex-col gap-4">
-          <AudioPanel script={item.audio} />
+          <AudioPanel script={item.audio} times={plays} />
           <PictureChoices
             options={item.options}
             state={{ given: (result?.given as number) ?? null, answer: item.answer }}
@@ -104,7 +110,7 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
     case "pic_judge":
       return (
         <div className="flex flex-col gap-4">
-          <AudioPanel script={item.audio} />
+          <AudioPanel script={item.audio} times={plays} />
           <div className="rounded-lg border-2 border-dashed border-border p-4 text-center italic">🖼 {item.picture}</div>
           <JudgeChoices state={{ given: (result?.given as boolean) ?? null, answer: item.answer }} onPick={(v) => judge(v, item.answer)} />
           {result && <Verdict correct={result.correct} />}
@@ -117,7 +123,7 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
       const state = { given: (result?.given as number) ?? null, answer: q.answer };
       return (
         <div className="flex flex-col gap-4">
-          <AudioPanel key={sub} script={q.audio} />
+          <AudioPanel key={sub} script={q.audio} times={plays} />
           {item.type === "pic_match" ? (
             <PictureChoices options={item.options} state={state} onPick={(i) => choose(i, q.answer)} />
           ) : (
@@ -133,7 +139,7 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
     case "passage_mcq":
       return (
         <div className="flex flex-col gap-4">
-          <AudioPanel script={[...item.audio, { s: "n", t: item.question }]} />
+          <AudioPanel script={[...item.audio, { s: "n", t: item.question }]} times={plays} />
           <TextChoices
             options={item.options}
             translations={item.options_fr}
@@ -148,7 +154,7 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
     case "passage_judge":
       return (
         <div className="flex flex-col gap-4">
-          <AudioPanel script={item.audio} />
+          <AudioPanel script={item.audio} times={plays} />
           <p className="rounded-lg border border-border bg-card p-4 text-center">
             <span className="mr-1 text-primary">★</span>
             <ZhText text={item.statement} showPinyin={showPinyin} className="text-xl" />
@@ -165,12 +171,31 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
       return <ReorderQuestion item={item} result={result} onAnswer={onAnswer} />;
     case "make_sentence":
       return <MakeSentenceQuestion item={item} level={level} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />;
+    case "pic_sentence":
+      return (
+        <MakeSentenceQuestion
+          item={{ id: item.id, level: item.level, type: "make_sentence", word: item.word, reference: item.reference, fr: item.fr }}
+          picture={item.picture}
+          level={level}
+          showPinyin={showPinyin}
+          result={result}
+          onAnswer={onAnswer}
+        />
+      );
+    case "essay":
+      return <EssayQuestion item={item} level={level} result={result} onAnswer={onAnswer} />;
+    case "passage_group":
+      return <PassageGroupQuestion item={item} sub={sub} plays={plays} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />;
     case "read_pic_match":
     case "read_match":
     case "word_fill":
     case "read_mcq":
     case "read_passage":
-      return <ReadingQuestion item={item} sub={sub} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />;
+    case "cloze":
+    case "order":
+      return (
+        <ReadingQuestion item={item} sub={sub} showPinyin={showPinyin} result={result} onAnswer={onAnswer} onAnswerAll={onAnswerAll} />
+      );
     case "dictation":
       return (
         <DictationQuestion
@@ -181,6 +206,52 @@ export function QuestionView({ item, sub = 0, level, showPinyin, result, onAnswe
         />
       );
   }
+}
+
+/** HSK 4-5: one recording, several questions. The recording plays with the first question only
+ * (as in the exam); the next questions are read on their own, "Réécouter" replays them. */
+function PassageGroupQuestion({
+  item,
+  sub,
+  plays,
+  showPinyin,
+  result,
+  onAnswer,
+}: {
+  item: PassageGroupItem;
+  sub: number;
+  plays: number;
+  showPinyin: boolean;
+  result?: QuestionResult;
+  onAnswer: (r: QuestionResult) => void;
+}) {
+  const t = useTr();
+  const q = item.items[sub];
+  const last = sub === item.items.length - 1;
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted-foreground">
+        {t(`Question ${sub + 1} / ${item.items.length} on this recording`, `Question ${sub + 1} / ${item.items.length} sur cet enregistrement`)}
+      </p>
+      <AudioPanel
+        key={sub}
+        script={sub === 0 ? [...item.audio, { s: "n", t: q.question }] : [{ s: "n", t: q.question }]}
+        times={plays}
+      />
+      <TextChoices
+        options={q.options}
+        translations={q.options_fr}
+        state={{ given: (result?.given as number) ?? null, answer: q.answer }}
+        onPick={(i) => onAnswer({ correct: i === q.answer, given: i })}
+        showPinyin={showPinyin}
+      />
+      {result && <Verdict correct={result.correct} />}
+      {result && (
+        // The full transcript would give away the next questions: only after the last one.
+        <Transcript lines={last ? item.audio : []} fr={last ? item.fr : ""} question={q.question} questionFr={q.question_fr} />
+      )}
+    </div>
+  );
 }
 
 // --------------------------------------------------------------------------- writing
@@ -331,12 +402,15 @@ function ReorderQuestion({
 
 function MakeSentenceQuestion({
   item,
+  picture,
   level,
   showPinyin,
   result,
   onAnswer,
 }: {
   item: MakeSentenceItem;
+  /** HSK 4-5 "look at the picture": what the picture shows. */
+  picture?: string;
   level: ExerciseLevel;
   showPinyin: boolean;
   result?: QuestionResult;
@@ -367,6 +441,7 @@ function MakeSentenceQuestion({
 
   return (
     <div className="flex flex-col gap-4">
+      {picture && <div className="rounded-lg border-2 border-dashed border-border p-4 text-center italic">🖼 {picture}</div>}
       <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-card px-4 py-6 text-center">
         <p className="text-sm text-muted-foreground">
           {structure

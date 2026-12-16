@@ -64,12 +64,12 @@ const M = messages({
     sections: {
       listening: {
         title: "Listening",
-        intro: "The parts of the real HSK listening test, in the same order and format. Each recording is played twice, as in the exam.",
+        intro: "The parts of the real HSK listening test, in the same order and format. Each recording is played twice up to HSK 3 and once from HSK 4, as in the exam.",
         noun: "listening test",
       },
       reading: {
         title: "Reading",
-        intro: "The parts of the new HSK reading test (阅读): match sentences, fill in the right word, read a short text and answer the questions ★.",
+        intro: "The parts of the HSK reading test (阅读): match sentences, fill in the right word, put sentences in order, read texts and answer the questions ★.",
         noun: "reading test",
       },
       writing: {
@@ -85,7 +85,7 @@ const M = messages({
     loadSetFailed: "Could not load the set.",
     format: (label: string, hint: string) => `${label} format — ${hint}`,
     loadFailed: "Could not load the exercises.",
-    readingOnly: (label: string) => `Reading is only offered in the ${label} format. Switch format at the top right to practise.`,
+    readingOnly: (label: string) => `Up to HSK 3, reading is only offered in the ${label} format. Switch format at the top right to practise.`,
     noWriting: (level: number, label: string) =>
       `HSK ${level} (${label}) has no writing test: it starts at HSK 2 in the new format and at HSK 3 in the old one.`,
     doAll: (noun: string) => `Take the whole ${noun}`,
@@ -130,12 +130,12 @@ const M = messages({
     sections: {
       listening: {
         title: "Écoute",
-        intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois, comme à l'examen.",
+        intro: "Les parties de l'épreuve d'écoute du vrai HSK, dans le même ordre et le même format. Chaque enregistrement est lu deux fois jusqu'au HSK 3 et une fois à partir du HSK 4, comme à l'examen.",
         noun: "l'épreuve d'écoute",
       },
       reading: {
         title: "Lecture",
-        intro: "Les parties de l'épreuve de compréhension écrite (阅读) du nouveau HSK : associer des phrases, compléter avec le bon mot, lire un petit texte et répondre aux questions ★.",
+        intro: "Les parties de l'épreuve de compréhension écrite (阅读) du HSK : associer des phrases, compléter avec le bon mot, remettre des phrases dans l'ordre, lire des textes et répondre aux questions ★.",
         noun: "l'épreuve de lecture",
       },
       writing: {
@@ -151,7 +151,7 @@ const M = messages({
     loadSetFailed: "Impossible de charger la série.",
     format: (label: string, hint: string) => `Format ${label} — ${hint}`,
     loadFailed: "Impossible de charger les exercices.",
-    readingOnly: (label: string) => `La lecture n'est proposée qu'au format ${label}. Change de format en haut à droite pour t'entraîner.`,
+    readingOnly: (label: string) => `Jusqu'au HSK 3, la lecture n'est proposée qu'au format ${label}. Change de format en haut à droite pour t'entraîner.`,
     noWriting: (level: number, label: string) =>
       `Le HSK ${level} (${label}) n'a pas d'épreuve d'écriture : elle commence au HSK 2 dans le nouveau format et au HSK 3 dans l'ancien.`,
     doAll: (noun: string) => `Faire toute ${noun}`,

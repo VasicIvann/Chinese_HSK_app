@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ApiError } from "@/lib/api/client";
 import {
+  orderQuestions,
   postExerciseResult,
   skipSentenceItem,
   type ExerciseItem,
@@ -93,7 +94,10 @@ export function flattenSet(set: ExerciseSet): Question[] {
   set.parts.forEach((part, partIndex) => {
     let number = Number(part.numbers.split("-")[0]) || 1;
     for (const item of part.items) {
-      if ("items" in item && Array.isArray(item.items)) {
+      if (item.type === "order" && orderQuestions(item) > 1) {
+        // Five paragraphs: answered at once, scored one question per position.
+        item.segments.forEach((_, sub) => questions.push({ key: `${item.id}#${sub}`, partIndex, number: number++, item, sub }));
+      } else if ("items" in item && Array.isArray(item.items)) {
         // Several questions sharing one set of options (or one text): one key each.
         item.items.forEach((_, sub) => questions.push({ key: `${item.id}#${sub}`, partIndex, number: number++, item, sub }));
       } else {
@@ -185,6 +189,9 @@ export function ExerciseRunner({
   const showPinyin = pinyinOverride ?? part.pinyin;
   const result = results[question.key];
   const answeredCount = Object.keys(results).length;
+  // Questions answered together (an order of paragraphs) are skipped over.
+  let nextIndex = index + 1;
+  while (nextIndex < questions.length && results[questions[nextIndex].key]) nextIndex++;
 
   const finish = () => {
     setFinished(true);
@@ -235,6 +242,13 @@ export function ExerciseRunner({
         showPinyin={showPinyin}
         result={result}
         onAnswer={(r) => setResults((all) => ({ ...all, [question.key]: r }))}
+        onAnswerAll={(rs) =>
+          setResults((all) => {
+            const next = { ...all };
+            rs.forEach((r, sub) => (next[`${question.item.id}#${sub}`] = r));
+            return next;
+          })
+        }
       />
 
       {skippable && (
@@ -256,8 +270,8 @@ export function ExerciseRunner({
       )}
 
       {result && (
-        <Button size="lg" onClick={() => (index + 1 < questions.length ? setIndex(index + 1) : finish())} autoFocus>
-          {index + 1 < questions.length ? t.next : t.seeScore}
+        <Button size="lg" onClick={() => (nextIndex < questions.length ? setIndex(nextIndex) : finish())} autoFocus>
+          {nextIndex < questions.length ? t.next : t.seeScore}
           <ArrowRight className="h-4 w-4" />
         </Button>
       )}

@@ -42,7 +42,7 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
 
 - [x] 1. Backend: item types, levels 1–5 everywhere, formats L4/L5 (both versions), grading of
        written answers (pic_sentence, essay), tests
-- [ ] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
+- [x] 2. Frontend: renderers for the new types, 4 options, level pickers 1–5, tests
 - [ ] 3. Exercise bank L4/L5 (FR + EN), every part has enough items for two full sets
 - [ ] 4. Claude generation guides for the new types (FR + EN prompts)
 - [ ] 5. Grammar points L4/L5 (official syllabus list, explanations, quiz) FR + EN
@@ -60,3 +60,11 @@ Deploy (PR → CI → squash merge) only when every step is done and verified.
   levels 4–5 (EN in i18n/en/formats.json). Length guidance + max chars L4/L5 (FR/EN prompts),
   grading prompts no longer say "HSK 3". Written answers: pic_sentence → /exercises/check-sentence,
   essay → /expression/correct (to wire in the frontend). Tests: tests/test_hsk45_items.py (182 pass).
+- 2026-12-16: step 2 done — frontend: `ExerciseLevel` 1–5, LevelPicker 1–5 (wraps on phones),
+  AudioPanel `times` (2 plays ≤ HSK 3, 1 from HSK 4), renderers: passage_group (recording with
+  question 1, then questions alone), cloze (numbered blanks, current one framed), order (tap in
+  order; ≥ 5 paragraphs answered once and scored per position via `onAnswerAll`, runner skips the
+  answered ones), pic_sentence (MakeSentenceQuestion + picture), essay (`essay-question.tsx`,
+  free-writing correction stream, right from 60/100). Free writing: levels 1–5 + L4/L5 guidance +
+  max chars. Fixed a French-only "il fallait". tests/hsk45-questions.test.tsx (5). 148 pass.
+  Note: tests/quiz-finish-early is flaky under load (passes on rerun), not related.

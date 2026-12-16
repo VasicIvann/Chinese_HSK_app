@@ -7,7 +7,7 @@ import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const KEY = "hsk.exercise-level";
-const LEVELS: ExerciseLevel[] = [1, 2, 3];
+const LEVELS: ExerciseLevel[] = [1, 2, 3, 4, 5];
 
 function readLevel(): ExerciseLevel {
   try {
@@ -35,7 +35,7 @@ export function useExerciseLevel(): [ExerciseLevel, (level: ExerciseLevel) => vo
 export function LevelPicker({ level, onChange }: { level: ExerciseLevel; onChange: (level: ExerciseLevel) => void }) {
   const tr = useTr();
   return (
-    <div role="radiogroup" aria-label={tr("HSK level", "Niveau HSK")} className="flex gap-2">
+    <div role="radiogroup" aria-label={tr("HSK level", "Niveau HSK")} className="flex flex-wrap gap-2">
       {LEVELS.map((lv) => (
         <button
           key={lv}
@@ -44,7 +44,7 @@ export function LevelPicker({ level, onChange }: { level: ExerciseLevel; onChang
           aria-checked={lv === level}
           onClick={() => onChange(lv)}
           className={cn(
-            "h-11 rounded-md border px-5 text-sm font-medium transition-colors",
+            "h-11 rounded-md border px-4 text-sm font-medium transition-colors sm:px-5",
             lv === level ? "border-primary bg-primary text-primary-foreground shadow" : "border-input hover:bg-accent"
           )}
         >

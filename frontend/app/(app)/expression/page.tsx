@@ -21,7 +21,13 @@ const HANZI_REGEX = /[一-鿿]/;
 
 const M = messages({
   en: {
-    guidance: { l1: "1 to 2 short sentences", l2: "2 to 4 sentences", l3: "A short paragraph of 4 to 7 sentences" },
+    guidance: {
+      l1: "1 to 2 short sentences",
+      l2: "2 to 4 sentences",
+      l3: "A short paragraph of 4 to 7 sentences",
+      l4: "A structured paragraph (80 to 200 characters)",
+      l5: "One or two paragraphs (100 to 300 characters)",
+    },
     pickTopic: "Choose a topic first.",
     needHanzi: "The text must contain Chinese characters.",
     quotaReached: "Daily limit reached. Try again tomorrow.",
@@ -41,7 +47,13 @@ const M = messages({
     ask: "Ask for a correction",
   },
   fr: {
-    guidance: { l1: "1 à 2 phrases courtes", l2: "2 à 4 phrases", l3: "Petit paragraphe de 4 à 7 phrases" },
+    guidance: {
+      l1: "1 à 2 phrases courtes",
+      l2: "2 à 4 phrases",
+      l3: "Petit paragraphe de 4 à 7 phrases",
+      l4: "Un paragraphe structuré (80 à 200 caractères)",
+      l5: "Un ou deux paragraphes (100 à 300 caractères)",
+    },
     pickTopic: "Choisis un sujet d'abord.",
     needHanzi: "Le texte doit contenir des caractères chinois.",
     quotaReached: "Quota quotidien atteint. Réessaie demain.",
@@ -67,7 +79,7 @@ type Phase = "idle" | "streaming" | "complete" | "error";
 export default function ExpressionPage() {
   const queryClient = useQueryClient();
   const t = useT(M);
-  const [level, setLevel] = useState<1 | 2 | 3>(2);
+  const [level, setLevel] = useState<1 | 2 | 3 | 4 | 5>(2);
   const [subject, setSubject] = useState<{ subject: string; keywords: string[] } | null>(null);
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -149,7 +161,7 @@ export default function ExpressionPage() {
   }, [subject, text, remainingCorrections, level, queryClient, t]);
 
   const charCount = text.length;
-  const maxChars = level === 1 ? 200 : level === 2 ? 400 : 700;
+  const maxChars = ({ 1: 200, 2: 400, 3: 700, 4: 900, 5: 1200 } as const)[level];
 
   return (
     <div className="flex flex-col gap-6">

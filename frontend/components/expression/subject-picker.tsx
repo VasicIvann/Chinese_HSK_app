@@ -17,8 +17,8 @@ import type { SubjectItem } from "@/lib/api/types";
 import { useTr } from "@/lib/i18n";
 
 type Props = {
-  level: 1 | 2 | 3;
-  onLevelChange: (level: 1 | 2 | 3) => void;
+  level: 1 | 2 | 3 | 4 | 5;
+  onLevelChange: (level: 1 | 2 | 3 | 4 | 5) => void;
   selectedSubject: { subject: string; keywords: string[] } | null;
   onSelectSubject: (subject: { subject: string; keywords: string[] }) => void;
 };
@@ -66,8 +66,8 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
       <CardContent className="space-y-5">
         <div>
           <Label className="mb-2 block">{t("HSK level", "Niveau HSK")}</Label>
-          <div className="flex gap-2">
-            {([1, 2, 3] as const).map((l) => (
+          <div className="flex flex-wrap gap-2">
+            {([1, 2, 3, 4, 5] as const).map((l) => (
               <Button
                 key={l}
                 type="button"
