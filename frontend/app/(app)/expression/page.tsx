@@ -5,6 +5,7 @@ import { Send } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { useExerciseLevel } from "@/components/exercises/level-picker";
 import { AttemptsList } from "@/components/expression/attempts-list";
 import { CorrectionView } from "@/components/expression/correction-view";
 import { SubjectPicker } from "@/components/expression/subject-picker";
@@ -79,7 +80,7 @@ type Phase = "idle" | "streaming" | "complete" | "error";
 export default function ExpressionPage() {
   const queryClient = useQueryClient();
   const t = useT(M);
-  const [level, setLevel] = useState<1 | 2 | 3 | 4 | 5>(2);
+  const [level, setLevel] = useExerciseLevel(2);
   const [subject, setSubject] = useState<{ subject: string; keywords: string[] } | null>(null);
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");

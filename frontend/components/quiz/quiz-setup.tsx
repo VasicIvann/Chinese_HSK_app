@@ -214,7 +214,7 @@ export function QuizSetup({ onStart, isLoading }: Props) {
           </div>
           <HskVersionToggle />
         </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
+        <CardContent className="flex gap-1.5 sm:gap-2">
           {quizzesQuery.isLoading ? (
             <>
               <Skeleton className="h-11 w-24" />
@@ -232,8 +232,9 @@ export function QuizSetup({ onStart, isLoading }: Props) {
                   size="lg"
                   aria-pressed={active}
                   onClick={() => toggleQuiz(quiz.key)}
+                  className="min-w-0 flex-1 px-1 sm:flex-none sm:px-8"
                 >
-                  {active && <Check className="h-4 w-4" />}
+                  {active && <Check className="hidden h-4 w-4 sm:block" />}
                   {quiz.title}
                 </Button>
               );

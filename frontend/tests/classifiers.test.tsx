@@ -247,6 +247,16 @@ describe("ClassifiersPage", () => {
     expect(await screen.findByText(/Phrases à compléter · 本 · HSK 1/)).toBeInTheDocument();
   });
 
+  it("tabs fit a phone: short labels, icons hidden until sm, nothing clipped", async () => {
+    wrap(<ClassifiersPage />);
+    const usages = await screen.findByRole("tab", { name: /Quiz des usages/ });
+    // Short label is what a phone shows; the full one stays the accessible name.
+    expect(usages).toHaveTextContent("Usages");
+    expect(usages.className).toContain("min-w-0");
+    expect(usages.querySelector("svg")?.getAttribute("class")).toContain("hidden");
+    expect(screen.getByRole("tablist").className).not.toContain("overflow-x-auto");
+  });
+
   it("filters verbal classifiers and starts the usage quiz", async () => {
     wrap(<ClassifiersPage />);
     await screen.findByText("Une action brève.");
