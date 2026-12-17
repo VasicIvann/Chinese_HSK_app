@@ -32,28 +32,28 @@
   "L3 reorder": 15,
   "L3 short_mcq": 30,
   "L3 word_fill": 6,
-  "L4 cloze": 4,
+  "L4 cloze": 6,
   "L4 essay": 4,
-  "L4 long_mcq": 20,
-  "L4 order": 20,
-  "L4 passage_group": 12,
-  "L4 passage_judge": 20,
-  "L4 passage_mcq": 8,
-  "L4 pic_sentence": 10,
+  "L4 long_mcq": 22,
+  "L4 order": 25,
+  "L4 passage_group": 15,
+  "L4 passage_judge": 25,
+  "L4 passage_mcq": 14,
+  "L4 pic_sentence": 15,
   "L4 read_mcq": 28,
-  "L4 read_passage": 6,
-  "L4 reorder": 20,
+  "L4 read_passage": 9,
+  "L4 reorder": 25,
   "L4 short_mcq": 30,
-  "L4 word_fill": 4,
-  "L5 cloze": 6,
+  "L4 word_fill": 5,
+  "L5 cloze": 8,
   "L5 essay": 8,
-  "L5 long_mcq": 10,
-  "L5 order": 4,
-  "L5 passage_group": 12,
-  "L5 read_mcq": 14,
-  "L5 read_passage": 8,
-  "L5 reorder": 16,
-  "L5 short_mcq": 24
+  "L5 long_mcq": 20,
+  "L5 order": 6,
+  "L5 passage_group": 15,
+  "L5 read_mcq": 20,
+  "L5 read_passage": 13,
+  "L5 reorder": 24,
+  "L5 short_mcq": 40
  },
  "items": [
   {
@@ -13934,6 +13934,82 @@
    ]
   },
   {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你好，我来还书。这本书我晚还了三天，要交多少钱？"
+    },
+    {
+     "s": "m",
+     "t": "一共三块钱。下次如果看不完，可以在网上再借一次，就不用交钱了。"
+    },
+    {
+     "s": "f",
+     "t": "真的吗？我还不知道可以这样。"
+    },
+    {
+     "s": "m",
+     "t": "对，在手机上就能办，很方便。"
+    }
+   ],
+   "question": "男的告诉女的什么？",
+   "fr": "F : Bonjour, je viens rendre ce livre. Je le rends avec trois jours de retard, combien dois-je payer ? H : Trois yuans en tout. La prochaine fois, si vous n'avez pas fini de le lire, vous pouvez prolonger l'emprunt en ligne, et vous n'aurez rien à payer. F : Vraiment ? Je ne savais pas qu'on pouvait faire ça. H : Oui, ça se fait sur le téléphone, c'est très pratique.",
+   "question_fr": "Qu'est-ce que l'homme apprend à la femme ?",
+   "options": [
+    "图书馆关门了",
+    "可以在网上再借一次",
+    "这本书不能借",
+    "还书不用交钱"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-long_mcq-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "这双鞋我穿着有点儿小，能换一双大一点儿的吗？"
+    },
+    {
+     "s": "f",
+     "t": "可以，您把小票给我看看。您是什么时候买的？"
+    },
+    {
+     "s": "m",
+     "t": "上周六买的，还没穿出去过。"
+    },
+    {
+     "s": "f",
+     "t": "好的，我给您换四十二号的，您试试。"
+    }
+   ],
+   "question": "男的为什么要换鞋？",
+   "fr": "H : Ces chaussures me sont un peu petites, puis-je les échanger contre une pointure au-dessus ? F : Bien sûr, montrez-moi le ticket. Quand les avez-vous achetées ? H : Samedi dernier, et je ne les ai pas encore portées dehors. F : D'accord, je vous apporte du quarante-deux, essayez-les.",
+   "question_fr": "Pourquoi l'homme veut-il échanger ses chaussures ?",
+   "options": [
+    "价格太贵",
+    "鞋坏了",
+    "颜色不喜欢",
+    "鞋有点儿小"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-long_mcq-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "passage_mcq",
    "level": 4,
    "audio": [
@@ -14135,6 +14211,162 @@
    "options_fr": [],
    "answer": 3,
    "id": "4-passage_mcq-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "同学们请注意，从下个月开始，图书馆的书一次可以借一个月，比以前多两个星期。但是如果到期不还，每天要交一块钱。大家借书的时候，一定要记好还书的日期。"
+    }
+   ],
+   "question": "关于借书，可以知道什么？",
+   "fr": "Attention, élèves : à partir du mois prochain, les livres de la bibliothèque pourront être empruntés pour un mois, deux semaines de plus qu'avant. Mais si on ne les rend pas à temps, il faudra payer un yuan par jour. Quand vous empruntez un livre, notez bien la date de retour.",
+   "question_fr": "Que sait-on de l'emprunt de livres ?",
+   "options": [
+    "一次只能借一本书",
+    "借书要交钱",
+    "借书时间变长了",
+    "图书馆下个月关门"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-passage_mcq-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这个周末天气不错，星期六是晴天，最高温度二十五度，适合出去玩儿。星期天下午可能会下雨，大家出门的时候最好带上雨伞。"
+    }
+   ],
+   "question": "星期天的天气怎么样？",
+   "fr": "Ce week-end, il fera beau : samedi, ciel dégagé, vingt-cinq degrés au maximum, parfait pour sortir. Dimanche après-midi, il pourrait pleuvoir ; mieux vaut prendre un parapluie en sortant.",
+   "question_fr": "Quel temps fera-t-il dimanche ?",
+   "options": [
+    "会下雪",
+    "下午可能下雨",
+    "特别冷",
+    "全天晴天"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-passage_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我们的健身房新开了游泳课，每周二和周四晚上七点上课。第一次来的朋友可以免费试一次。想参加的，请提前一天在前台报名，因为地方不大，每次最多十五个人。"
+    }
+   ],
+   "question": "参加游泳课要注意什么？",
+   "fr": "Notre salle de sport vient d'ouvrir un cours de natation, le mardi et le jeudi soir à dix-neuf heures. Les nouveaux venus peuvent essayer gratuitement une fois. Si vous voulez participer, inscrivez-vous la veille à l'accueil, car la piscine n'est pas grande : quinze personnes maximum à chaque fois.",
+   "question_fr": "Que faut-il faire pour participer au cours de natation ?",
+   "options": [
+    "交一年的钱",
+    "自己带老师",
+    "早上七点来",
+    "提前一天报名"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "4-passage_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "儿子，我今天加班，回家会很晚。冰箱里有饺子，你自己做一下吃。吃完以后把碗洗了，作业写完再看电视。妈妈大概十点到家。"
+    }
+   ],
+   "question": "妈妈让儿子做什么？",
+   "fr": "Mon fils, je fais des heures supplémentaires aujourd'hui et je rentrerai tard. Il y a des raviolis dans le réfrigérateur, fais-les cuire toi-même. Après avoir mangé, lave ton bol, et finis tes devoirs avant de regarder la télévision. Maman rentrera vers vingt-deux heures.",
+   "question_fr": "Que demande la mère à son fils ?",
+   "options": [
+    "去买菜",
+    "等妈妈做饭",
+    "自己做饺子吃",
+    "早点儿睡觉"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-passage_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "各位同事，下周五公司带大家去郊区爬山，早上八点在公司门口见面，坐汽车一起去。请大家穿舒服的鞋，带好水。想带家人一起去的，请这周三以前告诉我。"
+    }
+   ],
+   "question": "关于爬山活动，可以知道什么？",
+   "fr": "Chers collègues, vendredi prochain, l'entreprise organise une randonnée en montagne en banlieue ; rendez-vous à huit heures devant l'entreprise, nous irons en car. Portez des chaussures confortables et apportez de l'eau. Ceux qui veulent emmener leur famille doivent me le dire avant mercredi.",
+   "question_fr": "Que sait-on de la sortie en montagne ?",
+   "options": [
+    "大家自己开车去",
+    "可以带家人一起去",
+    "不用带水",
+    "活动在周六"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "4-passage_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这次考试一共有三部分：听力、阅读和写作。听力的时候，每段话只放一次，所以大家要认真听。考试的时候不能用手机，也不能看词典。祝大家考出好成绩！"
+    }
+   ],
+   "question": "考试的时候要注意什么？",
+   "fr": "Cet examen comporte trois parties : compréhension orale, lecture et écriture. Pendant l'écoute, chaque enregistrement ne sera passé qu'une fois, écoutez donc attentivement. Pendant l'examen, les téléphones et les dictionnaires sont interdits. Je vous souhaite de bons résultats !",
+   "question_fr": "À quoi faut-il faire attention pendant l'examen ?",
+   "options": [
+    "听力放两次",
+    "可以用词典",
+    "听力只放一次",
+    "只有写作部分"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "4-passage_mcq-014",
    "versions": [
     "2.0",
     "3.0"
@@ -14515,6 +14747,101 @@
    "statement_fr": "★ Il a déjà acheté ce manteau.",
    "answer": false,
    "id": "4-passage_judge-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我每天早上六点起床，先跑半个小时步，然后吃早饭，七点半出门上班。"
+    }
+   ],
+   "fr": "Je me lève tous les jours à six heures, je cours d'abord une demi-heure, puis je prends mon petit-déjeuner, et je pars travailler à sept heures et demie.",
+   "statement": "他早上先吃早饭，然后跑步。",
+   "statement_fr": "★ Le matin, il prend d'abord son petit-déjeuner, puis il court.",
+   "answer": false,
+   "id": "4-passage_judge-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这家饭馆的菜很好吃，就是地方有点儿小，周末去的话最好提前留座位。"
+    }
+   ],
+   "fr": "Les plats de ce restaurant sont très bons, c'est juste que l'endroit est un peu petit ; si on y va le week-end, mieux vaut réserver à l'avance.",
+   "statement": "周末去这家饭馆，最好提前留座位。",
+   "statement_fr": "★ Pour aller dans ce restaurant le week-end, mieux vaut réserver à l'avance.",
+   "answer": true,
+   "id": "4-passage_judge-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "小王的汉语说得很好，因为他在中国住了五年，还交了很多中国朋友。"
+    }
+   ],
+   "fr": "Xiao Wang parle très bien chinois, parce qu'il a vécu cinq ans en Chine et s'y est fait beaucoup d'amis chinois.",
+   "statement": "小王在中国住过五年。",
+   "statement_fr": "★ Xiao Wang a vécu cinq ans en Chine.",
+   "answer": true,
+   "id": "4-passage_judge-023",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "我的新工作离家很远，每天坐地铁要一个多小时，不过工资比以前高。"
+    }
+   ],
+   "fr": "Mon nouveau travail est loin de chez moi, je mets plus d'une heure en métro chaque jour, mais le salaire est plus élevé qu'avant.",
+   "statement": "他对新工作一点儿也不满意。",
+   "statement_fr": "★ Il n'est pas du tout satisfait de son nouveau travail.",
+   "answer": false,
+   "id": "4-passage_judge-024",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_judge",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "明天是妈妈的生日，我打算给她买一束花，再亲手做晚饭。"
+    }
+   ],
+   "fr": "Demain, c'est l'anniversaire de maman ; je compte lui acheter un bouquet de fleurs et lui préparer moi-même un dîner.",
+   "statement": "他打算明天请妈妈去饭馆吃饭。",
+   "statement_fr": "★ Il compte inviter sa mère au restaurant demain.",
+   "answer": false,
+   "id": "4-passage_judge-025",
    "versions": [
     "2.0",
     "3.0"
@@ -15101,6 +15428,156 @@
    ]
   },
   {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你好，我想留一个包间，星期六晚上六点，十个人。"
+    },
+    {
+     "s": "m",
+     "t": "好的。星期六客人比较多，包间要提前交两百块钱，可以吗？"
+    },
+    {
+     "s": "f",
+     "t": "没问题。对了，我们有一个朋友不吃辣，菜能不能少放一点儿盐？"
+    },
+    {
+     "s": "m",
+     "t": "可以，我会告诉厨房的。"
+    }
+   ],
+   "fr": "F : Bonjour, je voudrais réserver un salon privé samedi soir à dix-huit heures, pour dix personnes. H : D'accord. Le samedi, il y a beaucoup de clients, il faut verser deux cents yuans d'avance pour le salon, ça vous va ? F : Pas de problème. Au fait, un de nos amis ne mange pas épicé, les plats pourraient-ils être un peu moins salés ? H : Bien sûr, je le dirai à la cuisine.",
+   "items": [
+    {
+     "question": "女的留了什么时候的包间？",
+     "question_fr": "Pour quand la femme a-t-elle réservé le salon ?",
+     "options": [
+      "星期六晚上六点",
+      "星期五晚上六点",
+      "星期六中午",
+      "星期天晚上"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "女的有什么要求？",
+     "question_fr": "Quelle demande la femme fait-elle ?",
+     "options": [
+      "菜辣一点儿",
+      "换一个大包间",
+      "便宜一点儿",
+      "菜少放盐"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "4-passage_group-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "n",
+     "t": "以前我每天开车上班，路上经常堵车，要花一个小时。去年我买了一辆自行车，开始骑车上班。没想到骑车只要四十分钟，比开车还快。而且每天运动一下，身体也比以前好了，晚上睡觉也更香。现在我已经很少开车了。"
+    }
+   ],
+   "fr": "Avant, j'allais au travail en voiture tous les jours ; il y avait souvent des embouteillages et ça prenait une heure. L'an dernier, j'ai acheté un vélo et j'ai commencé à aller au travail à bicyclette. À ma surprise, le vélo ne prend que quarante minutes, c'est plus rapide que la voiture. En plus, faire un peu de sport chaque jour m'a rendu plus en forme qu'avant, et je dors mieux la nuit. Maintenant, je conduis rarement.",
+   "items": [
+    {
+     "question": "他以前上班要花多长时间？",
+     "question_fr": "Combien de temps mettait-il avant pour aller au travail ?",
+     "options": [
+      "两个小时",
+      "半个小时",
+      "四十分钟",
+      "一个小时"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "骑车上班以后，他有什么变化？",
+     "question_fr": "Qu'est-ce qui a changé depuis qu'il va au travail à vélo ?",
+     "options": [
+      "花钱更多了",
+      "身体比以前好了",
+      "更累了",
+      "睡得更晚了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-passage_group-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 4,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你女儿的画画得真好，她学了多长时间了？"
+    },
+    {
+     "s": "f",
+     "t": "三年了。她五岁的时候就喜欢画画，我就给她报了班。"
+    },
+    {
+     "s": "m",
+     "t": "她以后想当画家吗？"
+    },
+    {
+     "s": "f",
+     "t": "她现在说想当老师，教小朋友画画。不过孩子还小，以后可能会变。"
+    }
+   ],
+   "fr": "H : Ta fille dessine vraiment bien, depuis combien de temps apprend-elle ? F : Trois ans. À cinq ans, elle aimait déjà dessiner, alors je l'ai inscrite à un cours. H : Elle veut devenir peintre plus tard ? F : Pour l'instant, elle dit qu'elle veut être professeure et apprendre le dessin aux enfants. Mais elle est encore petite, ça peut changer.",
+   "items": [
+    {
+     "question": "女儿几岁开始学画画？",
+     "question_fr": "À quel âge la fille a-t-elle commencé le dessin ?",
+     "options": [
+      "五岁",
+      "十岁",
+      "八岁",
+      "三岁"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "女儿现在想做什么工作？",
+     "question_fr": "Quel métier la fille veut-elle faire pour l'instant ?",
+     "options": [
+      "司机",
+      "画家",
+      "医生",
+      "老师"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "4-passage_group-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "reorder",
    "level": 4,
    "words": [
@@ -15511,6 +15988,103 @@
    ]
   },
   {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "越来越",
+    "他的汉语",
+    "说得",
+    "流利"
+   ],
+   "answers": [
+    "他的汉语说得越来越流利。"
+   ],
+   "fr": "Il parle chinois de plus en plus couramment.",
+   "id": "4-reorder-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "把",
+    "请",
+    "你",
+    "关上",
+    "门"
+   ],
+   "answers": [
+    "请你把门关上。"
+   ],
+   "fr": "Ferme la porte, s'il te plaît.",
+   "id": "4-reorder-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "被",
+    "我的自行车",
+    "弟弟",
+    "骑走了"
+   ],
+   "answers": [
+    "我的自行车被弟弟骑走了。"
+   ],
+   "fr": "Mon petit frère est parti avec mon vélo.",
+   "id": "4-reorder-023",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "不但",
+    "她",
+    "而且",
+    "会唱歌",
+    "会跳舞"
+   ],
+   "answers": [
+    "她不但会唱歌，而且会跳舞。"
+   ],
+   "fr": "Non seulement elle sait chanter, mais elle sait aussi danser.",
+   "id": "4-reorder-024",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 4,
+   "words": [
+    "只要",
+    "就能",
+    "明天不下雨",
+    "我们去爬山"
+   ],
+   "answers": [
+    "只要明天不下雨，我们就能去爬山。"
+   ],
+   "fr": "Pourvu qu'il ne pleuve pas demain, nous pourrons aller en montagne.",
+   "id": "4-reorder-025",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "pic_sentence",
    "level": 4,
    "picture": "Une femme paie à la caisse d'un supermarché avec sa carte.",
@@ -15635,6 +16209,71 @@
    "reference": "坐飞机的时候一定要带护照。",
    "fr": "Quand on prend l'avion, il faut absolument avoir son passeport.",
    "id": "4-pic_sentence-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un homme court le matin dans un parc, il a l'air en pleine forme.",
+   "word": "坚持",
+   "reference": "他每天坚持跑步，所以身体特别好。",
+   "fr": "Il court tous les jours sans relâche, c'est pourquoi il est en très bonne santé.",
+   "id": "4-pic_sentence-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Une jeune femme s'inscrit à un cours de chinois à l'accueil d'une école.",
+   "word": "报名",
+   "reference": "我想报名参加下个月的汉语考试。",
+   "fr": "Je voudrais m'inscrire à l'examen de chinois du mois prochain.",
+   "id": "4-pic_sentence-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Un étudiant met un réveil à côté de son lit avant de dormir.",
+   "word": "提醒",
+   "reference": "明天早上请你提醒我带护照。",
+   "fr": "Demain matin, rappelle-moi de prendre mon passeport, s'il te plaît.",
+   "id": "4-pic_sentence-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Une famille déménage dans un nouvel appartement et range ses affaires.",
+   "word": "适应",
+   "reference": "刚搬到新城市，我还不太适应这里的生活。",
+   "fr": "Je viens d'emménager dans une nouvelle ville et je ne suis pas encore habitué à la vie ici.",
+   "id": "4-pic_sentence-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "pic_sentence",
+   "level": 4,
+   "picture": "Des enfants jouent gratuitement dans un parc, leurs parents les regardent en souriant.",
+   "word": "免费",
+   "reference": "这个公园免费开放，很多人来这里散步。",
+   "fr": "Ce parc est ouvert gratuitement, beaucoup de gens viennent s'y promener.",
+   "id": "4-pic_sentence-015",
    "versions": [
     "2.0",
     "3.0"
@@ -15867,6 +16506,50 @@
     }
    ],
    "id": "4-word_fill-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "word_fill",
+   "level": 4,
+   "options": [
+    "准时",
+    "通知",
+    "浪费",
+    "幽默",
+    "耐心",
+    "适合"
+   ],
+   "items": [
+    {
+     "text": "他对孩子特别（ ），从来不生气。",
+     "fr": "Il est particulièrement patient avec les enfants et ne se fâche jamais.",
+     "answer": 4
+    },
+    {
+     "text": "学校（ ）我们，明天不上课。",
+     "fr": "L'école nous a informés qu'il n'y aurait pas cours demain.",
+     "answer": 1
+    },
+    {
+     "text": "请大家（ ）到教室，不要迟到。",
+     "fr": "Arrivez en classe à l'heure, s'il vous plaît, ne soyez pas en retard.",
+     "answer": 0
+    },
+    {
+     "text": "这件衣服很（ ）你，颜色也好看。",
+     "fr": "Ce vêtement te va très bien, et la couleur est jolie aussi.",
+     "answer": 5
+    },
+    {
+     "text": "不要（ ）吃的，吃多少拿多少。",
+     "fr": "Ne gaspillez pas la nourriture, prenez seulement ce que vous mangerez.",
+     "answer": 2
+    }
+   ],
+   "id": "4-word_fill-005",
    "versions": [
     "2.0",
     "3.0"
@@ -16683,6 +17366,117 @@
    ]
   },
   {
+   "type": "read_passage",
+   "level": 4,
+   "text": "我们小区去年开了一家小图书馆，就在活动中心旁边。里面有两千多本书，还有十几台电脑。老人喜欢来这里看报纸，孩子们放学后也来写作业。图书馆每个星期六还有故事会，志愿者给小朋友讲故事。管理员说，自从图书馆开了以后，小区里的人见面的机会多了，关系也比以前好了。",
+   "fr": "L'an dernier, une petite bibliothèque a ouvert dans notre résidence, juste à côté du centre d'activités. Il y a plus de deux mille livres et une dizaine d'ordinateurs. Les personnes âgées aiment y lire le journal, et les enfants y font leurs devoirs après l'école. Chaque samedi, il y a aussi une heure du conte, où des bénévoles racontent des histoires aux enfants. La responsable dit que depuis l'ouverture de la bibliothèque, les habitants se rencontrent plus souvent et s'entendent mieux qu'avant.",
+   "items": [
+    {
+     "question": "关于这家图书馆，可以知道什么？",
+     "question_fr": "★ Que sait-on de cette bibliothèque ?",
+     "options": [
+      "在学校里",
+      "只有电脑没有书",
+      "星期六不开门",
+      "在小区里，去年开的"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "图书馆开了以后，小区有什么变化？",
+     "question_fr": "★ Qu'est-ce qui a changé dans la résidence depuis l'ouverture de la bibliothèque ?",
+     "options": [
+      "人变少了",
+      "人们关系比以前好了",
+      "老人不看报纸了",
+      "孩子不写作业了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-read_passage-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "小明八岁了，特别怕水。妈妈给他报了游泳班，第一次上课，他站在水边，半天不敢下水。教练没有批评他，而是陪他坐在水边玩水，慢慢地，小明敢把脚放进水里了。两个星期以后，他已经能自己游十几米了。妈妈说，学游泳不只是学一种运动，更重要的是，孩子学会了不怕困难。",
+   "fr": "Xiaoming a huit ans et a très peur de l'eau. Sa mère l'a inscrit à un cours de natation ; au premier cours, il est resté au bord de la piscine sans oser entrer dans l'eau pendant un long moment. L'entraîneur ne l'a pas grondé : il s'est assis avec lui au bord pour jouer avec l'eau, et peu à peu, Xiaoming a osé mettre les pieds dans l'eau. Deux semaines plus tard, il pouvait déjà nager plus de dix mètres tout seul. Sa mère dit qu'apprendre à nager, ce n'est pas seulement apprendre un sport : le plus important, c'est que l'enfant a appris à ne pas avoir peur des difficultés.",
+   "items": [
+    {
+     "question": "小明第一次上课时怎么样？",
+     "question_fr": "★ Comment s'est passé le premier cours de Xiaoming ?",
+     "options": [
+      "哭了很久",
+      "不敢下水",
+      "游得很好",
+      "不想学了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "妈妈觉得学游泳最重要的好处是什么？",
+     "question_fr": "★ Selon la mère, quel est le bénéfice le plus important de la natation ?",
+     "options": [
+      "孩子长高了",
+      "孩子不怕困难了",
+      "孩子身体好了",
+      "孩子认识了朋友"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "4-read_passage-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 4,
+   "text": "老刘在我们学校门口修自行车，修了二十多年。他的店很小，只有一间房子，但是学生们都喜欢来找他。因为他修得又快又便宜，学生没带钱的时候，他也先修好，让学生下次再给。有人问他为什么不去大一点儿的地方开店，他说：“我在这里认识很多学生，看着他们毕业，就像看着自己的孩子长大一样。”",
+   "fr": "Le vieux Liu répare des vélos devant notre école depuis plus de vingt ans. Sa boutique est très petite, une seule pièce, mais les étudiants aiment tous venir le voir, parce qu'il répare vite et pour pas cher ; quand un étudiant n'a pas d'argent sur lui, il répare d'abord et l'étudiant paie la fois suivante. Quand on lui demande pourquoi il n'ouvre pas une boutique plus grande ailleurs, il répond : « Ici, je connais beaucoup d'étudiants ; les voir obtenir leur diplôme, c'est comme voir mes propres enfants grandir. »",
+   "items": [
+    {
+     "question": "学生们为什么喜欢找老刘修车？",
+     "question_fr": "★ Pourquoi les étudiants aiment-ils faire réparer leur vélo chez le vieux Liu ?",
+     "options": [
+      "他是老师",
+      "修得又快又便宜",
+      "离学校远",
+      "店很大"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "老刘为什么不去别的地方开店？",
+     "question_fr": "★ Pourquoi le vieux Liu ne va-t-il pas ouvrir une boutique ailleurs ?",
+     "options": [
+      "别的地方太贵",
+      "他年纪大了",
+      "他喜欢看着学生毕业",
+      "没人帮他"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-read_passage-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "cloze",
    "level": 4,
    "text": "我们家楼下新开了一家超市。这家超市十分重视东西的质量，卖的食物既新鲜{1}，所以开业不到一个月，就有了很多老顾客。超市的服务员也很热情，{2}。另外，买的东西多的话，{3}。",
@@ -16836,6 +17630,86 @@
     }
    ],
    "id": "4-cloze-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 4,
+   "text": "小李刚到北京的时候，{1}，连地铁都不会坐。后来，他认识了很多朋友，{2}。现在，他已经习惯了这里的生活，还常常{3}。",
+   "fr": "Quand Xiao Li est arrivé à Pékin, il ne connaissait rien, il ne savait même pas prendre le métro. Plus tard, il s'est fait beaucoup d'amis et a peu à peu appris à se débrouiller seul. Aujourd'hui, il est habitué à la vie ici et emmène souvent les nouveaux venus se promener.",
+   "items": [
+    {
+     "options": [
+      "特别高兴",
+      "什么都不懂",
+      "每天去旅游"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "慢慢学会了自己生活",
+      "不想跟人说话",
+      "马上回了老家"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "想离开北京",
+      "一个人不出门",
+      "带新来的朋友去玩儿"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-cloze-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 4,
+   "text": "很多人觉得做饭很麻烦，{1}。其实，自己做饭不但便宜，{2}。只要学几个简单的菜，{3}。",
+   "fr": "Beaucoup de gens trouvent qu'il est pénible de cuisiner, alors ils mangent dehors tous les jours. En fait, cuisiner soi-même est non seulement bon marché, mais aussi plus sain. Il suffit d'apprendre quelques plats simples pour préparer un repas en vingt minutes.",
+   "items": [
+    {
+     "options": [
+      "所以每天在外面吃",
+      "所以自己做饭",
+      "所以不吃饭"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "而且更贵",
+      "而且更健康",
+      "而且更麻烦"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "就不用买菜了",
+      "就能开饭馆了",
+      "二十分钟就能做好饭"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "4-cloze-006",
    "versions": [
     "2.0",
     "3.0"
@@ -17236,6 +18110,106 @@
    ],
    "fr": "Il va courir au parc tous les matins, qu'il vente ou qu'il pleuve ; il ne s'est jamais arrêté.",
    "id": "4-order-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "后来牙疼得睡不着觉，我才去看医生。",
+    "从那以后，我每天认真刷牙，很少吃糖了。",
+    "我小时候特别喜欢吃糖，牙很不好。"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "Enfant, j'adorais les bonbons et mes dents étaient en mauvais état. Plus tard, j'ai eu si mal aux dents que je ne pouvais pas dormir, et je suis enfin allé chez le dentiste. Depuis, je me brosse les dents sérieusement tous les jours et je mange rarement des bonbons.",
+   "id": "4-order-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "现在我每天走路去上班，只要十分钟。",
+    "省下来的时间，我用来看书和运动。",
+    "上个月我搬了新家，离公司很近。"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "Le mois dernier, j'ai déménagé dans un nouvel appartement, tout près de mon entreprise. Maintenant, je vais au travail à pied tous les jours, en dix minutes seulement. Le temps gagné, je l'utilise pour lire et faire du sport.",
+   "id": "4-order-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "现在他很少生病，人也更有力气了。",
+    "小王以前不喜欢运动，身体一直不太好。",
+    "去年他开始每天早上跑步，坚持了一年。"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "fr": "Xiao Wang n'aimait pas le sport avant et sa santé n'était pas très bonne. L'an dernier, il a commencé à courir tous les matins et a tenu pendant un an. Aujourd'hui, il tombe rarement malade et il a beaucoup plus d'énergie.",
+   "id": "4-order-023",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "现在买东西真是越来越方便了。",
+    "昨天我去超市买东西，忘了带钱包。",
+    "幸好手机里有钱，我用手机付了钱。"
+   ],
+   "answer": [
+    1,
+    2,
+    0
+   ],
+   "fr": "Hier, je suis allé faire des courses au supermarché et j'avais oublié mon portefeuille. Heureusement, j'avais de l'argent sur mon téléphone et j'ai payé avec. Faire des achats devient vraiment de plus en plus pratique.",
+   "id": "4-order-024",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 4,
+   "segments": [
+    "她每天练习两个小时，还常常跟中国朋友聊天。",
+    "三年以后，她已经能用汉语工作了。",
+    "她刚学汉语的时候，连你好都说不好。"
+   ],
+   "answer": [
+    2,
+    0,
+    1
+   ],
+   "fr": "Quand elle a commencé le chinois, elle ne savait même pas dire bonjour correctement. Elle s'entraînait deux heures par jour et discutait souvent avec des amis chinois. Trois ans plus tard, elle pouvait déjà travailler en chinois.",
+   "id": "4-order-025",
    "versions": [
     "2.0",
     "3.0"
@@ -17962,6 +18936,486 @@
    ]
   },
   {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "我牙疼了好几天了，吃东西的时候右边特别疼。"
+    },
+    {
+     "s": "m",
+     "t": "那别等了，赶紧去医院看看，越等越严重。"
+    }
+   ],
+   "question": "男的建议女的怎么做？",
+   "fr": "F : J'ai mal aux dents depuis plusieurs jours, ça me fait très mal à droite quand je mange. H : Alors n'attends pas, va vite à l'hôpital, plus tu attends, plus ce sera grave.",
+   "question_fr": "Que conseille l'homme à la femme ?",
+   "options": [
+    "尽快去看医生",
+    "少吃东西",
+    "在家休息",
+    "多喝热水"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-short_mcq-025",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "我的手机快没电了，你带充电器了吗？"
+    },
+    {
+     "s": "f",
+     "t": "我也没带，不过楼下便利店可以租，你去问问吧。"
+    }
+   ],
+   "question": "女的建议男的去哪儿？",
+   "fr": "H : Mon téléphone n'a presque plus de batterie, tu as un chargeur ? F : Je n'en ai pas non plus, mais on peut en louer à la supérette en bas, va demander.",
+   "question_fr": "Où la femme conseille-t-elle à l'homme d'aller ?",
+   "options": [
+    "办公室",
+    "手机店",
+    "楼下便利店",
+    "图书馆"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-026",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "通知大家一下，王总周五临时要去外地出差，原定周五下午的会议改到下周一上午了。"
+    },
+    {
+     "s": "m",
+     "t": "好的，我马上通知其他人，会议室也重新订一下。"
+    }
+   ],
+   "question": "会议为什么改时间？",
+   "fr": "F : Je vous informe que M. Wang doit partir en déplacement vendredi à l'improviste, donc la réunion prévue vendredi après-midi est déplacée à lundi matin. H : D'accord, je préviens tout de suite les autres et je réserve à nouveau la salle.",
+   "question_fr": "Pourquoi la réunion a-t-elle été déplacée ?",
+   "options": [
+    "参加的人太少",
+    "资料还没准备好",
+    "王总要出差",
+    "会议室被占了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-027",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "下个月我要去国外两个星期，我的狗没人照顾。"
+    },
+    {
+     "s": "f",
+     "t": "送到我家来吧，我女儿特别喜欢小动物，正好陪她玩儿。"
+    }
+   ],
+   "question": "女的愿意帮男的做什么？",
+   "fr": "H : Le mois prochain, je pars deux semaines à l'étranger et personne ne peut s'occuper de mon chien. F : Amène-le chez moi, ma fille adore les petits animaux, ça lui fera de la compagnie.",
+   "question_fr": "Que propose la femme à l'homme ?",
+   "options": [
+    "陪他去国外",
+    "给他女儿买狗",
+    "照顾他的狗",
+    "帮他找房子"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-028",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "你真的报名参加下个月的马拉松了？"
+    },
+    {
+     "s": "m",
+     "t": "对，我已经练了三个月了，这次一定要跑完全程。"
+    }
+   ],
+   "question": "关于男的，可以知道什么？",
+   "fr": "F : Tu t'es vraiment inscrit au marathon du mois prochain ? H : Oui, je m'entraîne depuis trois mois, cette fois je veux absolument aller jusqu'au bout.",
+   "question_fr": "Que sait-on de l'homme ?",
+   "options": [
+    "他不想参加了",
+    "他第一次跑步",
+    "他准备了很久",
+    "他去年得了第一"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-029",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "糟糕，我的手机掉在地上摔坏了，现在看不清上面的字了。"
+    },
+    {
+     "s": "f",
+     "t": "先看看还能不能打电话，要是能，修一下就行，不用买新的。"
+    }
+   ],
+   "question": "女的觉得男的应该怎么做？",
+   "fr": "H : Zut, mon téléphone est tombé et s'est cassé, je ne vois plus les caractères dessus. F : Vérifie d'abord si tu peux encore téléphoner ; si oui, fais-le simplement réparer, pas besoin d'en acheter un nouveau.",
+   "question_fr": "Selon la femme, que devrait faire l'homme ?",
+   "options": [
+    "不用手机了",
+    "买个新手机",
+    "修一下就行",
+    "把手机扔了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-030",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "房东说退房的时候，押金要等他检查完房子才能退。"
+    },
+    {
+     "s": "m",
+     "t": "那我们把房子打扫干净点儿，免得他找理由少退钱。"
+    }
+   ],
+   "question": "男的担心什么？",
+   "fr": "F : Le propriétaire dit qu'au départ, la caution ne sera rendue qu'après son inspection de l'appartement. H : Alors nettoyons bien l'appartement, pour éviter qu'il trouve un prétexte pour rendre moins d'argent.",
+   "question_fr": "De quoi l'homme s'inquiète-t-il ?",
+   "options": [
+    "找不到新房子",
+    "房东不来",
+    "房子太脏",
+    "押金少退"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-short_mcq-031",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你儿子才五岁，就送他去学游泳，是不是太早了？"
+    },
+    {
+     "s": "f",
+     "t": "不早，教练说这个年纪学得最快，而且他自己也特别喜欢玩水。"
+    }
+   ],
+   "question": "女的为什么让儿子学游泳？",
+   "fr": "H : Ton fils n'a que cinq ans, l'envoyer apprendre à nager, n'est-ce pas trop tôt ? F : Non, l'entraîneur dit que c'est l'âge où on apprend le plus vite, et en plus il adore jouer dans l'eau.",
+   "question_fr": "Pourquoi la femme fait-elle apprendre la natation à son fils ?",
+   "options": [
+    "学校要求学",
+    "她自己不会游泳",
+    "游泳课很便宜",
+    "孩子喜欢而且学得快"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-short_mcq-032",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "都十一点半了，末班地铁已经开走了吧？"
+    },
+    {
+     "s": "m",
+     "t": "没关系，咱们打车回去，这个时间路上不堵，很快就到。"
+    }
+   ],
+   "question": "他们打算怎么回家？",
+   "fr": "F : Il est déjà onze heures et demie, le dernier métro est parti, non ? H : Ce n'est pas grave, prenons un taxi ; à cette heure-ci la route est libre, on arrivera vite.",
+   "question_fr": "Comment comptent-ils rentrer chez eux ?",
+   "options": [
+    "走路",
+    "骑自行车",
+    "打车",
+    "坐地铁"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-033",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "导师看了我的论文，说观点不错，但是例子太少了。"
+    },
+    {
+     "s": "f",
+     "t": "那你再找几个真实的例子加进去，文章就更有说服力了。"
+    }
+   ],
+   "question": "导师觉得论文有什么问题？",
+   "fr": "H : Mon directeur a lu mon mémoire ; il trouve l'idée bonne, mais les exemples trop peu nombreux. F : Alors trouve encore quelques exemples réels à y ajouter, ton texte sera plus convaincant.",
+   "question_fr": "Quel problème le directeur de recherche voit-il dans le mémoire ?",
+   "options": [
+    "观点不对",
+    "题目不好",
+    "例子不够",
+    "字数太少"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-short_mcq-034",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这辆二手车看起来挺新的，怎么这么便宜？"
+    },
+    {
+     "s": "m",
+     "t": "它已经跑了十万公里了，而且出过一次小事故，所以价格低。"
+    }
+   ],
+   "question": "这辆车为什么便宜？",
+   "fr": "F : Cette voiture d'occasion a l'air assez neuve, pourquoi est-elle si bon marché ? H : Elle a déjà cent mille kilomètres et elle a eu un petit accident, voilà pourquoi le prix est bas.",
+   "question_fr": "Pourquoi cette voiture est-elle bon marché ?",
+   "options": [
+    "颜色不好看",
+    "跑的公里多还出过事故",
+    "是外国车",
+    "没有空调"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "5-short_mcq-035",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "天气预报说明天有大雨，咱们的爬山计划怎么办？"
+    },
+    {
+     "s": "f",
+     "t": "改到下周吧，山路下雨太滑，不安全。"
+    }
+   ],
+   "question": "女的建议怎么做？",
+   "fr": "H : La météo annonce de fortes pluies demain ; qu'est-ce qu'on fait pour notre randonnée en montagne ? F : Reportons à la semaine prochaine, les sentiers sont trop glissants sous la pluie, c'est dangereux.",
+   "question_fr": "Que conseille la femme ?",
+   "options": [
+    "换个地方爬",
+    "推迟爬山",
+    "冒雨去爬",
+    "在家爬楼梯"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "5-short_mcq-036",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "我的工资卡找不到了，怎么办？"
+    },
+    {
+     "s": "m",
+     "t": "先打电话给银行挂失，然后带身份证去补办一张新的。"
+    }
+   ],
+   "question": "男的建议女的先做什么？",
+   "fr": "F : Je ne retrouve plus ma carte de salaire, qu'est-ce que je fais ? H : Appelle d'abord la banque pour la bloquer, puis va en refaire une avec ta carte d'identité.",
+   "question_fr": "Que conseille l'homme à la femme de faire d'abord ?",
+   "options": [
+    "给银行打电话",
+    "借钱用",
+    "去补办新卡",
+    "回家找卡"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-short_mcq-037",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "楼上装修的声音太大了，我在家根本没法工作。"
+    },
+    {
+     "s": "f",
+     "t": "你去跟他们商量一下，让他们中午休息的时候别施工。"
+    }
+   ],
+   "question": "女的建议男的怎么做？",
+   "fr": "H : Le bruit des travaux à l'étage est insupportable, je n'arrive pas du tout à travailler chez moi. F : Va discuter avec eux pour qu'ils ne fassent pas de travaux pendant la pause de midi.",
+   "question_fr": "Que conseille la femme à l'homme ?",
+   "options": [
+    "跟楼上商量",
+    "去公司工作",
+    "报警",
+    "搬家"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-short_mcq-038",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "我今天学做红烧肉，结果盐放太多了，咸得没法吃。"
+    },
+    {
+     "s": "m",
+     "t": "加点土豆一起煮，土豆能吸收盐味，说不定就好吃了。"
+    }
+   ],
+   "question": "男的建议加什么？",
+   "fr": "F : Aujourd'hui j'ai appris à faire du porc braisé, mais j'ai mis trop de sel, c'est immangeable tellement c'est salé. H : Ajoute des pommes de terre et laisse mijoter ensemble, elles absorbent le sel, ce sera peut-être bon.",
+   "question_fr": "Qu'est-ce que l'homme conseille d'ajouter ?",
+   "options": [
+    "水",
+    "糖",
+    "茶叶",
+    "土豆"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-short_mcq-039",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "short_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "图书馆里好多人用书占座，人却不在，太浪费了。"
+    },
+    {
+     "s": "f",
+     "t": "学校已经出规定了，离开超过半小时，东西会被收走。"
+    }
+   ],
+   "question": "关于图书馆，可以知道什么？",
+   "fr": "H : À la bibliothèque, beaucoup de gens réservent leur place avec un livre sans être là, c'est du gaspillage. F : L'université a déjà fixé une règle : si on s'absente plus d'une demi-heure, les affaires sont enlevées.",
+   "question_fr": "Que sait-on de la bibliothèque ?",
+   "options": [
+    "图书馆座位很多",
+    "学生不爱去图书馆",
+    "图书馆晚上不开",
+    "占座太久东西会被收走"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-short_mcq-040",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "long_mcq",
    "level": 5,
    "audio": [
@@ -18336,6 +19790,386 @@
    "options_fr": [],
    "answer": 3,
    "id": "5-long_mcq-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "这套房子离地铁站只有五分钟，楼下还有超市，生活很方便。"
+    },
+    {
+     "s": "m",
+     "t": "租金能不能再便宜一点儿？我一个人住，预算有限。"
+    },
+    {
+     "s": "f",
+     "t": "房东说如果一次交半年的，可以每个月少两百。"
+    },
+    {
+     "s": "m",
+     "t": "那我考虑一下，明天给你答复。"
+    }
+   ],
+   "question": "房东提出了什么条件？",
+   "fr": "F : Cet appartement est à cinq minutes du métro, avec un supermarché en bas, la vie y est très pratique. H : Le loyer pourrait-il être un peu moins cher ? Je vis seul, mon budget est limité. F : Le propriétaire dit que si vous payez six mois d'avance, ce sera deux cents yuans de moins par mois. H : Alors je vais réfléchir, je vous réponds demain.",
+   "question_fr": "Quelle condition le propriétaire propose-t-il ?",
+   "options": [
+    "送家具",
+    "可以养宠物",
+    "一次交半年租金可以便宜",
+    "免一个月的租金"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-long_mcq-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "教练，我练了两个月了，怎么考试还是没通过？"
+    },
+    {
+     "s": "f",
+     "t": "你技术没问题，就是太紧张，一上车就忘了看镜子。"
+    },
+    {
+     "s": "m",
+     "t": "那我该怎么克服紧张？"
+    },
+    {
+     "s": "f",
+     "t": "考试前多练几次跟真考试一样的，习惯了就不紧张了。"
+    }
+   ],
+   "question": "女的觉得男的为什么没通过考试？",
+   "fr": "H : Moniteur, je m'entraîne depuis deux mois, pourquoi ai-je encore échoué à l'examen ? F : Ta technique est bonne, c'est juste que tu es trop nerveux : dès que tu montes dans la voiture, tu oublies de regarder les rétroviseurs. H : Comment surmonter cette nervosité ? F : Entraîne-toi plusieurs fois comme au vrai examen avant le jour J, quand tu seras habitué, tu ne seras plus nerveux.",
+   "question_fr": "Selon la femme, pourquoi l'homme a-t-il échoué à l'examen ?",
+   "options": [
+    "练得太少",
+    "技术不好",
+    "车有问题",
+    "太紧张"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-long_mcq-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "公司下个月要派几个人去上海参加培训，你想去吗？"
+    },
+    {
+     "s": "m",
+     "t": "想去是想去，可是培训要一个星期，我手里的工作怎么办？"
+    },
+    {
+     "s": "f",
+     "t": "经理说了，参加培训的人，工作可以先交给同事。"
+    },
+    {
+     "s": "m",
+     "t": "那太好了，我马上报名。"
+    }
+   ],
+   "question": "男的最后决定怎么做？",
+   "fr": "F : Le mois prochain, l'entreprise envoie plusieurs personnes en formation à Shanghai, tu veux y aller ? H : J'aimerais bien, mais la formation dure une semaine, comment faire pour mon travail en cours ? F : Le directeur a dit que ceux qui partent en formation peuvent confier leur travail à leurs collègues. H : Parfait, je m'inscris tout de suite.",
+   "question_fr": "Que décide finalement l'homme ?",
+   "options": [
+    "不去培训",
+    "让同事去",
+    "先做完工作再说",
+    "报名参加培训"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-long_mcq-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "孩子明年上小学，你选好学校了吗？"
+    },
+    {
+     "s": "f",
+     "t": "看了几所，离家近的那所教学质量一般，好的那所又太远。"
+    },
+    {
+     "s": "m",
+     "t": "我觉得小学阶段，离家近更重要，孩子能多睡一会儿。"
+    },
+    {
+     "s": "f",
+     "t": "你说得对，那就选近的吧。"
+    }
+   ],
+   "question": "男的认为选学校时什么更重要？",
+   "fr": "H : Ton enfant entre à l'école primaire l'an prochain, tu as choisi l'école ? F : J'en ai visité plusieurs : celle près de chez nous est moyenne, et la bonne est trop loin. H : Je trouve qu'au primaire, la proximité compte davantage, l'enfant peut dormir un peu plus. F : Tu as raison, choisissons la plus proche.",
+   "question_fr": "Selon l'homme, qu'est-ce qui compte le plus dans le choix de l'école ?",
+   "options": [
+    "离家近",
+    "学校大",
+    "老师有名",
+    "教学质量好"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-long_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "妈，我给您买了个新手机，字特别大，看着很清楚。"
+    },
+    {
+     "s": "f",
+     "t": "太贵了吧，我原来的还能用。"
+    },
+    {
+     "s": "m",
+     "t": "原来的太旧了，电池半天就没电。这个我教您用，很简单。"
+    },
+    {
+     "s": "f",
+     "t": "那好吧，你慢慢教，我记性不好。"
+    }
+   ],
+   "question": "男的为什么给妈妈买新手机？",
+   "fr": "H : Maman, je t'ai acheté un nouveau téléphone, les caractères sont très grands, on les lit très clairement. F : C'est trop cher, l'ancien marche encore. H : L'ancien est trop vieux, la batterie ne tient qu'une demi-journée. Celui-ci, je vais t'apprendre à t'en servir, c'est très simple. F : D'accord, apprends-moi lentement, je n'ai pas bonne mémoire.",
+   "question_fr": "Pourquoi l'homme a-t-il acheté un nouveau téléphone à sa mère ?",
+   "options": [
+    "新手机便宜",
+    "妈妈想要新手机",
+    "旧手机电池不行了",
+    "旧手机丢了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-long_mcq-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "我想把健身卡退了，最近工作太忙，根本没时间去。"
+    },
+    {
+     "s": "f",
+     "t": "先生，这张卡已经用了半年了，退的话只能退一半的钱。"
+    },
+    {
+     "s": "m",
+     "t": "一半就一半吧，总比放在那儿浪费好。"
+    },
+    {
+     "s": "f",
+     "t": "好的，请您填一下这个表。"
+    }
+   ],
+   "question": "男的为什么要退健身卡？",
+   "fr": "H : Je voudrais résilier ma carte de salle de sport, je suis trop occupé par le travail ces temps-ci, je n'ai pas le temps d'y aller. F : Monsieur, cette carte a déjà été utilisée six mois, en cas de résiliation on ne rembourse que la moitié. H : La moitié, soit, c'est toujours mieux que de la laisser perdre. F : D'accord, remplissez ce formulaire, s'il vous plaît.",
+   "question_fr": "Pourquoi l'homme veut-il résilier sa carte de sport ?",
+   "options": [
+    "健身房太远",
+    "他受伤了",
+    "没时间去健身",
+    "卡太贵了"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-long_mcq-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "面试结果出来了吗？"
+    },
+    {
+     "s": "m",
+     "t": "还没呢，说是这周五之前通知。我等得都有点儿着急了。"
+    },
+    {
+     "s": "f",
+     "t": "别急，你条件那么好，肯定没问题。"
+    },
+    {
+     "s": "m",
+     "t": "希望吧，要是这次不行，我就得重新找了。"
+    }
+   ],
+   "question": "男的现在是什么心情？",
+   "fr": "F : Les résultats de l'entretien sont sortis ? H : Pas encore, on m'a dit avant vendredi. Je commence à m'impatienter à force d'attendre. F : Ne t'inquiète pas, avec ton profil, ce sera sûrement bon. H : Espérons-le, si ça ne marche pas cette fois, je devrai recommencer à chercher.",
+   "question_fr": "Dans quel état d'esprit est l'homme ?",
+   "options": [
+    "很生气",
+    "不在乎",
+    "很高兴",
+    "有点儿着急"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-long_mcq-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "你们搬家公司周六有时间吗？我要从城东搬到城西。"
+    },
+    {
+     "s": "f",
+     "t": "周六上午已经排满了，下午三点以后可以吗？"
+    },
+    {
+     "s": "m",
+     "t": "下午也行，不过我的东西比较多，有一架钢琴。"
+    },
+    {
+     "s": "f",
+     "t": "钢琴我们有专门的工具，您放心，多派两个人就行。"
+    }
+   ],
+   "question": "关于搬家，可以知道什么？",
+   "fr": "H : Votre entreprise de déménagement est-elle libre samedi ? Je déménage de l'est à l'ouest de la ville. F : Samedi matin, c'est déjà complet ; après quinze heures, ça vous va ? H : L'après-midi me va, mais j'ai beaucoup d'affaires, dont un piano. F : Pour le piano, nous avons des outils spéciaux, ne vous inquiétez pas, nous enverrons deux personnes de plus.",
+   "question_fr": "Que sait-on du déménagement ?",
+   "options": [
+    "周六下午搬家",
+    "公司不搬钢琴",
+    "男的没有钢琴",
+    "周六上午搬家"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "5-long_mcq-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "我家猫最近不爱吃东西，还总是睡觉，是不是生病了？"
+    },
+    {
+     "s": "m",
+     "t": "它多大了？要是年纪大了，活动量减少是正常的。"
+    },
+    {
+     "s": "f",
+     "t": "才三岁，以前特别活泼。"
+    },
+    {
+     "s": "m",
+     "t": "那最好带它来检查一下，看看是不是肚子不舒服。"
+    }
+   ],
+   "question": "男的建议女的怎么做？",
+   "fr": "F : Mon chat n'aime plus manger ces derniers temps et dort tout le temps, est-il malade ? H : Quel âge a-t-il ? S'il est âgé, c'est normal qu'il bouge moins. F : Il n'a que trois ans, avant il était très vif. H : Alors mieux vaut l'amener pour un examen, voir s'il a mal au ventre.",
+   "question_fr": "Que conseille l'homme à la femme ?",
+   "options": [
+    "让猫多睡觉",
+    "带猫去检查",
+    "不用管它",
+    "给猫换食物"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "5-long_mcq-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "long_mcq",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "我想买套房子，可是首付还差一点儿。"
+    },
+    {
+     "s": "f",
+     "t": "你可以先借公积金的钱，利息比银行的低很多。"
+    },
+    {
+     "s": "m",
+     "t": "我工作才两年，能借多少？"
+    },
+    {
+     "s": "f",
+     "t": "要看你每个月交多少，我帮你算一下。"
+    }
+   ],
+   "question": "女的建议男的怎么做？",
+   "fr": "H : Je voudrais acheter un appartement, mais il me manque un peu pour l'apport. F : Tu peux d'abord emprunter via le fonds de logement, les intérêts sont bien plus bas qu'à la banque. H : Je ne travaille que depuis deux ans, combien puis-je emprunter ? F : Ça dépend de ce que tu verses chaque mois, je vais te calculer ça.",
+   "question_fr": "Que conseille la femme à l'homme ?",
+   "options": [
+    "买小一点儿的房子",
+    "再等几年",
+    "借公积金的钱",
+    "向朋友借钱"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-long_mcq-020",
    "versions": [
     "2.0",
     "3.0"
@@ -18978,6 +20812,192 @@
    ]
   },
   {
+   "type": "passage_group",
+   "level": 5,
+   "audio": [
+    {
+     "s": "f",
+     "t": "王师傅，您这家面馆开了快三十年了，客人为什么一直这么多？"
+    },
+    {
+     "s": "m",
+     "t": "说实话，办法就两个：一是面条每天现做，不用买来的；二是价格三十年只涨过三次，邻居们都吃得起。"
+    },
+    {
+     "s": "f",
+     "t": "可是现在房租越来越贵，您不担心吗？"
+    },
+    {
+     "s": "m",
+     "t": "担心也没用。去年房东想涨房租，邻居们一起帮我说话，最后只涨了一点儿。做生意，靠的就是大家的信任。"
+    }
+   ],
+   "fr": "F : Monsieur Wang, votre restaurant de nouilles est ouvert depuis presque trente ans, pourquoi y a-t-il toujours autant de clients ? H : À vrai dire, le secret tient en deux choses : les nouilles sont faites maison chaque jour, jamais achetées, et les prix n'ont augmenté que trois fois en trente ans, les gens du quartier peuvent se les permettre. F : Mais les loyers sont de plus en plus chers, ça ne vous inquiète pas ? H : S'inquiéter ne sert à rien. L'an dernier, le propriétaire voulait augmenter le loyer, les voisins ont parlé pour moi et finalement il n'a augmenté qu'un peu. Dans le commerce, tout repose sur la confiance des gens.",
+   "items": [
+    {
+     "question": "面馆客人多的原因是什么？",
+     "question_fr": "Pourquoi le restaurant a-t-il autant de clients ?",
+     "options": [
+      "地方大",
+      "位置在市中心",
+      "广告做得好",
+      "面条现做而且价格便宜"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "去年房租的事最后怎么解决的？",
+     "question_fr": "Comment le problème du loyer a-t-il été réglé l'an dernier ?",
+     "options": [
+      "面馆搬了家",
+      "王师傅借了钱",
+      "房东没涨房租",
+      "邻居帮忙说话，只涨了一点儿"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "王师傅认为做生意靠什么？",
+     "question_fr": "Selon M. Wang, sur quoi repose le commerce ?",
+     "options": [
+      "运气",
+      "大家的信任",
+      "好的广告",
+      "便宜的房租"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "5-passage_group-013",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 5,
+   "audio": [
+    {
+     "s": "n",
+     "t": "这几年，越来越多的年轻人喜欢晚上跑步。有人说，白天工作太忙，只有晚上才有时间；也有人说，晚上凉快，跑起来更舒服。我们社区去年成立了一个夜跑小组，开始只有五个人，现在已经有八十多人了。大家每个星期跑三次，跑完以后一起拉伸、聊天。组长小刘说，夜跑最大的好处不是减肥，而是认识了很多邻居。以前大家住在一个小区却互不认识，现在谁家有事，在群里说一声，就有人帮忙。"
+    }
+   ],
+   "fr": "Ces dernières années, de plus en plus de jeunes aiment courir le soir. Certains disent qu'ils sont trop occupés le jour et n'ont de temps que le soir ; d'autres que le soir il fait plus frais et qu'on court plus agréablement. L'an dernier, notre résidence a créé un groupe de course du soir : au début ils n'étaient que cinq, ils sont maintenant plus de quatre-vingts. Tout le monde court trois fois par semaine, puis on s'étire et on discute ensemble. Xiao Liu, le responsable, dit que le plus grand bénéfice n'est pas de maigrir, mais d'avoir fait connaissance avec beaucoup de voisins. Avant, on habitait la même résidence sans se connaître ; maintenant, si quelqu'un a un souci, il le dit dans le groupe et on vient l'aider.",
+   "items": [
+    {
+     "question": "年轻人为什么喜欢晚上跑步？",
+     "question_fr": "Pourquoi les jeunes aiment-ils courir le soir ?",
+     "options": [
+      "白天没时间，晚上凉快",
+      "白天空气不好",
+      "晚上人少",
+      "晚上跑得更快"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "夜跑小组现在有多少人？",
+     "question_fr": "Combien de personnes compte maintenant le groupe de course du soir ?",
+     "options": [
+      "三十多人",
+      "五个人",
+      "一百多人",
+      "八十多人"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "小刘认为夜跑最大的好处是什么？",
+     "question_fr": "Selon Xiao Liu, quel est le plus grand bénéfice de la course du soir ?",
+     "options": [
+      "睡得更好",
+      "减肥",
+      "提高了跑步速度",
+      "认识了很多邻居"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-passage_group-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 5,
+   "audio": [
+    {
+     "s": "m",
+     "t": "小张，听说你每个周末都去图书馆做志愿者，具体做什么？"
+    },
+    {
+     "s": "f",
+     "t": "主要是帮老人用手机借书，还给小朋友讲故事。"
+    },
+    {
+     "s": "m",
+     "t": "不累吗？周末本来是休息的时间。"
+    },
+    {
+     "s": "f",
+     "t": "刚开始有点儿累，后来发现，老人学会用手机以后特别高兴，我也跟着高兴。而且讲故事的时候，我自己也读了很多以前没看过的书。"
+    }
+   ],
+   "fr": "H : Xiao Zhang, il paraît que tu es bénévole à la bibliothèque tous les week-ends, tu fais quoi exactement ? F : Surtout aider les personnes âgées à emprunter des livres avec leur téléphone, et raconter des histoires aux enfants. H : Ce n'est pas fatigant ? Le week-end, c'est fait pour se reposer. F : Au début un peu, mais ensuite j'ai découvert que les personnes âgées sont tellement contentes quand elles apprennent à utiliser leur téléphone que ça me rend heureuse aussi. Et en racontant des histoires, j'ai moi-même lu beaucoup de livres que je n'avais jamais lus.",
+   "items": [
+    {
+     "question": "小张在图书馆做什么？",
+     "question_fr": "Que fait Xiao Zhang à la bibliothèque ?",
+     "options": [
+      "打扫卫生",
+      "帮老人用手机借书，给孩子讲故事",
+      "整理书架",
+      "卖书"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "小张为什么愿意继续做志愿者？",
+     "question_fr": "Pourquoi Xiao Zhang veut-elle continuer le bénévolat ?",
+     "options": [
+      "帮助别人让她高兴，自己也读了书",
+      "图书馆离家近",
+      "周末没事做",
+      "有工资"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "关于小张，可以知道什么？",
+     "question_fr": "Que sait-on de Xiao Zhang ?",
+     "options": [
+      "她刚毕业",
+      "她是图书馆的员工",
+      "她不喜欢孩子",
+      "她周末去做志愿者"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-passage_group-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "reorder",
    "level": 5,
    "words": [
@@ -19295,6 +21315,161 @@
    ],
    "fr": "Ces données sont toutes réelles.",
    "id": "5-reorder-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "捐给了",
+    "他",
+    "山区的小学",
+    "所有的钱",
+    "都",
+    "把"
+   ],
+   "answers": [
+    "他把所有的钱都捐给了山区的小学。"
+   ],
+   "fr": "Il a donné tout son argent à l'école primaire de la région montagneuse.",
+   "id": "5-reorder-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "连",
+    "这件事",
+    "三岁的小孩",
+    "都",
+    "知道"
+   ],
+   "answers": [
+    "这件事连三岁的小孩都知道。"
+   ],
+   "fr": "Même un enfant de trois ans est au courant de cette affaire.",
+   "id": "5-reorder-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "就一定能成功",
+    "只要",
+    "努力",
+    "你"
+   ],
+   "answers": [
+    "只要你努力，就一定能成功。"
+   ],
+   "fr": "Pourvu que tu fasses des efforts, tu réussiras à coup sûr.",
+   "id": "5-reorder-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "而且",
+    "他",
+    "说得很流利",
+    "不但",
+    "会说中文"
+   ],
+   "answers": [
+    "他不但会说中文，而且说得很流利。"
+   ],
+   "fr": "Non seulement il parle chinois, mais il le parle couramment.",
+   "id": "5-reorder-020",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "就给你打电话",
+    "我",
+    "一到家"
+   ],
+   "answers": [
+    "我一到家就给你打电话。"
+   ],
+   "fr": "Dès que j'arriverai à la maison, je t'appellerai.",
+   "id": "5-reorder-021",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "买的",
+    "这件",
+    "衣服",
+    "是",
+    "在网上"
+   ],
+   "answers": [
+    "这件衣服是在网上买的。"
+   ],
+   "fr": "Ce vêtement a été acheté en ligne.",
+   "id": "5-reorder-022",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "使我明白了",
+    "老师的话",
+    "努力的重要性"
+   ],
+   "answers": [
+    "老师的话使我明白了努力的重要性。"
+   ],
+   "fr": "Les paroles du professeur m'ont fait comprendre l'importance de l'effort.",
+   "id": "5-reorder-023",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "reorder",
+   "level": 5,
+   "words": [
+    "减少浪费",
+    "我们",
+    "保护环境",
+    "应该"
+   ],
+   "answers": [
+    "我们应该保护环境，减少浪费。"
+   ],
+   "fr": "Nous devons protéger l'environnement et réduire le gaspillage.",
+   "id": "5-reorder-024",
    "versions": [
     "2.0",
     "3.0"
@@ -19729,6 +21904,112 @@
    ]
   },
   {
+   "type": "cloze",
+   "level": 5,
+   "text": "我家附近有一家旧书店，老板姓陈，今年六十多岁。他收书的时候从来不{1}价钱高低，而是先看书保存得好不好。有人问他为什么，他说，书和人一样，{2}被好好对待，才能活得久。店里有个小小的{3}，放着几十年前的老杂志，年轻人觉得很新鲜。陈老板常说，卖旧书赚不了大钱，但每天能和爱书的人聊天，他觉得这份工作特别{4}。",
+   "fr": "Près de chez moi, il y a une librairie d'occasion dont le patron, M. Chen, a plus de soixante ans. Quand il rachète des livres, il ne se soucie jamais du prix, il regarde d'abord s'ils sont en bon état. Quand on lui demande pourquoi, il répond que les livres, comme les gens, ne vivent longtemps que si on les traite bien. Dans un petit coin du magasin sont rangés de vieux magazines d'il y a plusieurs dizaines d'années, que les jeunes trouvent très originaux. M. Chen dit souvent que vendre de vieux livres ne rapporte pas grand-chose, mais que discuter chaque jour avec des amoureux des livres rend ce travail particulièrement plein de sens.",
+   "items": [
+    {
+     "options": [
+      "提高",
+      "改变",
+      "在乎",
+      "降低"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "只要",
+      "尽管",
+      "无论",
+      "只有"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "院子",
+      "角落",
+      "窗口",
+      "楼梯"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "有意义",
+      "辛苦",
+      "危险",
+      "无聊"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "5-cloze-007",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 5,
+   "text": "现在很多人一天到晚看着手机，眼睛很容易{1}。医生建议，看二十分钟手机，就应该抬头看一会儿远处，让眼睛{2}一下。另外，晚上关灯以后最好不要看手机，因为在黑暗中手机特别{3}，对眼睛的伤害更大。其实，保护眼睛并不难，关键是{4}好习惯。",
+   "fr": "Aujourd'hui, beaucoup de gens regardent leur téléphone du matin au soir, et leurs yeux se fatiguent facilement. Les médecins conseillent, après vingt minutes d'écran, de lever la tête et de regarder au loin un moment pour reposer les yeux. En outre, le soir, après avoir éteint la lumière, mieux vaut ne pas regarder son téléphone, car dans le noir l'écran paraît particulièrement lumineux et nuit davantage aux yeux. En fait, protéger ses yeux n'est pas difficile : l'essentiel est de prendre de bonnes habitudes.",
+   "items": [
+    {
+     "options": [
+      "清楚",
+      "累",
+      "高兴",
+      "年轻"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "运动",
+      "工作",
+      "学习",
+      "休息"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "大",
+      "暗",
+      "亮",
+      "小"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "检查",
+      "养成",
+      "忘记",
+      "放弃"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "5-cloze-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
    "type": "order",
    "level": 5,
    "segments": [
@@ -19819,6 +22100,54 @@
    ],
    "fr": "Le panda est un animal propre à la Chine, qui vit surtout dans les régions montagneuses du Sichuan, du Shaanxi, etc. Il est très mignon : son corps est noir et blanc, et ses yeux sont entourés de deux cercles noirs, comme s'il portait des lunettes. Sa nourriture préférée est le bambou : un panda adulte en mange plus de dix kilos par jour et passe le plus clair de son temps à manger et dormir. À cause de la destruction de son habitat, les pandas sauvages ont été très peu nombreux, au point d'être un temps menacés d'extinction. Après des années de protection, leur nombre augmente peu à peu, et de plus en plus de gens s'intéressent à eux.",
    "id": "5-order-004",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 5,
+   "segments": [
+    "王奶奶一个人住，儿女都在外地，她每天做饭很不方便，常常随便吃一点。",
+    "后来，饭馆又增加了送饭服务，行动不方便的老人也能吃上热饭。",
+    "饭馆开业那天，来了五十多位老人，大家一边吃饭一边聊天，特别热闹。",
+    "现在，这家饭馆成了老人们每天见面的地方，王奶奶说，这里比家里还热闹。",
+    "社区工作人员了解情况后，决定在小区里开一家小饭馆，专门为老人做饭。"
+   ],
+   "answer": [
+    0,
+    4,
+    2,
+    1,
+    3
+   ],
+   "fr": "Grand-mère Wang vit seule, ses enfants sont loin, et cuisiner chaque jour lui est pénible : elle mange souvent n'importe quoi. Après avoir compris la situation, les employés du quartier ont décidé d'ouvrir une petite cantine dans la résidence, spécialement pour cuisiner pour les personnes âgées. Le jour de l'ouverture, plus de cinquante personnes âgées sont venues, mangeant et discutant dans une ambiance très animée. Plus tard, la cantine a ajouté un service de livraison de repas, pour que les personnes âgées qui se déplacent difficilement puissent aussi manger chaud. Aujourd'hui, cette cantine est devenue le lieu de rendez-vous quotidien des personnes âgées, et grand-mère Wang dit qu'il y règne plus d'animation qu'à la maison.",
+   "id": "5-order-005",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "order",
+   "level": 5,
+   "segments": [
+    "刚开始，管理人员担心夜里没人来，没想到第一个月就有上千人来读书。",
+    "去年，图书馆决定试一试，选了一间阅览室，二十四小时开放。",
+    "现在，越来越多的城市开始学习这种做法，让图书馆真正成为大家的书房。",
+    "来的人里，有准备考试的学生，也有上夜班的工人，还有睡不着觉的老人。",
+    "以前，这座城市的图书馆晚上八点就关门，很多上班族下班后没时间去。"
+   ],
+   "answer": [
+    4,
+    1,
+    0,
+    3,
+    2
+   ],
+   "fr": "Avant, la bibliothèque de cette ville fermait à vingt heures, et beaucoup de salariés n'avaient pas le temps d'y aller après le travail. L'an dernier, la bibliothèque a décidé d'essayer : elle a choisi une salle de lecture et l'a ouverte vingt-quatre heures sur vingt-quatre. Au début, les responsables craignaient que personne ne vienne la nuit, mais dès le premier mois, plus d'un millier de personnes sont venues lire. Parmi elles, des étudiants préparant des examens, des ouvriers travaillant de nuit et des personnes âgées qui n'arrivaient pas à dormir. Aujourd'hui, de plus en plus de villes adoptent cette pratique, pour que la bibliothèque devienne vraiment le bureau de tout le monde.",
+   "id": "5-order-006",
    "versions": [
     "2.0",
     "3.0"
@@ -20113,6 +22442,132 @@
    "options_fr": [],
    "answer": 3,
    "id": "5-read_mcq-014",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "很多人记单词的时候喜欢一天背一百个，第二天却忘了一大半。其实，人的记忆需要重复：今天学的内容，明天复习一次，一周后再复习一次，就不容易忘了。与其一次学很多，不如每天学一点儿，坚持复习。",
+   "question": "根据这段话，记单词的好方法是：",
+   "fr": "Beaucoup de gens aiment apprendre cent mots en un jour, mais en oublient plus de la moitié le lendemain. En fait, la mémoire a besoin de répétition : ce qu'on apprend aujourd'hui, on le révise demain, puis une semaine plus tard, et on le retient bien mieux. Plutôt que d'apprendre beaucoup d'un coup, mieux vaut apprendre un peu chaque jour et réviser avec constance.",
+   "question_fr": "★ D'après ce passage, la bonne méthode pour retenir les mots est :",
+   "options": [
+    "只背不复习",
+    "一天背很多",
+    "分几次复习",
+    "睡觉前背"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-015",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "夏天，城市里有树的地方明显比没树的地方凉快。研究发现，一棵大树周围的温度可以比马路中间低好几度。所以，很多城市在修路的时候，都会尽量保留原来的老树，而不是全部去掉再种新的。",
+   "question": "根据这段话，可以知道：",
+   "fr": "En été, les endroits de la ville où il y a des arbres sont nettement plus frais que ceux sans arbres. Des recherches montrent que la température autour d'un grand arbre peut être de plusieurs degrés inférieure à celle du milieu de la rue. C'est pourquoi, quand beaucoup de villes refont leurs rues, elles essaient de garder les vieux arbres plutôt que de tout couper pour replanter.",
+   "question_fr": "★ D'après ce passage, on sait que :",
+   "options": [
+    "城市里不需要树",
+    "新树比老树好",
+    "修路时要去掉老树",
+    "大树能让周围变凉快"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-read_mcq-016",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "有些家长觉得孩子睡得越少，学习的时间就越多。其实，睡眠对孩子的记忆非常重要。晚上睡得好的孩子，第二天上课注意力更集中，学的东西也不容易忘。让孩子熬夜学习，往往没有好处。",
+   "question": "这段话主要想告诉家长什么？",
+   "fr": "Certains parents pensent que moins un enfant dort, plus il a de temps pour étudier. En fait, le sommeil est très important pour la mémoire des enfants. Un enfant qui dort bien la nuit est plus concentré en classe le lendemain et retient mieux ce qu'il apprend. Faire veiller un enfant tard pour étudier est souvent contre-productif.",
+   "question_fr": "★ Que veut surtout dire ce passage aux parents ?",
+   "options": [
+    "学习比睡觉重要",
+    "孩子应该少睡觉",
+    "孩子需要睡好觉",
+    "孩子不喜欢睡觉"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-017",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "以前，人们不用的东西只能扔掉。现在，通过二手平台，旧手机、旧衣服、旧家具都能卖给需要的人。买的人花钱少，卖的人也能赚一点儿，还减少了浪费。难怪二手平台越来越受欢迎。",
+   "question": "二手平台受欢迎的原因是：",
+   "fr": "Avant, les objets dont on ne se servait plus ne pouvaient qu'être jetés. Aujourd'hui, grâce aux plateformes d'occasion, vieux téléphones, vêtements et meubles peuvent être vendus à ceux qui en ont besoin. L'acheteur dépense peu, le vendeur gagne un peu d'argent, et le gaspillage diminue. Pas étonnant que ces plateformes aient de plus en plus de succès.",
+   "question_fr": "★ Les plateformes d'occasion sont populaires parce que :",
+   "options": [
+    "东西都是新的",
+    "价格比商店贵",
+    "只有年轻人用",
+    "对买卖双方都有好处，还减少浪费"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "5-read_mcq-018",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "心情不好的时候，很多人喜欢吃东西或者睡觉，其实运动可能是更好的办法。跑步、游泳的时候，身体会产生一种让人快乐的物质。哪怕只是快走二十分钟，心情也会明显变好。",
+   "question": "根据这段话，心情不好时可以：",
+   "fr": "Quand on est de mauvaise humeur, beaucoup de gens aiment manger ou dormir ; en fait, le sport est peut-être une meilleure solution. Quand on court ou qu'on nage, le corps produit une substance qui rend heureux. Même une marche rapide de vingt minutes améliore nettement l'humeur.",
+   "question_fr": "★ D'après ce passage, quand on est de mauvaise humeur, on peut :",
+   "options": [
+    "多吃东西",
+    "不出门",
+    "去运动",
+    "睡一整天"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-019",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_mcq",
+   "level": 5,
+   "text": "中国每个地方都有自己的方言，方言里藏着当地的历史和生活习惯。现在，会说方言的年轻人越来越少了。一些城市开始在学校里开方言课，还把方言用在地铁报站里，希望年轻人不要忘记家乡话。",
+   "question": "一些城市开方言课，是为了：",
+   "fr": "Chaque région de Chine a son dialecte, qui renferme l'histoire et les habitudes de vie locales. Aujourd'hui, les jeunes qui parlent le dialecte sont de moins en moins nombreux. Certaines villes commencent à proposer des cours de dialecte à l'école et à l'utiliser dans les annonces du métro, en espérant que les jeunes n'oublieront pas la langue de leur pays natal.",
+   "question_fr": "★ Certaines villes ouvrent des cours de dialecte pour :",
+   "options": [
+    "让方言消失",
+    "吸引游客",
+    "让年轻人记住家乡话",
+    "让学生少学普通话"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "5-read_mcq-020",
    "versions": [
     "2.0",
     "3.0"
@@ -20529,6 +22984,251 @@
     }
    ],
    "id": "5-read_passage-008",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "李老师今年五十二岁，在山里的小学教了三十年书。刚来的时候，学校只有两间教室，下雨天房子上面还会漏水，学生们要一边上课一边躲雨。李老师白天教书，晚上就自己修房子、做桌椅。后来，政府给学校盖了新楼，还装上了电脑。可是李老师发现，山里的孩子很少去外面的世界看看，于是每个暑假，他都带学生去城里参观博物馆和大学。他说：“书本上的知识重要，让孩子知道世界有多大，更重要。”现在，他的学生里已经有人当了医生、老师，还有人回到山里，和他一起教书。",
+   "fr": "M. Li a cinquante-deux ans et enseigne depuis trente ans dans une école primaire de montagne. À son arrivée, l'école n'avait que deux salles de classe ; les jours de pluie, le toit fuyait et les élèves devaient éviter la pluie pendant les cours. M. Li enseignait le jour et, le soir, réparait lui-même le toit et fabriquait tables et chaises. Plus tard, le gouvernement a construit un nouveau bâtiment et installé des ordinateurs. Mais M. Li s'est aperçu que les enfants de la montagne allaient rarement voir le monde extérieur ; chaque été, il emmène donc ses élèves visiter des musées et des universités en ville. Il dit : « Les connaissances des livres sont importantes, mais montrer aux enfants la grandeur du monde l'est encore plus. » Aujourd'hui, parmi ses élèves, certains sont devenus médecins ou enseignants, et d'autres sont revenus dans la montagne enseigner avec lui.",
+   "items": [
+    {
+     "question": "李老师刚到学校时，学校怎么样？",
+     "question_fr": "★ Comment était l'école à l'arrivée de M. Li ?",
+     "options": [
+      "教室少，房子漏水",
+      "在城里",
+      "有新楼和电脑",
+      "学生很多"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "李老师每个暑假带学生去城里，是为了什么？",
+     "question_fr": "★ Pourquoi M. Li emmène-t-il ses élèves en ville chaque été ?",
+     "options": [
+      "让他们买东西",
+      "让他们看看外面的世界",
+      "让他们学电脑",
+      "让他们参加比赛"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "关于李老师的学生，可以知道什么？",
+     "question_fr": "★ Que sait-on des élèves de M. Li ?",
+     "options": [
+      "都当了老师",
+      "有人回来和他一起教书",
+      "都离开了山里",
+      "没人上大学"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "5-read_passage-009",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "这座城市的老火车站建于一百多年前，十年前新站建成以后，老站就停用了。有人建议把它拆掉，盖一个商场；也有人觉得，这么有历史的建筑拆了太可惜。最后，市政府决定把老站改成一座博物馆。原来的候车大厅变成了展厅，旧站台上停着一列老火车，参观的人可以走进车厢，看看几十年前的座位和行李架。开馆以后，这里成了年轻人最喜欢拍照的地方之一。负责博物馆的张女士说：“建筑活着，不只是因为它旧，而是因为人们还愿意走进来，听它的故事。”",
+   "fr": "L'ancienne gare de cette ville a été construite il y a plus de cent ans ; il y a dix ans, après l'ouverture de la nouvelle gare, l'ancienne a cessé d'être utilisée. Certains proposaient de la démolir pour construire un centre commercial ; d'autres trouvaient dommage de détruire un bâtiment si chargé d'histoire. Finalement, la municipalité a décidé d'en faire un musée. L'ancien hall d'attente est devenu une salle d'exposition, et sur le vieux quai stationne un train ancien dont on peut visiter les wagons pour voir les sièges et les porte-bagages d'il y a plusieurs dizaines d'années. Depuis son ouverture, c'est devenu un des lieux préférés des jeunes pour prendre des photos. Mme Zhang, responsable du musée, dit : « Un bâtiment est vivant non pas seulement parce qu'il est vieux, mais parce que les gens veulent encore y entrer pour écouter son histoire. »",
+   "items": [
+    {
+     "question": "老火车站现在变成了什么？",
+     "question_fr": "★ Qu'est devenue l'ancienne gare ?",
+     "options": [
+      "博物馆",
+      "新火车站",
+      "停车场",
+      "商场"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "参观的人在博物馆里可以做什么？",
+     "question_fr": "★ Que peuvent faire les visiteurs dans le musée ?",
+     "options": [
+      "开火车",
+      "坐火车去旅行",
+      "走进老火车的车厢",
+      "买火车票"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "张女士认为建筑“活着”的原因是什么？",
+     "question_fr": "★ Selon Mme Zhang, pourquoi un bâtiment est-il « vivant » ?",
+     "options": [
+      "它很大",
+      "它在市中心",
+      "它很旧",
+      "人们愿意走进来听它的故事"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-read_passage-010",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "小周大学毕业后没有留在城里工作，而是回到了家乡。他的家乡出产很多苹果，可是以前果农只能把苹果卖给中间商，价格被压得很低。小周在网上开了一家店，直接把苹果卖给城里的客人。他还拍了很多视频，介绍果园里的生活，吸引了不少人来看。第一年，他帮全村卖出了两倍的苹果，果农的收入也提高了。有人问他，大学生回农村是不是浪费，他笑着说：“在哪里工作不重要，重要的是能不能用学到的东西，帮助身边的人。”",
+   "fr": "Après l'université, Xiao Zhou n'est pas resté travailler en ville : il est rentré dans son village natal. Sa région produit beaucoup de pommes, mais avant, les cultivateurs ne pouvaient les vendre qu'à des intermédiaires, qui imposaient des prix très bas. Xiao Zhou a ouvert une boutique en ligne et vend directement les pommes aux clients des villes. Il a aussi tourné beaucoup de vidéos présentant la vie dans les vergers, ce qui lui a attiré de nombreux abonnés. La première année, il a aidé tout le village à vendre deux fois plus de pommes, et les revenus des cultivateurs ont augmenté. Quand on lui demande si un diplômé qui retourne à la campagne, ce n'est pas du gaspillage, il répond en riant : « Peu importe où l'on travaille, l'important est de pouvoir aider les gens autour de soi avec ce qu'on a appris. »",
+   "items": [
+    {
+     "question": "以前果农卖苹果有什么问题？",
+     "question_fr": "★ Quel problème les cultivateurs avaient-ils avant pour vendre leurs pommes ?",
+     "options": [
+      "运输太慢",
+      "苹果不好吃",
+      "只能卖给中间商，价格低",
+      "没人买苹果"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "小周是怎么卖苹果的？",
+     "question_fr": "★ Comment Xiao Zhou vend-il les pommes ?",
+     "options": [
+      "在城里开水果店",
+      "卖给中间商",
+      "在网上直接卖给客人",
+      "卖给超市"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "小周对回农村工作有什么看法？",
+     "question_fr": "★ Que pense Xiao Zhou du retour travailler à la campagne ?",
+     "options": [
+      "因为城里工作难找",
+      "是浪费时间",
+      "只是暂时的",
+      "能帮助身边的人就好"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-read_passage-011",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "刘奶奶今年七十八岁，是这条街上有名的剪纸艺人。一张普通的红纸，在她手里几分钟就变成了一只小鸟或者一朵花。她从十岁开始跟母亲学剪纸，剪了快七十年。以前，过年的时候家家户户都贴剪纸；现在，买的人少了，年轻人也不太愿意学。刘奶奶没有放弃，她在社区活动中心开了一个免费的班，每个星期六教孩子们剪纸。她说：“手艺不能只放在我一个人手里，孩子们学会了，这门手艺才能传下去。”现在，她的学生已经有三十多个了。",
+   "fr": "Grand-mère Liu a soixante-dix-huit ans et c'est une artiste du papier découpé célèbre dans cette rue. Une simple feuille de papier rouge devient entre ses mains, en quelques minutes, un petit oiseau ou une fleur. Elle a commencé à apprendre auprès de sa mère à dix ans et découpe depuis près de soixante-dix ans. Avant, au Nouvel An, toutes les familles collaient des papiers découpés ; aujourd'hui, les acheteurs sont moins nombreux et les jeunes n'ont guère envie d'apprendre. Grand-mère Liu n'a pas abandonné : elle a ouvert un cours gratuit au centre d'activités du quartier et enseigne le papier découpé aux enfants chaque samedi. Elle dit : « Un savoir-faire ne peut pas rester entre mes seules mains ; si les enfants l'apprennent, il pourra se transmettre. » Elle a maintenant plus de trente élèves.",
+   "items": [
+    {
+     "question": "刘奶奶跟谁学的剪纸？",
+     "question_fr": "★ Auprès de qui grand-mère Liu a-t-elle appris le papier découpé ?",
+     "options": [
+      "奶奶",
+      "母亲",
+      "邻居",
+      "老师"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "现在剪纸遇到了什么问题？",
+     "question_fr": "★ Quel problème le papier découpé rencontre-t-il aujourd'hui ?",
+     "options": [
+      "剪刀不好买",
+      "买的人少，年轻人不太愿意学",
+      "红纸太贵",
+      "没人知道剪纸"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "刘奶奶为什么开免费的班？",
+     "question_fr": "★ Pourquoi grand-mère Liu a-t-elle ouvert un cours gratuit ?",
+     "options": [
+      "打发时间",
+      "赚钱",
+      "认识新朋友",
+      "让手艺传下去"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "5-read_passage-012",
+   "versions": [
+    "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 5,
+   "text": "每个月的第一个星期六，我们小区的广场上都有一个旧物交换市集。居民们把家里不用的书、玩具、衣服拿出来，放在桌子上，不卖钱，只交换。一本旧小说可以换一个玩具汽车，一件小了的衣服可以换一盆花。市集是三年前由几位退休老师办起来的，开始只有十几个人，现在每次都有上百人参加。孩子们最喜欢这里，他们用自己看完的书换新故事，还学会了和别人商量。组织者王老师说：“东西旧了不等于没用了，换一换，它又有了新主人。”",
+   "fr": "Le premier samedi de chaque mois, la place de notre résidence accueille un marché d'échange d'objets d'occasion. Les habitants apportent les livres, jouets et vêtements dont ils ne se servent plus et les posent sur des tables : on ne vend pas, on échange seulement. Un vieux roman contre une petite voiture, un vêtement devenu trop petit contre une plante en pot. Le marché a été créé il y a trois ans par quelques enseignants à la retraite ; au début, ils n'étaient qu'une dizaine, aujourd'hui plus d'une centaine de personnes y participent chaque fois. Les enfants adorent cet endroit : ils échangent les livres qu'ils ont finis contre de nouvelles histoires et apprennent à négocier avec les autres. Mme Wang, l'organisatrice, dit : « Un objet vieux n'est pas forcément inutile ; en l'échangeant, il trouve un nouveau propriétaire. »",
+   "items": [
+    {
+     "question": "旧物交换市集多长时间办一次？",
+     "question_fr": "★ À quelle fréquence le marché d'échange a-t-il lieu ?",
+     "options": [
+      "每个月一次",
+      "每个星期一次",
+      "每天都有",
+      "每年一次"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "在市集上，人们怎么得到想要的东西？",
+     "question_fr": "★ Au marché, comment les gens obtiennent-ils ce qu'ils veulent ?",
+     "options": [
+      "借回家",
+      "用自己的旧东西交换",
+      "免费拿",
+      "花钱买"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "关于这个市集，可以知道什么？",
+     "question_fr": "★ Que sait-on de ce marché ?",
+     "options": [
+      "已经停办了",
+      "参加的人越来越多",
+      "只交换书",
+      "只有老人参加"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "5-read_passage-013",
    "versions": [
     "2.0",
     "3.0"

@@ -245,7 +245,7 @@
   pattern: "依照 + règle / modèle + verbe"
   pattern_en: "依照 + rule / model + verb"
   examples:
-    - ["请大家依照顺序上车。", "Montez dans le car dans l'ordre, s'il vous plaît.", "Please get on in order."]
+    - ["请大家依照顺序上车。", "Montez dans le car dans l'ordre, s'il vous plaît.", "Please get on the coach in order, everyone."]
     - ["我们依照合同的要求完成了工作。", "Nous avons terminé le travail conformément au contrat.", "We finished the work in accordance with the contract."]
   quiz:
     - q: 请（　）说明书上的方法使用。
@@ -273,7 +273,7 @@
 
 302:
   title: "也好 : soit… soit…, ça ne change rien"
-  title_en: "也好: whether… or…"
+  title_en: "也好: whether… or…, it makes no difference"
   explanation: |-
     A 也好，B 也好 = que ce soit A ou B (le résultat est le même) ; seul, 也好 = « ce n'est pas plus mal ».
   explanation_en: |-

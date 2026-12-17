@@ -80,6 +80,30 @@ cloze:
       - options: [学会了和别人合作, 决定换一个工作, 变得更骄傲了, 不再说话了]
         answer: A
     extra: [项目, 坚持, 按照, 失败, 合作, 顺利, 骄傲]
+  - text: 我家附近有一家旧书店，老板姓陈，今年六十多岁。他收书的时候从来不（1）价钱高低，而是先看书保存得好不好。有人问他为什么，他说，书和人一样，（2）被好好对待，才能活得久。店里有个小小的（3），放着几十年前的老杂志，年轻人觉得很新鲜。陈老板常说，卖旧书赚不了大钱，但每天能和爱书的人聊天，他觉得这份工作特别（4）。
+    fr: "Près de chez moi, il y a une librairie d'occasion dont le patron, M. Chen, a plus de soixante ans. Quand il rachète des livres, il ne se soucie jamais du prix, il regarde d'abord s'ils sont en bon état. Quand on lui demande pourquoi, il répond que les livres, comme les gens, ne vivent longtemps que si on les traite bien. Dans un petit coin du magasin sont rangés de vieux magazines d'il y a plusieurs dizaines d'années, que les jeunes trouvent très originaux. M. Chen dit souvent que vendre de vieux livres ne rapporte pas grand-chose, mais que discuter chaque jour avec des amoureux des livres rend ce travail particulièrement plein de sens."
+    fr_en: "Near my home there is a second-hand bookshop whose owner, Mr Chen, is over sixty. When he buys books, he never cares about the price; he first checks whether they have been kept in good condition. When people ask him why, he says that books, like people, only live long if they are treated well. In a small corner of the shop are old magazines from decades ago, which young people find very novel. Mr Chen often says that selling old books doesn't make much money, but chatting every day with people who love books makes the job especially meaningful."
+    items:
+      - options: [在乎, 提高, 降低, 改变]
+        answer: A
+      - options: [只有, 只要, 无论, 尽管]
+        answer: A
+      - options: [角落, 窗口, 楼梯, 院子]
+        answer: A
+      - options: [有意义, 辛苦, 无聊, 危险]
+        answer: A
+  - text: 现在很多人一天到晚看着手机，眼睛很容易（1）。医生建议，看二十分钟手机，就应该抬头看一会儿远处，让眼睛（2）一下。另外，晚上关灯以后最好不要看手机，因为在黑暗中手机特别（3），对眼睛的伤害更大。其实，保护眼睛并不难，关键是（4）好习惯。
+    fr: "Aujourd'hui, beaucoup de gens regardent leur téléphone du matin au soir, et leurs yeux se fatiguent facilement. Les médecins conseillent, après vingt minutes d'écran, de lever la tête et de regarder au loin un moment pour reposer les yeux. En outre, le soir, après avoir éteint la lumière, mieux vaut ne pas regarder son téléphone, car dans le noir l'écran paraît particulièrement lumineux et nuit davantage aux yeux. En fait, protéger ses yeux n'est pas difficile : l'essentiel est de prendre de bonnes habitudes."
+    fr_en: "Nowadays many people look at their phones all day long, and their eyes get tired easily. Doctors advise that after twenty minutes of screen time, you should look up and gaze into the distance for a while to rest your eyes. Also, at night after turning off the light, it's best not to look at your phone, because in the dark the screen seems especially bright and harms the eyes more. In fact, protecting your eyes isn't hard; the key is to form good habits."
+    items:
+      - options: [累, 高兴, 清楚, 年轻]
+        answer: A
+      - options: [休息, 工作, 学习, 运动]
+        answer: A
+      - options: [亮, 暗, 大, 小]
+        answer: A
+      - options: [养成, 放弃, 忘记, 检查]
+        answer: A
 
 order:
   - segments:
@@ -118,6 +142,22 @@ order:
     fr: "Le panda est un animal propre à la Chine, qui vit surtout dans les régions montagneuses du Sichuan, du Shaanxi, etc. Il est très mignon : son corps est noir et blanc, et ses yeux sont entourés de deux cercles noirs, comme s'il portait des lunettes. Sa nourriture préférée est le bambou : un panda adulte en mange plus de dix kilos par jour et passe le plus clair de son temps à manger et dormir. À cause de la destruction de son habitat, les pandas sauvages ont été très peu nombreux, au point d'être un temps menacés d'extinction. Après des années de protection, leur nombre augmente peu à peu, et de plus en plus de gens s'intéressent à eux."
     fr_en: "The giant panda is an animal found only in China, living mainly in the mountainous areas of Sichuan, Shaanxi and elsewhere. It looks very cute: its body is black and white, and there are two black rings round its eyes, so it looks as if it's wearing glasses. Its favourite food is bamboo; an adult panda eats over ten kilos a day and spends most of its time eating and sleeping. Because their habitat was destroyed, the number of wild pandas was once very small, and for a time they faced the danger of extinction. After years of protection, their numbers are slowly increasing, and more and more people care about them."
     extra: [熊猫, 特有, 四川, 陕西, 山区, 圈, 副, 竹子, 成年, 公斤, 由于, 破坏, 野生, 数量, 曾经, 一度, 面临, 灭绝, 危险, 保护]
+  - segments:
+      - "王奶奶一个人住，儿女都在外地，她每天做饭很不方便，常常随便吃一点。"
+      - "社区工作人员了解情况后，决定在小区里开一家小饭馆，专门为老人做饭。"
+      - "饭馆开业那天，来了五十多位老人，大家一边吃饭一边聊天，特别热闹。"
+      - "后来，饭馆又增加了送饭服务，行动不方便的老人也能吃上热饭。"
+      - "现在，这家饭馆成了老人们每天见面的地方，王奶奶说，这里比家里还热闹。"
+    fr: "Grand-mère Wang vit seule, ses enfants sont loin, et cuisiner chaque jour lui est pénible : elle mange souvent n'importe quoi. Après avoir compris la situation, les employés du quartier ont décidé d'ouvrir une petite cantine dans la résidence, spécialement pour cuisiner pour les personnes âgées. Le jour de l'ouverture, plus de cinquante personnes âgées sont venues, mangeant et discutant dans une ambiance très animée. Plus tard, la cantine a ajouté un service de livraison de repas, pour que les personnes âgées qui se déplacent difficilement puissent aussi manger chaud. Aujourd'hui, cette cantine est devenue le lieu de rendez-vous quotidien des personnes âgées, et grand-mère Wang dit qu'il y règne plus d'animation qu'à la maison."
+    fr_en: "Grandma Wang lives alone and her children are far away, so cooking every day is inconvenient for her and she often just eats whatever. After learning about the situation, the community workers decided to open a small canteen in the compound, cooking specially for elderly people. On the day it opened, more than fifty elderly people came, eating and chatting in a lively atmosphere. Later, the canteen added a meal-delivery service, so that elderly people who have difficulty moving around can also eat hot food. Now the canteen has become the place where the elderly meet every day, and Grandma Wang says it is livelier there than at home."
+  - segments:
+      - "以前，这座城市的图书馆晚上八点就关门，很多上班族下班后没时间去。"
+      - "去年，图书馆决定试一试，选了一间阅览室，二十四小时开放。"
+      - "刚开始，管理人员担心夜里没人来，没想到第一个月就有上千人来读书。"
+      - "来的人里，有准备考试的学生，也有上夜班的工人，还有睡不着觉的老人。"
+      - "现在，越来越多的城市开始学习这种做法，让图书馆真正成为大家的书房。"
+    fr: "Avant, la bibliothèque de cette ville fermait à vingt heures, et beaucoup de salariés n'avaient pas le temps d'y aller après le travail. L'an dernier, la bibliothèque a décidé d'essayer : elle a choisi une salle de lecture et l'a ouverte vingt-quatre heures sur vingt-quatre. Au début, les responsables craignaient que personne ne vienne la nuit, mais dès le premier mois, plus d'un millier de personnes sont venues lire. Parmi elles, des étudiants préparant des examens, des ouvriers travaillant de nuit et des personnes âgées qui n'arrivaient pas à dormir. Aujourd'hui, de plus en plus de villes adoptent cette pratique, pour que la bibliothèque devienne vraiment le bureau de tout le monde."
+    fr_en: "In the past, this city's library closed at eight in the evening, and many office workers had no time to go after work. Last year, the library decided to try something: it chose one reading room and opened it twenty-four hours a day. At first, the managers worried that nobody would come at night, but in the very first month more than a thousand people came to read. Among them were students preparing for exams, workers on night shifts, and elderly people who couldn't sleep. Now, more and more cities are adopting this practice, so that the library truly becomes everyone's study."
 
 read_mcq:
   - text: 研究发现，人在心情好的时候，往往更愿意帮助别人；而在心情不好的时候，对别人的需要也不太注意。所以，如果你想请别人帮忙，最好选择对方心情好的时候。
@@ -246,6 +286,54 @@ read_mcq:
     options: [免费教孩子书法, 每天在家休息, 去国外旅游, 又去大学上课]
     answer: A
     extra: [教授, 退休, 闲, 社区, 书法]
+  - text: 很多人记单词的时候喜欢一天背一百个，第二天却忘了一大半。其实，人的记忆需要重复：今天学的内容，明天复习一次，一周后再复习一次，就不容易忘了。与其一次学很多，不如每天学一点儿，坚持复习。
+    q: "★ 根据这段话，记单词的好方法是："
+    qfr: "★ D'après ce passage, la bonne méthode pour retenir les mots est :"
+    qfr_en: "★ According to this passage, a good way to remember words is to:"
+    fr: "Beaucoup de gens aiment apprendre cent mots en un jour, mais en oublient plus de la moitié le lendemain. En fait, la mémoire a besoin de répétition : ce qu'on apprend aujourd'hui, on le révise demain, puis une semaine plus tard, et on le retient bien mieux. Plutôt que d'apprendre beaucoup d'un coup, mieux vaut apprendre un peu chaque jour et réviser avec constance."
+    fr_en: "Many people like to learn a hundred words in one day, only to forget more than half of them the next day. In fact, memory needs repetition: revise what you learn today tomorrow, then again a week later, and you will remember it much more firmly. Rather than learning a lot at once, it is better to learn a little every day and keep revising."
+    options: [分几次复习, 一天背很多, 只背不复习, 睡觉前背]
+    answer: A
+  - text: 夏天，城市里有树的地方明显比没树的地方凉快。研究发现，一棵大树周围的温度可以比马路中间低好几度。所以，很多城市在修路的时候，都会尽量保留原来的老树，而不是全部去掉再种新的。
+    q: "★ 根据这段话，可以知道："
+    qfr: "★ D'après ce passage, on sait que :"
+    qfr_en: "★ According to this passage, we know that:"
+    fr: "En été, les endroits de la ville où il y a des arbres sont nettement plus frais que ceux sans arbres. Des recherches montrent que la température autour d'un grand arbre peut être de plusieurs degrés inférieure à celle du milieu de la rue. C'est pourquoi, quand beaucoup de villes refont leurs rues, elles essaient de garder les vieux arbres plutôt que de tout couper pour replanter."
+    fr_en: "In summer, places in the city with trees are noticeably cooler than places without. Research has found that the temperature around a big tree can be several degrees lower than in the middle of the road. That is why, when many cities rebuild their roads, they try to keep the old trees rather than cutting them all down and planting new ones."
+    options: [大树能让周围变凉快, 城市里不需要树, 新树比老树好, 修路时要去掉老树]
+    answer: A
+  - text: 有些家长觉得孩子睡得越少，学习的时间就越多。其实，睡眠对孩子的记忆非常重要。晚上睡得好的孩子，第二天上课注意力更集中，学的东西也不容易忘。让孩子熬夜学习，往往没有好处。
+    q: "★ 这段话主要想告诉家长什么？"
+    qfr: "★ Que veut surtout dire ce passage aux parents ?"
+    qfr_en: "★ What does this passage mainly want to tell parents?"
+    fr: "Certains parents pensent que moins un enfant dort, plus il a de temps pour étudier. En fait, le sommeil est très important pour la mémoire des enfants. Un enfant qui dort bien la nuit est plus concentré en classe le lendemain et retient mieux ce qu'il apprend. Faire veiller un enfant tard pour étudier est souvent contre-productif."
+    fr_en: "Some parents think that the less a child sleeps, the more time there is for studying. In fact, sleep is very important for children's memory. A child who sleeps well at night concentrates better in class the next day and remembers what they learn more firmly. Making a child stay up late to study often does more harm than good."
+    options: [孩子需要睡好觉, 孩子应该少睡觉, 学习比睡觉重要, 孩子不喜欢睡觉]
+    answer: A
+  - text: 以前，人们不用的东西只能扔掉。现在，通过二手平台，旧手机、旧衣服、旧家具都能卖给需要的人。买的人花钱少，卖的人也能赚一点儿，还减少了浪费。难怪二手平台越来越受欢迎。
+    q: "★ 二手平台受欢迎的原因是："
+    qfr: "★ Les plateformes d'occasion sont populaires parce que :"
+    qfr_en: "★ Second-hand platforms are popular because:"
+    fr: "Avant, les objets dont on ne se servait plus ne pouvaient qu'être jetés. Aujourd'hui, grâce aux plateformes d'occasion, vieux téléphones, vêtements et meubles peuvent être vendus à ceux qui en ont besoin. L'acheteur dépense peu, le vendeur gagne un peu d'argent, et le gaspillage diminue. Pas étonnant que ces plateformes aient de plus en plus de succès."
+    fr_en: "In the past, things people no longer used could only be thrown away. Now, through second-hand platforms, old phones, clothes and furniture can all be sold to people who need them. Buyers spend little, sellers earn a bit, and waste is reduced. No wonder second-hand platforms are becoming more and more popular."
+    options: [对买卖双方都有好处，还减少浪费, 东西都是新的, 价格比商店贵, 只有年轻人用]
+    answer: A
+  - text: 心情不好的时候，很多人喜欢吃东西或者睡觉，其实运动可能是更好的办法。跑步、游泳的时候，身体会产生一种让人快乐的物质。哪怕只是快走二十分钟，心情也会明显变好。
+    q: "★ 根据这段话，心情不好时可以："
+    qfr: "★ D'après ce passage, quand on est de mauvaise humeur, on peut :"
+    qfr_en: "★ According to this passage, when you are in a bad mood you can:"
+    fr: "Quand on est de mauvaise humeur, beaucoup de gens aiment manger ou dormir ; en fait, le sport est peut-être une meilleure solution. Quand on court ou qu'on nage, le corps produit une substance qui rend heureux. Même une marche rapide de vingt minutes améliore nettement l'humeur."
+    fr_en: "When people are in a bad mood, many like to eat or sleep; in fact, exercise may be a better solution. When you run or swim, the body produces a substance that makes you happy. Even a brisk twenty-minute walk noticeably improves your mood."
+    options: [去运动, 多吃东西, 睡一整天, 不出门]
+    answer: A
+  - text: 中国每个地方都有自己的方言，方言里藏着当地的历史和生活习惯。现在，会说方言的年轻人越来越少了。一些城市开始在学校里开方言课，还把方言用在地铁报站里，希望年轻人不要忘记家乡话。
+    q: "★ 一些城市开方言课，是为了："
+    qfr: "★ Certaines villes ouvrent des cours de dialecte pour :"
+    qfr_en: "★ Some cities are starting dialect classes in order to:"
+    fr: "Chaque région de Chine a son dialecte, qui renferme l'histoire et les habitudes de vie locales. Aujourd'hui, les jeunes qui parlent le dialecte sont de moins en moins nombreux. Certaines villes commencent à proposer des cours de dialecte à l'école et à l'utiliser dans les annonces du métro, en espérant que les jeunes n'oublieront pas la langue de leur pays natal."
+    fr_en: "Every part of China has its own dialect, and dialects contain the local history and way of life. Nowadays, fewer and fewer young people can speak the dialect. Some cities are starting dialect classes in schools and using dialect in metro announcements, hoping that young people will not forget the language of their hometown."
+    options: [让年轻人记住家乡话, 让方言消失, 让学生少学普通话, 吸引游客]
+    answer: A
 
 read_passage:
   - text: 桑国亚来自法国，是一位研究中国茶文化的年轻学者。十年前，她第一次来中国旅游，在杭州喝到了一杯龙井茶，从此就爱上了中国茶。为了更好地了解茶文化，她回国以后开始学习汉语，后来又专门到中国读了茶文化专业。毕业以后，她走遍了中国很多有名的产茶地区，跟茶农一起采茶、做茶，记录了大量的资料。现在，她在法国开了一家茶馆，经常举办茶文化讲座。她说："茶不只是一种饮料，更是一种生活态度。我希望让更多的人了解中国茶背后的故事。"
@@ -418,3 +506,98 @@ read_passage:
         options: [坚持练习能让难事变容易, 日记本要买漂亮的, 写作文很难, 小猫很可爱]
         answer: A
     extra: [布置, 作文, 行, 日记本, 日记, 值得, 作家]
+  - text: 李老师今年五十二岁，在山里的小学教了三十年书。刚来的时候，学校只有两间教室，下雨天房子上面还会漏水，学生们要一边上课一边躲雨。李老师白天教书，晚上就自己修房子、做桌椅。后来，政府给学校盖了新楼，还装上了电脑。可是李老师发现，山里的孩子很少去外面的世界看看，于是每个暑假，他都带学生去城里参观博物馆和大学。他说：“书本上的知识重要，让孩子知道世界有多大，更重要。”现在，他的学生里已经有人当了医生、老师，还有人回到山里，和他一起教书。
+    fr: "M. Li a cinquante-deux ans et enseigne depuis trente ans dans une école primaire de montagne. À son arrivée, l'école n'avait que deux salles de classe ; les jours de pluie, le toit fuyait et les élèves devaient éviter la pluie pendant les cours. M. Li enseignait le jour et, le soir, réparait lui-même le toit et fabriquait tables et chaises. Plus tard, le gouvernement a construit un nouveau bâtiment et installé des ordinateurs. Mais M. Li s'est aperçu que les enfants de la montagne allaient rarement voir le monde extérieur ; chaque été, il emmène donc ses élèves visiter des musées et des universités en ville. Il dit : « Les connaissances des livres sont importantes, mais montrer aux enfants la grandeur du monde l'est encore plus. » Aujourd'hui, parmi ses élèves, certains sont devenus médecins ou enseignants, et d'autres sont revenus dans la montagne enseigner avec lui."
+    fr_en: "Mr Li is fifty-two and has taught for thirty years at a primary school in the mountains. When he first arrived, the school had only two classrooms; on rainy days the roof leaked and pupils had to dodge the rain during lessons. Mr Li taught during the day and in the evening repaired the roof and made tables and chairs himself. Later, the government built the school a new building and installed computers. But Mr Li noticed that children in the mountains rarely got to see the outside world, so every summer he takes his pupils to visit museums and universities in the city. He says: 'Knowledge from books is important, but showing children how big the world is matters even more.' Now, among his former pupils, some have become doctors and teachers, and others have come back to the mountains to teach alongside him."
+    items:
+      - q: "★ 李老师刚到学校时，学校怎么样？"
+        qfr: "★ Comment était l'école à l'arrivée de M. Li ?"
+        qfr_en: "★ What was the school like when Mr Li first arrived?"
+        options: [教室少，房子漏水, 有新楼和电脑, 学生很多, 在城里]
+        answer: A
+      - q: "★ 李老师每个暑假带学生去城里，是为了什么？"
+        qfr: "★ Pourquoi M. Li emmène-t-il ses élèves en ville chaque été ?"
+        qfr_en: "★ Why does Mr Li take his pupils to the city every summer?"
+        options: [让他们看看外面的世界, 让他们买东西, 让他们参加比赛, 让他们学电脑]
+        answer: A
+      - q: "★ 关于李老师的学生，可以知道什么？"
+        qfr: "★ Que sait-on des élèves de M. Li ?"
+        qfr_en: "★ What do we learn about Mr Li's pupils?"
+        options: [有人回来和他一起教书, 都离开了山里, 都当了老师, 没人上大学]
+        answer: A
+  - text: 这座城市的老火车站建于一百多年前，十年前新站建成以后，老站就停用了。有人建议把它拆掉，盖一个商场；也有人觉得，这么有历史的建筑拆了太可惜。最后，市政府决定把老站改成一座博物馆。原来的候车大厅变成了展厅，旧站台上停着一列老火车，参观的人可以走进车厢，看看几十年前的座位和行李架。开馆以后，这里成了年轻人最喜欢拍照的地方之一。负责博物馆的张女士说：“建筑活着，不只是因为它旧，而是因为人们还愿意走进来，听它的故事。”
+    fr: "L'ancienne gare de cette ville a été construite il y a plus de cent ans ; il y a dix ans, après l'ouverture de la nouvelle gare, l'ancienne a cessé d'être utilisée. Certains proposaient de la démolir pour construire un centre commercial ; d'autres trouvaient dommage de détruire un bâtiment si chargé d'histoire. Finalement, la municipalité a décidé d'en faire un musée. L'ancien hall d'attente est devenu une salle d'exposition, et sur le vieux quai stationne un train ancien dont on peut visiter les wagons pour voir les sièges et les porte-bagages d'il y a plusieurs dizaines d'années. Depuis son ouverture, c'est devenu un des lieux préférés des jeunes pour prendre des photos. Mme Zhang, responsable du musée, dit : « Un bâtiment est vivant non pas seulement parce qu'il est vieux, mais parce que les gens veulent encore y entrer pour écouter son histoire. »"
+    fr_en: "This city's old railway station was built more than a hundred years ago; ten years ago, after the new station was completed, the old one fell out of use. Some people suggested demolishing it to build a shopping centre; others felt it would be a pity to tear down such a historic building. In the end, the city government decided to turn the old station into a museum. The former waiting hall became an exhibition hall, and an old train stands at the old platform; visitors can walk into the carriages and see the seats and luggage racks of decades ago. Since it opened, it has become one of young people's favourite places to take photos. Ms Zhang, who runs the museum, says: 'A building is alive not just because it is old, but because people still want to come in and hear its story.'"
+    items:
+      - q: "★ 老火车站现在变成了什么？"
+        qfr: "★ Qu'est devenue l'ancienne gare ?"
+        qfr_en: "★ What has the old railway station become?"
+        options: [博物馆, 商场, 新火车站, 停车场]
+        answer: A
+      - q: "★ 参观的人在博物馆里可以做什么？"
+        qfr: "★ Que peuvent faire les visiteurs dans le musée ?"
+        qfr_en: "★ What can visitors do in the museum?"
+        options: [走进老火车的车厢, 坐火车去旅行, 买火车票, 开火车]
+        answer: A
+      - q: "★ 张女士认为建筑“活着”的原因是什么？"
+        qfr: "★ Selon Mme Zhang, pourquoi un bâtiment est-il « vivant » ?"
+        qfr_en: "★ According to Ms Zhang, why is a building 'alive'?"
+        options: [人们愿意走进来听它的故事, 它很旧, 它很大, 它在市中心]
+        answer: A
+  - text: 小周大学毕业后没有留在城里工作，而是回到了家乡。他的家乡出产很多苹果，可是以前果农只能把苹果卖给中间商，价格被压得很低。小周在网上开了一家店，直接把苹果卖给城里的客人。他还拍了很多视频，介绍果园里的生活，吸引了不少人来看。第一年，他帮全村卖出了两倍的苹果，果农的收入也提高了。有人问他，大学生回农村是不是浪费，他笑着说：“在哪里工作不重要，重要的是能不能用学到的东西，帮助身边的人。”
+    fr: "Après l'université, Xiao Zhou n'est pas resté travailler en ville : il est rentré dans son village natal. Sa région produit beaucoup de pommes, mais avant, les cultivateurs ne pouvaient les vendre qu'à des intermédiaires, qui imposaient des prix très bas. Xiao Zhou a ouvert une boutique en ligne et vend directement les pommes aux clients des villes. Il a aussi tourné beaucoup de vidéos présentant la vie dans les vergers, ce qui lui a attiré de nombreux abonnés. La première année, il a aidé tout le village à vendre deux fois plus de pommes, et les revenus des cultivateurs ont augmenté. Quand on lui demande si un diplômé qui retourne à la campagne, ce n'est pas du gaspillage, il répond en riant : « Peu importe où l'on travaille, l'important est de pouvoir aider les gens autour de soi avec ce qu'on a appris. »"
+    fr_en: "After graduating from university, Xiao Zhou didn't stay to work in the city; he went back to his hometown. His hometown produces lots of apples, but in the past growers could only sell them to middlemen, who forced the price very low. Xiao Zhou opened an online shop and sells the apples directly to customers in the cities. He has also filmed many videos introducing life in the orchards, attracting quite a few followers. In the first year, he helped the whole village sell twice as many apples, and the growers' incomes rose too. When people ask him whether a graduate going back to the countryside is a waste, he laughs and says: 'Where you work doesn't matter; what matters is whether you can use what you have learned to help the people around you.'"
+    items:
+      - q: "★ 以前果农卖苹果有什么问题？"
+        qfr: "★ Quel problème les cultivateurs avaient-ils avant pour vendre leurs pommes ?"
+        qfr_en: "★ What problem did the growers have selling apples in the past?"
+        options: [只能卖给中间商，价格低, 苹果不好吃, 没人买苹果, 运输太慢]
+        answer: A
+      - q: "★ 小周是怎么卖苹果的？"
+        qfr: "★ Comment Xiao Zhou vend-il les pommes ?"
+        qfr_en: "★ How does Xiao Zhou sell the apples?"
+        options: [在网上直接卖给客人, 卖给中间商, 在城里开水果店, 卖给超市]
+        answer: A
+      - q: "★ 小周对回农村工作有什么看法？"
+        qfr: "★ Que pense Xiao Zhou du retour travailler à la campagne ?"
+        qfr_en: "★ What does Xiao Zhou think about going back to work in the countryside?"
+        options: [能帮助身边的人就好, 是浪费时间, 只是暂时的, 因为城里工作难找]
+        answer: A
+  - text: 刘奶奶今年七十八岁，是这条街上有名的剪纸艺人。一张普通的红纸，在她手里几分钟就变成了一只小鸟或者一朵花。她从十岁开始跟母亲学剪纸，剪了快七十年。以前，过年的时候家家户户都贴剪纸；现在，买的人少了，年轻人也不太愿意学。刘奶奶没有放弃，她在社区活动中心开了一个免费的班，每个星期六教孩子们剪纸。她说：“手艺不能只放在我一个人手里，孩子们学会了，这门手艺才能传下去。”现在，她的学生已经有三十多个了。
+    fr: "Grand-mère Liu a soixante-dix-huit ans et c'est une artiste du papier découpé célèbre dans cette rue. Une simple feuille de papier rouge devient entre ses mains, en quelques minutes, un petit oiseau ou une fleur. Elle a commencé à apprendre auprès de sa mère à dix ans et découpe depuis près de soixante-dix ans. Avant, au Nouvel An, toutes les familles collaient des papiers découpés ; aujourd'hui, les acheteurs sont moins nombreux et les jeunes n'ont guère envie d'apprendre. Grand-mère Liu n'a pas abandonné : elle a ouvert un cours gratuit au centre d'activités du quartier et enseigne le papier découpé aux enfants chaque samedi. Elle dit : « Un savoir-faire ne peut pas rester entre mes seules mains ; si les enfants l'apprennent, il pourra se transmettre. » Elle a maintenant plus de trente élèves."
+    fr_en: "Grandma Liu is seventy-eight and a well-known paper-cutting artist on this street. An ordinary sheet of red paper turns, in her hands and in a few minutes, into a little bird or a flower. She began learning from her mother at the age of ten and has been cutting paper for nearly seventy years. In the past, at New Year every household put up paper cuts; now there are fewer buyers, and young people are not very willing to learn. Grandma Liu hasn't given up: she has opened a free class at the community activity centre and teaches children paper cutting every Saturday. She says: 'A craft cannot stay in my hands alone; if the children learn it, the craft can be passed on.' She now has more than thirty pupils."
+    items:
+      - q: "★ 刘奶奶跟谁学的剪纸？"
+        qfr: "★ Auprès de qui grand-mère Liu a-t-elle appris le papier découpé ?"
+        qfr_en: "★ Who did Grandma Liu learn paper cutting from?"
+        options: [母亲, 老师, 邻居, 奶奶]
+        answer: A
+      - q: "★ 现在剪纸遇到了什么问题？"
+        qfr: "★ Quel problème le papier découpé rencontre-t-il aujourd'hui ?"
+        qfr_en: "★ What problem does paper cutting face nowadays?"
+        options: [买的人少，年轻人不太愿意学, 红纸太贵, 没人知道剪纸, 剪刀不好买]
+        answer: A
+      - q: "★ 刘奶奶为什么开免费的班？"
+        qfr: "★ Pourquoi grand-mère Liu a-t-elle ouvert un cours gratuit ?"
+        qfr_en: "★ Why did Grandma Liu open a free class?"
+        options: [让手艺传下去, 赚钱, 打发时间, 认识新朋友]
+        answer: A
+  - text: 每个月的第一个星期六，我们小区的广场上都有一个旧物交换市集。居民们把家里不用的书、玩具、衣服拿出来，放在桌子上，不卖钱，只交换。一本旧小说可以换一个玩具汽车，一件小了的衣服可以换一盆花。市集是三年前由几位退休老师办起来的，开始只有十几个人，现在每次都有上百人参加。孩子们最喜欢这里，他们用自己看完的书换新故事，还学会了和别人商量。组织者王老师说：“东西旧了不等于没用了，换一换，它又有了新主人。”
+    fr: "Le premier samedi de chaque mois, la place de notre résidence accueille un marché d'échange d'objets d'occasion. Les habitants apportent les livres, jouets et vêtements dont ils ne se servent plus et les posent sur des tables : on ne vend pas, on échange seulement. Un vieux roman contre une petite voiture, un vêtement devenu trop petit contre une plante en pot. Le marché a été créé il y a trois ans par quelques enseignants à la retraite ; au début, ils n'étaient qu'une dizaine, aujourd'hui plus d'une centaine de personnes y participent chaque fois. Les enfants adorent cet endroit : ils échangent les livres qu'ils ont finis contre de nouvelles histoires et apprennent à négocier avec les autres. Mme Wang, l'organisatrice, dit : « Un objet vieux n'est pas forcément inutile ; en l'échangeant, il trouve un nouveau propriétaire. »"
+    fr_en: "On the first Saturday of every month, the square in our compound hosts a second-hand exchange market. Residents bring out books, toys and clothes they no longer use and put them on tables: nothing is sold, only exchanged. An old novel can be swapped for a toy car, a piece of clothing that has become too small for a potted plant. The market was started three years ago by a few retired teachers; at first there were only a dozen or so people, and now more than a hundred take part each time. Children love it most: they swap books they have finished for new stories and learn to negotiate with others. The organiser, Ms Wang, says: 'An old thing is not necessarily useless; swap it, and it gains a new owner.'"
+    items:
+      - q: "★ 旧物交换市集多长时间办一次？"
+        qfr: "★ À quelle fréquence le marché d'échange a-t-il lieu ?"
+        qfr_en: "★ How often is the exchange market held?"
+        options: [每个月一次, 每个星期一次, 每年一次, 每天都有]
+        answer: A
+      - q: "★ 在市集上，人们怎么得到想要的东西？"
+        qfr: "★ Au marché, comment les gens obtiennent-ils ce qu'ils veulent ?"
+        qfr_en: "★ At the market, how do people get what they want?"
+        options: [用自己的旧东西交换, 花钱买, 免费拿, 借回家]
+        answer: A
+      - q: "★ 关于这个市集，可以知道什么？"
+        qfr: "★ Que sait-on de ce marché ?"
+        qfr_en: "★ What do we learn about this market?"
+        options: [参加的人越来越多, 只有老人参加, 已经停办了, 只交换书]
+        answer: A

@@ -113,6 +113,28 @@ word_fill:
         fr: "A : Pourquoi l'examen de demain n'a pas lieu ? B : Le professeur dit qu'il est reporté à la semaine prochaine."
         fr_en: "A: Why isn't tomorrow's exam happening? B: The teacher says it's been postponed to next week."
         answer: F
+  - options: [耐心, 准时, 浪费, 适合, 通知, 幽默]
+    items:
+      - text: 他对孩子特别（ ），从来不生气。
+        fr: Il est particulièrement patient avec les enfants et ne se fâche jamais.
+        fr_en: He is especially patient with children and never gets angry.
+        answer: A
+      - text: 请大家（ ）到教室，不要迟到。
+        fr: Arrivez en classe à l'heure, s'il vous plaît, ne soyez pas en retard.
+        fr_en: Please arrive in the classroom on time, don't be late.
+        answer: B
+      - text: 不要（ ）吃的，吃多少拿多少。
+        fr: Ne gaspillez pas la nourriture, prenez seulement ce que vous mangerez.
+        fr_en: Don't waste food; take only as much as you will eat.
+        answer: C
+      - text: 这件衣服很（ ）你，颜色也好看。
+        fr: Ce vêtement te va très bien, et la couleur est jolie aussi.
+        fr_en: This item of clothing suits you very well, and the colour is nice too.
+        answer: D
+      - text: 学校（ ）我们，明天不上课。
+        fr: L'école nous a informés qu'il n'y aurait pas cours demain.
+        fr_en: The school has informed us that there will be no classes tomorrow.
+        answer: E
 
 read_mcq:
   - text: 小谢，下周开始你去市场部工作吧。在那儿你可以多跟客户见面，了解大家的需要，这对你以后的工作很有帮助。
@@ -435,6 +457,48 @@ read_passage:
         options: [更累, 更舒服, 更想吃饭, 睡不着]
         answer: A
     extra: [效率, 反而]
+  - text: 我们小区去年开了一家小图书馆，就在活动中心旁边。里面有两千多本书，还有十几台电脑。老人喜欢来这里看报纸，孩子们放学后也来写作业。图书馆每个星期六还有故事会，志愿者给小朋友讲故事。管理员说，自从图书馆开了以后，小区里的人见面的机会多了，关系也比以前好了。
+    fr: "L'an dernier, une petite bibliothèque a ouvert dans notre résidence, juste à côté du centre d'activités. Il y a plus de deux mille livres et une dizaine d'ordinateurs. Les personnes âgées aiment y lire le journal, et les enfants y font leurs devoirs après l'école. Chaque samedi, il y a aussi une heure du conte, où des bénévoles racontent des histoires aux enfants. La responsable dit que depuis l'ouverture de la bibliothèque, les habitants se rencontrent plus souvent et s'entendent mieux qu'avant."
+    fr_en: "Last year a small library opened in our compound, right next to the activity centre. It has more than two thousand books and over a dozen computers. Elderly people like to read the newspaper there, and children do their homework there after school. Every Saturday there is also a story time, where volunteers tell stories to the children. The librarian says that since the library opened, people in the compound meet more often and get on better than before."
+    items:
+      - q: "★ 关于这家图书馆，可以知道什么？"
+        qfr: "★ Que sait-on de cette bibliothèque ?"
+        qfr_en: "★ What do we learn about this library?"
+        options: [在小区里，去年开的, 在学校里, 只有电脑没有书, 星期六不开门]
+        answer: A
+      - q: "★ 图书馆开了以后，小区有什么变化？"
+        qfr: "★ Qu'est-ce qui a changé dans la résidence depuis l'ouverture de la bibliothèque ?"
+        qfr_en: "★ What has changed in the compound since the library opened?"
+        options: [人们关系比以前好了, 人变少了, 孩子不写作业了, 老人不看报纸了]
+        answer: A
+  - text: 小明八岁了，特别怕水。妈妈给他报了游泳班，第一次上课，他站在水边，半天不敢下水。教练没有批评他，而是陪他坐在水边玩水，慢慢地，小明敢把脚放进水里了。两个星期以后，他已经能自己游十几米了。妈妈说，学游泳不只是学一种运动，更重要的是，孩子学会了不怕困难。
+    fr: "Xiaoming a huit ans et a très peur de l'eau. Sa mère l'a inscrit à un cours de natation ; au premier cours, il est resté au bord de la piscine sans oser entrer dans l'eau pendant un long moment. L'entraîneur ne l'a pas grondé : il s'est assis avec lui au bord pour jouer avec l'eau, et peu à peu, Xiaoming a osé mettre les pieds dans l'eau. Deux semaines plus tard, il pouvait déjà nager plus de dix mètres tout seul. Sa mère dit qu'apprendre à nager, ce n'est pas seulement apprendre un sport : le plus important, c'est que l'enfant a appris à ne pas avoir peur des difficultés."
+    fr_en: "Xiaoming is eight and very afraid of water. His mother signed him up for swimming lessons; at the first lesson, he stood by the pool for a long time, not daring to get in. The coach didn't scold him; instead he sat with him at the edge playing with the water, and gradually Xiaoming dared to put his feet in. Two weeks later, he could already swim more than ten metres on his own. His mother says that learning to swim is not just learning a sport; more importantly, the child has learned not to fear difficulties."
+    items:
+      - q: "★ 小明第一次上课时怎么样？"
+        qfr: "★ Comment s'est passé le premier cours de Xiaoming ?"
+        qfr_en: "★ How was Xiaoming's first lesson?"
+        options: [不敢下水, 游得很好, 不想学了, 哭了很久]
+        answer: A
+      - q: "★ 妈妈觉得学游泳最重要的好处是什么？"
+        qfr: "★ Selon la mère, quel est le bénéfice le plus important de la natation ?"
+        qfr_en: "★ According to the mother, what is the most important benefit of learning to swim?"
+        options: [孩子不怕困难了, 孩子身体好了, 孩子认识了朋友, 孩子长高了]
+        answer: A
+  - text: 老刘在我们学校门口修自行车，修了二十多年。他的店很小，只有一间房子，但是学生们都喜欢来找他。因为他修得又快又便宜，学生没带钱的时候，他也先修好，让学生下次再给。有人问他为什么不去大一点儿的地方开店，他说：“我在这里认识很多学生，看着他们毕业，就像看着自己的孩子长大一样。”
+    fr: "Le vieux Liu répare des vélos devant notre école depuis plus de vingt ans. Sa boutique est très petite, une seule pièce, mais les étudiants aiment tous venir le voir, parce qu'il répare vite et pour pas cher ; quand un étudiant n'a pas d'argent sur lui, il répare d'abord et l'étudiant paie la fois suivante. Quand on lui demande pourquoi il n'ouvre pas une boutique plus grande ailleurs, il répond : « Ici, je connais beaucoup d'étudiants ; les voir obtenir leur diplôme, c'est comme voir mes propres enfants grandir. »"
+    fr_en: "Old Liu has been repairing bicycles outside our school for more than twenty years. His shop is very small, just one room, but students all like coming to him, because he repairs quickly and cheaply; when a student has no money with them, he repairs first and lets the student pay next time. When people ask him why he doesn't open a bigger shop somewhere else, he says: 'Here I know many students; watching them graduate is like watching my own children grow up.'"
+    items:
+      - q: "★ 学生们为什么喜欢找老刘修车？"
+        qfr: "★ Pourquoi les étudiants aiment-ils faire réparer leur vélo chez le vieux Liu ?"
+        qfr_en: "★ Why do students like having Old Liu repair their bicycles?"
+        options: [修得又快又便宜, 店很大, 离学校远, 他是老师]
+        answer: A
+      - q: "★ 老刘为什么不去别的地方开店？"
+        qfr: "★ Pourquoi le vieux Liu ne va-t-il pas ouvrir une boutique ailleurs ?"
+        qfr_en: "★ Why doesn't Old Liu open a shop somewhere else?"
+        options: [他喜欢看着学生毕业, 别的地方太贵, 他年纪大了, 没人帮他]
+        answer: A
 
 cloze:
   - text: 我们家楼下新开了一家超市。这家超市十分重视东西的质量，卖的食物既新鲜（1），所以开业不到一个月，就有了很多老顾客。超市的服务员也很热情，（2）。另外，买的东西多的话，（3）。
@@ -480,6 +544,26 @@ cloze:
       - options: [不要害怕说错, 一定要先写下来, 最好一个人练习]
         answer: A
     extra: [重视]
+  - text: 小李刚到北京的时候，（1），连地铁都不会坐。后来，他认识了很多朋友，（2）。现在，他已经习惯了这里的生活，还常常（3）。
+    fr: "Quand Xiao Li est arrivé à Pékin, il ne connaissait rien, il ne savait même pas prendre le métro. Plus tard, il s'est fait beaucoup d'amis et a peu à peu appris à se débrouiller seul. Aujourd'hui, il est habitué à la vie ici et emmène souvent les nouveaux venus se promener."
+    fr_en: "When Xiao Li first arrived in Beijing, he knew nothing and didn't even know how to take the metro. Later, he made many friends and gradually learned to manage on his own. Now he is used to life here and often takes newcomers out to see the city."
+    items:
+      - options: [什么都不懂, 特别高兴, 每天去旅游]
+        answer: A
+      - options: [慢慢学会了自己生活, 马上回了老家, 不想跟人说话]
+        answer: A
+      - options: [带新来的朋友去玩儿, 想离开北京, 一个人不出门]
+        answer: A
+  - text: 很多人觉得做饭很麻烦，（1）。其实，自己做饭不但便宜，（2）。只要学几个简单的菜，（3）。
+    fr: "Beaucoup de gens trouvent qu'il est pénible de cuisiner, alors ils mangent dehors tous les jours. En fait, cuisiner soi-même est non seulement bon marché, mais aussi plus sain. Il suffit d'apprendre quelques plats simples pour préparer un repas en vingt minutes."
+    fr_en: "Many people think cooking is a hassle, so they eat out every day. In fact, cooking for yourself is not only cheap, but also healthier. You only need to learn a few simple dishes to make a meal in twenty minutes."
+    items:
+      - options: [所以每天在外面吃, 所以自己做饭, 所以不吃饭]
+        answer: A
+      - options: [而且更健康, 而且更贵, 而且更麻烦]
+        answer: A
+      - options: [二十分钟就能做好饭, 就不用买菜了, 就能开饭馆了]
+        answer: A
 
 order:
   - segments:
@@ -604,3 +688,33 @@ order:
       - 从来没有停过。
     fr: Il va courir au parc tous les matins, qu'il vente ou qu'il pleuve ; il ne s'est jamais arrêté.
     fr_en: He goes running in the park every morning, whether it's windy or rainy; he has never stopped.
+  - segments:
+      - "我小时候特别喜欢吃糖，牙很不好。"
+      - "后来牙疼得睡不着觉，我才去看医生。"
+      - "从那以后，我每天认真刷牙，很少吃糖了。"
+    fr: "Enfant, j'adorais les bonbons et mes dents étaient en mauvais état. Plus tard, j'ai eu si mal aux dents que je ne pouvais pas dormir, et je suis enfin allé chez le dentiste. Depuis, je me brosse les dents sérieusement tous les jours et je mange rarement des bonbons."
+    fr_en: "As a child I loved sweets and my teeth were in bad shape. Later my teeth hurt so much that I couldn't sleep, and I finally went to see a dentist. Since then, I brush my teeth carefully every day and rarely eat sweets."
+  - segments:
+      - "上个月我搬了新家，离公司很近。"
+      - "现在我每天走路去上班，只要十分钟。"
+      - "省下来的时间，我用来看书和运动。"
+    fr: "Le mois dernier, j'ai déménagé dans un nouvel appartement, tout près de mon entreprise. Maintenant, je vais au travail à pied tous les jours, en dix minutes seulement. Le temps gagné, je l'utilise pour lire et faire du sport."
+    fr_en: "Last month I moved to a new home, very close to my company. Now I walk to work every day, in only ten minutes. I use the time I save to read and exercise."
+  - segments:
+      - "小王以前不喜欢运动，身体一直不太好。"
+      - "去年他开始每天早上跑步，坚持了一年。"
+      - "现在他很少生病，人也更有力气了。"
+    fr: "Xiao Wang n'aimait pas le sport avant et sa santé n'était pas très bonne. L'an dernier, il a commencé à courir tous les matins et a tenu pendant un an. Aujourd'hui, il tombe rarement malade et il a beaucoup plus d'énergie."
+    fr_en: "Xiao Wang didn't like exercise before and his health was never very good. Last year he started running every morning and kept it up for a year. Now he rarely falls ill and has much more energy."
+  - segments:
+      - "昨天我去超市买东西，忘了带钱包。"
+      - "幸好手机里有钱，我用手机付了钱。"
+      - "现在买东西真是越来越方便了。"
+    fr: "Hier, je suis allé faire des courses au supermarché et j'avais oublié mon portefeuille. Heureusement, j'avais de l'argent sur mon téléphone et j'ai payé avec. Faire des achats devient vraiment de plus en plus pratique."
+    fr_en: "Yesterday I went shopping at the supermarket and forgot my wallet. Luckily I had money on my phone and paid with it. Shopping really is getting more and more convenient."
+  - segments:
+      - "她刚学汉语的时候，连你好都说不好。"
+      - "她每天练习两个小时，还常常跟中国朋友聊天。"
+      - "三年以后，她已经能用汉语工作了。"
+    fr: "Quand elle a commencé le chinois, elle ne savait même pas dire bonjour correctement. Elle s'entraînait deux heures par jour et discutait souvent avec des amis chinois. Trois ans plus tard, elle pouvait déjà travailler en chinois."
+    fr_en: "When she first started learning Chinese, she couldn't even say hello properly. She practised two hours a day and often chatted with Chinese friends. Three years later, she could already work in Chinese."
