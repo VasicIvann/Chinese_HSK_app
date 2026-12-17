@@ -62,3 +62,15 @@ def test_content_endpoints_answer_in_the_request_language(client) -> None:
 
     item = get("/v1/exercises/set?section=listening&level=1&part=L1", "en")["parts"][0]["items"][0]
     assert item["fr"] in english().values()
+
+
+def test_i18n_missing_check_mode_exit_code() -> None:
+    """--check (used by .githooks/pre-commit) exits 0 only when nothing is missing."""
+    import subprocess
+
+    script = Path(__file__).resolve().parents[1] / "scripts" / "i18n_missing.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--check"], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "0 missing" in result.stdout

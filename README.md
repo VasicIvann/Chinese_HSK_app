@@ -116,6 +116,31 @@ cd frontend && npm test
 
 CI runs both suites plus a production build on every push and PR (`.github/workflows/tests.yml`).
 
+### Pre-commit hook (content checks)
+
+A plain shell hook in `.githooks/pre-commit` (no extra dependency) guards the
+content data. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+When staged files touch `backend/data/`, the hook runs the report-only
+`--check` mode of `build_exercises.py`, `build_grammar.py`,
+`build_classifiers.py` and `build_structures.py`, plus
+`i18n_missing.py --check` (every French content string must have an English
+version). Commits that stage no `backend/data/` file skip the checks
+instantly. The checks never write files; if one fails because a generated
+JSON is stale, run that build script without `--check` and stage the result.
+
+Python is picked in this order: `$PYTHON`, then `backend/.venv`
+(`bin/python`, or `Scripts/python.exe` on Windows), then `python3`/`python`
+from `PATH`. The backend venv is preferred because the build scripts need
+the backend dependencies. Note the hook checks the working tree, not the
+staged snapshot, so partially staged data files are checked as they are on
+disk. Run it by hand any time with `.githooks/pre-commit`, and bypass it for
+one commit with `git commit --no-verify`.
+
 ---
 
 ## Deployment
