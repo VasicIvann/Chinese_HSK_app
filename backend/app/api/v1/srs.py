@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
 from app.schemas import DueEntry, MasterySnapshotResponse, RateRequest, StatsResponse
@@ -19,8 +20,6 @@ from app.services.srs_service import (
 )
 from app.services.synonym_service import synonyms_for
 from app.services.version_service import get_user_version
-from app.core.language import tr
-
 
 router = APIRouter(prefix="/srs", tags=["srs"])
 
@@ -94,7 +93,7 @@ def get_due(
 ) -> list[DueEntry]:
     if only_new and only_seen:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=tr(
                 "Choose “new only” or “review only”, not both.",
                 "Choisis « nouveaux uniquement » ou « révision uniquement », pas les deux.",
@@ -103,7 +102,7 @@ def get_due(
     keys = _quiz_keys_or_404(db, quiz)
     if not keys:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=tr("Select at least one quiz.", "Sélectionne au moins un quiz."),
         )
     picked = select_due_entries(

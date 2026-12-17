@@ -7,13 +7,13 @@ changes which level it is listed under.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
 import sqlalchemy as sa
-from alembic import command
 from fastapi.testclient import TestClient
 
+from alembic import command
 from app.db.session import SessionLocal
 from app.models import Entry, Quiz, QuizEntry
 from tests.test_hsk3_migration import _alembic, legacy_db  # noqa: F401  (fixture)
@@ -112,7 +112,7 @@ def _auth(token: str) -> dict[str, str]:
 @pytest.fixture()
 def two_versions() -> dict[str, int]:
     """HSK1 (3.0) lists 爱 + 新; HSK1-2.0 lists 爱 + 旧. 爱 is one shared entry."""
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     with SessionLocal() as s:
         v3 = Quiz(key="HSK1", title="HSK 1", level=1, version="3.0", created_at=now, updated_at=now)
         v2 = Quiz(key="HSK1-2.0", title="HSK 1", level=1, version="2.0", created_at=now, updated_at=now)

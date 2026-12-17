@@ -16,7 +16,7 @@
  */
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { getAccountSettings, putAccountSettings } from "@/lib/api/endpoints";
 import type { AccountSettings } from "@/lib/api/types";
@@ -51,14 +51,21 @@ const SETTINGS_KEY = ["account-settings"] as const;
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const [language, setState] = useState<Language>("en");
+  // The stored/browser language is only known client-side: derive it after
+  // hydration instead of copying it into state from an effect.
+  const hydrated = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false
+  );
+  // A choice made on this page, with the account's language at that moment: if the
+  // account's language changes afterwards (sign-in to another account), it wins again.
+  const [chosen, setChosen] = useState<{ language: Language; saved: Language | null } | null>(null);
 
-  // After hydration: the saved choice, else the browser's language.
+  // After hydration: persist the initial choice (saved, else the browser's).
   useEffect(() => {
-    const initial = getLanguage();
-    rememberLanguage(initial);
-    setState(initial);
-  }, []);
+    if (hydrated) rememberLanguage(getLanguage());
+  }, [hydrated]);
 
   // Signed in: the account's choice wins (same language on every device).
   const settings = useQuery({
@@ -71,15 +78,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (saved && saved !== getLanguage()) {
       rememberLanguage(saved);
-      setState(saved);
       void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== SETTINGS_KEY[0] });
     }
   }, [saved, queryClient]);
 
+  const language: Language =
+    chosen && chosen.saved === saved ? chosen.language : (saved ?? chosen?.language ?? (hydrated ? getLanguage() : "en"));
+
   const setLanguage = useCallback(
     (next: Language) => {
       rememberLanguage(next);
-      setState(next);
+      // Signed in, the account's language becomes `next` too (just below).
+      const current = queryClient.getQueryData<AccountSettings>(SETTINGS_KEY)?.language ?? null;
+      setChosen({ language: next, saved: getStoredToken() && current ? next : current });
       // Content (word meanings, exercises…) comes from the API in the chosen language.
       void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== SETTINGS_KEY[0] });
       if (getStoredToken()) {

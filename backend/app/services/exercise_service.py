@@ -17,7 +17,7 @@ import json
 import random
 import re
 from datetime import datetime
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.language import current_language
+from app.core.utc import utcnow
 from app.models import Entry, ExerciseResult, GeneratedExercise, UserVocabMastery
 from app.services.exercise_schema import GROUP_SIZES, chinese_texts, order_questions
 from app.services.version_service import version_entries
@@ -297,7 +298,7 @@ def mark_structure_known(db: Session, user_id: int, version: str, level: int, it
             score=0,
             total=0,
             details=json.dumps([{"id": item_id, "correct": True, "skipped": True}]),
-            created_at=datetime.utcnow(),
+            created_at=utcnow(),
         )
     )
     db.flush()
@@ -426,7 +427,7 @@ def save_result(
         score=sum(1 for a in answers if a.get("correct")),
         total=len(answers),
         details=json.dumps([{"id": a["id"], "correct": bool(a.get("correct"))} for a in answers]),
-        created_at=datetime.utcnow(),
+        created_at=utcnow(),
     )
     db.add(row)
     db.flush()
@@ -437,7 +438,7 @@ def save_generated(
     db: Session, *, user_id: int, version: str, level: int, item_type: str, items: list[dict[str, Any]], model_id: str
 ) -> list[dict[str, Any]]:
     out = []
-    now = datetime.utcnow()
+    now = utcnow()
     for item in items:
         row = GeneratedExercise(
             user_id=user_id,
@@ -461,7 +462,7 @@ _HAN_RUN = re.compile(r"[一-鿿]")
 NAME_CHARS = set("王李张刘陈杨赵黄周吴明红丽华")
 
 
-@lru_cache(maxsize=None)
+@cache
 def vocabulary(version: str, level: int) -> tuple[str, ...]:
     """Cumulative word list of `version` up to `level`."""
     folder = "hsk2" if version == "2.0" else "hsk3"
@@ -472,7 +473,7 @@ def vocabulary(version: str, level: int) -> tuple[str, ...]:
     return tuple(dict.fromkeys(words))
 
 
-@lru_cache(maxsize=None)
+@cache
 def known_chars(version: str, level: int) -> frozenset[str]:
     return frozenset(c for w in vocabulary(version, level) for c in w if _HAN_RUN.match(c)) | NAME_CHARS
 

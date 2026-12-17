@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from sqlalchemy import (
     Column,
     DateTime,
@@ -15,6 +13,7 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 
+from app.core.utc import utcnow
 from app.db.base import Base
 
 
@@ -33,10 +32,10 @@ class UserVocabMastery(Base):
     status = Column(String(32), nullable=False)
     confidence_score = Column(Float, nullable=False, default=0.0)
     review_count = Column(Integer, nullable=False, default=1)
-    last_seen_at = Column(DateTime, default=datetime.utcnow, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    last_seen_at = Column(DateTime, default=utcnow, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
     updated_at = Column(
-        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
+        DateTime, default=utcnow, onupdate=utcnow, nullable=False
     )
 
     # FSRS state, persisted as a serialized scheduler card.

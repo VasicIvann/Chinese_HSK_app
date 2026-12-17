@@ -8,6 +8,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { toast } from "sonner";
 
@@ -33,28 +34,36 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<UserPublic | null>(null);
-  const [token, setToken] = useState<string | null>(null);
-  const [isHydrating, setIsHydrating] = useState(true);
+type Session = { user: UserPublic | null; token: string | null };
 
-  useEffect(() => {
-    setUser(getStoredUser());
-    setToken(getStoredToken());
-    setIsHydrating(false);
-  }, []);
+export function AuthProvider({ children }: { children: ReactNode }) {
+  // The stored session lives in localStorage (an external system): it is read
+  // once hydration is done, without an effect copying it into state.
+  const hydrated = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false
+  );
+  const stored = useMemo<Session | null>(
+    () => (hydrated ? { user: getStoredUser(), token: getStoredToken() } : null),
+    [hydrated]
+  );
+  // Sign-in / sign-out during this page's life override the stored session.
+  const [override, setOverride] = useState<Session | null | undefined>(undefined);
+  const session = override !== undefined ? override : stored;
+  const user = session?.user ?? null;
+  const token = session?.token ?? null;
+  const isHydrating = !hydrated;
 
   const setSession = useCallback((payload: TokenResponse) => {
     setStoredToken(payload.access_token);
     setStoredUser(payload.user);
-    setToken(payload.access_token);
-    setUser(payload.user);
+    setOverride({ user: payload.user, token: payload.access_token });
   }, []);
 
   const signOut = useCallback(() => {
     clearSession();
-    setUser(null);
-    setToken(null);
+    setOverride(null);
   }, []);
 
   // Expired/invalid token on any API call: drop the session. The protected

@@ -9,16 +9,16 @@ from __future__ import annotations
 import json
 import random
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Optional
 
 from fsrs import Card, Rating, Scheduler, State
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.models import Entry, Quiz, QuizEntry, ReviewLog, UserVocabMastery
 from app.core.language import tr
+from app.core.utc import utcnow
+from app.models import Entry, Quiz, QuizEntry, ReviewLog, UserVocabMastery
 
 
 class RatingEnum(str, Enum):
@@ -55,12 +55,12 @@ _RATING_TO_CONFIDENCE: dict[RatingEnum, float] = {
 _SCHEDULER = Scheduler()
 
 
-def _to_utc_aware(dt: Optional[datetime]) -> Optional[datetime]:
+def _to_utc_aware(dt: datetime | None) -> datetime | None:
     if dt is None:
         return None
     if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+        return dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC)
 
 
 def _to_naive_utc(dt: datetime) -> datetime:
@@ -77,7 +77,7 @@ def _build_card_from_record(record: UserVocabMastery) -> Card:
         step=record.fsrs_step,
         stability=record.fsrs_stability,
         difficulty=record.fsrs_difficulty,
-        due=_to_utc_aware(record.fsrs_due_at) or datetime.now(timezone.utc),
+        due=_to_utc_aware(record.fsrs_due_at) or datetime.now(UTC),
         last_review=_to_utc_aware(record.fsrs_last_review_at),
     )
 
@@ -172,8 +172,8 @@ def rate_entry(
     entry_id: int,
     rating: RatingEnum,
     record_log: bool = False,
-    mode: Optional[str] = None,
-    elapsed_ms: Optional[int] = None,
+    mode: str | None = None,
+    elapsed_ms: int | None = None,
 ) -> MasterySnapshot:
     """Apply a user rating to an entry using FSRS scheduling.
 
@@ -185,7 +185,7 @@ def rate_entry(
     fsrs_rating = Rating(rating_value)
     confidence = _RATING_TO_CONFIDENCE[rating]
     legacy_status = _RATING_TO_LEGACY_STATUS[rating]
-    now_utc_aware = datetime.now(timezone.utc)
+    now_utc_aware = datetime.now(UTC)
     now_naive = now_utc_aware.replace(tzinfo=None)
 
     entry = db.get(Entry, entry_id)
@@ -320,7 +320,7 @@ def select_due_entries(
     new_ratio: float = 0.30,
     only_new: bool = False,
     only_seen: bool = False,
-    seed: Optional[int] = None,
+    seed: int | None = None,
 ) -> list[tuple[Entry, int]]:
     """Pick the next entries to study across one or more quizzes, each with the id
     of the quiz (level) it was picked from.
@@ -342,7 +342,7 @@ def select_due_entries(
 
     mastery = _fetch_mastery_for_quizzes(db, user_id, keys)
     rng = random.Random(seed)
-    now_naive = datetime.utcnow()
+    now_naive = utcnow()
 
     due_bucket: list[Entry] = []
     upcoming_bucket: list[Entry] = []
@@ -413,7 +413,7 @@ def get_due_count(
     """Return a {due, new, upcoming} counts summary over the given quizzes (all the
     quizzes of `version` — or every quiz — if None)."""
     summary = {"due": 0, "new": 0, "upcoming": 0}
-    now_naive = datetime.utcnow()
+    now_naive = utcnow()
 
     keys = _normalize_quiz_keys(quiz_keys)
     if not keys:

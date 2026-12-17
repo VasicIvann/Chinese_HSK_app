@@ -27,7 +27,8 @@ EN_FILE = GRAMMAR.parent / "i18n" / "en" / "grammar.json"
 
 
 def build(check_only: bool) -> int:
-    official = list(csv.DictReader(open(GRAMMAR / "official.csv", encoding="utf-8")))
+    with open(GRAMMAR / "official.csv", encoding="utf-8") as fh:
+        official = list(csv.DictReader(fh))
     first_no = {lv: min(int(r["no"]) for r in official if int(r["level"]) == lv) for lv in LEVEL_CN if any(int(r["level"]) == lv for r in official)}
     content: dict[int, dict] = {}
     for path in sorted((GRAMMAR / "src").glob("l*.yaml")):

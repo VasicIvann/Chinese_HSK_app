@@ -1,0 +1,21 @@
+"use client";
+
+import { useEffect } from "react";
+
+import { StatusPage } from "@/components/status-page";
+
+export default function Error({
+  error,
+  unstable_retry,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  unstable_retry?: () => void;
+  reset?: () => void;
+}) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return <StatusPage kind="error" onRetry={() => (unstable_retry ?? reset)?.()} />;
+}

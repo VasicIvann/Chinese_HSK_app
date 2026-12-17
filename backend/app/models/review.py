@@ -7,10 +7,9 @@ success rate and retention.
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String
 
+from app.core.utc import utcnow
 from app.db.base import Base
 
 
@@ -29,4 +28,4 @@ class ReviewLog(Base):
     was_due = Column(Boolean, nullable=False, default=False)  # FSRS due date had passed
     mode = Column(String(32), nullable=True)  # "auto-assess" | "pinyin-input" | "hanzi-input"
     elapsed_ms = Column(Integer, nullable=True)  # time spent on the card
-    reviewed_at = Column(DateTime, default=datetime.utcnow, nullable=False)  # naive UTC
+    reviewed_at = Column(DateTime, default=utcnow, nullable=False)  # naive UTC

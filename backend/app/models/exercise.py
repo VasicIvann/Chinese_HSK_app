@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from sqlalchemy import Column, DateTime, ForeignKey, Index, Integer, String, Text
 
 from app.core.language import current_language
+from app.core.utc import utcnow
 from app.db.base import Base
 
 
@@ -29,7 +28,7 @@ class ExerciseResult(Base):
     total = Column(Integer, nullable=False)
     # JSON list of {"id": item id, "correct": bool}: lets the next sets prefer unseen items.
     details = Column(Text, nullable=False, default="[]")
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
 
 
 class GeneratedExercise(Base):
@@ -51,4 +50,4 @@ class GeneratedExercise(Base):
     # only the items written in the language they study in.
     language = Column(String(2), nullable=False, default=current_language, server_default="fr")
     model_id = Column(String(64), nullable=False, default="")
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)

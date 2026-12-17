@@ -12,13 +12,14 @@ from __future__ import annotations
 import csv
 import importlib.util
 import os
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 import sqlalchemy as sa
-from alembic import command
 from alembic.config import Config
+
+from alembic import command
 
 BACKEND = Path(__file__).resolve().parents[1]
 MIGRATION = BACKEND / "alembic" / "versions" / "0005_hsk3_vocabulary.py"
@@ -48,7 +49,7 @@ def legacy_db(tmp_path, monkeypatch):
     command.upgrade(_alembic(url), "0004_review_log")
 
     engine = sa.create_engine(url)
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     ids: dict[str, int] = {}
     with engine.begin() as conn:
         for level in (1, 2, 3):

@@ -26,7 +26,7 @@ from __future__ import annotations
 import csv
 import unicodedata
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import sqlalchemy as sa
@@ -145,7 +145,7 @@ def link_v3(conn) -> int:
 
 
 def sync_v2(conn, words: list[dict]) -> dict[str, int]:
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     stats = {"shared": 0, "revived": 0, "inserted": 0, "links_added": 0, "links_removed": 0}
 
     # 1. Quizzes

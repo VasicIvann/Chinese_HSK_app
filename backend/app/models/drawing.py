@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from sqlalchemy import Column, DateTime, ForeignKey, Index, Integer, LargeBinary
 
+from app.core.utc import utcnow
 from app.db.base import Base
 
 
@@ -23,4 +22,4 @@ class WordDrawing(Base):
     image_png = Column(LargeBinary, nullable=False)
     width = Column(Integer, nullable=False)
     height = Column(Integer, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)

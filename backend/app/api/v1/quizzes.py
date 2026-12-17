@@ -6,13 +6,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
 from app.schemas import EntryPublic, QuizPublic
 from app.services.quiz_service import get_quiz_by_key, list_entries, list_quizzes
 from app.services.version_service import HSK_VERSIONS, get_user_version
-from app.core.language import tr
-
 
 router = APIRouter(prefix="/quizzes", tags=["quizzes"])
 
@@ -30,7 +29,7 @@ def get_quizzes(
     if version is None:
         version = get_user_version(db, user.id)
     elif version != "all" and version not in HSK_VERSIONS:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=tr("Unknown HSK version.", "Version HSK inconnue."))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=tr("Unknown HSK version.", "Version HSK inconnue."))
     quizzes = list_quizzes(db, None if version == "all" else version)
     return [QuizPublic.model_validate(q) for q in quizzes]
 

@@ -3,7 +3,7 @@ sessions (MAX), and the "only new words" mode."""
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -26,7 +26,7 @@ def _auth(token: str) -> dict[str, str]:
 @pytest.fixture()
 def three_levels() -> dict[str, int]:
     """HSK1 (3 words), HSK2 (4 words), HSK3 (120 words). Returns word counts."""
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     sizes = {"HSK1": 3, "HSK2": 4, "HSK3": 120}
     with SessionLocal() as session:
         for level, (key, size) in enumerate(sizes.items(), start=1):
