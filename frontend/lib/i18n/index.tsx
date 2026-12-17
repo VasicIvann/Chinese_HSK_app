@@ -58,7 +58,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     () => true,
     () => false
   );
-  const [chosen, setChosen] = useState<Language | null>(null);
+  // A choice made on this page, with the account's language at that moment: if the
+  // account's language changes afterwards (sign-in to another account), it wins again.
+  const [chosen, setChosen] = useState<{ language: Language; saved: Language | null } | null>(null);
 
   // After hydration: persist the initial choice (saved, else the browser's).
   useEffect(() => {
@@ -80,12 +82,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [saved, queryClient]);
 
-  const language: Language = chosen ?? saved ?? (hydrated ? getLanguage() : "en");
+  const language: Language =
+    chosen && chosen.saved === saved ? chosen.language : (saved ?? chosen?.language ?? (hydrated ? getLanguage() : "en"));
 
   const setLanguage = useCallback(
     (next: Language) => {
       rememberLanguage(next);
-      setChosen(next);
+      // Signed in, the account's language becomes `next` too (just below).
+      const current = queryClient.getQueryData<AccountSettings>(SETTINGS_KEY)?.language ?? null;
+      setChosen({ language: next, saved: getStoredToken() && current ? next : current });
       // Content (word meanings, exercises…) comes from the API in the chosen language.
       void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== SETTINGS_KEY[0] });
       if (getStoredToken()) {
