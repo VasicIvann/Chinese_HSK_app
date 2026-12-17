@@ -547,6 +547,30 @@ long_mcq:
     fr_en: "W: Hello, the air conditioning in my room isn't very cool. M: I'm very sorry; I'll send someone to look at it right away. W: If it can't be fixed, can I change rooms? M: No problem, just a moment please."
     options: [宾馆, 医院, 商店, 机场]
     answer: A
+  - audio: |
+      女：你好，我来还书。这本书我晚还了三天，要交多少钱？
+      男：一共三块钱。下次如果看不完，可以在网上再借一次，就不用交钱了。
+      女：真的吗？我还不知道可以这样。
+      男：对，在手机上就能办，很方便。
+    q: 男的告诉女的什么？
+    qfr: Qu'est-ce que l'homme apprend à la femme ?
+    qfr_en: What does the man tell the woman?
+    fr: "F : Bonjour, je viens rendre ce livre. Je le rends avec trois jours de retard, combien dois-je payer ? H : Trois yuans en tout. La prochaine fois, si vous n'avez pas fini de le lire, vous pouvez prolonger l'emprunt en ligne, et vous n'aurez rien à payer. F : Vraiment ? Je ne savais pas qu'on pouvait faire ça. H : Oui, ça se fait sur le téléphone, c'est très pratique."
+    fr_en: "W: Hello, I've come to return this book. It's three days late; how much do I have to pay? M: Three yuan in total. Next time, if you haven't finished reading it, you can renew it online and you won't have to pay. W: Really? I didn't know you could do that. M: Yes, you can do it on your phone, it's very convenient."
+    options: [可以在网上再借一次, 还书不用交钱, 图书馆关门了, 这本书不能借]
+    answer: A
+  - audio: |
+      男：这双鞋我穿着有点儿小，能换一双大一点儿的吗？
+      女：可以，您把小票给我看看。您是什么时候买的？
+      男：上周六买的，还没穿出去过。
+      女：好的，我给您换四十二号的，您试试。
+    q: 男的为什么要换鞋？
+    qfr: Pourquoi l'homme veut-il échanger ses chaussures ?
+    qfr_en: Why does the man want to exchange the shoes?
+    fr: "H : Ces chaussures me sont un peu petites, puis-je les échanger contre une pointure au-dessus ? F : Bien sûr, montrez-moi le ticket. Quand les avez-vous achetées ? H : Samedi dernier, et je ne les ai pas encore portées dehors. F : D'accord, je vous apporte du quarante-deux, essayez-les."
+    fr_en: "M: These shoes are a bit small for me; can I exchange them for a bigger pair? W: Of course, show me the receipt. When did you buy them? M: Last Saturday, and I haven't worn them outside yet. W: All right, I'll get you a size forty-two to try."
+    options: [鞋有点儿小, 鞋坏了, 颜色不喜欢, 价格太贵]
+    answer: A
 
 passage_mcq:
   - audio: 弟弟，我今天要给爷爷寄点儿茶叶，已经跟快递员约好了上门取件，不过一会儿我要出去一趟。要是快递员来了，你直接把东西给他就行。
@@ -612,6 +636,54 @@ passage_mcq:
     fr: "Bonjour, je suis votre voisin du dessous. Il est déjà onze heures du soir et votre musique est trop forte ; mon enfant a un examen demain, pourriez-vous baisser le son ? Merci."
     fr_en: "Hello, I'm your downstairs neighbour. It's already eleven at night and your music is too loud; my child has an exam tomorrow, so could you turn it down, please? Thank you."
     options: [楼上声音太大, 想借东西, 邀请邻居吃饭, 想问路]
+    answer: A
+  - audio: 同学们请注意，从下个月开始，图书馆的书一次可以借一个月，比以前多两个星期。但是如果到期不还，每天要交一块钱。大家借书的时候，一定要记好还书的日期。
+    q: 关于借书，可以知道什么？
+    qfr: Que sait-on de l'emprunt de livres ?
+    qfr_en: What do we learn about borrowing books?
+    fr: "Attention, élèves : à partir du mois prochain, les livres de la bibliothèque pourront être empruntés pour un mois, deux semaines de plus qu'avant. Mais si on ne les rend pas à temps, il faudra payer un yuan par jour. Quand vous empruntez un livre, notez bien la date de retour."
+    fr_en: "Attention, students: from next month, library books can be borrowed for one month, two weeks longer than before. But if you don't return them on time, you will have to pay one yuan per day. When you borrow a book, be sure to note the return date."
+    options: [借书时间变长了, 借书要交钱, 图书馆下个月关门, 一次只能借一本书]
+    answer: A
+  - audio: 这个周末天气不错，星期六是晴天，最高温度二十五度，适合出去玩儿。星期天下午可能会下雨，大家出门的时候最好带上雨伞。
+    q: 星期天的天气怎么样？
+    qfr: Quel temps fera-t-il dimanche ?
+    qfr_en: What will the weather be like on Sunday?
+    fr: "Ce week-end, il fera beau : samedi, ciel dégagé, vingt-cinq degrés au maximum, parfait pour sortir. Dimanche après-midi, il pourrait pleuvoir ; mieux vaut prendre un parapluie en sortant."
+    fr_en: "The weather will be nice this weekend: Saturday will be sunny with a high of twenty-five degrees, good for going out. It might rain on Sunday afternoon, so you'd better take an umbrella when you go out."
+    options: [下午可能下雨, 全天晴天, 会下雪, 特别冷]
+    answer: A
+  - audio: 我们的健身房新开了游泳课，每周二和周四晚上七点上课。第一次来的朋友可以免费试一次。想参加的，请提前一天在前台报名，因为地方不大，每次最多十五个人。
+    q: 参加游泳课要注意什么？
+    qfr: Que faut-il faire pour participer au cours de natation ?
+    qfr_en: What do you need to do to join the swimming class?
+    fr: "Notre salle de sport vient d'ouvrir un cours de natation, le mardi et le jeudi soir à dix-neuf heures. Les nouveaux venus peuvent essayer gratuitement une fois. Si vous voulez participer, inscrivez-vous la veille à l'accueil, car la piscine n'est pas grande : quinze personnes maximum à chaque fois."
+    fr_en: "Our gym has just started a swimming class, on Tuesday and Thursday evenings at seven. First-time visitors can try it once for free. If you want to join, please sign up at the front desk a day in advance, because the pool is small and each class takes at most fifteen people."
+    options: [提前一天报名, 交一年的钱, 自己带老师, 早上七点来]
+    answer: A
+  - audio: 儿子，我今天加班，回家会很晚。冰箱里有饺子，你自己做一下吃。吃完以后把碗洗了，作业写完再看电视。妈妈大概十点到家。
+    q: 妈妈让儿子做什么？
+    qfr: Que demande la mère à son fils ?
+    qfr_en: What does the mother ask her son to do?
+    fr: "Mon fils, je fais des heures supplémentaires aujourd'hui et je rentrerai tard. Il y a des raviolis dans le réfrigérateur, fais-les cuire toi-même. Après avoir mangé, lave ton bol, et finis tes devoirs avant de regarder la télévision. Maman rentrera vers vingt-deux heures."
+    fr_en: "Son, I'm working overtime today and will be home very late. There are dumplings in the fridge; cook some for yourself. After eating, wash your bowl, and finish your homework before watching TV. Mum will be home around ten."
+    options: [自己做饺子吃, 去买菜, 等妈妈做饭, 早点儿睡觉]
+    answer: A
+  - audio: 各位同事，下周五公司带大家去郊区爬山，早上八点在公司门口见面，坐汽车一起去。请大家穿舒服的鞋，带好水。想带家人一起去的，请这周三以前告诉我。
+    q: 关于爬山活动，可以知道什么？
+    qfr: Que sait-on de la sortie en montagne ?
+    qfr_en: What do we learn about the hiking trip?
+    fr: "Chers collègues, vendredi prochain, l'entreprise organise une randonnée en montagne en banlieue ; rendez-vous à huit heures devant l'entreprise, nous irons en car. Portez des chaussures confortables et apportez de l'eau. Ceux qui veulent emmener leur famille doivent me le dire avant mercredi."
+    fr_en: "Dear colleagues, next Friday the company is organising a hike in the hills outside the city; meet at eight in the morning in front of the company and we'll go by coach together. Please wear comfortable shoes and bring water. If you want to bring your family, tell me before Wednesday."
+    options: [可以带家人一起去, 大家自己开车去, 活动在周六, 不用带水]
+    answer: A
+  - audio: 这次考试一共有三部分：听力、阅读和写作。听力的时候，每段话只放一次，所以大家要认真听。考试的时候不能用手机，也不能看词典。祝大家考出好成绩！
+    q: 考试的时候要注意什么？
+    qfr: À quoi faut-il faire attention pendant l'examen ?
+    qfr_en: What should students pay attention to during the exam?
+    fr: "Cet examen comporte trois parties : compréhension orale, lecture et écriture. Pendant l'écoute, chaque enregistrement ne sera passé qu'une fois, écoutez donc attentivement. Pendant l'examen, les téléphones et les dictionnaires sont interdits. Je vous souhaite de bons résultats !"
+    fr_en: "This exam has three parts: listening, reading and writing. During the listening part, each recording will be played only once, so listen carefully. Phones and dictionaries are not allowed during the exam. I wish you all good results!"
+    options: [听力只放一次, 可以用词典, 听力放两次, 只有写作部分]
     answer: A
 
 passage_judge:
@@ -755,6 +827,41 @@ passage_judge:
     sfr_en: ★ He has already bought the coat.
     fr: Hier j'ai vu un très beau manteau dans un magasin, mais il était trop cher ; je compte attendre les soldes pour l'acheter.
     fr_en: Yesterday I saw a beautiful coat in a shop, but it was too expensive; I'll wait until it's on sale to buy it.
+    answer: false
+  - audio: 我每天早上六点起床，先跑半个小时步，然后吃早饭，七点半出门上班。
+    statement: "★ 他早上先吃早饭，然后跑步。"
+    sfr: "★ Le matin, il prend d'abord son petit-déjeuner, puis il court."
+    sfr_en: "★ In the morning, he has breakfast first and then goes running."
+    fr: "Je me lève tous les jours à six heures, je cours d'abord une demi-heure, puis je prends mon petit-déjeuner, et je pars travailler à sept heures et demie."
+    fr_en: "I get up at six every morning, run for half an hour first, then have breakfast, and leave for work at half past seven."
+    answer: false
+  - audio: 这家饭馆的菜很好吃，就是地方有点儿小，周末去的话最好提前留座位。
+    statement: "★ 周末去这家饭馆，最好提前留座位。"
+    sfr: "★ Pour aller dans ce restaurant le week-end, mieux vaut réserver à l'avance."
+    sfr_en: "★ To go to this restaurant at the weekend, it's best to book in advance."
+    fr: "Les plats de ce restaurant sont très bons, c'est juste que l'endroit est un peu petit ; si on y va le week-end, mieux vaut réserver à l'avance."
+    fr_en: "The food at this restaurant is very good, it's just that the place is a bit small; if you go at the weekend, it's best to book in advance."
+    answer: true
+  - audio: 小王的汉语说得很好，因为他在中国住了五年，还交了很多中国朋友。
+    statement: "★ 小王在中国住过五年。"
+    sfr: "★ Xiao Wang a vécu cinq ans en Chine."
+    sfr_en: "★ Xiao Wang lived in China for five years."
+    fr: "Xiao Wang parle très bien chinois, parce qu'il a vécu cinq ans en Chine et s'y est fait beaucoup d'amis chinois."
+    fr_en: "Xiao Wang speaks Chinese very well, because he lived in China for five years and made many Chinese friends."
+    answer: true
+  - audio: 我的新工作离家很远，每天坐地铁要一个多小时，不过工资比以前高。
+    statement: "★ 他对新工作一点儿也不满意。"
+    sfr: "★ Il n'est pas du tout satisfait de son nouveau travail."
+    sfr_en: "★ He is not at all satisfied with his new job."
+    fr: "Mon nouveau travail est loin de chez moi, je mets plus d'une heure en métro chaque jour, mais le salaire est plus élevé qu'avant."
+    fr_en: "My new job is far from home and I spend more than an hour on the metro every day, but the salary is higher than before."
+    answer: false
+  - audio: 明天是妈妈的生日，我打算给她买一束花，再亲手做晚饭。
+    statement: "★ 他打算明天请妈妈去饭馆吃饭。"
+    sfr: "★ Il compte inviter sa mère au restaurant demain."
+    sfr_en: "★ He plans to take his mother to a restaurant tomorrow."
+    fr: "Demain, c'est l'anniversaire de maman ; je compte lui acheter un bouquet de fleurs et lui préparer moi-même un dîner."
+    fr_en: "Tomorrow is Mum's birthday; I plan to buy her a bunch of flowers and cook her a dinner myself."
     answer: false
 
 passage_group:
@@ -949,6 +1056,56 @@ passage_group:
         qfr_en: From tomorrow, what time does the shop close?
         options: [晚上十一点, 晚上十点, 早上八点, 晚上九点]
         answer: A
+  - audio: |
+      女：你好，我想留一个包间，星期六晚上六点，十个人。
+      男：好的。星期六客人比较多，包间要提前交两百块钱，可以吗？
+      女：没问题。对了，我们有一个朋友不吃辣，菜能不能少放一点儿盐？
+      男：可以，我会告诉厨房的。
+    fr: "F : Bonjour, je voudrais réserver un salon privé samedi soir à dix-huit heures, pour dix personnes. H : D'accord. Le samedi, il y a beaucoup de clients, il faut verser deux cents yuans d'avance pour le salon, ça vous va ? F : Pas de problème. Au fait, un de nos amis ne mange pas épicé, les plats pourraient-ils être un peu moins salés ? H : Bien sûr, je le dirai à la cuisine."
+    fr_en: "W: Hello, I'd like to book a private room for Saturday evening at six, for ten people. M: Certainly. Saturdays are busy, so we ask for two hundred yuan in advance for the private room, is that all right? W: No problem. By the way, one of our friends doesn't eat spicy food; could the dishes be made with a bit less salt? M: Of course, I'll tell the kitchen."
+    items:
+      - q: 女的留了什么时候的包间？
+        qfr: Pour quand la femme a-t-elle réservé le salon ?
+        qfr_en: When has the woman booked the private room for?
+        options: [星期六晚上六点, 星期五晚上六点, 星期六中午, 星期天晚上]
+        answer: A
+      - q: 女的有什么要求？
+        qfr: Quelle demande la femme fait-elle ?
+        qfr_en: What request does the woman make?
+        options: [菜少放盐, 菜辣一点儿, 换一个大包间, 便宜一点儿]
+        answer: A
+  - audio: 以前我每天开车上班，路上经常堵车，要花一个小时。去年我买了一辆自行车，开始骑车上班。没想到骑车只要四十分钟，比开车还快。而且每天运动一下，身体也比以前好了，晚上睡觉也更香。现在我已经很少开车了。
+    fr: "Avant, j'allais au travail en voiture tous les jours ; il y avait souvent des embouteillages et ça prenait une heure. L'an dernier, j'ai acheté un vélo et j'ai commencé à aller au travail à bicyclette. À ma surprise, le vélo ne prend que quarante minutes, c'est plus rapide que la voiture. En plus, faire un peu de sport chaque jour m'a rendu plus en forme qu'avant, et je dors mieux la nuit. Maintenant, je conduis rarement."
+    fr_en: "I used to drive to work every day; there were often traffic jams and it took an hour. Last year I bought a bicycle and started cycling to work. To my surprise, cycling takes only forty minutes, faster than driving. What's more, exercising a little every day has made me healthier than before, and I sleep better at night. Now I rarely drive."
+    items:
+      - q: 他以前上班要花多长时间？
+        qfr: Combien de temps mettait-il avant pour aller au travail ?
+        qfr_en: How long did it take him to get to work before?
+        options: [一个小时, 四十分钟, 半个小时, 两个小时]
+        answer: A
+      - q: 骑车上班以后，他有什么变化？
+        qfr: Qu'est-ce qui a changé depuis qu'il va au travail à vélo ?
+        qfr_en: What has changed since he started cycling to work?
+        options: [身体比以前好了, 更累了, 睡得更晚了, 花钱更多了]
+        answer: A
+  - audio: |
+      男：你女儿的画画得真好，她学了多长时间了？
+      女：三年了。她五岁的时候就喜欢画画，我就给她报了班。
+      男：她以后想当画家吗？
+      女：她现在说想当老师，教小朋友画画。不过孩子还小，以后可能会变。
+    fr: "H : Ta fille dessine vraiment bien, depuis combien de temps apprend-elle ? F : Trois ans. À cinq ans, elle aimait déjà dessiner, alors je l'ai inscrite à un cours. H : Elle veut devenir peintre plus tard ? F : Pour l'instant, elle dit qu'elle veut être professeure et apprendre le dessin aux enfants. Mais elle est encore petite, ça peut changer."
+    fr_en: "M: Your daughter draws really well; how long has she been learning? W: Three years. She already loved drawing at five, so I signed her up for a class. M: Does she want to be a painter when she grows up? W: At the moment she says she wants to be a teacher and teach children to draw. But she's still young, that may change."
+    items:
+      - q: 女儿几岁开始学画画？
+        qfr: À quel âge la fille a-t-elle commencé le dessin ?
+        qfr_en: At what age did the daughter start learning to draw?
+        options: [五岁, 三岁, 八岁, 十岁]
+        answer: A
+      - q: 女儿现在想做什么工作？
+        qfr: Quel métier la fille veut-elle faire pour l'instant ?
+        qfr_en: What job does the daughter want to do at the moment?
+        options: [老师, 画家, 医生, 司机]
+        answer: A
 
 reorder:
   - words: 音乐 喜欢 流行 他 听
@@ -1033,6 +1190,26 @@ reorder:
     answer: 他是我们新来的经理。
     fr: C'est notre nouveau directeur.
     fr_en: He is our new manager.
+  - words: "越来越 他的汉语 说得 流利"
+    answer: "他的汉语说得越来越流利。"
+    fr: "Il parle chinois de plus en plus couramment."
+    fr_en: "He speaks Chinese more and more fluently."
+  - words: "把 请 你 关上 门"
+    answer: "请你把门关上。"
+    fr: "Ferme la porte, s'il te plaît."
+    fr_en: "Please close the door."
+  - words: "被 我的自行车 弟弟 骑走了"
+    answer: "我的自行车被弟弟骑走了。"
+    fr: "Mon petit frère est parti avec mon vélo."
+    fr_en: "My younger brother has taken my bicycle."
+  - words: "不但 她 而且 会唱歌 会跳舞"
+    answer: "她不但会唱歌，而且会跳舞。"
+    fr: "Non seulement elle sait chanter, mais elle sait aussi danser."
+    fr_en: "She can not only sing, but also dance."
+  - words: "只要 就能 明天不下雨 我们去爬山"
+    answer: "只要明天不下雨，我们就能去爬山。"
+    fr: "Pourvu qu'il ne pleuve pas demain, nous pourrons aller en montagne."
+    fr_en: "As long as it doesn't rain tomorrow, we can go hiking."
 
 pic_sentence:
   - picture: Une femme paie à la caisse d'un supermarché avec sa carte.
@@ -1095,6 +1272,36 @@ pic_sentence:
     reference: 坐飞机的时候一定要带护照。
     fr: Quand on prend l'avion, il faut absolument avoir son passeport.
     fr_en: You must take your passport when you fly.
+  - picture: "Un homme court le matin dans un parc, il a l'air en pleine forme."
+    picture_en: "A man is running in a park in the morning, looking very fit."
+    word: "坚持"
+    reference: "他每天坚持跑步，所以身体特别好。"
+    fr: "Il court tous les jours sans relâche, c'est pourquoi il est en très bonne santé."
+    fr_en: "He keeps running every day, so he is in very good health."
+  - picture: "Une jeune femme s'inscrit à un cours de chinois à l'accueil d'une école."
+    picture_en: "A young woman is signing up for a Chinese course at a school reception desk."
+    word: "报名"
+    reference: "我想报名参加下个月的汉语考试。"
+    fr: "Je voudrais m'inscrire à l'examen de chinois du mois prochain."
+    fr_en: "I'd like to sign up for next month's Chinese exam."
+  - picture: "Un étudiant met un réveil à côté de son lit avant de dormir."
+    picture_en: "A student is setting an alarm clock next to his bed before sleeping."
+    word: "提醒"
+    reference: "明天早上请你提醒我带护照。"
+    fr: "Demain matin, rappelle-moi de prendre mon passeport, s'il te plaît."
+    fr_en: "Please remind me to take my passport tomorrow morning."
+  - picture: "Une famille déménage dans un nouvel appartement et range ses affaires."
+    picture_en: "A family is moving into a new flat and putting their things away."
+    word: "适应"
+    reference: "刚搬到新城市，我还不太适应这里的生活。"
+    fr: "Je viens d'emménager dans une nouvelle ville et je ne suis pas encore habitué à la vie ici."
+    fr_en: "I've just moved to a new city and I'm not used to life here yet."
+  - picture: "Des enfants jouent gratuitement dans un parc, leurs parents les regardent en souriant."
+    picture_en: "Children are playing for free in a park while their parents watch them, smiling."
+    word: "免费"
+    reference: "这个公园免费开放，很多人来这里散步。"
+    fr: "Ce parc est ouvert gratuitement, beaucoup de gens viennent s'y promener."
+    fr_en: "This park is open free of charge, and many people come here for a walk."
 
 essay:
   - kind: topic
