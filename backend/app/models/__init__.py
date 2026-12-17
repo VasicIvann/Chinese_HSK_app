@@ -6,6 +6,7 @@ schema run `alembic stamp head` so the baseline is recorded without re-running
 the DDL.
 """
 
+from app.models.content_report import ContentReport
 from app.models.drawing import WordDrawing
 from app.models.example import WordExample
 from app.models.exercise import ExerciseResult, GeneratedExercise
@@ -17,6 +18,7 @@ from app.models.saved_word import SavedWord
 from app.models.user import User, UserSetting
 
 __all__ = [
+    "ContentReport",
     "Entry",
     "ExerciseResult",
     "ExpressionAttempt",

@@ -55,3 +55,27 @@ def test_unknown_word_and_no_token(client: TestClient, seed_quizzes) -> None:
     headers = _auth(client, "nobody-saved@example.com")
     assert client.put("/v1/saved-words/999999", headers=headers).status_code == 404
     assert client.get("/v1/saved-words").status_code == 401
+
+
+def test_saved_words_as_quiz_entries(client: TestClient, seed_quizzes) -> None:
+    headers = _auth(client, "reviewer@example.com")
+    first = client.get("/v1/quizzes/HSK1/entries", headers=headers).json()[0]["id"]
+    second = client.get("/v1/quizzes/HSK2/entries", headers=headers).json()[0]["id"]
+
+    assert client.get("/v1/saved-words/entries", headers=headers).json() == []
+    client.put(f"/v1/saved-words/{first}", headers=headers)
+    client.put(f"/v1/saved-words/{second}", headers=headers)
+
+    entries = client.get("/v1/saved-words/entries", headers=headers).json()
+    # Exactly the saved words, as quiz cards (meaning in the interface language).
+    assert {e["id"] for e in entries} == {first, second}
+    assert {e["hanzi"] for e in entries} == {"爱", "北京"}
+    assert {e["translation"] for e in entries} == {"to love", "Beijing"}
+    assert all(e["pinyin"] for e in entries)
+
+    # Unsaving removes the word from the review session; other users see none.
+    client.delete(f"/v1/saved-words/{first}", headers=headers)
+    assert [e["id"] for e in client.get("/v1/saved-words/entries", headers=headers).json()] == [second]
+    other = _auth(client, "other-reviewer@example.com")
+    assert client.get("/v1/saved-words/entries", headers=other).json() == []
+    assert client.get("/v1/saved-words/entries").status_code == 401

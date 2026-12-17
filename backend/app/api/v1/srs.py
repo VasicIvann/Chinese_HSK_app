@@ -8,11 +8,15 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
-from app.models import User
+from sqlalchemy import select
+
+from app.models import Entry, User
 from app.schemas import DueEntry, MasterySnapshotResponse, RateRequest, StatsResponse
+from app.schemas.srs import AddByHanziRequest, AddToSrsResponse
 from app.services.quiz_service import get_quiz_by_key
 from app.services.srs_service import (
     CannotReplaceError,
+    RatingEnum,
     get_due_count,
     rate_entry,
     select_due_entries,
@@ -137,3 +141,33 @@ def get_stats(
     keys = _quiz_keys_or_404(db, quiz) if quiz else None
     summary = get_due_count(db, user_id=user.id, quiz_keys=keys, version=get_user_version(db, user.id))
     return StatsResponse(**summary)
+
+
+@router.post(
+    "/add-by-hanzi",
+    response_model=AddToSrsResponse,
+    summary="Add a word (by hanzi) to spaced repetition: it comes back as a failed card.",
+)
+def post_add_by_hanzi(
+    payload: AddByHanziRequest,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> AddToSrsResponse:
+    entry = db.execute(
+        select(Entry)
+        .where(Entry.hanzi == payload.hanzi.strip(), Entry.is_active.is_(True))
+        .order_by(Entry.id)
+    ).scalars().first()
+    if entry is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=tr(
+                f"“{payload.hanzi}” is not in the vocabulary lists.",
+                f"« {payload.hanzi} » n'est pas dans les listes de vocabulaire.",
+            ),
+        )
+    # Same mechanism as a wrong quiz answer, without counting as a review.
+    snapshot = rate_entry(db, user_id=user.id, entry_id=entry.id, rating=RatingEnum.AGAIN, record_log=False)
+    return AddToSrsResponse.model_validate(
+        {**snapshot, "hanzi": entry.hanzi, "pinyin": entry.pinyin, "translation": entry.translation}
+    )

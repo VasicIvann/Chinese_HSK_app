@@ -2,10 +2,13 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, Loader2, RotateCcw, SkipForward, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { isEditableTarget } from "@/components/exercises/choices";
 import { QuestionView, type QuestionResult } from "@/components/exercises/questions";
+import { MissedQuestions } from "@/components/exercises/missed";
+import { ReportButton } from "@/components/exercises/report-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ApiError } from "@/lib/api/client";
@@ -171,6 +174,33 @@ export function ExerciseRunner({
     },
     onError: (error) => toast.error(error instanceof ApiError && error.detail ? error.detail : t.cantChange),
   });
+  const current = questions[index] as Question | undefined;
+  const currentResult = current ? results[current.key] : undefined;
+  let upcoming = index + 1;
+  while (upcoming < questions.length && results[questions[upcoming].key]) upcoming++;
+
+  // Enter validates the step: once a question is answered it moves to the next
+  // one (or to the score). Not while typing, and not when a button/link has
+  // focus (Enter already activates it natively, which would advance twice).
+  useEffect(() => {
+    if (!currentResult || finished) return;
+    const handler = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (isEditableTarget(event.target)) return;
+      if (event.target instanceof HTMLElement && event.target.closest("button, a")) return;
+      event.preventDefault();
+      if (upcoming < questions.length) setIndex(upcoming);
+      else {
+        setFinished(true);
+        save.mutate();
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+    // save.mutate is stable; upcoming/questions.length capture the next step.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentResult, finished, upcoming, questions.length]);
+
   if (questions.length === 0) {
     return (
       <Card>
@@ -250,6 +280,8 @@ export function ExerciseRunner({
           })
         }
       />
+
+      <ReportButton key={`report-${question.key}`} itemId={question.key} section={set.section} />
 
       {skippable && (
         <Button
@@ -350,6 +382,12 @@ function Summary({
           </span>
         ))}
       </div>
+
+      <MissedQuestions
+        missed={questions
+          .filter((q) => results[q.key] && !results[q.key].correct)
+          .map((q) => ({ key: q.key, number: q.number, item: q.item, sub: q.sub, result: results[q.key] }))}
+      />
 
       <div className="flex flex-wrap gap-2">
         {onRestart && (

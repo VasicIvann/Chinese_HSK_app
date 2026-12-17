@@ -69,7 +69,7 @@ describe("sentence dictation", () => {
     expect(screen.getByText(/Dictée · question 1/)).toBeInTheDocument();
     vi.advanceTimersByTime(400);
     vi.useRealTimers();
-    expect(play).toHaveBeenCalledWith([{ s: "n", t: "我喝茶。" }], { times: 2 });
+    expect(play).toHaveBeenCalledWith([{ s: "n", t: "我喝茶。" }], { times: 2, rate: 0.85 });
     expect(screen.queryByText("Je bois du thé.")).not.toBeInTheDocument();
 
     fireEvent.change(box(), { target: { value: "我喝茶" } });
