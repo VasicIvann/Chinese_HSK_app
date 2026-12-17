@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowLeft, Flag } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { QuizQuestion } from "@/components/quiz/quiz-question";
@@ -202,9 +202,11 @@ export default function ComprehensionPage() {
   }, [currentEntryId]);
 
   // The card that is leaving (during its exit animation) keeps its old buttons: a second
-  // quick click there must not rate the same word again.
+  // quick click there must not rate the same word again. Updated in a layout effect, i.e.
+  // in the same commit as the new card: with a passive effect, a click landing right after
+  // the card appeared (fast hands, or a busy machine) was silently ignored.
   const currentRef = useRef<DueEntry | undefined>(undefined);
-  useEffect(() => {
+  useLayoutEffect(() => {
     currentRef.current = session.currentEntry;
   });
 
