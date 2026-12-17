@@ -20,7 +20,6 @@ import {
   getClassifierQuiz,
   getClassifiers,
   type Classifier,
-  type ClassifierKind,
   type ClassifierQuiz as Quiz,
   type QuizMode,
 } from "@/lib/api/classifiers";

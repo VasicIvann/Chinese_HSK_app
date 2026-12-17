@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import daily_quota, enforce_quota, get_current_user, quota_remaining
+from app.core.language import tr
 from app.db.session import SessionLocal, get_db
 from app.models import User
 from app.schemas import (
@@ -22,10 +23,8 @@ from app.schemas import (
     SubjectItem,
 )
 from app.services import expression_service, llm_service, subject_service
-from app.services.srs_service import queue_entries_for_relearn
 from app.services.content_i18n import localize
-from app.core.language import tr
-
+from app.services.srs_service import queue_entries_for_relearn
 
 router = APIRouter(prefix="/expression", tags=["expression"])
 
@@ -139,7 +138,7 @@ def get_quota(
 
 
 def _sse(event: str, data: dict) -> bytes:
-    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n".encode("utf-8")
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n".encode()
 
 
 def _stream_correction_response(
@@ -253,7 +252,7 @@ def post_correct(
 ) -> StreamingResponse:
     if not llm_service.contains_chinese(payload.user_text):
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=tr("The text must contain Chinese characters.", "Le texte doit contenir des caractères chinois."),
         )
     if not llm_service.is_configured():

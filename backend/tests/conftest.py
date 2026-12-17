@@ -26,7 +26,6 @@ from app.db.session import engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import Entry, Quiz, QuizEntry  # noqa: E402
 
-
 get_settings.cache_clear()
 register_models()
 
@@ -66,7 +65,7 @@ def seed_quizzes() -> None:
     """Insert a couple of quizzes with one entry each."""
     from app.db.session import SessionLocal
 
-    now = __import__("datetime").datetime.utcnow()
+    now = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).replace(tzinfo=None)
     with SessionLocal() as session:
         hsk1 = Quiz(key="HSK1", title="HSK 1", description="Niveau 1", level=1, created_at=now, updated_at=now)
         hsk2 = Quiz(key="HSK2", title="HSK 2", description="Niveau 2", level=2, created_at=now, updated_at=now)

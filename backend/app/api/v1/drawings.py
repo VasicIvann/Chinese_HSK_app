@@ -6,12 +6,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.core.language import tr
 from app.db.session import get_db
 from app.models import Entry, User
 from app.schemas.drawing import DrawingCreateRequest, DrawingGalleryResponse, DrawingItem
 from app.services import drawing_service
 from app.services.version_service import get_user_version
-from app.core.language import tr
 
 router = APIRouter(prefix="/drawings", tags=["drawings"])
 
@@ -64,7 +64,7 @@ def create_drawing(
     try:
         png, width, height = drawing_service.decode_png(payload.image)
     except drawing_service.InvalidDrawingError as exc:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)) from exc
     if drawing_service.count_for_user(db, user.id) >= drawing_service.MAX_DRAWINGS_PER_USER:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,

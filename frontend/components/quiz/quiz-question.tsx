@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, EyeOff, Lightbulb, Lock, LockOpen } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { ListenButton } from "@/components/listen-button";
 import { RatingButtons } from "@/components/quiz/rating-buttons";
@@ -81,13 +81,16 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
   // drawings) stay hidden until the answer is checked or the solution is shown.
   const hanziRevealed = !hanziMode || !!checked || hintVisible;
 
-  // Reset transient state when the question changes.
-  useEffect(() => {
+  // Reset transient state when the question changes (adjusting state during
+  // render, as React recommends instead of an effect for derived resets).
+  const [prevEntryId, setPrevEntryId] = useState(entry.id);
+  if (entry.id !== prevEntryId) {
+    setPrevEntryId(entry.id);
     setPinyinHintVisible(false);
     setHintVisible(false);
     setInput("");
     setChecked(null);
-  }, [entry.id]);
+  }
 
   const handleCheck = () => {
     if (hanziMode) {

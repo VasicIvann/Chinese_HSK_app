@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -46,7 +46,7 @@ def test_each_rating_adds_a_row(client: TestClient, seed_quizzes) -> None:
         (2, True, "pinyin-input", 4200),
         (3, False, None, None),
     ]
-    assert all(abs(l.reviewed_at - datetime.utcnow()) < timedelta(minutes=1) for l in logs)
+    assert all(abs(l.reviewed_at - datetime.now(UTC).replace(tzinfo=None)) < timedelta(minutes=1) for l in logs)
 
 
 def test_was_due_is_set_when_the_review_was_overdue(client: TestClient, seed_quizzes) -> None:
@@ -55,7 +55,7 @@ def test_was_due_is_set_when_the_review_was_overdue(client: TestClient, seed_qui
     client.post("/v1/srs/rate", headers=_auth(token), json={"entry_id": entry_id, "rating": "good"})
     with SessionLocal() as s:
         row = s.execute(select(UserVocabMastery)).scalars().one()
-        row.fsrs_due_at = datetime.utcnow() - timedelta(days=1)
+        row.fsrs_due_at = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=1)
         s.commit()
     client.post("/v1/srs/rate", headers=_auth(token), json={"entry_id": entry_id, "rating": "good"})
     assert [l.was_due for l in _logs()] == [False, True]

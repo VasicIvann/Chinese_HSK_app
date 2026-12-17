@@ -5,12 +5,12 @@ from __future__ import annotations
 import base64
 import binascii
 import struct
-from datetime import datetime
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.language import current_language, tr
+from app.core.utc import utcnow
 from app.models import Entry, Quiz, QuizEntry, WordDrawing
 from app.services.version_service import DEFAULT_VERSION
 
@@ -71,7 +71,7 @@ def save_drawing(db: Session, *, user_id: int, entry_id: int, png: bytes, width:
         image_png=png,
         width=width,
         height=height,
-        created_at=datetime.utcnow(),
+        created_at=utcnow(),
     )
     db.add(row)
     db.flush()

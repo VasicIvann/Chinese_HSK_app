@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -21,7 +21,7 @@ def test_senses_normalise_main_translations() -> None:
 
 
 def _seed() -> None:
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     with SessionLocal() as s:
         quiz = s.execute(select(Quiz).where(Quiz.key == "HSK1")).scalars().one()
         for hanzi, translation, alt in [
@@ -55,7 +55,7 @@ def test_due_cards_carry_their_synonyms(client: TestClient, seed_quizzes) -> Non
 
 
 def test_english_meanings_and_synonyms_follow_the_language(client: TestClient, seed_quizzes) -> None:
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     with SessionLocal() as s:
         quiz = s.execute(select(Quiz).where(Quiz.key == "HSK1")).scalars().one()
         for hanzi, fr, en in [("帮助", "aider", "to help"), ("帮忙", "rendre service", "to help"), ("帮", "aider", None)]:

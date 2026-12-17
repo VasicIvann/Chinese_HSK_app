@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -67,7 +67,7 @@ def test_nobody_is_admin_without_the_variable(client: TestClient, monkeypatch) -
 def test_overview_counts_activity_but_returns_no_content(client: TestClient, admin_env, seed_quizzes) -> None:
     admin_token, _ = _register(client, "i@i.com")
     _, user = _register(client, "learner@example.com")
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     with SessionLocal() as s:
         entry_ids = s.execute(select(Entry.id)).scalars().all()
         s.add_all(

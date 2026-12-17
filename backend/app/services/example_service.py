@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.language import current_language
+from app.core.utc import utcnow
 from app.models import Entry, WordExample
 from app.services.version_service import DEFAULT_VERSION, entry_level
 
@@ -61,7 +60,7 @@ def save_example(
         tokens_input=tokens_input,
         tokens_output=tokens_output,
         model_id=model_id[:64],
-        created_at=datetime.utcnow(),
+        created_at=utcnow(),
     )
     db.add(row)
     db.flush()

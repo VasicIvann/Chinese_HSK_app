@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/client";
 import { postLogin } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
-import { useLanguage, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { AUTH_M } from "@/lib/i18n/auth-messages";
 
 type Texts = typeof AUTH_M.en;

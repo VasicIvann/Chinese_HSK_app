@@ -6,12 +6,11 @@ only the quizzes (levels) they are listed under change.
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.sql import Select
 
+from app.core.utc import utcnow
 from app.models import Entry, Quiz, QuizEntry, UserSetting
 
 HSK_VERSIONS = ("2.0", "3.0")
@@ -67,7 +66,7 @@ def _put_setting(db: Session, user_id: int, key: str, value: str) -> None:
     row = db.execute(
         select(UserSetting).where(UserSetting.user_id == user_id, UserSetting.key == key)
     ).scalar_one_or_none()
-    now = datetime.utcnow()
+    now = utcnow()
     if row is None:
         db.add(UserSetting(user_id=user_id, key=key, value=value, created_at=now, updated_at=now))
     else:

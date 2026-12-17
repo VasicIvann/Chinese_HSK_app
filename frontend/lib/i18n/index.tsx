@@ -16,7 +16,7 @@
  */
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { getAccountSettings, putAccountSettings } from "@/lib/api/endpoints";
 import type { AccountSettings } from "@/lib/api/types";
@@ -51,14 +51,19 @@ const SETTINGS_KEY = ["account-settings"] as const;
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const [language, setState] = useState<Language>("en");
+  // The stored/browser language is only known client-side: derive it after
+  // hydration instead of copying it into state from an effect.
+  const hydrated = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false
+  );
+  const [chosen, setChosen] = useState<Language | null>(null);
 
-  // After hydration: the saved choice, else the browser's language.
+  // After hydration: persist the initial choice (saved, else the browser's).
   useEffect(() => {
-    const initial = getLanguage();
-    rememberLanguage(initial);
-    setState(initial);
-  }, []);
+    if (hydrated) rememberLanguage(getLanguage());
+  }, [hydrated]);
 
   // Signed in: the account's choice wins (same language on every device).
   const settings = useQuery({
@@ -71,15 +76,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (saved && saved !== getLanguage()) {
       rememberLanguage(saved);
-      setState(saved);
       void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== SETTINGS_KEY[0] });
     }
   }, [saved, queryClient]);
 
+  const language: Language = chosen ?? saved ?? (hydrated ? getLanguage() : "en");
+
   const setLanguage = useCallback(
     (next: Language) => {
       rememberLanguage(next);
-      setState(next);
+      setChosen(next);
       // Content (word meanings, exercises…) comes from the API in the chosen language.
       void queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== SETTINGS_KEY[0] });
       if (getStoredToken()) {

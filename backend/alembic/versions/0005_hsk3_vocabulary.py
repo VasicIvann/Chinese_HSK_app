@@ -25,7 +25,7 @@ from __future__ import annotations
 import csv
 import unicodedata
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import sqlalchemy as sa
@@ -102,7 +102,7 @@ def load_words(data_dir: Path = DATA_DIR) -> list[dict]:
 
 
 def sync_vocabulary(conn, words: list[dict]) -> dict[str, int]:
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     stats = {"moved_or_updated": 0, "inserted": 0, "deactivated": 0}
 
     # 1. Quizzes

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -28,7 +28,7 @@ def _auth(token: str) -> dict[str, str]:
 @pytest.fixture()
 def words() -> dict[str, list[int]]:
     """HSK 3.0 levels 1, 3 and 4: 40 words each. Returns entry ids per level."""
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     out: dict[str, list[int]] = {}
     with SessionLocal() as s:
         for level in (1, 3, 4):
@@ -48,7 +48,7 @@ def words() -> dict[str, list[int]]:
 
 
 def _seen(user_id: int, scores: dict[int, float]) -> None:
-    now = datetime.utcnow()
+    now = datetime.now(UTC).replace(tzinfo=None)
     with SessionLocal() as s:
         s.add_all(
             UserVocabMastery(user_id=user_id, entry_id=e, status="learning", confidence_score=c, review_count=2,

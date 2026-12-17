@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.utc import utcnow
 from app.models import Entry, ExpressionAttempt, UserDailyUsage
 
 
@@ -140,14 +141,14 @@ def increment_daily_usage(
             count=count_delta,
             tokens_input=tokens_input_delta,
             tokens_output=tokens_output_delta,
-            updated_at=datetime.utcnow(),
+            updated_at=utcnow(),
         )
         db.add(row)
     else:
         row.count = int(row.count or 0) + count_delta
         row.tokens_input = int(row.tokens_input or 0) + tokens_input_delta
         row.tokens_output = int(row.tokens_output or 0) + tokens_output_delta
-        row.updated_at = datetime.utcnow()
+        row.updated_at = utcnow()
     db.flush()
     return DailyUsageSnapshot(
         count=int(row.count or 0),

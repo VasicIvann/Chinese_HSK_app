@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.core.language import tr
 from app.core.timezone import get_user_timezone
 from app.db.session import get_db
 from app.models import User
@@ -22,8 +23,6 @@ from app.services.version_service import (
     set_pinyin_locked,
     set_user_version,
 )
-from app.core.language import tr
-
 
 router = APIRouter(prefix="/account", tags=["account"])
 
@@ -64,7 +63,7 @@ def get_account_stats(
     tz: ZoneInfo = Depends(get_user_timezone),
 ) -> StudyStats:
     if days not in PERIODS:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, tr(
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, tr(
             f"Possible periods: {', '.join(map(str, PERIODS))} days.",
             f"Période possible : {', '.join(map(str, PERIODS))} jours.",
         ))

@@ -13,7 +13,6 @@ from __future__ import annotations
 import json
 import random
 import re
-from datetime import datetime
 from functools import lru_cache
 from itertools import zip_longest
 from pathlib import Path
@@ -23,6 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.language import current_language
+from app.core.utc import utcnow
 from app.models import GeneratedExercise
 from app.services.exercise_service import known_chars
 
@@ -327,7 +327,7 @@ def save_generated(
     db: Session, *, user_id: int, version: str, level: int, items: list[dict[str, Any]], model_id: str
 ) -> list[dict[str, Any]]:
     out = []
-    now = datetime.utcnow()
+    now = utcnow()
     for item in items:
         row = GeneratedExercise(
             user_id=user_id,

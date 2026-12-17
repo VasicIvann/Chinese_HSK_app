@@ -2,7 +2,7 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
 import { messages, useT } from "@/lib/i18n";
@@ -24,10 +24,13 @@ const M = messages({
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const t = useT(M);
-
-  useEffect(() => setMounted(true), []);
+  // False during SSR/hydration, true after: the theme is only known client-side.
+  const mounted = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false
+  );
 
   if (!mounted) {
     return <Button variant="ghost" size="icon" aria-label="Theme" disabled />;
