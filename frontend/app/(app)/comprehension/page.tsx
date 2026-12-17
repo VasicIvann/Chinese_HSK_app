@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { SaveWordButton } from "@/components/vocab/save-word-button";
 import { ApiError } from "@/lib/api/client";
 import { getDueEntries, postRate } from "@/lib/api/endpoints";
+import { getSavedWordEntries } from "@/lib/api/saved-words";
 import type { DueEntry, MasterySnapshotResponse, RatingEnum } from "@/lib/api/types";
 import { useQuizSession } from "@/lib/hooks/use-quiz-session";
 import { quizLabel } from "@/lib/hsk-version";
@@ -50,6 +51,8 @@ const M = messages({
     finish: "Finish",
     quit: "Quit",
     youHad: (r: string) => `You had chosen “${r}”. Pick the right rating.`,
+    savedWords: "Saved words",
+    noSaved: "No saved words to review yet.",
   },
   fr: {
     ratings: { again: "Faux", hard: "Difficile", good: "Juste", easy: "Je connais" },
@@ -70,13 +73,22 @@ const M = messages({
     finish: "Terminer",
     quit: "Quitter",
     youHad: (r: string) => `Tu avais mis « ${r} ». Choisis la bonne note.`,
+    savedWords: "Mots sauvegardés",
+    noSaved: "Aucun mot sauvegardé à réviser pour l'instant.",
   },
 });
 
 export default function ComprehensionPage() {
-  const [phase, setPhase] = useState<Phase>("setup");
+  // Arriving from the account page (?saved=1) starts loading right away.
+  const [phase, setPhase] = useState<Phase>(() =>
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("saved") === "1"
+      ? "loading"
+      : "setup"
+  );
   const [config, setConfig] = useState<SessionConfig | null>(null);
   const [questions, setQuestions] = useState<DueEntry[]>([]);
+  // Session limited to the saved words (Account → "Review these words").
+  const [savedMode, setSavedMode] = useState(false);
   const queryClient = useQueryClient();
   const t = useT(M);
 
@@ -154,6 +166,34 @@ export default function ComprehensionPage() {
     [session, t]
   );
 
+  // Arriving from the account page (?saved=1): review the saved words only.
+  const savedStarted = useRef(false);
+  useEffect(() => {
+    if (savedStarted.current) return;
+    if (new URLSearchParams(window.location.search).get("saved") !== "1") return;
+    savedStarted.current = true;
+    getSavedWordEntries()
+      .then((entries) => {
+        if (entries.length === 0) {
+          toast.info(t.noSaved);
+          setPhase("setup");
+          return;
+        }
+        setConfig({ quizzes: [], count: entries.length, mode: "auto-assess", words: "seen" });
+        setQuestions(entries);
+        session.reset(entries);
+        setSavedMode(true);
+        setPhase("running");
+      })
+      .catch((error) => {
+        const detail = error instanceof ApiError ? error.detail : t.network;
+        toast.error(t.loadFailed(detail));
+        setPhase("setup");
+      });
+    // Once on arrival; t/session are only read for this first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // When the current card appeared, to record the time spent on it.
   const shownAt = useRef<number>(0);
   const currentEntryId = session.currentEntry?.id;
@@ -206,6 +246,7 @@ export default function ComprehensionPage() {
     setPhase("setup");
     setConfig(null);
     setQuestions([]);
+    setSavedMode(false);
   }, []);
 
   if (phase === "setup" || phase === "loading") {
@@ -248,8 +289,8 @@ export default function ComprehensionPage() {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <p className="flex-1 text-sm text-muted-foreground">
-          {config?.quizzes.map(quizLabel).join(" + ")}
-          {config?.words === "new" ? t.newTag : config?.words === "seen" ? t.reviewTag : ""} · {t.question} {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
+          {savedMode ? t.savedWords : config?.quizzes.map(quizLabel).join(" + ")}
+          {!savedMode && config?.words === "new" ? t.newTag : !savedMode && config?.words === "seen" ? t.reviewTag : ""} · {t.question} {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
           {session.state.questions.length}
         </p>
         {currentEntry && <SaveWordButton entry={currentEntry} />}

@@ -83,3 +83,25 @@ describe("saved words in the account", () => {
     expect(within(list).queryByText("Retiré")).not.toBeInTheDocument();
   });
 });
+
+import { savedWordsCsv } from "@/lib/api/saved-words";
+
+describe("saved words CSV export", () => {
+  it("writes hanzi,pinyin,meaning lines Anki can import as-is", () => {
+    const csv = savedWordsCsv([
+      { hanzi: "认真", pinyin: "rènzhēn", translation: "sérieux" },
+      { hanzi: "机会", pinyin: "jīhuì", translation: "occasion, chance" },
+      { hanzi: "爱", pinyin: "ài", translation: 'dire "aimer"' },
+    ]);
+    expect(csv).toBe("\ufeff认真,rènzhēn,sérieux\n机会,jīhuì,\"occasion, chance\"\n爱,ài,\"dire \"\"aimer\"\"\"\n");
+    expect(savedWordsCsv([])).toBe("\ufeff");
+  });
+
+  it("offers reviewing the saved words and exporting them", async () => {
+    store = [...ALL];
+    wrap(<SavedWordsSection />);
+    const review = await screen.findByRole("link", { name: /réviser ces mots/i });
+    expect(review).toHaveAttribute("href", "/comprehension?saved=1");
+    expect(screen.getByRole("button", { name: /exporter en csv/i })).toBeInTheDocument();
+  });
+});

@@ -225,3 +225,44 @@ export function useScriptPlayer() {
 
   return { supported, play, stop, playing };
 }
+
+// --------------------------------------------------------------------------- listening speed
+
+/** Playback speed of the listening recordings: normal, or slowed down to catch every word. */
+export type AudioSpeed = 1 | 0.75;
+export const AUDIO_SPEEDS: AudioSpeed[] = [1, 0.75];
+const AUDIO_SPEED_KEY = "hsk.audio-speed";
+const AUDIO_SPEED_EVENT = "hsk:audio-speed";
+
+export function getAudioSpeed(): AudioSpeed {
+  if (typeof window === "undefined") return 1;
+  try {
+    return window.localStorage.getItem(AUDIO_SPEED_KEY) === "0.75" ? 0.75 : 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function setAudioSpeed(speed: AudioSpeed) {
+  try {
+    window.localStorage.setItem(AUDIO_SPEED_KEY, String(speed));
+  } catch {
+    // private mode: the choice lasts for this page only (the event below still applies it)
+  }
+  window.dispatchEvent(new Event(AUDIO_SPEED_EVENT));
+}
+
+function subscribeAudioSpeed(onChange: () => void) {
+  window.addEventListener(AUDIO_SPEED_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(AUDIO_SPEED_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+/** The saved listening speed, kept in sync across panels and tabs. */
+export function useAudioSpeed(): [AudioSpeed, (speed: AudioSpeed) => void] {
+  const speed = useSyncExternalStore(subscribeAudioSpeed, getAudioSpeed, () => 1 as AudioSpeed);
+  return [speed, setAudioSpeed];
+}

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import type { AudioLine } from "@/lib/api/exercises";
-import { useScriptPlayer } from "@/lib/speech";
+import { AUDIO_SPEEDS, useAudioSpeed, useScriptPlayer, type AudioSpeed } from "@/lib/speech";
 import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,9 @@ export function AudioPanel({
   className?: string;
 }) {
   const { play, stop, playing, supported } = useScriptPlayer();
+  const [speed, setSpeed] = useAudioSpeed();
+  // 1x is the usual listening rate; 0.75x slows the recording down.
+  const rate = 0.85 * speed;
   const started = useRef(false);
   const t = useTr();
 
@@ -34,14 +37,14 @@ export function AudioPanel({
     started.current = true;
     // Let the voices load (first question of a set) before speaking.
     const timer = window.setTimeout(() => {
-      const error = play(script, { times });
+      const error = play(script, { times, rate });
       if (error) toast.error(error);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [autoPlay, play, script, times]);
+  }, [autoPlay, play, script, times, rate]); // started once: a speed change applies from the next play
 
   const replay = () => {
-    const error = play(script, { times: 1 });
+    const error = play(script, { times: 1, rate });
     if (error) toast.error(error);
   };
 
@@ -74,6 +77,25 @@ export function AudioPanel({
           {t("Play again", "Réécouter")}
         </Button>
       )}
+      <div className="flex items-center gap-1 text-xs text-muted-foreground" role="group" aria-label={t("Playback speed", "Vitesse de lecture")}>
+        <span className="mr-1">{t("Speed", "Vitesse")}</span>
+        {AUDIO_SPEEDS.map((value: AudioSpeed) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={speed === value}
+            onClick={() => setSpeed(value)}
+            className={cn(
+              "rounded-md border px-2 py-1 font-medium transition-colors",
+              speed === value
+                ? "border-primary bg-primary/10 text-primary"
+                : "border-border hover:border-primary/60"
+            )}
+          >
+            {value === 1 ? "1×" : "0.75×"}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

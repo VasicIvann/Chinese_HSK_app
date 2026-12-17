@@ -1,12 +1,73 @@
 "use client";
 
 import { Check, ImageIcon, X } from "lucide-react";
+import { useEffect } from "react";
 
 import { ZhText } from "@/components/exercises/zh-text";
 import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const LETTERS = "ABCDEF";
+
+
+/** True when the keystroke goes to a text field, where shortcuts must not fire. */
+export function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
+}
+
+/** "1".."6" and "a".."f" pick an option; anything else (or out of range) gives null. */
+export function choiceIndexForKey(key: string, count: number): number | null {
+  if (/^[1-9]$/.test(key)) {
+    const i = Number(key) - 1;
+    return i < count ? i : null;
+  }
+  if (/^[a-z]$/i.test(key)) {
+    const i = key.toLowerCase().charCodeAt(0) - "a".charCodeAt(0);
+    return i < count ? i : null;
+  }
+  return null;
+}
+
+/**
+ * Keyboard shortcuts for a choice question: 1-4 / A-D (up to the number of
+ * options) choose an answer. Disabled while typing in a text field and once
+ * the question is answered. Enter ("next") is handled by the runner.
+ */
+export function useChoiceShortcuts(
+  count: number,
+  enabled: boolean,
+  onPick: (i: number) => void,
+  disabledOptions: number[] = []
+) {
+  const disabled = disabledOptions.join(",");
+  useEffect(() => {
+    if (!enabled) return;
+    const handler = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (isEditableTarget(event.target)) return;
+      const i = choiceIndexForKey(event.key, count);
+      if (i === null || disabled.split(",").includes(String(i))) return;
+      event.preventDefault();
+      onPick(i);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [count, enabled, disabled, onPick]);
+}
+
+/** Discreet desktop-only reminder of the shortcuts (no keyboard on phones). */
+export function ShortcutHint({ count }: { count: number }) {
+  const t = useTr();
+  return (
+    <p className="hidden text-center text-xs text-muted-foreground md:block">
+      {t(
+        `Keys 1–${count} or A–${LETTERS[count - 1]} to answer · Enter for the next question`,
+        `Touches 1 à ${count} ou A à ${LETTERS[count - 1]} pour répondre · Entrée pour la question suivante`
+      )}
+    </p>
+  );
+}
 
 type ChoiceState = { given: number | null; answer: number };
 
@@ -36,7 +97,9 @@ export function PictureChoices({
   onPick: (i: number) => void;
   disabledOptions?: number[];
 }) {
+  useChoiceShortcuts(options.length, state.given === null, onPick, disabledOptions);
   return (
+    <>
     <div className={cn("grid gap-2", options.length > 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-3")}>
       {options.map((text, i) => (
         <button
@@ -61,6 +124,8 @@ export function PictureChoices({
         </button>
       ))}
     </div>
+    {state.given === null && <ShortcutHint count={options.length} />}
+    </>
   );
 }
 
@@ -81,7 +146,9 @@ export function TextChoices({
   /** One option per row (whole sentences). */
   list?: boolean;
 }) {
+  useChoiceShortcuts(options.length, state.given === null, onPick);
   return (
+    <>
     <div
       className={cn(
         "grid gap-2",
@@ -110,12 +177,15 @@ export function TextChoices({
         </button>
       ))}
     </div>
+    {state.given === null && <ShortcutHint count={options.length} />}
+    </>
   );
 }
 
 /** ✓ / ✗ buttons of the "true or false" parts. */
 export function JudgeChoices({ state, onPick }: { state: { given: boolean | null; answer: boolean }; onPick: (v: boolean) => void }) {
   const t = useTr();
+  useChoiceShortcuts(2, state.given === null, (i) => onPick(i === 0));
   const cls = (v: boolean) => {
     if (state.given === null) return "border-input hover:border-primary/60 hover:bg-accent/50";
     if (v === state.answer) return "border-emerald-500 bg-emerald-500/10";
@@ -123,6 +193,7 @@ export function JudgeChoices({ state, onPick }: { state: { given: boolean | null
     return "border-input opacity-60";
   };
   return (
+    <>
     <div className="grid grid-cols-2 gap-3">
       {[true, false].map((v) => (
         <button
@@ -138,5 +209,7 @@ export function JudgeChoices({ state, onPick }: { state: { given: boolean | null
         </button>
       ))}
     </div>
+    {state.given === null && <ShortcutHint count={2} />}
+    </>
   );
 }

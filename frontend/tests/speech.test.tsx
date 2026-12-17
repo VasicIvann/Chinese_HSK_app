@@ -123,3 +123,42 @@ describe("ListenButton", () => {
     expect(toastError).toHaveBeenCalledWith(expect.stringMatching(/ne sait pas lire/));
   });
 });
+
+import { AudioPanel } from "@/components/exercises/audio-panel";
+import { getAudioSpeed, setAudioSpeed } from "@/lib/speech";
+
+describe("listening speed", () => {
+  beforeEach(() => window.localStorage.removeItem("hsk.audio-speed"));
+  afterEach(() => {
+    window.localStorage.removeItem("hsk.audio-speed");
+    // @ts-expect-error test cleanup of injected globals
+    delete window.speechSynthesis;
+    // @ts-expect-error test cleanup of injected globals
+    delete window.SpeechSynthesisUtterance;
+  });
+
+  it("defaults to 1x and persists 0.75x in localStorage", () => {
+    expect(getAudioSpeed()).toBe(1);
+    setAudioSpeed(0.75);
+    expect(window.localStorage.getItem("hsk.audio-speed")).toBe("0.75");
+    expect(getAudioSpeed()).toBe(0.75);
+    setAudioSpeed(1);
+    expect(getAudioSpeed()).toBe(1);
+  });
+
+  it("the panel toggle slows the next playback down", async () => {
+    const { spoken } = installSpeech([voice("zh-CN", true, "Tingting")]);
+    render(<AudioPanel script={[{ s: "n", t: "你好。" }]} autoPlay={false} times={1} />);
+
+    const slow = screen.getByRole("button", { name: "0.75×" });
+    expect(screen.getByRole("button", { name: "1×" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(slow);
+    expect(slow).toHaveAttribute("aria-pressed", "true");
+    expect(getAudioSpeed()).toBe(0.75);
+
+    fireEvent.click(screen.getByRole("button", { name: /réécouter/i }));
+    expect(spoken).toHaveLength(1);
+    expect(spoken[0].rate).toBeCloseTo(0.85 * 0.75);
+    await act(async () => undefined);
+  });
+});

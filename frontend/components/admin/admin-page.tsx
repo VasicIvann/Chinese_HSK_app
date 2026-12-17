@@ -5,6 +5,7 @@ import { ArrowLeft, Lock, Search, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { ReportsSection } from "@/components/admin/reports-section";
 import { StudyStatsSection, useTabInfo } from "@/components/dashboard/study-stats";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -300,6 +301,8 @@ export function AdminPage() {
           {users.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{t.noMatch}</p>}
         </CardContent>
       </Card>
+
+      <ReportsSection />
     </div>
   );
 }

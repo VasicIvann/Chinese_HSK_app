@@ -1,13 +1,14 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Download, Play, Star } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { ListenButton } from "@/components/listen-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { type SavedWord, useSavedWords, useToggleSavedWord } from "@/lib/api/saved-words";
+import { savedWordsCsv, type SavedWord, useSavedWords, useToggleSavedWord } from "@/lib/api/saved-words";
 import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,8 @@ const M = messages({
     restore: "Save this word again",
     removedNote: "Removed",
     failed: "Could not load your saved words.",
+    review: "Review these words",
+    exportCsv: "Export as CSV (Anki)",
   },
   fr: {
     title: "Mots sauvegardés",
@@ -31,6 +34,8 @@ const M = messages({
     restore: "Sauvegarder à nouveau",
     removedNote: "Retiré",
     failed: "Impossible de charger tes mots sauvegardés.",
+    review: "Réviser ces mots",
+    exportCsv: "Exporter en CSV (Anki)",
   },
 });
 
@@ -64,6 +69,16 @@ export function SavedWordsSection() {
     toggle.mutate({ word, save: true });
   }
 
+  function exportCsv() {
+    const blob = new Blob([savedWordsCsv(query.data ?? [])], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "saved-words.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -75,7 +90,21 @@ export function SavedWordsSection() {
           {rows.length > 0 ? `${t.count(savedCount)} ${t.how}` : null}
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-4">
+        {savedCount > 0 && (
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link href="/comprehension?saved=1">
+                <Play className="h-4 w-4" />
+                {t.review}
+              </Link>
+            </Button>
+            <Button type="button" variant="outline" onClick={exportCsv}>
+              <Download className="h-4 w-4" />
+              {t.exportCsv}
+            </Button>
+          </div>
+        )}
         {query.isLoading ? (
           <div className="grid gap-2">
             <Skeleton className="h-14 w-full" />

@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { apiRequest } from "@/lib/api/client";
+import type { DueEntry } from "@/lib/api/types";
 import { useLanguage } from "@/lib/i18n";
 
 /** A word the user starred during a vocabulary session. */
@@ -58,4 +59,20 @@ export function useToggleSavedWord() {
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ROOT }),
   });
+}
+
+/** The saved words as quiz cards (shuffled), for a review session of just these words. */
+export function getSavedWordEntries() {
+  return apiRequest<DueEntry[]>("/v1/saved-words/entries");
+}
+
+/**
+ * Anki-compatible CSV: one word per line, hanzi,pinyin,meaning (meaning in the
+ * interface language, as the API sent it). No header row, so Anki imports it
+ * as-is; the BOM keeps the hanzi readable in Excel too.
+ */
+export function savedWordsCsv(words: Pick<SavedWord, "hanzi" | "pinyin" | "translation">[]): string {
+  const field = (value: string) => (/[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
+  const lines = words.map((w) => [w.hanzi, w.pinyin, w.translation].map(field).join(","));
+  return "\ufeff" + lines.join("\n") + (lines.length ? "\n" : "");
 }

@@ -84,6 +84,14 @@ export function getDueEntries(
   return apiRequest<DueEntry[]>(`/v1/srs/due?${params.toString()}`);
 }
 
+/** Add a word to spaced repetition by hanzi (missed exercise question). */
+export function postAddByHanzi(hanzi: string) {
+  return apiRequest<MasterySnapshotResponse & { hanzi: string; pinyin: string; translation: string }>(
+    "/v1/srs/add-by-hanzi",
+    { method: "POST", body: { hanzi } }
+  );
+}
+
 export function postRate(body: RateRequest) {
   return apiRequest<MasterySnapshotResponse>("/v1/srs/rate", {
     method: "POST",

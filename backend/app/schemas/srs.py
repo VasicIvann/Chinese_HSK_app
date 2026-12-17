@@ -53,3 +53,15 @@ class StatsResponse(BaseModel):
     due: int
     new: int
     upcoming: int
+
+
+class AddByHanziRequest(BaseModel):
+    """Add a word to spaced repetition by its hanzi (exercise answers carry no entry id)."""
+
+    hanzi: str = Field(min_length=1, max_length=32)
+
+
+class AddToSrsResponse(MasterySnapshotResponse):
+    hanzi: str
+    pinyin: str
+    translation: str
