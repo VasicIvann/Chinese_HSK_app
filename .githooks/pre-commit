@@ -1,0 +1,82 @@
+#!/bin/sh
+# Content checks, only when staged files touch backend/data/.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+# Bypass once:            git commit --no-verify
+#
+# Runs the report-only (--check) mode of the content build scripts plus the
+# i18n completeness check, so a commit cannot land exercise/grammar/
+# classifier/structure sources that fail validation or lack English strings.
+# Nothing is written: --check never regenerates the JSON outputs. If a check
+# fails because the generated JSON is stale, run the script without --check
+# and stage the regenerated files.
+#
+# Note: like most simple hooks this checks the working tree, not the staged
+# snapshot, so partially staged data files are checked as they are on disk.
+#
+# Python discovery, first match wins:
+#   1. $PYTHON (explicit override)
+#   2. backend/.venv/bin/python        (backend/.venv/Scripts/python.exe on Windows)
+#   3. python3, then python, from PATH
+# The build scripts need the backend dependencies (PyYAML, the app package),
+# so the backend venv is strongly preferred.
+
+set -u
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- backend/data/)
+if [ -z "$staged" ]; then
+    echo "pre-commit: no backend/data changes staged, skipping content checks."
+    exit 0
+fi
+
+if [ -n "${PYTHON:-}" ]; then
+    python=$PYTHON
+elif [ -x backend/.venv/bin/python ]; then
+    python=backend/.venv/bin/python
+elif [ -x backend/.venv/Scripts/python.exe ]; then
+    python=backend/.venv/Scripts/python.exe
+elif command -v python3 >/dev/null 2>&1; then
+    python=python3
+elif command -v python >/dev/null 2>&1; then
+    python=python
+else
+    echo "pre-commit: no Python found (set PYTHON or create backend/.venv)." >&2
+    exit 1
+fi
+
+echo "pre-commit: backend/data changes staged, running content checks with $python"
+
+failed=""
+log=$(mktemp "${TMPDIR:-/tmp}/pre-commit-check.XXXXXX") || exit 1
+trap 'rm -f "$log"' EXIT
+
+# Keep each check's (verbose) output unless it fails, then show it in full.
+run_check() {
+    name=$1
+    shift
+    if "$python" "$@" >"$log" 2>&1; then
+        echo "  ok      $name"
+    else
+        echo "  FAILED  $name"
+        sed 's/^/    /' "$log"
+        failed="$failed $name"
+    fi
+}
+
+run_check build_exercises   backend/scripts/build_exercises.py --check
+run_check build_grammar     backend/scripts/build_grammar.py --check
+run_check build_classifiers backend/scripts/build_classifiers.py --check
+run_check build_structures  backend/scripts/build_structures.py --check
+run_check i18n_missing      backend/scripts/i18n_missing.py --check
+
+if [ -n "$failed" ]; then
+    echo "pre-commit: content checks failed:$failed" >&2
+    echo "Fix the sources (or run the build script without --check and stage" >&2
+    echo "the regenerated JSON), then commit again. Bypass: git commit --no-verify" >&2
+    exit 1
+fi
+
+echo "pre-commit: all content checks passed."
