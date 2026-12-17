@@ -6,6 +6,7 @@ import { Pencil, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LevelPicker } from "@/components/exercises/level-picker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -66,19 +67,7 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
       <CardContent className="space-y-5">
         <div>
           <Label className="mb-2 block">{t("HSK level", "Niveau HSK")}</Label>
-          <div className="flex flex-wrap gap-2">
-            {([1, 2, 3, 4, 5] as const).map((l) => (
-              <Button
-                key={l}
-                type="button"
-                variant={level === l ? "default" : "outline"}
-                size="sm"
-                onClick={() => onLevelChange(l)}
-              >
-                HSK {l}
-              </Button>
-            ))}
-          </div>
+          <LevelPicker level={level} onChange={onLevelChange} />
         </div>
 
         <div>

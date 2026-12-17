@@ -228,7 +228,7 @@ export function ClassifiersPage() {
       </div>
       <LevelPicker level={level} onChange={setLevel} />
 
-      <div role="tablist" aria-label={t.section} className="flex gap-1 overflow-x-auto rounded-lg bg-muted p-1">
+      <div role="tablist" aria-label={t.section} className="flex gap-1 rounded-lg bg-muted p-1">
         {(
           [
             ["fiches", BookOpen],
@@ -245,11 +245,12 @@ export function ClassifiersPage() {
             aria-selected={tab === value}
             onClick={() => setTab(value)}
             className={cn(
-              "flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              "flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md px-1 py-2 text-sm font-medium transition-colors sm:gap-2 sm:px-3",
               tab === value ? "bg-background text-foreground shadow" : "text-muted-foreground hover:text-foreground"
             )}
           >
-            <Icon className="h-4 w-4" />
+            {/* Icons return from sm up: on a phone they pushed "Usages" off the tab. */}
+            <Icon className="hidden h-4 w-4 shrink-0 sm:block" />
             <span className="sm:hidden">{t.tabs[value].short}</span>
             <span className="hidden sm:inline">{t.tabs[value].label}</span>
           </button>

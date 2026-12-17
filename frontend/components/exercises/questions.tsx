@@ -286,7 +286,7 @@ function CharPinyinQuestion({
           <span
             className={cn(
               "hanzi min-w-12 border-b-2 px-2 text-center",
-              result ? (result.correct ? "border-emerald-500 text-emerald-600" : "border-destructive text-destructive") : "border-primary"
+              result ? (result.correct ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : "border-destructive text-destructive") : "border-primary"
             )}
           >
             {result ? String(result.given) : " "}
