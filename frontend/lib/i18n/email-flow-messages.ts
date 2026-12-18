@@ -34,6 +34,7 @@ export const EMAIL_M = messages({
     bannerResent: "E-mail sent. Check your inbox and your spam folder.",
     bannerFailed: "Could not send the e-mail. Try again in a moment.",
     forgotLink: "Forgot your password?",
+    captchaWait: "One moment: the anti-bot check is not finished yet.",
   },
   fr: {
     verifyTitle: "Confirmation de ton adresse",
@@ -68,5 +69,6 @@ export const EMAIL_M = messages({
     bannerResent: "E-mail envoyé. Regarde ta boîte mail et tes spams.",
     bannerFailed: "Impossible d'envoyer l'e-mail. Réessaie dans un instant.",
     forgotLink: "Mot de passe oublié ?",
+    captchaWait: "Un instant : la vérification anti-robot n'est pas encore terminée.",
   },
 });

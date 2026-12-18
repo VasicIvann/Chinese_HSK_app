@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, is_admin, verification_required
 from app.core.language import current_language, tr
-from app.core.rate_limit import rate_limit
+from app.core.rate_limit import client_ip, rate_limit
 from app.core.security import create_access_token, hash_password
 from app.core.utc import utcnow
 from app.db.session import get_db
@@ -16,6 +16,7 @@ from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, TokenResponse, UserPublic
 from app.schemas.auth import ForgotPasswordRequest, ResetPasswordRequest, TokenRequest
 from app.services import email_service
+from app.services.captcha_service import require_human
 from app.services.auth_service import (
     EmailAlreadyRegisteredError,
     InvalidCredentialsError,
@@ -47,10 +48,12 @@ def public_user(user: User) -> UserPublic:
 )
 def register(
     payload: RegisterRequest,
+    request: Request,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
     _: None = Depends(rate_limit("register")),
 ) -> TokenResponse:
+    require_human(payload.captcha_token, client_ip(request))
     try:
         user = register_user(
             db,
@@ -75,9 +78,11 @@ def register(
 )
 def login(
     payload: LoginRequest,
+    request: Request,
     db: Session = Depends(get_db),
     _: None = Depends(rate_limit("login")),
 ) -> TokenResponse:
+    require_human(payload.captcha_token, client_ip(request))
     try:
         user = authenticate_user(db, email=payload.email, password=payload.password)
     except InvalidCredentialsError as exc:
@@ -146,10 +151,12 @@ def resend_verification(
 )
 def forgot_password(
     payload: ForgotPasswordRequest,
+    request: Request,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
     _: None = Depends(rate_limit("email")),
 ) -> dict[str, str]:
+    require_human(payload.captcha_token, client_ip(request))
     user = db.execute(select(User).where(User.email == payload.email.strip().lower())).scalars().first()
     if user is not None:
         background.add_task(email_service.send, email_service.reset_email(user, current_language()))

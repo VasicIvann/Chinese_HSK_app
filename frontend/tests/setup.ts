@@ -14,3 +14,6 @@ beforeEach(() => {
 afterEach(() => {
   window.localStorage.removeItem("hsk.language");
 });
+
+// No Cloudflare Turnstile in tests (tests/turnstile.test.tsx checks it on its own).
+process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "";

@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     EMAIL_FROM: str = "HSK Trainer <noreply@hsktrainer.com>"
     # Public address of the site, used in the links sent by e-mail.
     FRONTEND_URL: str = "https://hsktrainer.com"
+    # Cloudflare Turnstile secret (anti-bot check). Empty = check skipped.
+    TURNSTILE_SECRET_KEY: str = ""
     # Claude-powered features need a confirmed e-mail address. Off only in tests.
     REQUIRE_VERIFIED_EMAIL: bool = True
     # Per-IP request limits (app/core/rate_limit.py). Off only in tests.

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTurnstile } from "@/components/auth/turnstile";
 import { ApiError } from "@/lib/api/client";
 import { postLogin } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -49,14 +50,16 @@ export default function SignInPage() {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
+  const captcha = useTurnstile();
   const mutation = useMutation({
-    mutationFn: (data: FormData) => postLogin(data),
+    mutationFn: (data: FormData) => postLogin({ ...data, captcha_token: captcha.token }),
     onSuccess: (payload) => {
       setSession(payload);
       toast.success(t.signedIn);
       router.replace("/comprehension");
     },
     onError: (error: unknown) => {
+      captcha.reset(); // a token works once
       const message = error instanceof ApiError ? error.detail : t.unknownError;
       toast.error(message || t.badCredentials);
     },
@@ -71,7 +74,10 @@ export default function SignInPage() {
         </CardHeader>
         <CardContent>
           <form
-            onSubmit={handleSubmit((data) => mutation.mutate(data))}
+            onSubmit={handleSubmit((data) => {
+              if (captcha.required && !captcha.token) return toast.info(tEmail.captchaWait);
+              mutation.mutate(data);
+            })}
             className="flex flex-col gap-4"
           >
             <div className="flex flex-col gap-1.5">
@@ -103,6 +109,7 @@ export default function SignInPage() {
                 <p className="text-sm text-destructive">{errors.password.message}</p>
               )}
             </div>
+            {captcha.element}
             <Button type="submit" disabled={mutation.isPending} size="lg">
               {mutation.isPending ? t.signingIn : t.signInTitle}
             </Button>

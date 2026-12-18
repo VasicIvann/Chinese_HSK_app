@@ -35,11 +35,14 @@ export type RegisterRequest = {
   email: string;
   password: string;
   locale?: "fr" | "en";
+  /** Cloudflare Turnstile token (anti-bot check). */
+  captcha_token?: string | null;
 };
 
 export type LoginRequest = {
   email: string;
   password: string;
+  captcha_token?: string | null;
 };
 
 export type HskVersion = "2.0" | "3.0";
