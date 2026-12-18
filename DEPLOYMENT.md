@@ -132,7 +132,43 @@ GitHub Actions also runs the test suites on every push/PR (`.github/workflows/te
 
 ---
 
-## 5. Expected monthly cost
+## 5. Monitoring and backups
+
+### 5.1 Outage alerts (cron-job.org)
+
+The keep-warm jobs double as uptime checks. In cron-job.org, for each job, turn on
+**Notify me when execution fails** (and when it recovers). Two jobs are enough:
+
+- `https://api.hsktrainer.com/healthz` every 10 min (keep-warm + API alert);
+- `https://hsktrainer.com` every 30 min (website alert).
+
+A failed scheduled GitHub workflow (tests, backups) is e-mailed by GitHub to the repository owner.
+
+### 5.2 Database backups
+
+`.github/workflows/backup.yml` dumps the Neon database every night (02:17 UTC), encrypts it
+with gpg (AES-256) and keeps it 30 days as a workflow artifact (Actions → Database backup →
+a run → Artifacts). The repository is public: never store an unencrypted dump there.
+
+Secrets, in GitHub → Settings → Secrets and variables → Actions → New repository secret:
+
+| Secret | Value |
+|---|---|
+| `BACKUP_DATABASE_URL` | the Neon connection string (same as `HSK_DATABASE_URL`) |
+| `BACKUP_PASSPHRASE` | a long random passphrase, also saved in your password manager — without it the backups cannot be read |
+
+Run it once by hand (Actions → Database backup → Run workflow) to check it works.
+
+Restore (into a new Neon branch or database first, never straight over production):
+
+```bash
+gpg --batch --passphrase "$BACKUP_PASSPHRASE" -d hsk-YYYY-MM-DD.dump.gpg > hsk.dump
+pg_restore --clean --if-exists --no-owner -d "$TARGET_DATABASE_URL" hsk.dump
+```
+
+Neon also keeps its own short restore history (point-in-time restore, see the Neon console).
+
+## 6. Expected monthly cost
 
 | Service | Cost |
 |---|---|

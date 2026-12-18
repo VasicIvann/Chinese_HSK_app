@@ -65,3 +65,6 @@ Decisions (2026-12-18):
   register, login, forgot-password; skipped without `TURNSTILE_SECRET_KEY`; Cloudflare outage =
   let through (logged). Frontend `useTurnstile()` (explicit render, theme auto, page language,
   reset after a failed submission); site key in code, overridable by env.
+- 2026-12-18: step 7 (part) — nightly encrypted backup workflow (`backup.yml`, pg_dump 17 in
+  docker, gpg AES-256, artifact 30 days; needs BACKUP_DATABASE_URL + BACKUP_PASSPHRASE secrets).
+  Outage alerts: cron-job.org failure notifications (DEPLOYMENT.md §5). Sentry still to do.
