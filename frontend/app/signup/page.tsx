@@ -13,11 +13,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTurnstile } from "@/components/auth/turnstile";
 import { ApiError } from "@/lib/api/client";
 import { postRegister } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useLanguage, useT } from "@/lib/i18n";
 import { AUTH_M } from "@/lib/i18n/auth-messages";
+import { EMAIL_M } from "@/lib/i18n/email-flow-messages";
 
 type Texts = typeof AUTH_M.en;
 
@@ -39,6 +41,7 @@ export default function SignUpPage() {
   const router = useRouter();
   const { isAuthenticated, isHydrating, setSession } = useAuth();
   const t = useT(AUTH_M);
+  const tEmail = useT(EMAIL_M);
   const { language } = useLanguage();
   const schema = useMemo(() => makeSchema(t), [t]);
 
@@ -54,15 +57,17 @@ export default function SignUpPage() {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
+  const captcha = useTurnstile();
   const mutation = useMutation({
     mutationFn: (data: FormData) =>
-      postRegister({ email: data.email, password: data.password, locale: language }),
+      postRegister({ email: data.email, password: data.password, locale: language, captcha_token: captcha.token }),
     onSuccess: (payload) => {
       setSession(payload);
       toast.success(t.created);
       router.replace("/comprehension");
     },
     onError: (error: unknown) => {
+      captcha.reset(); // a token works once
       const message = error instanceof ApiError ? error.detail : t.unknownError;
       toast.error(message || t.signUpFailed);
     },
@@ -79,7 +84,10 @@ export default function SignUpPage() {
         </CardHeader>
         <CardContent>
           <form
-            onSubmit={handleSubmit((data) => mutation.mutate(data))}
+            onSubmit={handleSubmit((data) => {
+              if (captcha.required && !captcha.token) return toast.info(tEmail.captchaWait);
+              mutation.mutate(data);
+            })}
             className="flex flex-col gap-4"
           >
             <div className="flex flex-col gap-1.5">
@@ -118,6 +126,7 @@ export default function SignUpPage() {
                 <p className="text-sm text-destructive">{errors.confirm.message}</p>
               )}
             </div>
+            {captcha.element}
             <Button type="submit" disabled={mutation.isPending} size="lg">
               {mutation.isPending ? t.creating : t.createMine}
             </Button>

@@ -12,11 +12,14 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6, max_length=128)
     locale: Literal["fr", "en"] = "fr"
+    # Cloudflare Turnstile token (anti-bot check).
+    captcha_token: str | None = Field(default=None, max_length=4096)
 
 
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
+    captcha_token: str | None = Field(default=None, max_length=4096)
 
 
 class UserPublic(BaseModel):
@@ -42,6 +45,7 @@ class TokenRequest(BaseModel):
 
 class ForgotPasswordRequest(BaseModel):
     email: EmailStr
+    captcha_token: str | None = Field(default=None, max_length=4096)
 
 
 class ResetPasswordRequest(BaseModel):

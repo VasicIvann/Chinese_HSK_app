@@ -59,10 +59,10 @@ export function postResendVerification() {
   return apiRequest<void>("/v1/auth/resend-verification", { method: "POST" });
 }
 
-export function postForgotPassword(email: string) {
+export function postForgotPassword(email: string, captchaToken?: string | null) {
   return apiRequest<{ status: string }>("/v1/auth/forgot-password", {
     method: "POST",
-    body: { email },
+    body: { email, captcha_token: captchaToken ?? null },
     withAuth: false,
   });
 }

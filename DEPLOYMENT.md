@@ -32,6 +32,7 @@ In the `hsk-api` service → **Environment** tab → add:
 | `CORS_ORIGINS` | `<YOUR_VERCEL_URL>` (set the exact Vercel URL once the frontend is deployed) |
 | `ALLOWED_REGISTRATION_EMAILS` | `<YOUR_EMAIL>` — invite-only mode, blocks other sign-ups to protect API spend (empty = open to everyone) |
 | `RESEND_API_KEY` | resend.com → API Keys (Sending access, domain `hsktrainer.com`). Without it, e-mails are only logged |
+| `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → widget → Secret key. Empty = no anti-bot check. The public site key is in `frontend/components/auth/turnstile.tsx` (or `NEXT_PUBLIC_TURNSTILE_SITE_KEY` on Vercel) |
 | `FRONTEND_URL` | `https://hsktrainer.com` — base of the links sent by e-mail |
 | `EMAIL_FROM` | optional, default `HSK Trainer <noreply@hsktrainer.com>` (the domain must be verified on Resend) |
 

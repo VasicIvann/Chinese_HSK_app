@@ -3,8 +3,10 @@
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { AuthShell } from "@/components/auth/auth-shell";
+import { useTurnstile } from "@/components/auth/turnstile";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,7 +18,11 @@ import { EMAIL_M } from "@/lib/i18n/email-flow-messages";
 export default function ForgotPasswordPage() {
   const t = useT(EMAIL_M);
   const [email, setEmail] = useState("");
-  const mutation = useMutation({ mutationFn: (address: string) => postForgotPassword(address) });
+  const captcha = useTurnstile();
+  const mutation = useMutation({
+    mutationFn: (address: string) => postForgotPassword(address, captcha.token),
+    onError: () => captcha.reset(), // a token works once
+  });
 
   if (mutation.isSuccess) {
     return (
@@ -37,7 +43,9 @@ export default function ForgotPasswordPage() {
         className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          if (email.trim()) mutation.mutate(email.trim());
+          if (!email.trim()) return;
+          if (captcha.required && !captcha.token) return toast.info(t.captchaWait);
+          mutation.mutate(email.trim());
         }}
       >
         <div className="flex flex-col gap-1.5">
@@ -56,6 +64,7 @@ export default function ForgotPasswordPage() {
             {mutation.error instanceof ApiError ? mutation.error.detail : String(mutation.error)}
           </p>
         )}
+        {captcha.element}
         <Button type="submit" size="lg" disabled={mutation.isPending}>
           {mutation.isPending ? t.sending : t.send}
         </Button>

@@ -40,6 +40,9 @@ services:
       # Transactional e-mails (verification, password reset) — resend.com API key.
       - key: RESEND_API_KEY
         sync: false
+      # Cloudflare Turnstile secret key (anti-bot check on sign-up / sign-in / forgot password).
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
       # Address of the site used in the links of those e-mails.
       - key: FRONTEND_URL
         value: https://hsktrainer.com

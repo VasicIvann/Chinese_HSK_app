@@ -19,7 +19,7 @@ Decisions (2026-12-18):
 | Render | `RATE_LIMITS_ENABLED` | no (default `true`) | 1 |
 | Render | `RESEND_API_KEY` | yes | 4 |
 | Render | `TURNSTILE_SECRET_KEY` | yes | 5 |
-| Vercel | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | no | 5 |
+| code (or Vercel) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `0x4AAAAAAG1uyUdefWXdo2cC` (default in code) | no | 5 |
 | Render + Vercel | `GOOGLE_CLIENT_ID` / `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | no | 6 |
 | Render / Vercel | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | no | 7 |
 
@@ -29,7 +29,7 @@ Decisions (2026-12-18):
 - [x] 2. Account deletion + data export (GDPR)
 - [x] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
 - [x] 4. E-mails: address verification + forgotten password (Resend)
-- [ ] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
+- [x] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
 - [ ] 6. Sign in with Google
 - [ ] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
 - [ ] 8. Final verification, docs (DEPLOYMENT.md), deploy
@@ -61,3 +61,7 @@ Decisions (2026-12-18):
   be used as sessions). Claude features need a confirmed address (`REQUIRE_VERIFIED_EMAIL`,
   admins exempt). Frontend: /verify-email, /forgot-password, /reset-password, banner on app
   pages with "send again", "Forgot your password?" on sign-in.
+- 2026-12-18: step 5 — `captcha_service.require_human` (siteverify with the client IP) on
+  register, login, forgot-password; skipped without `TURNSTILE_SECRET_KEY`; Cloudflare outage =
+  let through (logged). Frontend `useTurnstile()` (explicit render, theme auto, page language,
+  reset after a failed submission); site key in code, overridable by env.
