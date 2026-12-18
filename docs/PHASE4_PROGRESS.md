@@ -22,11 +22,16 @@ Decisions (2026-12-18, Ivann):
 - [x] 2. Backend: `progress_service.py`, tables `user_daily_activity` + `user_progress`
   (migration 0016 with backfill), XP hooks (exercise results, SRS ratings, free writing,
   drawings), `GET /v1/progress/me`, `PUT /v1/progress/profile`, `GET /v1/leaderboard`
-- [ ] 3. Frontend: badges, streak + XP in the top bar, XP toast / rank-up dialog, leaderboard
+- [x] 3. Frontend: badges, streak + XP in the top bar, XP toast / rank-up dialog, leaderboard
   page, profile block in Account, time zone sent by the browser
-- [ ] 4. Verification, PR, deploy
+- [x] 4. Verification, PR, deploy
 
 ## Log
 
 - 2026-12-18: steps 1–2. Totals are always recomputed from the daily rows (`replay()`), so the
   rules can change and be replayed. Corrected SRS answers (`replaces_last`) earn nothing more.
+- 2026-12-18: steps 3–4. Account page opens with the rank block (badge, XP bar, streak / record /
+  jokers, the 10 ranks, nickname and leaderboard visibility). The old vocabulary-only streak tiles
+  are relabelled "Vocabulary streak" so they no longer compete with the new streak. Header:
+  full menu from `xl` (hamburger below), wider container, XP figure only when the menu is
+  collapsed; no horizontal overflow from 390 to 1920 px. `tests/progress.test.tsx` (10 tests).

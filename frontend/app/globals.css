@@ -208,3 +208,22 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* New-rank dialog: the badge arrives once (one orchestrated moment), nothing else moves. */
+@keyframes rank-up-badge {
+  from {
+    transform: scale(0.6) rotate(-12deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06) rotate(2deg);
+  }
+}
+.rank-up-badge {
+  animation: rank-up-badge 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rank-up-badge {
+    animation: none;
+  }
+}

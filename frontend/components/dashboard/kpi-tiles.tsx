@@ -18,7 +18,8 @@ type Props = {
   upcoming: UpcomingReviews;
 };
 
-/** The four headline numbers at the top of the dashboard. */
+/** The four headline numbers of the vocabulary dashboard (the streak here counts vocabulary
+ * reviews only; the HSK Learner streak above counts every kind of practice). */
 export function KpiTiles({ streak, successRate, upcoming }: Props) {
   const t = useTr();
   const streakHint =
@@ -32,14 +33,14 @@ export function KpiTiles({ streak, successRate, upcoming }: Props) {
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <Tile
         icon={<Flame className="h-4 w-4" />}
-        label={t("Current streak", "Série actuelle")}
+        label={t("Vocabulary streak", "Série en vocabulaire")}
         value={plural(streak.current, t("day", "jour"), t("days", "jours"))}
         hint={streakHint}
         highlight={streak.current > 0 && !streak.studied_today}
       />
       <Tile
         icon={<Trophy className="h-4 w-4" />}
-        label={t("Best streak", "Meilleure série")}
+        label={t("Best vocabulary streak", "Record en vocabulaire")}
         value={plural(streak.best, t("day", "jour"), t("days", "jours"))}
         hint={
           successRate.tracking_since

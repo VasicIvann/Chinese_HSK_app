@@ -1,0 +1,212 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import LeaderboardPage from "@/app/(app)/leaderboard/page";
+import { ProfileProgressView } from "@/components/progress/profile-progress";
+import { ProgressChips } from "@/components/progress/progress-chips";
+import { ProgressListener } from "@/components/progress/progress-listener";
+import { announceXp, rankProgress, type Leaderboard, type ProgressSummary, type RankInfo } from "@/lib/api/progress";
+
+const { toastSuccess } = vi.hoisted(() => ({ toastSuccess: vi.fn() }));
+vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: vi.fn() } }));
+
+const RAT: RankInfo = { index: 1, key: "rat", hanzi: "鼠", floor: 0, next_key: "rooster", next_xp: 300 };
+const ROOSTER: RankInfo = { index: 2, key: "rooster", hanzi: "鸡", floor: 300, next_key: "rabbit", next_xp: 1000 };
+
+function makeProgress(over: Partial<ProgressSummary> = {}): ProgressSummary {
+  return {
+    xp: 450,
+    rank: ROOSTER,
+    streak: {
+      current: 12,
+      best: 15,
+      freezes: 1,
+      max_freezes: 2,
+      today_done: true,
+      next_milestone: 20,
+      next_milestone_xp: 200,
+      week: ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"].map(
+        (date, i) => ({ date, active: i < 5 })
+      ),
+    },
+    nickname: "Tigre 0420",
+    hidden: false,
+    timezone: "Europe/Paris",
+    position: 3,
+    today_xp: 120,
+    daily_cap: 3000,
+    ...over,
+  };
+}
+
+// In-memory API behind apiRequest.
+let progress = makeProgress();
+let board: Leaderboard = { top: [], me: null, players: 0 };
+const calls: { method: string; path: string; body?: unknown }[] = [];
+
+vi.mock("@/lib/api/client", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/api/client")>();
+  return {
+    ...real,
+    apiRequest: async (path: string, options: { method?: string; body?: Record<string, unknown> } = {}) => {
+      const method = options.method ?? "GET";
+      calls.push({ method, path, body: options.body });
+      if (path === "/v1/progress/me") return progress;
+      if (path === "/v1/leaderboard") return board;
+      if (path === "/v1/progress/profile") {
+        const body = options.body ?? {};
+        if (body.nickname === "Pris") throw new real.ApiError(409, "Ce pseudo est déjà pris.");
+        progress = { ...progress, ...body };
+        return progress;
+      }
+      throw new Error(`unexpected ${method} ${path}`);
+    },
+  };
+});
+
+function wrap(ui: ReactNode) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
+}
+
+beforeEach(() => {
+  progress = makeProgress();
+  board = { top: [], me: null, players: 0 };
+  calls.length = 0;
+  toastSuccess.mockClear();
+});
+
+describe("rankProgress", () => {
+  it("goes from 0 at the floor to 1 at the next rank", () => {
+    expect(rankProgress(300, ROOSTER)).toBe(0);
+    expect(rankProgress(650, ROOSTER)).toBeCloseTo(0.5);
+    expect(rankProgress(5000, ROOSTER)).toBe(1);
+    expect(rankProgress(200_000, { ...RAT, index: 10, key: "dragon", next_key: null, next_xp: null })).toBe(1);
+  });
+});
+
+describe("top bar chips", () => {
+  it("shows the streak, opens its panel and closes it with Escape", async () => {
+    wrap(<ProgressChips />);
+    const button = await screen.findByRole("button", { name: "Série : 12 jours" });
+    expect(screen.getByRole("link", { name: "Classement" })).toHaveAttribute("href", "/leaderboard");
+    expect(screen.getByRole("link", { name: /450 XP, rang Coq/ })).toHaveAttribute("href", "/account#progress");
+
+    fireEvent.click(button);
+    const panel = screen.getByRole("dialog", { name: "Série : 12 jours" });
+    expect(within(panel).getByText(/Reviens demain pour le jour 13/)).toBeInTheDocument();
+    expect(within(panel).getByText("Prochain palier : 20 jours")).toBeInTheDocument();
+    expect(within(panel).getByText("lundi : entraîné")).toBeInTheDocument();
+    expect(within(panel).getByText("samedi : pas d'entraînement")).toBeInTheDocument();
+    expect(within(panel).getByText("Jokers : 1 sur 2")).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("asks to train when today is not done yet", async () => {
+    progress = makeProgress({ streak: { ...makeProgress().streak, today_done: false } });
+    wrap(<ProgressChips />);
+    fireEvent.click(await screen.findByRole("button", { name: "Série : 12 jours" }));
+    expect(screen.getByText("Entraîne-toi aujourd'hui pour passer à 13.")).toBeInTheDocument();
+  });
+});
+
+describe("profile block", () => {
+  it("shows the rank, the 10 ranks and the streak tiles", () => {
+    wrap(<ProfileProgressView progress={progress} />);
+    expect(screen.getByText(/rang 2 sur 10/)).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Progression vers le rang suivant" })).toBeInTheDocument();
+    expect(screen.getByText("Les 10 rangs")).toBeInTheDocument();
+    expect(screen.getByText("Tu es 3e.")).toBeInTheDocument();
+    expect(screen.getByText("Coq, 300 XP (atteint)")).toBeInTheDocument();
+    expect(screen.getByText(/^Dragon, 100\s000 XP$/)).toBeInTheDocument();
+  });
+
+  it("saves a nickname and shows the API's error when it is taken", async () => {
+    wrap(<ProfileProgressView progress={progress} />);
+    const input = screen.getByLabelText("Pseudo affiché");
+    const save = screen.getByRole("button", { name: "Enregistrer" });
+    expect(save).toBeDisabled();
+
+    fireEvent.change(input, { target: { value: "Pris" } });
+    fireEvent.click(save);
+    expect(await screen.findByText("Ce pseudo est déjà pris.")).toBeInTheDocument();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+
+    fireEvent.change(input, { target: { value: "Dragon 88" } });
+    fireEvent.click(save);
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("Enregistré."));
+    expect(progress.nickname).toBe("Dragon 88");
+  });
+
+  it("can leave the public leaderboard", async () => {
+    wrap(<ProfileProgressView progress={progress} />);
+    fireEvent.click(screen.getByLabelText("Ne pas apparaître dans le classement public"));
+    await waitFor(() =>
+      expect(calls).toContainEqual({ method: "PUT", path: "/v1/progress/profile", body: { hidden: true } })
+    );
+  });
+});
+
+describe("leaderboard page", () => {
+  const entry = (position: number, nickname: string, xp: number, is_me = false) => ({
+    position,
+    nickname,
+    xp,
+    rank: xp >= 300 ? ROOSTER : RAT,
+    streak: position,
+    is_me,
+  });
+
+  it("puts the top 3 on the podium, lists the rest and shows my place", async () => {
+    board = {
+      top: Array.from({ length: 10 }, (_, i) => entry(i + 1, `Joueur ${i + 1}`, 2000 - i * 100)),
+      me: entry(14, "Moi", 120, true),
+      players: 31,
+    };
+    wrap(<LeaderboardPage />);
+    const podium = await screen.findByRole("region", { name: "Podium" });
+    expect(within(podium).getByText("Joueur 1")).toBeInTheDocument();
+    expect(within(podium).getByText("Joueur 3")).toBeInTheDocument();
+    expect(within(podium).queryByText("Joueur 4")).not.toBeInTheDocument();
+    expect(screen.getByText("Joueur 10")).toBeInTheDocument();
+    expect(within(screen.getByRole("list", { name: "Toi" })).getByText("Toi · Moi")).toBeInTheDocument();
+    expect(screen.getByText("31 learners classés")).toBeInTheDocument();
+  });
+
+  it("says so when I am hidden", async () => {
+    progress = makeProgress({ hidden: true, position: null });
+    board = { top: [entry(1, "Solo", 500)], me: null, players: 1 };
+    wrap(<LeaderboardPage />);
+    expect(await screen.findByText("Tu n'apparais pas dans le classement.")).toBeInTheDocument();
+  });
+});
+
+describe("XP events", () => {
+  it("toasts the XP and opens the new-rank dialog", async () => {
+    wrap(<ProgressListener />);
+    await waitFor(() => expect(calls.some((c) => c.path === "/v1/progress/me")).toBe(true));
+
+    act(() => announceXp({ gained: 34, total: 310, rank: ROOSTER, ranked_up: true }));
+    expect(toastSuccess).toHaveBeenCalledWith("+34 XP", expect.anything());
+    const dialog = await screen.findByRole("dialog", { name: /Tu es maintenant Coq/ });
+    expect(within(dialog).getByText(/Prochain rang : Lapin, à 1\s000 XP/)).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Continuer" })).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("syncs the browser's time zone once", async () => {
+    progress = makeProgress({ timezone: "UTC" });
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    wrap(<ProgressListener />);
+    if (tz === "UTC") return; // nothing to sync on a UTC machine
+    await waitFor(() =>
+      expect(calls).toContainEqual({ method: "PUT", path: "/v1/progress/profile", body: { timezone: tz } })
+    );
+  });
+});

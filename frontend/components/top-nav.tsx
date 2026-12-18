@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { LanguageToggle } from "@/components/language-toggle";
+import { ProgressChips } from "@/components/progress/progress-chips";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { useIsAdmin } from "@/lib/api/admin";
@@ -24,6 +25,7 @@ const M = messages({
     tones: "Tones",
     expression: "Free writing",
     account: "Account",
+    leaderboard: "Leaderboard",
     admin: "Admin",
     signOut: "Sign out",
     signIn: "Sign in",
@@ -40,6 +42,7 @@ const M = messages({
     tones: "Tons",
     expression: "Expression",
     account: "Compte",
+    leaderboard: "Classement",
     admin: "Admin",
     signOut: "Se déconnecter",
     signIn: "Se connecter",
@@ -63,7 +66,7 @@ const NAV_LINKS = [
 export function TopNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, isAuthenticated, signOut } = useAuth();
+  const { isAuthenticated, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   // The Admin link only for accounts the server lists as admins (the API checks it again).
   const isAdmin = useIsAdmin();
@@ -81,18 +84,18 @@ export function TopNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 xl:max-w-7xl">
         <Link
           href={isAuthenticated ? "/comprehension" : "/"}
           className="flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold tracking-tight"
         >
           <span className="hanzi text-2xl text-primary">学</span>
-          {/* Between lg and xl the 9 links need the room: logo character only. */}
-          <span className={cn(isAuthenticated && "lg:hidden xl:inline")}>HSK Trainer</span>
+          {/* With the full menu shown, the links need the room: logo character only. */}
+          <span className={cn(isAuthenticated && "hidden sm:inline xl:hidden")}>HSK Trainer</span>
         </Link>
 
         {isAuthenticated && (
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 xl:flex">
             {links.map((link) => {
               const active = pathname?.startsWith(link.href);
               return (
@@ -100,7 +103,7 @@ export function TopNav() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors xl:px-3",
+                    "whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors 2xl:px-3",
                     active
                       ? "bg-accent text-accent-foreground"
                       : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -114,19 +117,17 @@ export function TopNav() {
         )}
 
         <div className="flex items-center gap-1">
+          {isAuthenticated && <ProgressChips />}
           <LanguageToggle />
           <ThemeToggle />
           {isAuthenticated ? (
             <>
-              <span className="hidden text-sm text-muted-foreground 2xl:inline">
-                {user?.email}
-              </span>
               <Button
                 variant="ghost"
                 size="icon"
                 aria-label={t.signOut}
                 onClick={handleSignOut}
-                className="hidden lg:inline-flex"
+                className="hidden xl:inline-flex"
               >
                 <LogOut className="h-5 w-5" />
               </Button>
@@ -135,7 +136,7 @@ export function TopNav() {
                 size="icon"
                 aria-label={t.menu}
                 onClick={() => setMobileOpen((v) => !v)}
-                className="lg:hidden"
+                className="xl:hidden"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </Button>
@@ -155,9 +156,9 @@ export function TopNav() {
       </div>
 
       {isAuthenticated && mobileOpen && (
-        <nav className="border-t border-border bg-background lg:hidden">
+        <nav className="border-t border-border bg-background xl:hidden">
           <ul className="flex flex-col p-2">
-            {links.map((link) => {
+            {[...links, { href: "/leaderboard", label: t.leaderboard }].map((link) => {
               const active = pathname?.startsWith(link.href);
               return (
                 <li key={link.href}>

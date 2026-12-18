@@ -1,0 +1,249 @@
+"use client";
+
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Snowflake } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { useProgress } from "@/components/progress/progress-chips";
+import { Flame, formatXp, RANK_INK, RANK_KEYS, RankBadge, useRankName } from "@/components/progress/rank";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ApiError } from "@/lib/api/client";
+import { LEADERBOARD_KEY, PROGRESS_KEY, putProfile, rankProgress, type ProgressSummary } from "@/lib/api/progress";
+import { messages, useLanguage, useT } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+const M = messages({
+  en: {
+    learner: "HSK Learner",
+    rankOf: (n: number) => `rank ${n} of 10`,
+    nextAt: (name: string, xp: string) => `${name} at ${xp} XP`,
+    top: "Highest rank reached",
+    xpBar: "Progress to the next rank",
+    streak: "Streak",
+    days: (n: number) => `${n} day${n === 1 ? "" : "s"}`,
+    milestoneIn: (n: number) => `Milestone in ${n} day${n === 1 ? "" : "s"}`,
+    best: "Best streak",
+    jokers: "Jokers",
+    jokersHow: "+1 at every milestone",
+    ranks: "The 10 ranks",
+    rankAt: (name: string, xp: string) => `${name}, ${xp} XP`,
+    reached: "reached",
+    leaderboard: "Leaderboard",
+    position: (n: number) => `You are number ${n}.`,
+    seeLeaderboard: "See the leaderboard",
+    nickname: "Displayed nickname",
+    nicknameHelp: "3 to 20 characters, shown on the leaderboard instead of your e-mail.",
+    save: "Save",
+    saved: "Saved.",
+    hide: "Don't show me on the public leaderboard",
+    today: (xp: string, cap: string) => `Today: ${xp} XP (counted up to ${cap} XP a day)`,
+  },
+  fr: {
+    learner: "HSK Learner",
+    rankOf: (n: number) => `rang ${n} sur 10`,
+    nextAt: (name: string, xp: string) => `${name} à ${xp} XP`,
+    top: "Rang le plus élevé atteint",
+    xpBar: "Progression vers le rang suivant",
+    streak: "Série",
+    days: (n: number) => `${n} jour${n > 1 ? "s" : ""}`,
+    milestoneIn: (n: number) => `Palier dans ${n} jour${n > 1 ? "s" : ""}`,
+    best: "Record",
+    jokers: "Jokers",
+    jokersHow: "+1 à chaque palier",
+    ranks: "Les 10 rangs",
+    rankAt: (name: string, xp: string) => `${name}, ${xp} XP`,
+    reached: "atteint",
+    leaderboard: "Classement",
+    position: (n: number) => `Tu es ${n === 1 ? "1er" : `${n}e`}.`,
+    seeLeaderboard: "Voir le classement",
+    nickname: "Pseudo affiché",
+    nicknameHelp: "3 à 20 caractères, affiché dans le classement à la place de ton e-mail.",
+    save: "Enregistrer",
+    saved: "Enregistré.",
+    hide: "Ne pas apparaître dans le classement public",
+    today: (xp: string, cap: string) => `Aujourd'hui : ${xp} XP (comptés jusqu'à ${cap} XP par jour)`,
+  },
+});
+
+const THRESHOLDS = [0, 300, 1_000, 2_500, 5_000, 10_000, 20_000, 35_000, 60_000, 100_000];
+
+/** Top of the Account page: rank, XP, streak, the 10 ranks, nickname and visibility. */
+export function ProfileProgress() {
+  const { data } = useProgress();
+  if (!data) return <Skeleton className="h-72 w-full rounded-3xl" />;
+  return <ProfileProgressView progress={data} />;
+}
+
+export function ProfileProgressView({ progress }: { progress: ProgressSummary }) {
+  const t = useT(M);
+  const { language } = useLanguage();
+  const rankName = useRankName();
+  const { rank, streak } = progress;
+  const pct = Math.round(rankProgress(progress.xp, rank) * 100);
+  const ink = RANK_INK[rank.key];
+  const toMilestone = streak.next_milestone - streak.current;
+
+  return (
+    <section id="progress" className="scroll-mt-24 space-y-4">
+      <div className="flex flex-col items-center gap-6 rounded-3xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+        <RankBadge index={rank.index} size={136} label={rankName(rank.key)} />
+        <div className="w-full min-w-0 flex-1 space-y-3 text-center sm:text-left">
+          <div>
+            <p className="text-sm font-semibold text-muted-foreground">
+              {progress.nickname} · {t.learner}
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight">
+              {rankName(rank.key)}{" "}
+              <span className="hanzi" style={{ color: ink }}>
+                {rank.hanzi}
+              </span>
+              <span className="ml-2 text-base font-semibold tracking-normal text-muted-foreground">
+                · {t.rankOf(rank.index)}
+              </span>
+            </h2>
+          </div>
+          <div className="space-y-1.5">
+            <div
+              className="h-2.5 overflow-hidden rounded-full bg-muted"
+              role="progressbar"
+              aria-label={t.xpBar}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={pct}
+            >
+              <div className="h-2.5 rounded-full" style={{ width: `${pct}%`, background: ink }} />
+            </div>
+            <div className="flex flex-wrap justify-between gap-x-4 text-sm text-muted-foreground">
+              <span className="font-semibold tabular-nums text-foreground">{formatXp(progress.xp, language)} XP</span>
+              <span>
+                {rank.next_key && rank.next_xp !== null
+                  ? t.nextAt(rankName(rank.next_key), formatXp(rank.next_xp, language))
+                  : t.top}
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {t.today(formatXp(progress.today_xp, language), formatXp(progress.daily_cap, language))}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4 dark:border-orange-400/25 dark:bg-orange-950/30">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-orange-800 dark:text-orange-300">
+            <Flame size={16} lit={streak.today_done} />
+            {t.streak}
+          </p>
+          <p className="text-2xl font-bold tabular-nums">{t.days(streak.current)}</p>
+          <p className="text-xs text-orange-800 dark:text-orange-300">{t.milestoneIn(toMilestone)}</p>
+        </div>
+        <div className="rounded-2xl border border-border bg-card p-4">
+          <p className="text-sm font-semibold text-muted-foreground">{t.best}</p>
+          <p className="text-2xl font-bold tabular-nums">{t.days(streak.best)}</p>
+        </div>
+        <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-400/25 dark:bg-sky-950/30">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-sky-900 dark:text-sky-200">
+            <Snowflake className="h-4 w-4" aria-hidden />
+            {t.jokers}
+          </p>
+          <p className="text-2xl font-bold tabular-nums">
+            {streak.freezes} / {streak.max_freezes}
+          </p>
+          <p className="text-xs text-sky-900 dark:text-sky-200">{t.jokersHow}</p>
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-border bg-card p-4">
+        <h3 className="mb-3 text-sm font-semibold">{t.ranks}</h3>
+        <ol className="grid grid-cols-5 gap-y-3 sm:grid-cols-10">
+          {RANK_KEYS.map((key, i) => {
+            const reached = i + 1 <= rank.index;
+            const label = `${t.rankAt(rankName(key), formatXp(THRESHOLDS[i], language))}${reached ? ` (${t.reached})` : ""}`;
+            return (
+              <li key={key} className="flex flex-col items-center gap-1" title={label}>
+                <RankBadge index={i + 1} size={40} muted={!reached} />
+                <span className={cn("text-[11px]", reached ? "font-semibold" : "text-muted-foreground")}>
+                  {rankName(key)}
+                </span>
+                <span className="sr-only">{label}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <LeaderboardSettings progress={progress} />
+    </section>
+  );
+}
+
+function LeaderboardSettings({ progress }: { progress: ProgressSummary }) {
+  const t = useT(M);
+  const queryClient = useQueryClient();
+  const [nickname, setNickname] = useState(progress.nickname);
+  const [error, setError] = useState<string | null>(null);
+  const mutation = useMutation({
+    mutationFn: putProfile,
+    onSuccess: (fresh) => {
+      queryClient.setQueryData(PROGRESS_KEY, fresh);
+      queryClient.invalidateQueries({ queryKey: LEADERBOARD_KEY });
+      setError(null);
+      toast.success(t.saved);
+    },
+    onError: (err) => setError(err instanceof ApiError ? err.detail : String(err)),
+  });
+
+  return (
+    <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-semibold">{t.leaderboard}</h3>
+        <span className="text-sm text-muted-foreground">
+          {progress.position !== null && `${t.position(progress.position)} `}
+          <Link href="/leaderboard" className="text-primary underline-offset-4 hover:underline">
+            {t.seeLeaderboard}
+          </Link>
+        </span>
+      </div>
+      <form
+        className="space-y-1.5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          mutation.mutate({ nickname });
+        }}
+      >
+        <Label htmlFor="nickname">{t.nickname}</Label>
+        <div className="flex gap-2">
+          <Input
+            id="nickname"
+            value={nickname}
+            maxLength={20}
+            onChange={(e) => setNickname(e.target.value)}
+            aria-describedby="nickname-help"
+            aria-invalid={!!error}
+          />
+          <Button type="submit" disabled={mutation.isPending || nickname.trim() === progress.nickname}>
+            {t.save}
+          </Button>
+        </div>
+        <p id="nickname-help" className={cn("text-xs", error ? "text-destructive" : "text-muted-foreground")}>
+          {error ?? t.nicknameHelp}
+        </p>
+      </form>
+      <label className="flex items-center gap-2.5 text-sm">
+        <input
+          type="checkbox"
+          className="h-4 w-4 accent-[var(--primary)]"
+          checked={progress.hidden}
+          disabled={mutation.isPending}
+          onChange={(e) => mutation.mutate({ hidden: e.target.checked })}
+        />
+        {t.hide}
+      </label>
+    </div>
+  );
+}

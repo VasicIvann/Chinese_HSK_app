@@ -1,0 +1,202 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { Snowflake, Trophy } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+
+import { Flame, formatXp, RankBadge, useRankName } from "@/components/progress/rank";
+import { getProgress, PROGRESS_KEY, rankProgress, type ProgressSummary } from "@/lib/api/progress";
+import { messages, useLanguage, useT } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+const M = messages({
+  en: {
+    streakLabel: (n: number) => `Streak: ${n} day${n === 1 ? "" : "s"}`,
+    days: (n: number) => `${n} day${n === 1 ? "" : "s"}`,
+    doneToday: (next: number) => `Streak kept for today. Come back tomorrow for day ${next}.`,
+    notYet: (next: number) => `Practise today to reach day ${next}.`,
+    start: "Finish any practice today to start a streak.",
+    weekday: (i: number) => "MTWTFSS"[i] ?? "",
+    weekdayName: (i: number) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i] ?? "",
+    dayState: (day: string, active: boolean) => `${day}: ${active ? "practised" : "no practice"}`,
+    nextMilestone: (n: number) => `Next milestone: ${n} days`,
+    milestoneReward: (xp: number) => `+${xp} XP · +1 joker`,
+    jokers: (n: number, max: number) => `Jokers: ${n} of ${max}`,
+    jokersHow: "Used by themselves if you miss a day.",
+    best: (n: number) => `Best streak: ${n} days`,
+    xpLabel: (xp: string, rank: string) => `${xp} XP, rank ${rank}: see your profile`,
+    leaderboard: "Leaderboard",
+  },
+  fr: {
+    streakLabel: (n: number) => `Série : ${n} jour${n > 1 ? "s" : ""}`,
+    days: (n: number) => `${n} jour${n > 1 ? "s" : ""}`,
+    doneToday: (next: number) => `Série gardée pour aujourd'hui. Reviens demain pour le jour ${next}.`,
+    notYet: (next: number) => `Entraîne-toi aujourd'hui pour passer à ${next}.`,
+    start: "Termine un entraînement aujourd'hui pour lancer ta série.",
+    weekday: (i: number) => "LMMJVSD"[i] ?? "",
+    weekdayName: (i: number) => ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][i] ?? "",
+    dayState: (day: string, active: boolean) => `${day} : ${active ? "entraîné" : "pas d'entraînement"}`,
+    nextMilestone: (n: number) => `Prochain palier : ${n} jours`,
+    milestoneReward: (xp: number) => `+${xp} XP · +1 joker`,
+    jokers: (n: number, max: number) => `Jokers : ${n} sur ${max}`,
+    jokersHow: "Utilisés tout seuls si tu manques un jour.",
+    best: (n: number) => `Record : ${n} jours`,
+    xpLabel: (xp: string, rank: string) => `${xp} XP, rang ${rank} : voir ton profil`,
+    leaderboard: "Classement",
+  },
+});
+
+export function useProgress(enabled = true) {
+  return useQuery({ queryKey: PROGRESS_KEY, queryFn: getProgress, staleTime: 30_000, enabled });
+}
+
+/** Streak, XP and rank in the top bar. */
+export function ProgressChips() {
+  const t = useT(M);
+  const { language } = useLanguage();
+  const rankName = useRankName();
+  const { data } = useProgress();
+  if (!data) return null;
+  const pct = Math.round(rankProgress(data.xp, data.rank) * 100);
+  return (
+    <div className="flex items-center gap-1.5">
+      <StreakButton progress={data} />
+      <Link
+        href="/leaderboard"
+        aria-label={t.leaderboard}
+        className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground sm:inline-flex"
+      >
+        <Trophy className="h-[18px] w-[18px]" aria-hidden />
+      </Link>
+      <Link
+        href="/account#progress"
+        aria-label={t.xpLabel(formatXp(data.xp, language), rankName(data.rank.key))}
+        className="flex h-10 shrink-0 items-center gap-2.5 rounded-full border border-border bg-card pl-3 pr-1 text-xs font-semibold transition-colors hover:border-foreground/20"
+      >
+        {/* With the full menu shown (xl) the links need the room: the badge alone stays. */}
+        <span className="hidden flex-col items-end gap-1 md:flex xl:hidden" aria-hidden>
+          <span className="tabular-nums">{formatXp(data.xp, language)} XP</span>
+          <span className="block h-1 w-20 overflow-hidden rounded-full bg-muted">
+            <span className="block h-1 rounded-full bg-[#2f8a6c]" style={{ width: `${pct}%` }} />
+          </span>
+        </span>
+        <RankBadge index={data.rank.index} size={32} className="-ml-1 md:ml-0 xl:-ml-1" />
+      </Link>
+    </div>
+  );
+}
+
+function StreakButton({ progress }: { progress: ProgressSummary }) {
+  const t = useT(M);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const wrapper = useRef<HTMLDivElement>(null);
+  const { streak } = progress;
+  const lit = streak.today_done;
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: MouseEvent) => {
+      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const sinceLast = streak.current % 10;
+  const milestonePct = streak.current === 0 ? 0 : ((sinceLast === 0 ? 10 : sinceLast) / 10) * 100;
+
+  return (
+    <div ref={wrapper} className="relative">
+      <button
+        type="button"
+        aria-label={t.streakLabel(streak.current)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "flex h-10 items-center gap-1 rounded-full border pl-2 pr-3 text-sm font-bold tabular-nums transition-colors",
+          lit
+            ? "border-orange-300/70 bg-orange-50 text-orange-700 hover:bg-orange-100 dark:border-orange-400/30 dark:bg-orange-950/40 dark:text-orange-300"
+            : "border-border bg-card text-muted-foreground hover:text-foreground"
+        )}
+      >
+        <Flame size={20} lit={lit} />
+        {streak.current}
+      </button>
+      {open && (
+        <div
+          id={panelId}
+          role="dialog"
+          aria-label={t.streakLabel(streak.current)}
+          className="absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] space-y-4 rounded-2xl border border-border bg-popover p-5 text-popover-foreground shadow-xl shadow-black/10"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-b from-orange-50 to-orange-100 dark:from-orange-950/60 dark:to-orange-900/40">
+              <Flame size={34} lit={lit || streak.current > 0} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-2xl font-bold tracking-tight tabular-nums">{t.days(streak.current)}</p>
+              <p className="text-sm text-muted-foreground">
+                {streak.current === 0
+                  ? t.start
+                  : lit
+                    ? t.doneToday(streak.current + 1)
+                    : t.notYet(streak.current + 1)}
+              </p>
+            </div>
+          </div>
+
+          <ol className="flex justify-between" aria-label={t.streakLabel(streak.current)}>
+            {streak.week.map((day, i) => (
+              <li key={day.date} className="flex flex-col items-center gap-1.5">
+                <span className="text-xs font-semibold text-muted-foreground" aria-hidden>
+                  {t.weekday(i)}
+                </span>
+                <span
+                  className={cn(
+                    "flex h-8 w-8 items-center justify-center rounded-full",
+                    day.active
+                      ? "border-[1.5px] border-orange-300 bg-orange-50 dark:border-orange-400/50 dark:bg-orange-950/50"
+                      : "border-[1.5px] border-dashed border-border bg-muted/50"
+                  )}
+                >
+                  {day.active && <Flame size={16} />}
+                  <span className="sr-only">{t.dayState(t.weekdayName(i), day.active)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="space-y-2">
+            <div className="flex justify-between gap-2 text-xs">
+              <span className="font-semibold">{t.nextMilestone(streak.next_milestone)}</span>
+              <span className="text-muted-foreground">{t.milestoneReward(streak.next_milestone_xp)}</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-2 rounded-full bg-gradient-to-r from-orange-300 to-orange-600"
+                style={{ width: `${milestonePct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-0.5 rounded-xl bg-sky-50 px-3.5 py-3 text-sky-900 dark:bg-sky-950/40 dark:text-sky-100">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <Snowflake className="h-4 w-4" aria-hidden />
+              {t.jokers(streak.freezes, streak.max_freezes)}
+            </p>
+            <p className="text-xs opacity-80">{t.jokersHow}</p>
+          </div>
+          <p className="text-xs text-muted-foreground">{t.best(streak.best)}</p>
+        </div>
+      )}
+    </div>
+  );
+}
