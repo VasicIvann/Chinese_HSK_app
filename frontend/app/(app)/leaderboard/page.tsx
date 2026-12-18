@@ -1,0 +1,194 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+
+import { useProgress } from "@/components/progress/progress-chips";
+import { Flame, formatXp, RankBadge, useRankName } from "@/components/progress/rank";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getLeaderboard, LEADERBOARD_KEY, type LeaderboardEntry } from "@/lib/api/progress";
+import { messages, useLanguage, useT } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+const M = messages({
+  en: {
+    title: "Leaderboard",
+    intro: "Every HSK Learner, ranked by the XP earned since signing up.",
+    settings: "Change your nickname or leave the leaderboard",
+    place: "Place",
+    learner: "HSK Learner",
+    streak: "Streak",
+    you: "You",
+    streakDays: (n: number) => `${n}-day streak`,
+    empty: "Nobody on the leaderboard yet: finish a practice set to be the first.",
+    error: "The leaderboard could not be loaded.",
+    hidden: "You are hidden from the leaderboard.",
+    players: (n: number) => `${n} learner${n === 1 ? "" : "s"} ranked`,
+    podium: "Podium",
+  },
+  fr: {
+    title: "Classement",
+    intro: "Tous les HSK Learners, rangés par XP gagnés depuis leur inscription.",
+    settings: "Changer de pseudo ou quitter le classement",
+    place: "Place",
+    learner: "HSK Learner",
+    streak: "Série",
+    you: "Toi",
+    streakDays: (n: number) => `série de ${n} jour${n > 1 ? "s" : ""}`,
+    empty: "Personne au classement pour l'instant : termine une série pour être le premier.",
+    error: "Le classement n'a pas pu être chargé.",
+    hidden: "Tu n'apparais pas dans le classement.",
+    players: (n: number) => `${n} learner${n > 1 ? "s" : ""} classé${n > 1 ? "s" : ""}`,
+    podium: "Podium",
+  },
+});
+
+// Plinths: silver, gold, bronze; dark enough for white text (≥ 4.5:1).
+const PLINTH: Record<number, { bg: string; height: string; badge: number }> = {
+  1: { bg: "#8a6510", height: "h-36 sm:h-44", badge: 120 },
+  2: { bg: "#5f6870", height: "h-24 sm:h-32", badge: 96 },
+  3: { bg: "#93452a", height: "h-16 sm:h-24", badge: 88 },
+};
+
+export default function LeaderboardPage() {
+  const t = useT(M);
+  const { language } = useLanguage();
+  const rankName = useRankName();
+  const { data, isPending, isError } = useQuery({ queryKey: LEADERBOARD_KEY, queryFn: getLeaderboard, staleTime: 30_000 });
+  const { data: progress } = useProgress();
+
+  const podium = (data?.top ?? []).slice(0, 3);
+  const rest = (data?.top ?? []).slice(3);
+  // Visual order 2 · 1 · 3; reading order stays 1, 2, 3 (order classes).
+  const order: Record<number, string> = { 1: "order-2", 2: "order-1", 3: "order-3" };
+
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col gap-8">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.title}</h1>
+        <p className="max-w-xl text-muted-foreground">
+          {t.intro}{" "}
+          <Link href="/account#progress" className="text-primary underline-offset-4 hover:underline">
+            {t.settings}
+          </Link>
+        </p>
+      </header>
+
+      {isPending && <Skeleton className="h-80 w-full rounded-3xl" />}
+      {isError && <p className="text-destructive">{t.error}</p>}
+      {data && data.top.length === 0 && <p className="text-muted-foreground">{t.empty}</p>}
+
+      {podium.length > 0 && (
+        <section aria-label={t.podium}>
+          <ol className="flex items-end gap-2 rounded-t-3xl border border-b-0 border-border bg-gradient-to-b from-muted to-background px-3 pt-6 sm:gap-4 sm:px-6 sm:pt-8">
+            {podium.map((entry) => {
+              const p = PLINTH[entry.position];
+              return (
+                <li key={entry.position} className={cn("flex min-w-0 flex-1 flex-col items-center gap-2", order[entry.position])}>
+                  <RankBadge
+                    index={entry.rank.index}
+                    size={p.badge}
+                    label={rankName(entry.rank.key)}
+                    className="h-auto max-w-[80%]"
+                  />
+                  <div className="flex w-full min-w-0 flex-col items-center text-center">
+                    <span className="max-w-full truncate text-sm font-bold sm:text-base">
+                      {entry.nickname}
+                      {entry.is_me && <span className="text-primary"> · {t.you}</span>}
+                    </span>
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                      {rankName(entry.rank.key)}
+                      <span className="hidden sm:inline">·</span>
+                      <span className="hidden items-center gap-0.5 sm:inline-flex" aria-label={t.streakDays(entry.streak)}>
+                        <Flame size={12} lit={entry.streak > 0} /> {entry.streak}
+                      </span>
+                    </span>
+                  </div>
+                  <div
+                    className={cn("flex w-full flex-col items-center rounded-t-2xl pt-3 text-white", p.height)}
+                    style={{ background: p.bg }}
+                  >
+                    <span className="text-3xl font-extrabold leading-none sm:text-5xl">{entry.position}</span>
+                    <span className="mt-1 text-[11px] font-semibold tabular-nums sm:text-sm">
+                      {formatXp(entry.xp, language)} XP
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {rest.length > 0 && (
+        <div className="-mt-8 overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="hidden grid-cols-[2.5rem_3rem_minmax(0,1fr)_5rem_7rem] gap-3 px-4 py-2.5 text-xs font-semibold text-muted-foreground sm:grid">
+            <span>{t.place}</span>
+            <span />
+            <span>{t.learner}</span>
+            <span>{t.streak}</span>
+            <span className="text-right">XP</span>
+          </div>
+          <ol>
+            {rest.map((entry) => (
+              <Row key={entry.position} entry={entry} />
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {data?.me && (
+        <ol className="rounded-2xl bg-foreground text-background" aria-label={t.you}>
+          <Row entry={data.me} highlight />
+        </ol>
+      )}
+      {progress?.hidden && <p className="text-center text-sm text-muted-foreground">{t.hidden}</p>}
+      {data && data.players > 0 && (
+        <p className="text-center text-xs text-muted-foreground">{t.players(data.players)}</p>
+      )}
+    </div>
+  );
+}
+
+function Row({ entry, highlight = false }: { entry: LeaderboardEntry; highlight?: boolean }) {
+  const t = useT(M);
+  const { language } = useLanguage();
+  const rankName = useRankName();
+  return (
+    <li
+      className={cn(
+        "grid list-none grid-cols-[2rem_2.5rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:grid-cols-[2.5rem_3rem_minmax(0,1fr)_5rem_7rem]",
+        !highlight && "border-t border-border",
+        entry.is_me && !highlight && "bg-accent/50"
+      )}
+    >
+      <span className={cn("font-bold tabular-nums", highlight ? "" : "text-muted-foreground")}>{entry.position}</span>
+      <RankBadge index={entry.rank.index} size={40} />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-semibold">
+          {entry.is_me ? `${t.you} · ${entry.nickname}` : entry.nickname}
+        </span>
+        <span className={cn("text-xs", highlight ? "opacity-75" : "text-muted-foreground")}>
+          {rankName(entry.rank.key)} <span className="hanzi">{entry.rank.hanzi}</span>
+          <span className="sm:hidden">
+            {" · "}
+            <span aria-label={t.streakDays(entry.streak)}>
+              <Flame size={11} lit={entry.streak > 0} className="inline align-[-1px]" /> {entry.streak}
+            </span>
+          </span>
+        </span>
+      </span>
+      <span
+        className={cn(
+          "hidden items-center gap-1 text-sm font-semibold sm:flex",
+          highlight ? "text-orange-300" : "text-orange-700 dark:text-orange-400"
+        )}
+        aria-label={t.streakDays(entry.streak)}
+      >
+        <Flame size={15} lit={entry.streak > 0} />
+        {entry.streak}
+      </span>
+      <span className="text-right text-sm font-bold tabular-nums">{formatXp(entry.xp, language)} XP</span>
+    </li>
+  );
+}

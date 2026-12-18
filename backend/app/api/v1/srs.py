@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
-from sqlalchemy import select
-
 from app.models import Entry, User
 from app.schemas import DueEntry, MasterySnapshotResponse, RateRequest, StatsResponse
 from app.schemas.srs import AddByHanziRequest, AddToSrsResponse
+from app.services import progress_service
 from app.services.quiz_service import get_quiz_by_key
 from app.services.srs_service import (
     CannotReplaceError,
@@ -56,6 +56,9 @@ def post_rate(
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    # A corrected answer (replaces_last) already earned its XP the first time.
+    if not payload.replaces_last:
+        progress_service.award(db, user.id, progress_service.answer_xp(payload.rating != RatingEnum.AGAIN))
     return MasterySnapshotResponse.model_validate(snapshot)
 
 

@@ -1,6 +1,7 @@
 /** Types and calls for the HSK-format practice (listening, reading, writing, grammar). */
 
 import { apiRequest } from "@/lib/api/client";
+import { announceXp, type XpAward } from "@/lib/api/progress";
 import type { HskVersion } from "@/lib/api/types";
 
 export type Section = "listening" | "reading" | "writing";
@@ -290,9 +291,12 @@ export function postExerciseResult(body: {
   part: string;
   answers: { id: string; correct: boolean }[];
 }) {
-  return apiRequest<{ id: number; score: number; total: number }>("/v1/exercises/results", {
+  return apiRequest<{ id: number; score: number; total: number; xp?: XpAward }>("/v1/exercises/results", {
     method: "POST",
     body,
+  }).then((result) => {
+    announceXp(result.xp); // "+N XP" and, when it happens, the new rank
+    return result;
   });
 }
 

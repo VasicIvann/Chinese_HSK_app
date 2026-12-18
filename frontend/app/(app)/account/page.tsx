@@ -15,6 +15,7 @@ import { AttemptsList } from "@/components/expression/attempts-list";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { MasterySections } from "@/components/mastery/mastery-sections";
 import { AccountDataSection } from "@/components/account/data-section";
+import { ProfileProgress } from "@/components/progress/profile-progress";
 import { SavedWordsSection } from "@/components/vocab/saved-words";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -157,6 +158,8 @@ export default function AccountPage() {
         </div>
         <HskVersionToggle />
       </div>
+
+      <ProfileProgress />
 
       <KpiTiles streak={streak} successRate={success_rate} upcoming={upcoming} />
 

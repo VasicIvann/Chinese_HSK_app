@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 import { AppFooterLinks } from "@/components/legal/site-footer";
+import { ProgressListener } from "@/components/progress/progress-listener";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/lib/auth/auth-context";
 
@@ -38,6 +39,7 @@ export default function AuthenticatedLayout({
         {children}
       </main>
       <AppFooterLinks />
+      <ProgressListener />
     </div>
   );
 }

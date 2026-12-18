@@ -12,6 +12,7 @@ from app.models.example import WordExample
 from app.models.exercise import ExerciseResult, GeneratedExercise
 from app.models.expression import ExpressionAttempt, UserDailyUsage
 from app.models.mastery import UserVocabMastery
+from app.models.progress import UserDailyActivity, UserProgress
 from app.models.quiz import Entry, Quiz, QuizEntry
 from app.models.review import ReviewLog
 from app.models.saved_word import SavedWord
@@ -28,8 +29,10 @@ __all__ = [
     "ReviewLog",
     "SavedWord",
     "User",
+    "UserDailyActivity",
     "UserDailyUsage",
     "UserSetting",
+    "UserProgress",
     "UserVocabMastery",
     "WordDrawing",
     "WordExample",

@@ -152,7 +152,9 @@ def test_results_are_saved_and_unseen_items_come_first(client: TestClient) -> No
         headers=_auth(token),
         json={"section": "writing", "level": 3, "part": "W1", "answers": answers},
     )
-    assert res.status_code == 201 and res.json() == {"id": res.json()["id"], "score": 3, "total": 5}
+    body = res.json()
+    assert res.status_code == 201 and (body["score"], body["total"]) == (3, 5)
+    assert body["xp"]["gained"] == 2 * 5 + 3 * 3 + 10
 
     catalog = client.get("/v1/exercises/catalog?section=writing&level=3", headers=_auth(token)).json()
     w1 = next(p for p in catalog["parts"] if p["part"] == "W1")
