@@ -14,8 +14,8 @@ from app.core.utc import utcnow
 from app.db.session import get_db
 from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, TokenResponse, UserPublic
-from app.schemas.auth import ForgotPasswordRequest, ResetPasswordRequest, TokenRequest
-from app.services import email_service
+from app.schemas.auth import ForgotPasswordRequest, GoogleSignInRequest, ResetPasswordRequest, TokenRequest
+from app.services import email_service, google_auth_service
 from app.services.captcha_service import require_human
 from app.services.auth_service import (
     EmailAlreadyRegisteredError,
@@ -184,4 +184,24 @@ def reset_password(
     if user.email_verified_at is None:
         user.email_verified_at = utcnow()
     db.commit()
+    return TokenResponse(access_token=create_access_token(subject=user.id), user=public_user(user))
+
+
+@router.post(
+    "/google",
+    response_model=TokenResponse,
+    summary="Sign in (or sign up) with a Google ID token.",
+)
+def google_sign_in(
+    payload: GoogleSignInRequest,
+    db: Session = Depends(get_db),
+    _: None = Depends(rate_limit("login")),
+) -> TokenResponse:
+    try:
+        identity = google_auth_service.verify_credential(payload.credential)
+        user, _created = google_auth_service.sign_in(db, identity, payload.locale)
+    except google_auth_service.GoogleAuthError as exc:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
+    except RegistrationNotAllowedError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     return TokenResponse(access_token=create_access_token(subject=user.id), user=public_user(user))

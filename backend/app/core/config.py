@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     EMAIL_FROM: str = "HSK Trainer <noreply@hsktrainer.com>"
     # Public address of the site, used in the links sent by e-mail.
     FRONTEND_URL: str = "https://hsktrainer.com"
+    # OAuth client ID of "Sign in with Google" (public). Empty = Google sign-in off.
+    GOOGLE_CLIENT_ID: str = "829708139855-sbiqnerk0ielcsh3r3a2lorrs6m1dchs.apps.googleusercontent.com"
     # Cloudflare Turnstile secret (anti-bot check). Empty = check skipped.
     TURNSTILE_SECRET_KEY: str = ""
     # Claude-powered features need a confirmed e-mail address. Off only in tests.

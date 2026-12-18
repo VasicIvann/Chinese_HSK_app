@@ -14,7 +14,10 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String(255), unique=True, nullable=False, index=True)
-    password_hash = Column(String(255), nullable=False)
+    # NULL for accounts created with Google (no password until one is set with "forgot password").
+    password_hash = Column(String(255), nullable=True)
+    # Google account identifier ("sub"), when the account is linked to Google.
+    google_sub = Column(String(255), unique=True, nullable=True)
     locale = Column(String(10), nullable=False, default="fr")
     # When the owner proved the address is theirs (link in an e-mail). NULL = not yet.
     email_verified_at = Column(DateTime, nullable=True)

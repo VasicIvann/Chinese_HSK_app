@@ -20,7 +20,7 @@ Decisions (2026-12-18):
 | Render | `RESEND_API_KEY` | yes | 4 |
 | Render | `TURNSTILE_SECRET_KEY` | yes | 5 |
 | code (or Vercel) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `0x4AAAAAAG1uyUdefWXdo2cC` (default in code) | no | 5 |
-| Render + Vercel | `GOOGLE_CLIENT_ID` / `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | no | 6 |
+| code (defaults) | `GOOGLE_CLIENT_ID` / `NEXT_PUBLIC_GOOGLE_CLIENT_ID` = `829708139855-sbiqnerk0ielcsh3r3a2lorrs6m1dchs.apps.googleusercontent.com` | no | 6 |
 | Render / Vercel | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | no | 7 |
 
 ## Steps
@@ -30,7 +30,7 @@ Decisions (2026-12-18):
 - [x] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
 - [x] 4. E-mails: address verification + forgotten password (Resend)
 - [x] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
-- [ ] 6. Sign in with Google
+- [x] 6. Sign in with Google
 - [ ] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
 - [ ] 8. Final verification, docs (DEPLOYMENT.md), deploy
 
@@ -68,3 +68,9 @@ Decisions (2026-12-18):
 - 2026-12-18: step 7 (part) — nightly encrypted backup workflow (`backup.yml`, pg_dump 17 in
   docker, gpg AES-256, artifact 30 days; needs BACKUP_DATABASE_URL + BACKUP_PASSPHRASE secrets).
   Outage alerts: cron-job.org failure notifications (DEPLOYMENT.md §5). Sentry still to do.
+- 2026-12-18: step 6 — `POST /v1/auth/google` with the Google Identity Services ID token,
+  checked by Google's tokeninfo (aud = our client ID, issuer, email_verified). Finds the account
+  by `google_sub`, else links an existing account with the same address, else creates one
+  without password (migration 0015: password optional, `google_sub` unique). Google accounts
+  are confirmed. Password login refuses accounts without password; "forgot password" can add
+  one. Frontend `GoogleSignIn` (Google's own button, popup) on sign-in and sign-up.
