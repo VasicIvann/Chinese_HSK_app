@@ -1,4 +1,4 @@
-"""HSK Learner progression: XP, the 10 ranks, the daily streak and the leaderboard.
+"""HSK Learner progression: XP, the 12 ranks, the daily streak and the leaderboard.
 
 How XP is earned (computed here, from what the server records — never sent by the browser):
 - each answered question: +2, and +3 more when it is right;
@@ -31,6 +31,7 @@ from sqlalchemy.orm import Session
 from app.core.utc import utcnow
 from app.models import User
 from app.models.progress import UserDailyActivity, UserProgress
+from app.services import avatar_service
 
 ANSWER_XP = 2
 CORRECT_XP = 3
@@ -42,18 +43,20 @@ MILESTONE_XP = 100
 MILESTONE_MAX_XP = 500
 MAX_FREEZES = 2
 
-# The 10 ranks: (key, hanzi, XP needed). Last one ≈ two years of daily practice.
+# The 12 ranks, the 12 animals of the Chinese zodiac: (key, hanzi, XP needed).
 RANKS: list[tuple[str, str, int]] = [
     ("rat", "鼠", 0),
     ("rooster", "鸡", 600),
     ("rabbit", "兔", 2_000),
     ("goat", "羊", 5_000),
-    ("dog", "狗", 10_000),
-    ("monkey", "猴", 20_000),
-    ("horse", "马", 40_000),
-    ("ox", "牛", 70_000),
-    ("tiger", "虎", 120_000),
-    ("dragon", "龙", 200_000),
+    ("pig", "猪", 10_000),
+    ("dog", "狗", 20_000),
+    ("monkey", "猴", 40_000),
+    ("horse", "马", 70_000),
+    ("ox", "牛", 120_000),
+    ("snake", "蛇", 200_000),
+    ("tiger", "虎", 500_000),
+    ("dragon", "龙", 1_000_000),
 ]
 
 NICKNAME_RE = re.compile(r"^[\w][\w .\-']{1,18}[\w.]$", re.UNICODE)
@@ -358,6 +361,7 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
             "week": week_days(db, progress, today),
         },
         "nickname": progress.nickname,
+        "avatar_url": avatar_service.urls_for(db, [user.id]).get(user.id),
         "hidden": progress.hidden,
         "timezone": progress.timezone,
         "position": position_of(db, progress),
@@ -381,11 +385,15 @@ def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime |
         .limit(limit)
     ).all()
 
+    me_progress = get_progress(db, user.id) if user is not None else None
+    avatars = avatar_service.urls_for(db, [p.user_id for p in rows] + ([user.id] if user is not None else []))
+
     def entry(p: UserProgress, position: int) -> dict:
         streak, _ = live_streak(p, local_today(p.timezone, now))
         return {
             "position": position,
             "nickname": p.nickname,
+            "avatar_url": avatars.get(p.user_id),
             "xp": p.xp,
             "rank": rank_info(p.xp),
             "streak": streak,
@@ -394,10 +402,9 @@ def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime |
 
     top = [entry(p, i + 1) for i, p in enumerate(rows)]
     me = None
-    if user is not None:
-        progress = get_progress(db, user.id)
-        if not progress.hidden and not any(e["is_me"] for e in top):
-            me = entry(progress, position_of(db, progress) or 0)
+    if me_progress is not None:
+        if not me_progress.hidden and not any(e["is_me"] for e in top):
+            me = entry(me_progress, position_of(db, me_progress) or 0)
     total = db.scalar(
         select(func.count()).select_from(UserProgress).where(UserProgress.hidden.is_(False), UserProgress.xp > 0)
     )

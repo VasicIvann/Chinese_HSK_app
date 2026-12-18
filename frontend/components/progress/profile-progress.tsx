@@ -1,26 +1,36 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Snowflake } from "lucide-react";
+import { Camera, Snowflake } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { useProgress } from "@/components/progress/progress-chips";
-import { Flame, formatXp, RANK_INK, RANK_KEYS, RankBadge, useRankName } from "@/components/progress/rank";
+import { Flame, formatXp, ProfileAvatar, RANK_INK, RANK_KEYS, RankBadge, useRankName } from "@/components/progress/rank";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
-import { LEADERBOARD_KEY, PROGRESS_KEY, putProfile, rankProgress, type ProgressSummary } from "@/lib/api/progress";
+import {
+  AVATAR_MAX_BYTES,
+  AVATAR_TYPES,
+  deleteAvatar,
+  LEADERBOARD_KEY,
+  PROGRESS_KEY,
+  putAvatar,
+  putProfile,
+  rankProgress,
+  type ProgressSummary,
+} from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const M = messages({
   en: {
     learner: "HSK Learner",
-    rankOf: (n: number) => `rank ${n} of 10`,
+    rankOf: (n: number) => `rank ${n} of 12`,
     nextAt: (name: string, xp: string) => `${name} at ${xp} XP`,
     top: "Highest rank reached",
     xpBar: "Progress to the next rank",
@@ -30,7 +40,7 @@ const M = messages({
     best: "Best streak",
     jokers: "Jokers",
     jokersHow: "+1 at every milestone",
-    ranks: "The 10 ranks",
+    ranks: "The 12 ranks",
     rankAt: (name: string, xp: string) => `${name}, ${xp} XP`,
     reached: "reached",
     leaderboard: "Leaderboard",
@@ -42,10 +52,19 @@ const M = messages({
     saved: "Saved.",
     hide: "Don't show me on the public leaderboard",
     today: (xp: string, cap: string) => `Today: ${xp} XP (counted up to ${cap} XP a day)`,
+    changePhoto: "Change your profile picture",
+    upload: "Upload a picture",
+    replace: "Change picture",
+    remove: "Use the rank badge",
+    photoHelp: "JPEG, PNG, WebP or GIF, 5 MB max. Shown on the leaderboard.",
+    tooLarge: "The picture is too large (5 MB max).",
+    badType: "Choose a JPEG, PNG, WebP or GIF picture.",
+    photoSaved: "Profile picture updated.",
+    photoRemoved: "Your rank badge is your profile picture again.",
   },
   fr: {
     learner: "HSK Learner",
-    rankOf: (n: number) => `rang ${n} sur 10`,
+    rankOf: (n: number) => `rang ${n} sur 12`,
     nextAt: (name: string, xp: string) => `${name} à ${xp} XP`,
     top: "Rang le plus élevé atteint",
     xpBar: "Progression vers le rang suivant",
@@ -55,7 +74,7 @@ const M = messages({
     best: "Record",
     jokers: "Jokers",
     jokersHow: "+1 à chaque palier",
-    ranks: "Les 10 rangs",
+    ranks: "Les 12 rangs",
     rankAt: (name: string, xp: string) => `${name}, ${xp} XP`,
     reached: "atteint",
     leaderboard: "Classement",
@@ -67,13 +86,22 @@ const M = messages({
     saved: "Enregistré.",
     hide: "Ne pas apparaître dans le classement public",
     today: (xp: string, cap: string) => `Aujourd'hui : ${xp} XP (comptés jusqu'à ${cap} XP par jour)`,
+    changePhoto: "Changer ta photo de profil",
+    upload: "Importer une photo",
+    replace: "Changer la photo",
+    remove: "Reprendre le badge du rang",
+    photoHelp: "JPEG, PNG, WebP ou GIF, 5 Mo maximum. Visible dans le classement.",
+    tooLarge: "L'image est trop lourde (5 Mo maximum).",
+    badType: "Choisis une image JPEG, PNG, WebP ou GIF.",
+    photoSaved: "Photo de profil mise à jour.",
+    photoRemoved: "Ton badge de rang redevient ta photo de profil.",
   },
 });
 
 // Same as RANKS in backend/app/services/progress_service.py.
-const THRESHOLDS = [0, 600, 2_000, 5_000, 10_000, 20_000, 40_000, 70_000, 120_000, 200_000];
+const THRESHOLDS = [0, 600, 2_000, 5_000, 10_000, 20_000, 40_000, 70_000, 120_000, 200_000, 500_000, 1_000_000];
 
-/** Top of the Account page: rank, XP, streak, the 10 ranks, nickname and visibility. */
+/** Top of the Account page: rank, XP, streak, the 12 ranks, nickname and visibility. */
 export function ProfileProgress() {
   const { data } = useProgress();
   if (!data) return <Skeleton className="h-72 w-full rounded-3xl" />;
@@ -92,7 +120,7 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
   return (
     <section id="progress" className="scroll-mt-24 space-y-4">
       <div className="flex flex-col items-center gap-6 rounded-3xl border border-border bg-card p-6 sm:flex-row sm:items-center">
-        <RankBadge index={rank.index} size={136} label={rankName(rank.key)} />
+        <AvatarEditor progress={progress} />
         <div className="w-full min-w-0 flex-1 space-y-3 text-center sm:text-left">
           <div>
             <p className="text-sm font-semibold text-muted-foreground">
@@ -161,7 +189,7 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
 
       <div className="rounded-2xl border border-border bg-card p-4">
         <h3 className="mb-3 text-sm font-semibold">{t.ranks}</h3>
-        <ol className="grid grid-cols-5 gap-y-3 sm:grid-cols-10">
+        <ol className="grid grid-cols-6 gap-y-3 sm:grid-cols-12">
           {RANK_KEYS.map((key, i) => {
             const reached = i + 1 <= rank.index;
             const label = `${t.rankAt(rankName(key), formatXp(THRESHOLDS[i], language))}${reached ? ` (${t.reached})` : ""}`;
@@ -180,6 +208,89 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
 
       <LeaderboardSettings progress={progress} />
     </section>
+  );
+}
+
+/** The profile picture of the Account page: a click on it opens the file picker. */
+function AvatarEditor({ progress }: { progress: ProgressSummary }) {
+  const t = useT(M);
+  const rankName = useRankName();
+  const queryClient = useQueryClient();
+  const input = useRef<HTMLInputElement>(null);
+  const onSuccess = (fresh: ProgressSummary, message: string) => {
+    queryClient.setQueryData(PROGRESS_KEY, fresh);
+    queryClient.invalidateQueries({ queryKey: LEADERBOARD_KEY });
+    toast.success(message);
+  };
+  const onError = (err: unknown) => toast.error(err instanceof ApiError ? err.detail : String(err));
+  const upload = useMutation({ mutationFn: putAvatar, onSuccess: (fresh) => onSuccess(fresh, t.photoSaved), onError });
+  const remove = useMutation({ mutationFn: deleteAvatar, onSuccess: (fresh) => onSuccess(fresh, t.photoRemoved), onError });
+  const busy = upload.isPending || remove.isPending;
+
+  const pick = (file: File | undefined) => {
+    if (!file) return;
+    if (!AVATAR_TYPES.includes(file.type)) return toast.error(t.badType);
+    if (file.size > AVATAR_MAX_BYTES) return toast.error(t.tooLarge);
+    upload.mutate(file);
+  };
+
+  return (
+    <div className="flex shrink-0 flex-col items-center gap-2">
+      <button
+        type="button"
+        onClick={() => input.current?.click()}
+        disabled={busy}
+        aria-label={t.changePhoto}
+        className="group relative rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/50"
+      >
+        <ProfileAvatar
+          avatarUrl={progress.avatar_url}
+          rankIndex={progress.rank.index}
+          rankKey={progress.rank.key}
+          size={136}
+          className={cn("transition-opacity", busy && "opacity-50")}
+        />
+        <span
+          aria-hidden
+          className="absolute left-1/2 top-[6%] flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full bg-foreground/80 text-background opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+          <Camera className="h-4 w-4" />
+        </span>
+      </button>
+      <span className="sr-only">{rankName(progress.rank.key)}</span>
+      <input
+        ref={input}
+        type="file"
+        accept={AVATAR_TYPES.join(",")}
+        className="hidden"
+        data-testid="avatar-input"
+        onChange={(event) => {
+          pick(event.target.files?.[0]);
+          event.target.value = ""; // the same file can be picked again
+        }}
+      />
+      <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs">
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => input.current?.click()}
+          className="font-semibold text-primary underline-offset-4 hover:underline disabled:opacity-50"
+        >
+          {progress.avatar_url ? t.replace : t.upload}
+        </button>
+        {progress.avatar_url && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => remove.mutate()}
+            className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-50"
+          >
+            {t.remove}
+          </button>
+        )}
+      </div>
+      <p className="max-w-[12rem] text-center text-[11px] leading-snug text-muted-foreground">{t.photoHelp}</p>
+    </div>
   );
 }
 

@@ -9,8 +9,8 @@ import { ProgressChips } from "@/components/progress/progress-chips";
 import { ProgressListener } from "@/components/progress/progress-listener";
 import { announceXp, rankProgress, type Leaderboard, type ProgressSummary, type RankInfo } from "@/lib/api/progress";
 
-const { toastSuccess } = vi.hoisted(() => ({ toastSuccess: vi.fn() }));
-vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: vi.fn() } }));
+const { toastSuccess, toastError } = vi.hoisted(() => ({ toastSuccess: vi.fn(), toastError: vi.fn() }));
+vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: toastError } }));
 
 const RAT: RankInfo = { index: 1, key: "rat", hanzi: "鼠", floor: 0, next_key: "rooster", next_xp: 600 };
 const ROOSTER: RankInfo = { index: 2, key: "rooster", hanzi: "鸡", floor: 600, next_key: "rabbit", next_xp: 2000 };
@@ -32,6 +32,7 @@ function makeProgress(over: Partial<ProgressSummary> = {}): ProgressSummary {
       ),
     },
     nickname: "Tigre 0420",
+    avatar_url: null,
     hidden: false,
     timezone: "Europe/Paris",
     position: 3,
@@ -55,6 +56,11 @@ vi.mock("@/lib/api/client", async (importOriginal) => {
       calls.push({ method, path, body: options.body });
       if (path === "/v1/progress/me") return progress;
       if (path === "/v1/leaderboard") return board;
+      if (path === "/v1/progress/avatar") {
+        if (method === "DELETE") progress = { ...progress, avatar_url: null };
+        else progress = { ...progress, avatar_url: "/v1/avatars/" + "a".repeat(32) + ".webp" };
+        return progress;
+      }
       if (path === "/v1/progress/profile") {
         const body = options.body ?? {};
         if (body.nickname === "Pris") throw new real.ApiError(409, "Ce pseudo est déjà pris.");
@@ -76,6 +82,7 @@ beforeEach(() => {
   board = { top: [], me: null, players: 0 };
   calls.length = 0;
   toastSuccess.mockClear();
+  toastError.mockClear();
 });
 
 describe("rankProgress", () => {
@@ -115,14 +122,16 @@ describe("top bar chips", () => {
 });
 
 describe("profile block", () => {
-  it("shows the rank, the 10 ranks and the streak tiles", () => {
+  it("shows the rank, the 12 ranks and the streak tiles", () => {
     wrap(<ProfileProgressView progress={progress} />);
-    expect(screen.getByText(/rang 2 sur 10/)).toBeInTheDocument();
+    expect(screen.getByText(/rang 2 sur 12/)).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Progression vers le rang suivant" })).toBeInTheDocument();
-    expect(screen.getByText("Les 10 rangs")).toBeInTheDocument();
+    expect(screen.getByText("Les 12 rangs")).toBeInTheDocument();
     expect(screen.getByText("Tu es 3e.")).toBeInTheDocument();
     expect(screen.getByText("Coq, 600 XP (atteint)")).toBeInTheDocument();
-    expect(screen.getByText(/^Dragon, 200\s000 XP$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Dragon, 1\s000\s000 XP$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Serpent, 200\s000 XP$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Cochon, 10\s000 XP$/)).toBeInTheDocument();
   });
 
   it("saves a nickname and shows the API's error when it is taken", async () => {
@@ -151,10 +160,57 @@ describe("profile block", () => {
   });
 });
 
+describe("profile picture", () => {
+  const corner = (root: HTMLElement) => within(root).getByTestId("rank-corner");
+
+  it("shows the rank badge in large by default, with the badge in the corner", () => {
+    wrap(<ProfileProgressView progress={progress} />);
+    const avatar = screen.getAllByTestId("profile-avatar")[0];
+    const images = avatar.querySelectorAll("img");
+    expect(images).toHaveLength(2);
+    expect(images[0]).toHaveAttribute("src", "/ranks/rank-2.svg");
+    expect(corner(avatar)).toHaveAttribute("src", "/ranks/rank-2.svg");
+  });
+
+  it("uploads a picture with a click on the avatar, then can go back to the badge", async () => {
+    const { rerender } = wrap(<ProfileProgressView progress={progress} />);
+    expect(screen.getByRole("button", { name: "Changer ta photo de profil" })).toBeInTheDocument();
+    const file = new File([new Uint8Array([137, 80, 78, 71])], "moi.png", { type: "image/png" });
+    fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [file] } });
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("Photo de profil mise à jour."));
+    const upload = calls.find((c) => c.method === "PUT" && c.path === "/v1/progress/avatar");
+    expect(upload?.body).toBe(file);
+
+    rerender(
+      <QueryClientProvider client={new QueryClient()}>
+        <ProfileProgressView progress={progress} />
+      </QueryClientProvider>
+    );
+    const avatar = screen.getAllByTestId("profile-avatar")[0];
+    expect(avatar.querySelectorAll("img")[0].getAttribute("src")).toMatch(/\/v1\/avatars\/a{32}\.webp$/);
+    expect(corner(avatar)).toHaveAttribute("src", "/ranks/rank-2.svg");
+
+    fireEvent.click(screen.getByRole("button", { name: "Reprendre le badge du rang" }));
+    await waitFor(() => expect(progress.avatar_url).toBeNull());
+  });
+
+  it("refuses other files before sending them", () => {
+    wrap(<ProfileProgressView progress={progress} />);
+    const svg = new File(["<svg/>"], "x.svg", { type: "image/svg+xml" });
+    fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [svg] } });
+    expect(toastError).toHaveBeenCalledWith("Choisis une image JPEG, PNG, WebP ou GIF.");
+    const big = new File([new Uint8Array(5 * 1024 * 1024 + 1)], "big.jpg", { type: "image/jpeg" });
+    fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [big] } });
+    expect(toastError).toHaveBeenCalledWith("L'image est trop lourde (5 Mo maximum).");
+    expect(calls.some((c) => c.path === "/v1/progress/avatar")).toBe(false);
+  });
+});
+
 describe("leaderboard page", () => {
   const entry = (position: number, nickname: string, xp: number, is_me = false) => ({
     position,
     nickname,
+    avatar_url: null as string | null,
     xp,
     rank: xp >= 300 ? ROOSTER : RAT,
     streak: position,
@@ -170,6 +226,7 @@ describe("leaderboard page", () => {
     wrap(<LeaderboardPage />);
     const podium = await screen.findByRole("region", { name: "Podium" });
     expect(within(podium).getByText("Joueur 1")).toBeInTheDocument();
+    expect(within(podium).getByRole("img", { name: "Joueur 1, rang Coq" })).toBeInTheDocument();
     expect(within(podium).getByText("Joueur 3")).toBeInTheDocument();
     expect(within(podium).queryByText("Joueur 4")).not.toBeInTheDocument();
     expect(screen.getByText("Joueur 10")).toBeInTheDocument();

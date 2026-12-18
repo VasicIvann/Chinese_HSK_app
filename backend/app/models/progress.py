@@ -10,6 +10,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     UniqueConstraint,
 )
@@ -54,4 +55,20 @@ class UserProgress(Base):
     nickname_key = Column(String(20), nullable=False, unique=True)
     hidden = Column(Boolean, nullable=False, default=False)
     timezone = Column(String(64), nullable=False, default="UTC")
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class UserAvatar(Base):
+    """Profile picture chosen by the user: a 256 px square WebP, re-encoded on upload.
+
+    Served publicly at /v1/avatars/<token>.webp; the token is random and changes with each
+    upload, so the URL can be cached forever and cannot be guessed from the user id.
+    """
+
+    __tablename__ = "user_avatars"
+    __table_args__ = {"extend_existing": True}
+
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    token = Column(String(32), nullable=False, unique=True)
+    data = Column(LargeBinary, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)

@@ -25,12 +25,12 @@ def test_xp_rules() -> None:
 
 
 def test_ranks_get_far_apart() -> None:
-    assert [ps.rank_info(x)["key"] for x in (0, 599, 600, 199_999, 200_000, 10**7)] == [
+    assert [ps.rank_info(x)["key"] for x in (0, 599, 600, 999_999, 1_000_000, 10**7)] == [
         "rat", "rat", "rooster", "tiger", "dragon", "dragon",
     ]
     gaps = [b[2] - a[2] for a, b in zip(ps.RANKS, ps.RANKS[1:])]
     assert gaps == sorted(gaps)  # each rank takes longer than the one before
-    assert ps.rank_info(200_000)["next_xp"] is None
+    assert ps.rank_info(1_000_000)["next_xp"] is None
 
 
 def test_streak_milestones_jokers_and_breaks() -> None:

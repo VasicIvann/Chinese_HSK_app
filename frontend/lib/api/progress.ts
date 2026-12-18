@@ -1,9 +1,21 @@
 import { apiRequest } from "@/lib/api/client";
 
-export type RankKey = "rat" | "rooster" | "rabbit" | "goat" | "dog" | "monkey" | "horse" | "ox" | "tiger" | "dragon";
+export type RankKey =
+  | "rat"
+  | "rooster"
+  | "rabbit"
+  | "goat"
+  | "pig"
+  | "dog"
+  | "monkey"
+  | "horse"
+  | "ox"
+  | "snake"
+  | "tiger"
+  | "dragon";
 
 export type RankInfo = {
-  /** 1 to 10. */
+  /** 1 to 12. */
   index: number;
   key: RankKey;
   hanzi: string;
@@ -27,6 +39,8 @@ export type ProgressSummary = {
     week: { date: string; active: boolean }[];
   };
   nickname: string;
+  /** Path of the profile picture on the API (null: the rank badge is shown). */
+  avatar_url: string | null;
   hidden: boolean;
   timezone: string;
   /** Place on the leaderboard (null when hidden). */
@@ -38,6 +52,7 @@ export type ProgressSummary = {
 export type LeaderboardEntry = {
   position: number;
   nickname: string;
+  avatar_url: string | null;
   xp: number;
   rank: RankInfo;
   streak: number;
@@ -58,6 +73,18 @@ export function getProgress() {
 
 export function putProfile(body: { nickname?: string; hidden?: boolean; timezone?: string }) {
   return apiRequest<ProgressSummary>("/v1/progress/profile", { method: "PUT", body });
+}
+
+/** Largest picture accepted by the API. */
+export const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
+export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+export function putAvatar(file: Blob) {
+  return apiRequest<ProgressSummary>("/v1/progress/avatar", { method: "PUT", body: file });
+}
+
+export function deleteAvatar() {
+  return apiRequest<ProgressSummary>("/v1/progress/avatar", { method: "DELETE" });
 }
 
 export function getLeaderboard() {

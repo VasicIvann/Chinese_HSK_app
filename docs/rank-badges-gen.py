@@ -1,4 +1,4 @@
-# Generates the 10 rank badges (SVG). Run: python3 docs/rank-badges-gen.py, then copy
+# Generates the 12 rank badges (SVG). Run: python3 docs/rank-badges-gen.py, then copy
 # docs/svg/rank-*.svg to frontend/public/ranks/.
 """Rank badges of HSK Trainer: zodiac animals cut out of paper, on medallions whose material
 rises with the rank (clay → bronze → jade → gold → imperial)."""
@@ -108,10 +108,29 @@ A["dragon"] = '''
 <path d="M40 60 C46 63 52 62 56 58" fill="none" stroke="FACE" stroke-width="1.8" stroke-linecap="round"/>
 '''
 
+A["pig"] = '''
+<path d="M22 56 C22 44 34 38 48 38 C60 38 68 42 72 46 L80 45 C85 45 88 49 88 54 C88 59 85 62 80 62 L74 62 C70 68 62 72 50 72 L36 72 C27 72 22 66 22 60 Z"/>
+<path d="M62 41 L66 30 L72 42 Z"/>
+<ellipse cx="82" cy="54" rx="4.2" ry="5.5" fill="FACE"/>
+<circle cx="81" cy="52" r="1.1"/><circle cx="81" cy="56.5" r="1.1"/>
+<circle cx="70" cy="50" r="1.9" fill="FACE"/>
+<path d="M30 70 L30 81 M39 71 L39 81 M55 71 L55 81 M63 69 L64 81" stroke="INK" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M23 54 C16 54 14 48 18 45 C21 43 24 46 21 49" fill="none" stroke="INK" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M34 50 C42 55 52 55 60 50" fill="none" stroke="FACE" stroke-width="2" stroke-linecap="round"/>
+'''
+A["snake"] = '''
+<path d="M26 78 C18 78 16 70 22 66 C28 62 40 66 50 66 C62 66 68 60 66 54 C64 48 56 48 46 48 C34 48 26 42 28 34 C30 26 40 22 54 24 L58 25 L58 33 L52 32 C42 31 36 33 36 37 C36 41 42 41 48 41 C64 41 76 44 76 56 C76 70 64 76 50 76 C42 76 34 74 30 76 Z"/>
+<path d="M56 21 C62 17 72 18 76 24 C79 29 76 35 70 36 C65 37 60 35 57 33 Z"/>
+<circle cx="69" cy="26" r="2" fill="FACE"/>
+<path d="M76 31 L84 33 M84 33 L88 30 M84 33 L88 36" fill="none" stroke="INK" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M30 70 L34 67 M40 69 L44 66 M52 68 L56 65 M62 64 L66 60 M68 54 L71 50 M42 44 L46 41 M32 38 L35 35" stroke="FACE" stroke-width="2" stroke-linecap="round"/>
+'''
+
 RANKS = [
     ("rat", "鼠", "clay"), ("rooster", "鸡", "clay"), ("rabbit", "兔", "clay"),
-    ("goat", "羊", "bronze"), ("dog", "狗", "bronze"), ("monkey", "猴", "bronze"),
-    ("horse", "马", "jade"), ("ox", "牛", "jade"), ("tiger", "虎", "gold"), ("dragon", "龙", "imperial"),
+    ("goat", "羊", "bronze"), ("pig", "猪", "bronze"), ("dog", "狗", "bronze"),
+    ("monkey", "猴", "jade"), ("horse", "马", "jade"), ("ox", "牛", "jade"),
+    ("snake", "蛇", "gold"), ("tiger", "虎", "gold"), ("dragon", "龙", "imperial"),
 ]
 
 
@@ -124,7 +143,7 @@ def badge(i: int) -> str:
     notches = 8 + i * 2
     import math
     scallop = " ".join(
-        f'<circle cx="{60 + 55*math.cos(2*math.pi*k/notches):.2f}" cy="{60 + 55*math.sin(2*math.pi*k/notches):.2f}" r="{3.2 if i < 9 else 3.6}"/>'
+        f'<circle cx="{60 + 55*math.cos(2*math.pi*k/notches):.2f}" cy="{60 + 55*math.sin(2*math.pi*k/notches):.2f}" r="{3.2 if i < 9 else 3.4}"/>'
         for k in range(notches)
     )
     extra = ""
@@ -156,7 +175,7 @@ def badge(i: int) -> str:
 
 out = pathlib.Path(__file__).parent / "svg"
 out.mkdir(exist_ok=True)
-for i in range(10):
+for i in range(len(RANKS)):
     (out / f"rank-{i+1}.svg").write_text(badge(i))
-sheet = "".join(f'<div style="text-align:center;font:13px sans-serif"><img src="svg/rank-{i+1}.svg" width="150"><br>{i+1} {RANKS[i][0]}</div>' for i in range(10))
-(pathlib.Path(__file__).parent / "sheet.html").write_text(f'<body style="margin:20px;background:#faf7f2;display:grid;grid-template-columns:repeat(5,170px);gap:16px">{sheet}</body>')
+sheet = "".join(f'<div style="text-align:center;font:13px sans-serif"><img src="svg/rank-{i+1}.svg" width="150"><br>{i+1} {RANKS[i][0]}</div>' for i in range(len(RANKS)))
+(pathlib.Path(__file__).parent / "sheet.html").write_text(f'<body style="margin:20px;background:#faf7f2;display:grid;grid-template-columns:repeat(6,170px);gap:16px">{sheet}</body>')

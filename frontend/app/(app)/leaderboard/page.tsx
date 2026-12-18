@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 
 import { useProgress } from "@/components/progress/progress-chips";
-import { Flame, formatXp, RankBadge, useRankName } from "@/components/progress/rank";
+import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getLeaderboard, LEADERBOARD_KEY, type LeaderboardEntry } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
@@ -25,6 +25,7 @@ const M = messages({
     hidden: "You are hidden from the leaderboard.",
     players: (n: number) => `${n} learner${n === 1 ? "" : "s"} ranked`,
     podium: "Podium",
+    avatarOf: (name: string, rank: string) => `${name}, rank ${rank}`,
   },
   fr: {
     title: "Classement",
@@ -40,6 +41,7 @@ const M = messages({
     hidden: "Tu n'apparais pas dans le classement.",
     players: (n: number) => `${n} learner${n > 1 ? "s" : ""} classé${n > 1 ? "s" : ""}`,
     podium: "Podium",
+    avatarOf: (name: string, rank: string) => `${name}, rang ${rank}`,
   },
 });
 
@@ -85,11 +87,13 @@ export default function LeaderboardPage() {
               const p = PLINTH[entry.position];
               return (
                 <li key={entry.position} className={cn("flex min-w-0 flex-1 flex-col items-center gap-2", order[entry.position])}>
-                  <RankBadge
-                    index={entry.rank.index}
+                  <ProfileAvatar
+                    avatarUrl={entry.avatar_url}
+                    rankIndex={entry.rank.index}
+                    rankKey={entry.rank.key}
                     size={p.badge}
-                    label={rankName(entry.rank.key)}
-                    className="h-auto max-w-[80%]"
+                    label={t.avatarOf(entry.nickname, rankName(entry.rank.key))}
+                    className="max-w-[80%]"
                   />
                   <div className="flex w-full min-w-0 flex-col items-center text-center">
                     <span className="max-w-full truncate text-sm font-bold sm:text-base">
@@ -163,7 +167,7 @@ function Row({ entry, highlight = false }: { entry: LeaderboardEntry; highlight?
       )}
     >
       <span className={cn("font-bold tabular-nums", highlight ? "" : "text-muted-foreground")}>{entry.position}</span>
-      <RankBadge index={entry.rank.index} size={40} />
+      <ProfileAvatar avatarUrl={entry.avatar_url} rankIndex={entry.rank.index} rankKey={entry.rank.key} size={40} />
       <span className="flex min-w-0 flex-col">
         <span className="truncate font-semibold">
           {entry.is_me ? `${t.you} · ${entry.nickname}` : entry.nickname}

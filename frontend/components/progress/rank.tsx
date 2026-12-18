@@ -1,5 +1,6 @@
 "use client";
 
+import { apiUrl } from "@/lib/api/client";
 import type { RankKey } from "@/lib/api/progress";
 import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -11,14 +12,16 @@ export const RANK_M = messages({
       rooster: "Rooster",
       rabbit: "Rabbit",
       goat: "Goat",
+      pig: "Pig",
       dog: "Dog",
       monkey: "Monkey",
       horse: "Horse",
       ox: "Ox",
+      snake: "Snake",
       tiger: "Tiger",
       dragon: "Dragon",
     } as Record<RankKey, string>,
-    rankOf: (n: number) => `rank ${n} of 10`,
+    rankOf: (n: number) => `rank ${n} of 12`,
     badgeAlt: (name: string) => `Rank: ${name}`,
   },
   fr: {
@@ -27,19 +30,34 @@ export const RANK_M = messages({
       rooster: "Coq",
       rabbit: "Lapin",
       goat: "Chèvre",
+      pig: "Cochon",
       dog: "Chien",
       monkey: "Singe",
       horse: "Cheval",
       ox: "Buffle",
+      snake: "Serpent",
       tiger: "Tigre",
       dragon: "Dragon",
     } as Record<RankKey, string>,
-    rankOf: (n: number) => `rang ${n} sur 10`,
+    rankOf: (n: number) => `rang ${n} sur 12`,
     badgeAlt: (name: string) => `Rang : ${name}`,
   },
 });
 
-export const RANK_KEYS: RankKey[] = ["rat", "rooster", "rabbit", "goat", "dog", "monkey", "horse", "ox", "tiger", "dragon"];
+export const RANK_KEYS: RankKey[] = [
+  "rat",
+  "rooster",
+  "rabbit",
+  "goat",
+  "pig",
+  "dog",
+  "monkey",
+  "horse",
+  "ox",
+  "snake",
+  "tiger",
+  "dragon",
+];
 
 /** Colour of each badge's material (clay, bronze, jade, gold, imperial), for text and bars. */
 export const RANK_INK: Record<RankKey, string> = {
@@ -47,15 +65,17 @@ export const RANK_INK: Record<RankKey, string> = {
   rooster: "#9a4a2c",
   rabbit: "#9a4a2c",
   goat: "#7d6b3f",
+  pig: "#7d6b3f",
   dog: "#7d6b3f",
-  monkey: "#7d6b3f",
+  monkey: "#2f8a6c",
   horse: "#2f8a6c",
   ox: "#2f8a6c",
+  snake: "#9c7310",
   tiger: "#9c7310",
   dragon: "#b42318",
 };
 
-/** The medallion of a rank (1 to 10). Decorative unless `label` is given. */
+/** The medallion of a rank (1 to 12). Decorative unless `label` is given. */
 export function RankBadge({
   index,
   size = 40,
@@ -69,7 +89,7 @@ export function RankBadge({
   muted?: boolean;
   className?: string;
 }) {
-  const n = Math.min(10, Math.max(1, Math.round(index)));
+  const n = Math.min(12, Math.max(1, Math.round(index)));
   return (
     // eslint-disable-next-line @next/next/no-img-element -- small static SVGs, no optimisation needed
     <img
@@ -81,6 +101,63 @@ export function RankBadge({
       draggable={false}
       className={cn("shrink-0 select-none", muted && "opacity-35 grayscale", className)}
     />
+  );
+}
+
+/**
+ * The profile picture of an HSK Learner, as in games: the user's photo (or, by default, the
+ * badge of their rank) in large, with the rank badge pinned to its bottom-right corner.
+ * The box is square: `size` is its width, and `className` can shrink it (max-w-…).
+ */
+export function ProfileAvatar({
+  avatarUrl,
+  rankIndex,
+  rankKey,
+  size = 40,
+  label,
+  className,
+}: {
+  avatarUrl?: string | null;
+  rankIndex: number;
+  rankKey: RankKey;
+  size?: number;
+  /** Accessible name (e.g. "Lantern 9272, rank Rooster"); decorative when omitted. */
+  label?: string;
+  className?: string;
+}) {
+  const n = Math.min(12, Math.max(1, Math.round(rankIndex)));
+  const ink = RANK_INK[rankKey];
+  return (
+    <span
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      data-testid="profile-avatar"
+      className={cn("relative inline-block aspect-square shrink-0 select-none", className)}
+      style={{ width: size }}
+    >
+      {avatarUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element -- 256 px WebP served by the API
+        <img
+          src={apiUrl(avatarUrl)}
+          alt=""
+          draggable={false}
+          className="h-full w-full rounded-full bg-muted object-cover"
+          style={{ boxShadow: `0 0 0 ${Math.max(2, Math.round(size / 28))}px ${ink}` }}
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element -- small static SVGs
+        <img src={`/ranks/rank-${n}.svg`} alt="" draggable={false} className="h-full w-full" />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element -- small static SVGs */}
+      <img
+        src={`/ranks/rank-${n}.svg`}
+        alt=""
+        draggable={false}
+        data-testid="rank-corner"
+        className="absolute -bottom-[3%] -right-[3%] w-[42%] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+      />
+    </span>
   );
 }
 
