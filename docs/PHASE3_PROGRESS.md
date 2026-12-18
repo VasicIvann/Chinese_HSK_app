@@ -32,7 +32,7 @@ Decisions (2026-12-18):
 - [x] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
 - [x] 6. Sign in with Google
 - [x] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
-- [ ] 8. Final verification, docs (DEPLOYMENT.md), deploy
+- [x] 8. Final verification, docs (DEPLOYMENT.md), deploy
 
 ## Log
 - 2026-12-18: step 1 — `app/core/rate_limit.py`: in-memory sliding windows per (bucket, IP).
@@ -80,3 +80,11 @@ Decisions (2026-12-18):
   the account id; `before_send` scrubs again. Website: `@sentry/browser` (client errors +
   error boundaries), same options, only navigation breadcrumbs, tokens stripped from URLs.
   Privacy policy: Sentry data stored in Germany.
+- 2026-12-18: step 8 — backend 247 tests, frontend 197 tests, production build OK; browser run
+  (FR, phone) of sign-up → data download → forgot password → reset link → confirm link →
+  account deletion. After deletion the user lands on /signin (the app layout redirects signed-out
+  visitors there). Unsent e-mails logged at WARNING (visible in local logs). French
+  non-breaking spaces before ! ? : in the new texts.
+  To do by Ivann: RESEND_API_KEY + TURNSTILE_SECRET_KEY on Render, backup secrets on GitHub,
+  cron-job.org failure notifications, "Prevent storing IP addresses" in both Sentry projects,
+  real-life checks of e-mails, CAPTCHA and Google sign-in.
