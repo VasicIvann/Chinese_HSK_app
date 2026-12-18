@@ -11,13 +11,20 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.deps import enforce_quota, get_current_user, quota_remaining
+from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
-from app.services import dictation_service, exercise_service, expression_service, grammar_service, llm_service
+from app.services import (
+    dictation_service,
+    exercise_service,
+    expression_service,
+    grammar_service,
+    llm_service,
+    progress_service,
+)
+from app.services.content_i18n import localize
 from app.services.exercise_schema import GROUP_SIZES, InvalidItem, normalize, shuffle_item
 from app.services.version_service import get_user_version
-from app.services.content_i18n import localize
-from app.core.language import tr
 
 log = logging.getLogger(__name__)
 router = APIRouter(tags=["exercises"])
@@ -147,7 +154,8 @@ def post_result(
         part_key=payload.part,
         answers=[a.model_dump() for a in payload.answers],
     )
-    return {"id": row.id, "score": row.score, "total": row.total}
+    xp = progress_service.award(db, user.id, progress_service.set_xp(row.score, row.total))
+    return {"id": row.id, "score": row.score, "total": row.total, "xp": progress_service.award_summary(xp)}
 
 
 @router.post("/exercises/generate", summary="Ask Claude for a brand-new set for one part.")

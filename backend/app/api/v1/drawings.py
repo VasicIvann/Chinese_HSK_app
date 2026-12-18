@@ -10,7 +10,7 @@ from app.core.language import tr
 from app.db.session import get_db
 from app.models import Entry, User
 from app.schemas.drawing import DrawingCreateRequest, DrawingGalleryResponse, DrawingItem
-from app.services import drawing_service
+from app.services import drawing_service, progress_service
 from app.services.version_service import get_user_version
 
 router = APIRouter(prefix="/drawings", tags=["drawings"])
@@ -78,6 +78,7 @@ def create_drawing(
     row = drawing_service.save_drawing(
         db, user_id=user.id, entry_id=payload.entry_id, png=png, width=width, height=height
     )
+    progress_service.award(db, user.id, progress_service.DRAWING_XP)
     return DrawingItem(**drawing_service.to_item(row))
 
 

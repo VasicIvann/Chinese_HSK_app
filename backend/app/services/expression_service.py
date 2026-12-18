@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.core.utc import utcnow
 from app.models import Entry, ExpressionAttempt, UserDailyUsage
+from app.services import progress_service
 
 
 def find_entry_ids_by_hanzi(db: Session, hanzi_terms: list[str]) -> dict[str, int]:
@@ -54,6 +55,7 @@ def record_attempt(
     )
     db.add(attempt)
     db.flush()
+    progress_service.award(db, user_id, progress_service.expression_xp(score))
     return attempt
 
 

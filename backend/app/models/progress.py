@@ -1,0 +1,57 @@
+"""XP, ranks and streaks ("HSK Learner" progression) — see app/services/progress_service.py."""
+
+from __future__ import annotations
+
+from sqlalchemy import (
+    Boolean,
+    Column,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+)
+
+from app.core.utc import utcnow
+from app.db.base import Base
+
+
+class UserDailyActivity(Base):
+    """XP earned by a user on one day (in the user's time zone), before the daily cap."""
+
+    __tablename__ = "user_daily_activity"
+    __table_args__ = (
+        UniqueConstraint("user_id", "day", name="uq_user_daily_activity_user_day"),
+        {"extend_existing": True},
+    )
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    day = Column(Date, nullable=False)
+    xp = Column(Integer, nullable=False, default=0)
+    actions = Column(Integer, nullable=False, default=0)
+
+
+class UserProgress(Base):
+    """Totals recomputed from UserDailyActivity after each activity, plus the public profile."""
+
+    __tablename__ = "user_progress"
+    __table_args__ = (
+        Index("ix_user_progress_xp", "xp"),
+        {"extend_existing": True},
+    )
+
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    xp = Column(Integer, nullable=False, default=0)
+    streak = Column(Integer, nullable=False, default=0)
+    best_streak = Column(Integer, nullable=False, default=0)
+    freezes = Column(Integer, nullable=False, default=0)
+    last_active_day = Column(Date, nullable=True)
+    # Public name on the leaderboard (never the e-mail). Unique, case-insensitive (lower copy).
+    nickname = Column(String(20), nullable=False)
+    nickname_key = Column(String(20), nullable=False, unique=True)
+    hidden = Column(Boolean, nullable=False, default=False)
+    timezone = Column(String(64), nullable=False, default="UTC")
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
