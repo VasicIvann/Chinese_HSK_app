@@ -24,7 +24,7 @@ const M = messages({
     milestoneReward: (xp: number) => `+${xp} XP · +1 joker`,
     jokers: (n: number, max: number) => `Jokers: ${n} of ${max}`,
     jokersHow: "Used by themselves if you miss a day.",
-    best: (n: number) => `Best streak: ${n} days`,
+    best: (n: number) => `Best streak: ${n} day${n === 1 ? "" : "s"}`,
     xpLabel: (xp: string, rank: string) => `${xp} XP, rank ${rank}: see your profile`,
     leaderboard: "Leaderboard",
   },
@@ -41,7 +41,7 @@ const M = messages({
     milestoneReward: (xp: number) => `+${xp} XP · +1 joker`,
     jokers: (n: number, max: number) => `Jokers : ${n} sur ${max}`,
     jokersHow: "Utilisés tout seuls si tu manques un jour.",
-    best: (n: number) => `Record : ${n} jours`,
+    best: (n: number) => `Record : ${n} jour${n > 1 ? "s" : ""}`,
     xpLabel: (xp: string, rank: string) => `${xp} XP, rang ${rank} : voir ton profil`,
     leaderboard: "Classement",
   },
@@ -135,7 +135,9 @@ function StreakButton({ progress }: { progress: ProgressSummary }) {
           id={panelId}
           role="dialog"
           aria-label={t.streakLabel(streak.current)}
-          className="absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] space-y-4 rounded-2xl border border-border bg-popover p-5 text-popover-foreground shadow-xl shadow-black/10"
+          // Phones: pinned under the header across the screen (the flame sits near the left edge,
+          // so a panel anchored to it would run off-screen). From sm: anchored under the flame.
+          className="fixed inset-x-4 top-[4.5rem] z-50 space-y-4 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[22rem] rounded-2xl border border-border bg-popover p-5 text-popover-foreground shadow-xl shadow-black/10"
         >
           <div className="flex items-center gap-3.5">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-b from-orange-50 to-orange-100 dark:from-orange-950/60 dark:to-orange-900/40">

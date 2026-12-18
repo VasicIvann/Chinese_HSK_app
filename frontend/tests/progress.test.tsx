@@ -12,12 +12,12 @@ import { announceXp, rankProgress, type Leaderboard, type ProgressSummary, type 
 const { toastSuccess } = vi.hoisted(() => ({ toastSuccess: vi.fn() }));
 vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: vi.fn() } }));
 
-const RAT: RankInfo = { index: 1, key: "rat", hanzi: "鼠", floor: 0, next_key: "rooster", next_xp: 300 };
-const ROOSTER: RankInfo = { index: 2, key: "rooster", hanzi: "鸡", floor: 300, next_key: "rabbit", next_xp: 1000 };
+const RAT: RankInfo = { index: 1, key: "rat", hanzi: "鼠", floor: 0, next_key: "rooster", next_xp: 600 };
+const ROOSTER: RankInfo = { index: 2, key: "rooster", hanzi: "鸡", floor: 600, next_key: "rabbit", next_xp: 2000 };
 
 function makeProgress(over: Partial<ProgressSummary> = {}): ProgressSummary {
   return {
-    xp: 450,
+    xp: 900,
     rank: ROOSTER,
     streak: {
       current: 12,
@@ -80,8 +80,8 @@ beforeEach(() => {
 
 describe("rankProgress", () => {
   it("goes from 0 at the floor to 1 at the next rank", () => {
-    expect(rankProgress(300, ROOSTER)).toBe(0);
-    expect(rankProgress(650, ROOSTER)).toBeCloseTo(0.5);
+    expect(rankProgress(600, ROOSTER)).toBe(0);
+    expect(rankProgress(1300, ROOSTER)).toBeCloseTo(0.5);
     expect(rankProgress(5000, ROOSTER)).toBe(1);
     expect(rankProgress(200_000, { ...RAT, index: 10, key: "dragon", next_key: null, next_xp: null })).toBe(1);
   });
@@ -92,7 +92,7 @@ describe("top bar chips", () => {
     wrap(<ProgressChips />);
     const button = await screen.findByRole("button", { name: "Série : 12 jours" });
     expect(screen.getByRole("link", { name: "Classement" })).toHaveAttribute("href", "/leaderboard");
-    expect(screen.getByRole("link", { name: /450 XP, rang Coq/ })).toHaveAttribute("href", "/account#progress");
+    expect(screen.getByRole("link", { name: /900 XP, rang Coq/ })).toHaveAttribute("href", "/account#progress");
 
     fireEvent.click(button);
     const panel = screen.getByRole("dialog", { name: "Série : 12 jours" });
@@ -121,8 +121,8 @@ describe("profile block", () => {
     expect(screen.getByRole("progressbar", { name: "Progression vers le rang suivant" })).toBeInTheDocument();
     expect(screen.getByText("Les 10 rangs")).toBeInTheDocument();
     expect(screen.getByText("Tu es 3e.")).toBeInTheDocument();
-    expect(screen.getByText("Coq, 300 XP (atteint)")).toBeInTheDocument();
-    expect(screen.getByText(/^Dragon, 100\s000 XP$/)).toBeInTheDocument();
+    expect(screen.getByText("Coq, 600 XP (atteint)")).toBeInTheDocument();
+    expect(screen.getByText(/^Dragon, 200\s000 XP$/)).toBeInTheDocument();
   });
 
   it("saves a nickname and shows the API's error when it is taken", async () => {
@@ -190,10 +190,10 @@ describe("XP events", () => {
     wrap(<ProgressListener />);
     await waitFor(() => expect(calls.some((c) => c.path === "/v1/progress/me")).toBe(true));
 
-    act(() => announceXp({ gained: 34, total: 310, rank: ROOSTER, ranked_up: true }));
+    act(() => announceXp({ gained: 34, total: 610, rank: ROOSTER, ranked_up: true }));
     expect(toastSuccess).toHaveBeenCalledWith("+34 XP", expect.anything());
     const dialog = await screen.findByRole("dialog", { name: /Tu es maintenant Coq/ });
-    expect(within(dialog).getByText(/Prochain rang : Lapin, à 1\s000 XP/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Prochain rang : Lapin, à 2\s000 XP/)).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: "Continuer" })).toHaveFocus();
 
     fireEvent.keyDown(document, { key: "Escape" });

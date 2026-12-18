@@ -25,12 +25,12 @@ def test_xp_rules() -> None:
 
 
 def test_ranks_get_far_apart() -> None:
-    assert [ps.rank_info(x)["key"] for x in (0, 299, 300, 99_999, 100_000, 10**7)] == [
+    assert [ps.rank_info(x)["key"] for x in (0, 599, 600, 199_999, 200_000, 10**7)] == [
         "rat", "rat", "rooster", "tiger", "dragon", "dragon",
     ]
     gaps = [b[2] - a[2] for a, b in zip(ps.RANKS, ps.RANKS[1:])]
     assert gaps == sorted(gaps)  # each rank takes longer than the one before
-    assert ps.rank_info(100_000)["next_xp"] is None
+    assert ps.rank_info(200_000)["next_xp"] is None
 
 
 def test_streak_milestones_jokers_and_breaks() -> None:
@@ -100,9 +100,9 @@ def test_finishing_a_set_earns_xp_starts_the_streak_and_can_rank_up(client, seed
     me = client.get("/v1/progress/me", headers=headers).json()
     assert me["xp"] == ps.set_xp(8, 10)
     assert me["streak"]["current"] == 1 and me["streak"]["today_done"] is True
-    # Enough sets to pass 300 XP: rank 2.
-    ups = [_finish_set(client, headers, 10, 10).json()["xp"]["ranked_up"] for _ in range(5)]
-    assert ups.count(True) == 1  # 300 XP passed exactly once
+    # Enough sets to pass 600 XP: rank 2.
+    ups = [_finish_set(client, headers, 10, 10).json()["xp"]["ranked_up"] for _ in range(10)]
+    assert ups.count(True) == 1  # 600 XP passed exactly once
     assert client.get("/v1/progress/me", headers=headers).json()["rank"]["key"] == "rooster"
 
 

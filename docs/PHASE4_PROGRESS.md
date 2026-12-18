@@ -4,9 +4,9 @@ Designs (Claude Design): https://claude.ai/artifact/RTPFtWYE4dEwMMYTVwcmXP — t
 badges, top bar with the streak, rank-up dialog, leaderboard (desktop + phone), profile block.
 
 Decisions (2026-12-18, Ivann):
-- Zodiac animals, 10 ranks, the last one ≈ 1 year of daily practice: Rat 0, Rooster 300,
-  Rabbit 1 000, Goat 2 500, Dog 5 000, Monkey 10 000, Horse 20 000, Ox 35 000, Tiger 60 000,
-  Dragon 100 000 XP. Badge material by tier: clay (1–3), bronze (4–6), jade (7–8), gold (9),
+- Zodiac animals, 10 ranks: Rat 0, Rooster 600, Rabbit 2 000, Goat 5 000, Dog 10 000,
+  Monkey 20 000, Horse 40 000, Ox 70 000, Tiger 120 000, Dragon 200 000 XP (doubled on
+  2026-12-18 at Ivann's request: the first values were too low). Badge material by tier: clay (1–3), bronze (4–6), jade (7–8), gold (9),
   imperial red + gold (10).
 - XP per question (+2, +3 more if right), +10 per finished set; free writing 20–40; drawing +5.
   Computed by the server from what it records. Daily cap 3 000 XP of activity.

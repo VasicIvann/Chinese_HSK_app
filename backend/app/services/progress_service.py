@@ -42,18 +42,18 @@ MILESTONE_XP = 100
 MILESTONE_MAX_XP = 500
 MAX_FREEZES = 2
 
-# The 10 ranks: (key, hanzi, XP needed). Last one ≈ a year of daily practice.
+# The 10 ranks: (key, hanzi, XP needed). Last one ≈ two years of daily practice.
 RANKS: list[tuple[str, str, int]] = [
     ("rat", "鼠", 0),
-    ("rooster", "鸡", 300),
-    ("rabbit", "兔", 1_000),
-    ("goat", "羊", 2_500),
-    ("dog", "狗", 5_000),
-    ("monkey", "猴", 10_000),
-    ("horse", "马", 20_000),
-    ("ox", "牛", 35_000),
-    ("tiger", "虎", 60_000),
-    ("dragon", "龙", 100_000),
+    ("rooster", "鸡", 600),
+    ("rabbit", "兔", 2_000),
+    ("goat", "羊", 5_000),
+    ("dog", "狗", 10_000),
+    ("monkey", "猴", 20_000),
+    ("horse", "马", 40_000),
+    ("ox", "牛", 70_000),
+    ("tiger", "虎", 120_000),
+    ("dragon", "龙", 200_000),
 ]
 
 NICKNAME_RE = re.compile(r"^[\w][\w .\-']{1,18}[\w.]$", re.UNICODE)
