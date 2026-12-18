@@ -160,3 +160,54 @@ def test_progress_is_deleted_with_the_account(client, seed_quizzes) -> None:
     with SessionLocal() as db:
         assert db.query(UserDailyActivity).count() == 0
         assert db.query(UserProgress).count() == 0
+
+
+# --- nickname pop-up ----------------------------------------------------------------------
+
+
+def test_nickname_prompt_until_chosen(client) -> None:
+    headers = _signup(client, "prompt@example.com")
+    assert client.get("/v1/progress/me", headers=headers).json()["nickname_prompt"] is True
+    me = client.put("/v1/progress/profile", json={"nickname": "Petit Panda"}, headers=headers).json()
+    assert me["nickname"] == "Petit Panda" and me["nickname_prompt"] is False
+
+
+def test_nickname_prompt_dont_ask_again_keeps_the_nickname(client) -> None:
+    headers = _signup(client, "later@example.com")
+    before = client.get("/v1/progress/me", headers=headers).json()["nickname"]
+    me = client.put("/v1/progress/profile", json={"nickname_prompt_off": True}, headers=headers).json()
+    assert me["nickname_prompt"] is False and me["nickname"] == before
+
+
+def test_register_with_a_nickname(client) -> None:
+    res = client.post(
+        "/v1/auth/register", json={"email": "nick@example.com", "password": "password123", "nickname": "  Dragon   Rouge "}
+    )
+    assert res.status_code == 201, res.text
+    headers = {"Authorization": f"Bearer {res.json()['access_token']}"}
+    me = client.get("/v1/progress/me", headers=headers).json()
+    assert me["nickname"] == "Dragon Rouge" and me["nickname_prompt"] is False
+
+    taken = client.post(
+        "/v1/auth/register", json={"email": "other@example.com", "password": "password123", "nickname": "dragon rouge"}
+    )
+    assert taken.status_code == 409
+    bad = client.post("/v1/auth/register", json={"email": "x@example.com", "password": "password123", "nickname": "a@b"})
+    assert bad.status_code == 422
+    # Neither failed sign-up created an account.
+    login = client.post("/v1/auth/login", json={"email": "other@example.com", "password": "password123"})
+    assert login.status_code == 401
+
+
+def test_migration_0018_regex_matches_generated_nicknames() -> None:
+    import importlib.util
+    import pathlib
+
+    path = pathlib.Path(__file__).parents[1] / "alembic" / "versions" / "0018_nickname_prompt.py"
+    spec = importlib.util.spec_from_file_location("m0018", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for animal in ps._NICK_ANIMALS:
+        assert module._GENERATED.match(f"{animal} 4821")
+    assert module._GENERATED.match("Learner 123456")
+    assert not module._GENERATED.match("Petit Panda") and not module._GENERATED.match("Panda 12")

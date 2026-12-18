@@ -35,6 +35,8 @@ export type RegisterRequest = {
   email: string;
   password: string;
   locale?: "fr" | "en";
+  /** Leaderboard nickname (a random one is given when missing). */
+  nickname?: string;
   /** Cloudflare Turnstile token (anti-bot check). */
   captcha_token?: string | null;
 };

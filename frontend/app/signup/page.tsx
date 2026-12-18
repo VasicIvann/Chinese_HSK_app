@@ -17,6 +17,7 @@ import { GoogleSignIn } from "@/components/auth/google-button";
 import { useTurnstile } from "@/components/auth/turnstile";
 import { ApiError } from "@/lib/api/client";
 import { postRegister } from "@/lib/api/endpoints";
+import { cleanNickname, isValidNickname } from "@/lib/nickname";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useLanguage, useT } from "@/lib/i18n";
 import { AUTH_M } from "@/lib/i18n/auth-messages";
@@ -28,6 +29,7 @@ const makeSchema = (t: Texts) =>
   z
     .object({
       email: z.string().email(t.invalidEmail),
+      nickname: z.string().refine(isValidNickname, t.badNickname),
       password: z.string().min(6, t.shortPassword),
       confirm: z.string(),
     })
@@ -61,7 +63,13 @@ export default function SignUpPage() {
   const captcha = useTurnstile();
   const mutation = useMutation({
     mutationFn: (data: FormData) =>
-      postRegister({ email: data.email, password: data.password, locale: language, captcha_token: captcha.token }),
+      postRegister({
+        email: data.email,
+        nickname: cleanNickname(data.nickname),
+        password: data.password,
+        locale: language,
+        captcha_token: captcha.token,
+      }),
     onSuccess: (payload) => {
       setSession(payload);
       toast.success(t.created);
@@ -103,6 +111,23 @@ export default function SignUpPage() {
               {errors.email && (
                 <p className="text-sm text-destructive">{errors.email.message}</p>
               )}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="nickname">{t.nickname}</Label>
+              <Input
+                id="nickname"
+                autoComplete="nickname"
+                maxLength={20}
+                aria-describedby="nickname-help"
+                aria-invalid={!!errors.nickname}
+                {...register("nickname")}
+              />
+              <p
+                id="nickname-help"
+                className={errors.nickname ? "text-sm text-destructive" : "text-xs text-muted-foreground"}
+              >
+                {errors.nickname?.message ?? t.nicknameHelp}
+              </p>
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="password">{t.password}</Label>

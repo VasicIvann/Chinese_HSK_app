@@ -12,6 +12,8 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6, max_length=128)
     locale: Literal["fr", "en"] = "fr"
+    # Public name on the leaderboard (optional: a random one is given otherwise).
+    nickname: str | None = Field(default=None, max_length=40)
     # Cloudflare Turnstile token (anti-bot check).
     captcha_token: str | None = Field(default=None, max_length=4096)
 

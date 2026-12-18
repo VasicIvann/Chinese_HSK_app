@@ -53,6 +53,10 @@ class UserProgress(Base):
     # Public name on the leaderboard (never the e-mail). Unique, case-insensitive (lower copy).
     nickname = Column(String(20), nullable=False)
     nickname_key = Column(String(20), nullable=False, unique=True)
+    # True once the user picked a nickname (sign-up form, pop-up or Account page).
+    nickname_chosen = Column(Boolean, nullable=False, default=False)
+    # "Don't ask again" on the nickname pop-up: keeps the generated nickname.
+    nickname_prompt_off = Column(Boolean, nullable=False, default=False)
     hidden = Column(Boolean, nullable=False, default=False)
     timezone = Column(String(64), nullable=False, default="UTC")
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
