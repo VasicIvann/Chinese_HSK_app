@@ -82,10 +82,7 @@ export function putProfile(body: {
   return apiRequest<ProgressSummary>("/v1/progress/profile", { method: "PUT", body });
 }
 
-/** Largest picture accepted by the API. */
-export const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
-export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-
+/** `file`: the 512 px square made by compressAvatar() (lib/image-resize.ts). */
 export function putAvatar(file: Blob) {
   return apiRequest<ProgressSummary>("/v1/progress/avatar", { method: "PUT", body: file });
 }
