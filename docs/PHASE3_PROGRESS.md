@@ -21,7 +21,7 @@ Decisions (2026-12-18):
 | Render | `TURNSTILE_SECRET_KEY` | yes | 5 |
 | code (or Vercel) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `0x4AAAAAAG1uyUdefWXdo2cC` (default in code) | no | 5 |
 | code (defaults) | `GOOGLE_CLIENT_ID` / `NEXT_PUBLIC_GOOGLE_CLIENT_ID` = `829708139855-sbiqnerk0ielcsh3r3a2lorrs6m1dchs.apps.googleusercontent.com` | no | 6 |
-| Render / Vercel | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | no | 7 |
+| code (defaults) | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` (Sentry EU, projects hsk-api / hsk-web) | no | 7 |
 
 ## Steps
 
@@ -31,7 +31,7 @@ Decisions (2026-12-18):
 - [x] 4. E-mails: address verification + forgotten password (Resend)
 - [x] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
 - [x] 6. Sign in with Google
-- [ ] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
+- [x] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
 - [ ] 8. Final verification, docs (DEPLOYMENT.md), deploy
 
 ## Log
@@ -74,3 +74,9 @@ Decisions (2026-12-18):
   without password (migration 0015: password optional, `google_sub` unique). Google accounts
   are confirmed. Password login refuses accounts without password; "forgot password" can add
   one. Frontend `GoogleSignIn` (Google's own button, popup) on sign-in and sign-up.
+- 2026-12-18: step 7 done — Sentry. API: `app/core/monitoring.py`, sentry-sdk 3 (pinned <4:
+  `send_default_pii` no longer exists, `data_collection` used instead), no tracing, nothing
+  personal (no user info/cookies/headers/bodies/query strings/local variables/AI texts), only
+  the account id; `before_send` scrubs again. Website: `@sentry/browser` (client errors +
+  error boundaries), same options, only navigation breadcrumbs, tokens stripped from URLs.
+  Privacy policy: Sentry data stored in Germany.

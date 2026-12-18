@@ -144,7 +144,15 @@ The keep-warm jobs double as uptime checks. In cron-job.org, for each job, turn 
 
 A failed scheduled GitHub workflow (tests, backups) is e-mailed by GitHub to the repository owner.
 
-### 5.2 Database backups
+### 5.2 Error reports (Sentry)
+
+Two Sentry projects (EU region): `hsk-api` (FastAPI) and `hsk-web` (website). Their public
+DSNs are the defaults in `backend/app/core/config.py` (`SENTRY_DSN`) and
+`frontend/lib/monitoring.ts` (`NEXT_PUBLIC_SENTRY_DSN`); set either variable to an empty value
+to turn reports off. Nothing personal is sent (see the comments in those files). In each Sentry
+project, also turn on *Settings → Security & Privacy → Prevent Storing of IP Addresses*.
+
+### 5.3 Database backups
 
 `.github/workflows/backup.yml` dumps the Neon database every night (02:17 UTC), encrypts it
 with gpg (AES-256) and keeps it 30 days as a workflow artifact (Actions → Database backup →

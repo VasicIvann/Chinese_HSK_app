@@ -22,6 +22,7 @@ os.environ["RATE_LIMITS_ENABLED"] = "false"
 # Claude features without e-mail confirmation (tests/test_email_flows.py turns it on).
 os.environ["REQUIRE_VERIFIED_EMAIL"] = "false"
 os.environ["GOOGLE_CLIENT_ID"] = ""
+os.environ["SENTRY_DSN"] = ""
 
 from fastapi.testclient import TestClient  # noqa: E402
 

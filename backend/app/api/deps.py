@@ -7,6 +7,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.monitoring import tag_user
 from app.core.language import tr
 from app.core.rate_limit import check as rate_limit_check
 from app.core.security import JWTError, decode_access_token
@@ -85,6 +86,7 @@ def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail=tr("User not found.", "Utilisateur introuvable."),
         )
+    tag_user(user.id)
     return user
 
 

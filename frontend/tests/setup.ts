@@ -19,3 +19,5 @@ afterEach(() => {
 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "";
 // Nor "Sign in with Google" (tests/google-sign-in.test.tsx checks it on its own).
 process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID = "";
+// Nor Sentry.
+process.env.NEXT_PUBLIC_SENTRY_DSN = "";
