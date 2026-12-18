@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { QuizQuestion } from "@/components/quiz/quiz-question";
 import { QuizSetup, type QuizStartParams } from "@/components/quiz/quiz-setup";
+import { useXpBaseline } from "@/components/progress/session-xp";
 import { QuizSummary } from "@/components/quiz/quiz-summary";
 import { Button } from "@/components/ui/button";
 import { SaveWordButton } from "@/components/vocab/save-word-button";
@@ -85,6 +86,8 @@ export default function ComprehensionPage() {
       ? "loading"
       : "setup"
   );
+  // XP when the session started: the summary shows what it earned.
+  const xpBaseline = useXpBaseline(phase === "running" || phase === "summary");
   const [config, setConfig] = useState<SessionConfig | null>(null);
   const [questions, setQuestions] = useState<DueEntry[]>([]);
   // Session limited to the saved words (Account → "Review these words").
@@ -262,6 +265,7 @@ export default function ComprehensionPage() {
         onRestart={handleRestart}
         plannedCount={session.state.questions.length}
         saving={pending > 0}
+        xpBaseline={xpBaseline}
         onBack={
           session.canGoBack
             ? () => {

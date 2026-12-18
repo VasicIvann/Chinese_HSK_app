@@ -9,6 +9,7 @@ import { ListenButton } from "@/components/listen-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import type { ClassifierQuestion, FillQuestion, UsageQuestion } from "@/lib/api/classifiers";
 import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ const HANZI_ONLY = /^[\u3400-\u9fff\uf900-\ufaff]+$/;
 export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRestart, restarting, onFinish, typed = false }: Props) {
   const t = useTr();
   const [index, setIndex] = useState(0);
+  const xpBaseline = useXpBaseline(true);
   const [given, setGiven] = useState<Record<number, number>>({});
   const [showPinyin, setShowPinyin] = useState(defaultPinyin);
   // Typed mode: what was written for each question, and whether the hint was opened.
@@ -109,6 +111,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
               {score}
               <span className="text-2xl text-muted-foreground"> / {questions.length}</span>
             </p>
+            <SessionXp baseline={xpBaseline} />
             <ul className="flex w-full max-w-md flex-col gap-1 text-left text-sm">
               {questions.map((q, i) => (
                 <li key={i} className={cn("flex items-start gap-2", given[i] === q.answer ? "text-muted-foreground" : "text-destructive")}>

@@ -1,9 +1,10 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Camera, Snowflake } from "lucide-react";
+import { Camera, Snowflake, X } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
 
 import { useProgress } from "@/components/progress/progress-chips";
@@ -51,6 +52,14 @@ const M = messages({
     saved: "Saved.",
     hide: "Don't show me on the public leaderboard",
     today: (xp: string, cap: string) => `Today: ${xp} XP (counted up to ${cap} XP a day)`,
+    seeDetails: "See details",
+    ranksTitle: "The 12 ranks of the HSK Learner",
+    ranksIntro: "One animal of the Chinese zodiac per rank. Every training earns XP.",
+    from: (xp: string) => `from ${xp} XP`,
+    yours: "Your rank",
+    reachedShort: "Reached",
+    toGo: (xp: string) => `${xp} XP to go`,
+    close: "Close",
     changePhoto: "Change your profile picture",
     upload: "Upload a picture",
     replace: "Change picture",
@@ -86,6 +95,14 @@ const M = messages({
     saved: "Enregistré.",
     hide: "Ne pas apparaître dans le classement public",
     today: (xp: string, cap: string) => `Aujourd'hui : ${xp} XP (comptés jusqu'à ${cap} XP par jour)`,
+    seeDetails: "Voir les détails",
+    ranksTitle: "Les 12 rangs du HSK Learner",
+    ranksIntro: "Un animal du zodiaque chinois par rang. Chaque entraînement rapporte des XP.",
+    from: (xp: string) => `dès ${xp} XP`,
+    yours: "Ton rang",
+    reachedShort: "Atteint",
+    toGo: (xp: string) => `encore ${xp} XP`,
+    close: "Fermer",
     changePhoto: "Changer ta photo de profil",
     upload: "Importer une photo",
     replace: "Changer la photo",
@@ -100,6 +117,7 @@ const M = messages({
 });
 
 // Same as RANKS in backend/app/services/progress_service.py.
+const HANZI = ["鼠", "鸡", "兔", "羊", "猪", "狗", "猴", "马", "牛", "蛇", "虎", "龙"];
 const THRESHOLDS = [0, 600, 2_000, 5_000, 10_000, 20_000, 40_000, 70_000, 120_000, 200_000, 500_000, 1_000_000];
 
 /** Top of the Account page: rank, XP, streak, the 12 ranks, nickname and visibility. */
@@ -117,6 +135,7 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
   const pct = Math.round(rankProgress(progress.xp, rank) * 100);
   const ink = RANK_INK[rank.key];
   const toMilestone = streak.next_milestone - streak.current;
+  const [details, setDetails] = useState(false);
 
   return (
     <section id="progress" className="scroll-mt-24 space-y-4">
@@ -205,10 +224,105 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
             );
           })}
         </ol>
+        <div className="mt-3 flex justify-center">
+          <Button variant="outline" size="sm" onClick={() => setDetails(true)}>
+            {t.seeDetails}
+          </Button>
+        </div>
       </div>
+      {details && <RanksDialog current={rank.index} xp={progress.xp} onClose={() => setDetails(false)} />}
 
       <LeaderboardSettings progress={progress} />
     </section>
+  );
+}
+
+/** Every rank in large, in colour, with the XP it takes. */
+function RanksDialog({ current, xp, onClose }: { current: number; xp: number; onClose: () => void }) {
+  const t = useT(M);
+  const { language } = useLanguage();
+  const rankName = useRankName();
+  const titleId = useId();
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButton.current?.focus();
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // the page behind does not scroll
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [onClose]);
+
+  // Rendered at the root of the page: an ancestor of the Account page makes its own stacking
+  // context, which let later blocks of the page paint over the window.
+  return createPortal(
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-3 sm:p-6" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
+          <div>
+            <h2 id={titleId} className="text-xl font-bold tracking-tight sm:text-2xl">
+              {t.ranksTitle}
+            </h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">{t.ranksIntro}</p>
+          </div>
+          <button
+            ref={closeButton}
+            type="button"
+            onClick={onClose}
+            aria-label={t.close}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <ol className="grid grid-cols-2 gap-3 overflow-y-auto p-4 sm:grid-cols-3 sm:gap-4 sm:p-6 lg:grid-cols-4">
+          {RANK_KEYS.map((key, i) => {
+            const index = i + 1;
+            const isCurrent = index === current;
+            const reached = index <= current;
+            return (
+              <li
+                key={key}
+                className={cn(
+                  "flex flex-col items-center rounded-2xl border px-3 pb-4 pt-3 text-center",
+                  isCurrent ? "border-2" : "border-border"
+                )}
+                style={isCurrent ? { borderColor: RANK_INK[key], background: `${RANK_INK[key]}14` } : undefined}
+              >
+                <span className="self-start text-xs font-semibold tabular-nums text-muted-foreground">{index}</span>
+                <RankBadge index={index} size={132} label={rankName(key)} className="-mt-2 h-auto w-full max-w-[132px]" />
+                <p className="mt-2 text-lg font-bold leading-tight">
+                  {rankName(key)}{" "}
+                  <span className="hanzi" style={{ color: RANK_INK[key] }}>
+                    {HANZI[i]}
+                  </span>
+                </p>
+                <p className="text-sm font-semibold tabular-nums">
+                  {i === 0 ? formatXp(0, language) + " XP" : t.from(formatXp(THRESHOLDS[i], language))}
+                </p>
+                <p
+                  className={cn("mt-1 text-xs", isCurrent ? "font-semibold" : "text-muted-foreground")}
+                  style={isCurrent ? { color: RANK_INK[key] } : undefined}
+                >
+                  {isCurrent ? t.yours : reached ? t.reachedShort : t.toGo(formatXp(THRESHOLDS[i] - xp, language))}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </div>,
+    document.body
   );
 }
 

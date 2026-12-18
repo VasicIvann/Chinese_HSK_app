@@ -8,6 +8,7 @@ import { ListenButton } from "@/components/listen-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { useChineseSpeech } from "@/lib/speech";
 import {
   markTone,
@@ -48,6 +49,7 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
   const done = index >= queue.length;
+  const xpBaseline = useXpBaseline(true);
   const turn = queue[index];
   const reported = useRef(false);
 
@@ -101,6 +103,7 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
               {score}
               <span className="text-2xl text-muted-foreground"> / {firstTries.length}</span>
             </p>
+            <SessionXp baseline={xpBaseline} />
             <ul className="flex w-full max-w-md flex-col gap-1 text-left text-sm">
               {firstTries.map((r) => {
                 const second = results.find((x) => x.retry && x.word.id === r.word.id);

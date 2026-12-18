@@ -11,6 +11,7 @@ import { MissedQuestions } from "@/components/exercises/missed";
 import { ReportButton } from "@/components/exercises/report-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { ApiError } from "@/lib/api/client";
 import {
   orderQuestions,
@@ -131,6 +132,7 @@ export function ExerciseRunner({
   const [results, setResults] = useState<Record<string, QuestionResult>>({});
   const [pinyinOverride, setPinyinOverride] = useState<boolean | null>(null);
   const [finished, setFinished] = useState(false);
+  const xpBaseline = useXpBaseline(true);
 
   const save = useMutation({
     mutationFn: async () => {
@@ -232,7 +234,15 @@ export function ExerciseRunner({
     question.item.type === "make_sentence" && !!question.item.source && !result ? question.item : null;
 
   if (finished) {
-    return <Summary set={set} questions={questions} results={results} onExit={onExit} onRestart={onRestart} saving={save.isPending} />;
+    return <Summary
+        set={set}
+        questions={questions}
+        results={results}
+        onExit={onExit}
+        onRestart={onRestart}
+        saving={save.isPending}
+        xpBaseline={xpBaseline}
+      />;
   }
 
   return (
@@ -322,6 +332,7 @@ function Summary({
   onExit,
   onRestart,
   saving,
+  xpBaseline,
 }: {
   set: ExerciseSet;
   questions: Question[];
@@ -329,6 +340,7 @@ function Summary({
   onExit: () => void;
   onRestart?: () => void;
   saving: boolean;
+  xpBaseline: number | null;
 }) {
   const t = useT(M);
   const score = questions.filter((q) => results[q.key]?.correct).length;
@@ -346,6 +358,7 @@ function Summary({
             {pct} % {pct >= 60 ? t.above : t.aim}
           </p>
           <p className="text-xs text-muted-foreground">{saving ? t.saving : t.saved}</p>
+          <SessionXp baseline={xpBaseline} pending={saving} className="mt-2" />
         </CardContent>
       </Card>
 

@@ -5,6 +5,7 @@ import { ArrowLeft, RotateCw, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { SessionXp } from "@/components/progress/session-xp";
 import type { RatingEnum } from "@/lib/api/types";
 import type { HistoryItem } from "@/lib/hooks/use-quiz-session";
 import { messages, useT } from "@/lib/i18n";
@@ -85,6 +86,7 @@ export function QuizSummary({
   onBack,
   plannedCount,
   saving = false,
+  xpBaseline,
 }: {
   history: HistoryItem[];
   onRestart: () => void;
@@ -94,6 +96,8 @@ export function QuizSummary({
   plannedCount?: number;
   /** Ratings still being sent to the server. */
   saving?: boolean;
+  /** XP total when the session started (see useXpBaseline). */
+  xpBaseline?: number | null;
 }) {
   const t = useT(M);
   const c = useT(COMMON);
@@ -125,6 +129,11 @@ export function QuizSummary({
             )}
           </CardDescription>
         </CardHeader>
+        {xpBaseline != null && (
+          <CardContent className="pb-4">
+            <SessionXp baseline={xpBaseline} pending={saving} className="max-w-none" />
+          </CardContent>
+        )}
         <CardContent className="flex flex-col gap-2 sm:flex-row">
           {onBack && (
             <Button onClick={onBack} size="lg" variant="outline" className="w-full sm:w-auto">
