@@ -4,15 +4,26 @@ from __future__ import annotations
 
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.core.language import tr
+from app.core.rate_limit import rate_limit
+from app.core.security import verify_password
 from app.core.timezone import get_user_timezone
+from app.core.utc import utcnow
 from app.db.session import get_db
 from app.models import User
-from app.schemas.account import AccountOverview, AccountSettings, AccountSettingsUpdate, StudyStats
+from app.schemas.account import (
+    AccountDeleteRequest,
+    AccountOverview,
+    AccountSettings,
+    AccountSettingsUpdate,
+    StudyStats,
+)
+from app.services.account_data_service import delete_user, export_user_data
 from app.services.account_service import get_overview
 from app.services.stats_service import PERIODS, study_stats
 from app.services.version_service import (
@@ -108,3 +119,39 @@ def put_settings(
     if payload.language is not None:
         set_language(db, user.id, payload.language)
     return _settings(db, user.id)
+
+
+@router.get(
+    "/export",
+    summary="Download everything stored about the account (GDPR, right of access / portability).",
+)
+def get_account_export(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> JSONResponse:
+    data = export_user_data(db, current_user)
+    filename = f"hsktrainer-data-{utcnow().date().isoformat()}.json"
+    return JSONResponse(data, headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+
+@router.delete(
+    "",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Delete the account and all its data, for good (GDPR, right to erasure).",
+)
+def delete_account(
+    payload: AccountDeleteRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+    _: None = Depends(rate_limit("login")),
+) -> Response:
+    if current_user.password_hash:
+        confirmed = bool(payload.password) and verify_password(payload.password or "", current_user.password_hash)
+        wrong = tr("Wrong password.", "Mot de passe incorrect.")
+    else:  # accounts without a password (Google sign-in): type the e-mail address
+        confirmed = (payload.email or "").strip().lower() == current_user.email.lower()
+        wrong = tr("The e-mail address does not match.", "L'adresse e-mail ne correspond pas.")
+    if not confirmed:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=wrong)
+    delete_user(db, current_user)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class MasteryDistribution(BaseModel):
@@ -192,3 +192,10 @@ class StudyStats(BaseModel):
     activity: list[TabActivityDay]
     words: WordsStats
     time: TimeStats
+
+
+class AccountDeleteRequest(BaseModel):
+    """Confirmation: the password, or the e-mail address for accounts without one."""
+
+    password: str | None = Field(default=None, max_length=256)
+    email: str | None = Field(default=None, max_length=320)

@@ -14,6 +14,7 @@ import { StudyStatsSection } from "@/components/dashboard/study-stats";
 import { AttemptsList } from "@/components/expression/attempts-list";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { MasterySections } from "@/components/mastery/mastery-sections";
+import { AccountDataSection } from "@/components/account/data-section";
 import { SavedWordsSection } from "@/components/vocab/saved-words";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -306,6 +307,8 @@ export default function AccountPage() {
       <DrawingsGallery />
 
       <AttemptsList limit={50} />
+
+      <AccountDataSection />
     </div>
   );
 }

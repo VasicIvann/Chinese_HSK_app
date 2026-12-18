@@ -23,7 +23,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 def public_user(user: User) -> UserPublic:
-    return UserPublic.model_validate(user).model_copy(update={"is_admin": is_admin(user)})
+    return UserPublic.model_validate(user).model_copy(update={"is_admin": is_admin(user), "has_password": bool(user.password_hash)})
 
 
 @router.post(

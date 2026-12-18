@@ -17,6 +17,8 @@ export type UserPublic = {
   created_at: string;
   /** Listed in ADMIN_EMAILS on the server (read-only Admin page). */
   is_admin?: boolean;
+  /** False for accounts created with Google (no password). */
+  has_password?: boolean;
 };
 
 export type TokenResponse = {

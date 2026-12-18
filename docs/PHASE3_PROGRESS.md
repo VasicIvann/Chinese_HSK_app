@@ -25,7 +25,7 @@ Decisions (2026-12-18):
 ## Steps
 
 - [x] 1. Per-IP request limits
-- [ ] 2. Account deletion + data export (GDPR)
+- [x] 2. Account deletion + data export (GDPR)
 - [ ] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
 - [ ] 4. E-mails: address verification + forgotten password (Resend)
 - [ ] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
@@ -40,3 +40,8 @@ Decisions (2026-12-18):
   skipped), register 10/h, login 20/10 min, email 5/h (for step 4), claude 150/h per IP across
   accounts (inside `enforce_quota`). 429 + `Retry-After`, message EN/FR. Off in tests except
   tests/test_rate_limit.py.
+- 2026-12-18: step 2 — `account_data_service.py` finds every table with a `user_id` FK to
+  `users` (new tables are covered automatically). `GET /v1/account/export` (JSON attachment,
+  no password hash) and `DELETE /v1/account` (password, or the e-mail for accounts without one;
+  rows deleted explicitly, not relying on ON DELETE CASCADE). `has_password` added to the user.
+  Account page: "Your data" section (download, delete with confirmation).
