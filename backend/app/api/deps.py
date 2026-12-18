@@ -2,18 +2,18 @@
 
 from __future__ import annotations
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.language import tr
+from app.core.rate_limit import check as rate_limit_check
 from app.core.security import JWTError, decode_access_token
 from app.db.session import get_db
 from app.models import User
 from app.services.auth_service import get_user_by_id
 from app.services.expression_service import get_daily_usage
-from app.core.language import tr
-
 
 bearer_scheme = HTTPBearer(auto_error=True)
 
@@ -83,9 +83,12 @@ def enforce_quota(kind: str):
     """Dependency factory: 429 when the user has hit today's quota for `kind`."""
 
     def _check(
+        request: Request,
         user: User = Depends(get_current_user),
         db: Session = Depends(get_db),
     ) -> User:
+        # Per IP too, all accounts together: fresh accounts must not bypass the quotas.
+        rate_limit_check(request, "claude")
         limit = daily_quota(user, kind)
         if limit <= 0:
             return user

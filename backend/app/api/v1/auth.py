@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, is_admin
+from app.core.rate_limit import rate_limit
 from app.core.security import create_access_token
 from app.db.session import get_db
 from app.models import User
@@ -17,7 +18,6 @@ from app.services.auth_service import (
     authenticate_user,
     register_user,
 )
-
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -32,7 +32,11 @@ def public_user(user: User) -> UserPublic:
     status_code=status.HTTP_201_CREATED,
     summary="Create a new account and return an access token.",
 )
-def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> TokenResponse:
+def register(
+    payload: RegisterRequest,
+    db: Session = Depends(get_db),
+    _: None = Depends(rate_limit("register")),
+) -> TokenResponse:
     try:
         user = register_user(
             db,
@@ -54,7 +58,11 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> TokenRe
     response_model=TokenResponse,
     summary="Exchange email + password for an access token.",
 )
-def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
+def login(
+    payload: LoginRequest,
+    db: Session = Depends(get_db),
+    _: None = Depends(rate_limit("login")),
+) -> TokenResponse:
     try:
         user = authenticate_user(db, email=payload.email, password=payload.password)
     except InvalidCredentialsError as exc:

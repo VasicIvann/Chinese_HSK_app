@@ -9,6 +9,7 @@ from sqlalchemy import text
 from app.api.v1 import api_router
 from app.core.config import get_settings
 from app.core.language import parse_language, reset_current_language, set_current_language
+from app.core.rate_limit import GlobalRateLimitMiddleware
 from app.db.base import register_models
 from app.db.session import engine
 
@@ -47,6 +48,9 @@ def create_app() -> FastAPI:
         redoc_url="/redoc",
     )
 
+    # Order: the last one added runs first. CORS wraps everything (a 429 still carries the
+    # CORS headers, so the browser can read it), then the language, then the global limit.
+    app.add_middleware(GlobalRateLimitMiddleware)
     app.add_middleware(LanguageMiddleware)
     app.add_middleware(
         CORSMiddleware,

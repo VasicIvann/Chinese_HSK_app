@@ -1,0 +1,42 @@
+# Phase 3 — Ready for strangers
+
+Accounts, anti-abuse, legal pages and monitoring, before the public launch. Hosting stays as it
+is (Render free + Vercel Hobby + Neon free). One PR per step, merged once CI is green.
+
+Decisions (2026-12-18):
+- Registrations are already open to everyone in production → anti-abuse first.
+- E-mails: **Resend** (free: 3,000 / month, 100 / day), sender on `hsktrainer.com`.
+- Identity: non-professional publisher (free site) → legal notice lists the hosts only; the
+  privacy policy names Ivann Vasic as data controller with a contact e-mail (no address, no
+  phone). To revisit at phase 6 (paid plans = professional publisher).
+- Contact: Ivann's personal Gmail (address to confirm).
+
+## Environment variables (new)
+
+| Where | Name | Secret | Step |
+|---|---|---|---|
+| Render | `RATE_LIMITS_ENABLED` | no (default `true`) | 1 |
+| Render | `RESEND_API_KEY` | yes | 4 |
+| Render | `TURNSTILE_SECRET_KEY` | yes | 5 |
+| Vercel | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | no | 5 |
+| Render + Vercel | `GOOGLE_CLIENT_ID` / `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | no | 6 |
+| Render / Vercel | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | no | 7 |
+
+## Steps
+
+- [x] 1. Per-IP request limits
+- [ ] 2. Account deletion + data export (GDPR)
+- [ ] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
+- [ ] 4. E-mails: address verification + forgotten password (Resend)
+- [ ] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
+- [ ] 6. Sign in with Google
+- [ ] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
+- [ ] 8. Final verification, docs (DEPLOYMENT.md), deploy
+
+## Log
+- 2026-12-18: step 1 — `app/core/rate_limit.py`: in-memory sliding windows per (bucket, IP).
+  Client IP from `True-Client-IP` / `CF-Connecting-IP` (Cloudflare in front of Render;
+  `X-Forwarded-For` is spoofable on Render). Buckets: global 600/min (middleware, health checks
+  skipped), register 10/h, login 20/10 min, email 5/h (for step 4), claude 150/h per IP across
+  accounts (inside `enforce_quota`). 429 + `Retry-After`, message EN/FR. Off in tests except
+  tests/test_rate_limit.py.
