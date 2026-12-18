@@ -25,6 +25,8 @@ dependencies = [
     "anthropic>=0.40",
     # IANA time zone data for zoneinfo, in case the host image has none.
     "tzdata>=2024.1",
+    # Error reports (only when SENTRY_DSN is set).
+    "sentry-sdk[fastapi]>=3.1,<4",
 ]
 
 [project.optional-dependencies]

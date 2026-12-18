@@ -84,7 +84,7 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
               <li>Resend (United States): sends the service e-mails.</li>
               <li>Cloudflare, Inc. (United States): network in front of the API, and the anti-bot check on sign-up and sign-in.</li>
               <li>Google LLC (United States): only if you choose “Sign in with Google”.</li>
-              <li>Functional Software, Inc. “Sentry” (United States): error reports.</li>
+              <li>Functional Software, Inc. “Sentry” (United States, data stored in Germany): error reports, without your e-mail or IP address.</li>
             </ul>
             <p>
               Some of these providers are in the United States. Transfers rely on the EU–U.S. Data Privacy Framework
@@ -227,7 +227,7 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
               <li>Resend (États-Unis) : envoie les e-mails du service.</li>
               <li>Cloudflare, Inc. (États-Unis) : réseau devant l’API, et vérification anti-robot à l’inscription et à la connexion.</li>
               <li>Google LLC (États-Unis) : seulement si tu choisis « Se connecter avec Google ».</li>
-              <li>Functional Software, Inc. « Sentry » (États-Unis) : rapports d’erreurs.</li>
+              <li>Functional Software, Inc. « Sentry » (États-Unis, données stockées en Allemagne) : rapports d’erreurs, sans ton e-mail ni ton adresse IP.</li>
             </ul>
             <p>
               Certains de ces prestataires sont aux États-Unis. Les transferts reposent sur le cadre de protection des

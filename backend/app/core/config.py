@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "https://hsktrainer.com"
     # OAuth client ID of "Sign in with Google" (public). Empty = Google sign-in off.
     GOOGLE_CLIENT_ID: str = "829708139855-sbiqnerk0ielcsh3r3a2lorrs6m1dchs.apps.googleusercontent.com"
+    # Sentry error reports for the API (public DSN). Empty = off.
+    SENTRY_DSN: str = "https://f9ca533060340f9576b851a18033f3ad@o4512622156054528.ingest.de.sentry.io/4512622178271312"
+    SENTRY_ENVIRONMENT: str = "production"
     # Cloudflare Turnstile secret (anti-bot check). Empty = check skipped.
     TURNSTILE_SECRET_KEY: str = ""
     # Claude-powered features need a confirmed e-mail address. Off only in tests.

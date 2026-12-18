@@ -9,6 +9,7 @@ from sqlalchemy import text
 from app.api.v1 import api_router
 from app.core.config import get_settings
 from app.core.language import parse_language, reset_current_language, set_current_language
+from app.core.monitoring import init_monitoring
 from app.core.rate_limit import GlobalRateLimitMiddleware
 from app.db.base import register_models
 from app.db.session import engine
@@ -34,6 +35,7 @@ class LanguageMiddleware:
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    init_monitoring()
     register_models()
 
     app = FastAPI(
