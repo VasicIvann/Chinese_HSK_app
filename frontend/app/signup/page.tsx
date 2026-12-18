@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { GoogleSignIn } from "@/components/auth/google-button";
 import { useTurnstile } from "@/components/auth/turnstile";
 import { ApiError } from "@/lib/api/client";
 import { postRegister } from "@/lib/api/endpoints";
@@ -83,6 +84,7 @@ export default function SignUpPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          <GoogleSignIn />
           <form
             onSubmit={handleSubmit((data) => {
               if (captcha.required && !captcha.token) return toast.info(tEmail.captchaWait);

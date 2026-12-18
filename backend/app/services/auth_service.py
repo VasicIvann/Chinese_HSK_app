@@ -56,7 +56,7 @@ def authenticate_user(db: Session, *, email: str, password: str) -> User:
     normalized_email = email.strip().lower()
     stmt = select(User).where(User.email == normalized_email)
     user = db.execute(stmt).scalars().first()
-    if user is None or not verify_password(password, user.password_hash):
+    if user is None or not user.password_hash or not verify_password(password, user.password_hash):
         raise InvalidCredentialsError(tr("Wrong email or password.", "Identifiants incorrects."))
     return user
 

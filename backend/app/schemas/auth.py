@@ -39,6 +39,12 @@ class UserPublic(BaseModel):
     email_verification_required: bool = False
 
 
+class GoogleSignInRequest(BaseModel):
+    # The ID token ("credential") returned by Google Identity Services.
+    credential: str = Field(min_length=10, max_length=8192)
+    locale: Literal["fr", "en"] = "fr"
+
+
 class TokenRequest(BaseModel):
     token: str = Field(min_length=10, max_length=2048)
 

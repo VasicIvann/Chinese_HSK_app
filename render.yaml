@@ -43,6 +43,9 @@ services:
       # Cloudflare Turnstile secret key (anti-bot check on sign-up / sign-in / forgot password).
       - key: TURNSTILE_SECRET_KEY
         sync: false
+      # "Sign in with Google" OAuth client ID (public; also the default in app/core/config.py).
+      - key: GOOGLE_CLIENT_ID
+        value: 829708139855-sbiqnerk0ielcsh3r3a2lorrs6m1dchs.apps.googleusercontent.com
       # Address of the site used in the links of those e-mails.
       - key: FRONTEND_URL
         value: https://hsktrainer.com

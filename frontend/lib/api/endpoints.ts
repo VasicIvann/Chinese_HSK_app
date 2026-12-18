@@ -51,6 +51,14 @@ export function getMe(token?: string) {
   return apiRequest<UserPublic>("/v1/auth/me", { token });
 }
 
+export function postGoogleSignIn(credential: string, locale: "fr" | "en") {
+  return apiRequest<TokenResponse>("/v1/auth/google", {
+    method: "POST",
+    body: { credential, locale },
+    withAuth: false,
+  });
+}
+
 export function postVerifyEmail(token: string) {
   return apiRequest<UserPublic>("/v1/auth/verify-email", { method: "POST", body: { token }, withAuth: false });
 }
