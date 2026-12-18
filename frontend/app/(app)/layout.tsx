@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { AppFooterLinks } from "@/components/legal/site-footer";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/lib/auth/auth-context";
 
@@ -34,6 +35,7 @@ export default function AuthenticatedLayout({
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-10">
         {children}
       </main>
+      <AppFooterLinks />
     </div>
   );
 }
