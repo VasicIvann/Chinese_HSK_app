@@ -76,6 +76,18 @@ def test_rejects_non_images_and_large_files(client) -> None:
     assert client.get("/v1/progress/me", headers=headers).json()["avatar_url"] is None
 
 
+def test_big_photos_are_reduced_while_decoding(client) -> None:
+    """A 48 MP phone photo (JPEG) is accepted; a huge PNG is refused before decoding."""
+    headers = _signup(client, "big@example.com")
+    out = io.BytesIO()
+    Image.new("RGB", (8000, 6000), (90, 140, 200)).save(out, format="JPEG", quality=70)
+    assert _upload(client, headers, out.getvalue(), "image/jpeg").status_code == 200
+    out = io.BytesIO()
+    Image.new("RGB", (4000, 3000), (90, 140, 200)).save(out, format="PNG")
+    res = _upload(client, headers, out.getvalue())
+    assert res.status_code == 422 and "8" in res.json()["detail"]
+
+
 def test_upload_requires_an_account(client) -> None:
     assert client.put("/v1/progress/avatar", content=_png()).status_code == 401
     assert client.get("/v1/avatars/" + "0" * 32 + ".webp").status_code == 404

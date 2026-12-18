@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from fastapi.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -95,10 +96,20 @@ async def put_avatar(
         if len(raw) > avatar_service.MAX_BYTES:
             raise too_large
     try:
-        avatar_service.set_avatar(db, user.id, bytes(raw))
+        # Decoding is CPU work: off the event loop, so other requests keep being served.
+        data = await run_in_threadpool(avatar_service.process, bytes(raw))
+        avatar_service.save_avatar(db, user.id, data)
     except avatar_service.AvatarError as exc:
         if str(exc) == "too_large":
             raise too_large from exc
+        if str(exc) == "too_many_pixels":
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=tr(
+                    "This picture is too big in pixels: use a JPEG photo, or a PNG / WebP / GIF under 8 megapixels.",
+                    "Image trop grande en pixels : utilise une photo JPEG, ou un PNG / WebP / GIF de moins de 8 mégapixels.",
+                ),
+            ) from exc
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=tr(
