@@ -41,6 +41,8 @@ export type ProgressSummary = {
   nickname: string;
   /** Path of the profile picture on the API (null: the rank badge is shown). */
   avatar_url: string | null;
+  /** True until a nickname is chosen or the user asked not to be asked again. */
+  nickname_prompt: boolean;
   hidden: boolean;
   timezone: string;
   /** Place on the leaderboard (null when hidden). */
@@ -71,7 +73,12 @@ export function getProgress() {
   return apiRequest<ProgressSummary>("/v1/progress/me");
 }
 
-export function putProfile(body: { nickname?: string; hidden?: boolean; timezone?: string }) {
+export function putProfile(body: {
+  nickname?: string;
+  hidden?: boolean;
+  timezone?: string;
+  nickname_prompt_off?: boolean;
+}) {
   return apiRequest<ProgressSummary>("/v1/progress/profile", { method: "PUT", body });
 }
 

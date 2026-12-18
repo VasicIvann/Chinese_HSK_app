@@ -283,21 +283,35 @@ class NicknameError(ValueError):
     pass
 
 
+def check_nickname(db: Session, nickname: str, user_id: int | None = None) -> str:
+    """The cleaned nickname, or NicknameError("invalid" / "taken")."""
+    name = " ".join(nickname.split())
+    if not NICKNAME_RE.match(name) or "@" in name:
+        raise NicknameError("invalid")
+    query = select(UserProgress.user_id).where(UserProgress.nickname_key == name.lower())
+    if user_id is not None:
+        query = query.where(UserProgress.user_id != user_id)
+    if db.scalar(query) is not None:
+        raise NicknameError("taken")
+    return name
+
+
 def set_profile(
-    db: Session, user_id: int, *, nickname: str | None, hidden: bool | None, tz: str | None
+    db: Session,
+    user_id: int,
+    *,
+    nickname: str | None,
+    hidden: bool | None,
+    tz: str | None,
+    nickname_prompt_off: bool | None = None,
 ) -> UserProgress:
     progress = get_progress(db, user_id)
     if nickname is not None:
-        name = " ".join(nickname.split())
-        if not NICKNAME_RE.match(name) or "@" in name:
-            raise NicknameError("invalid")
-        key = name.lower()
-        taken = db.scalar(
-            select(UserProgress.user_id).where(UserProgress.nickname_key == key, UserProgress.user_id != user_id)
-        )
-        if taken is not None:
-            raise NicknameError("taken")
-        progress.nickname, progress.nickname_key = name, key
+        name = check_nickname(db, nickname, user_id)
+        progress.nickname, progress.nickname_key = name, name.lower()
+        progress.nickname_chosen = True
+    if nickname_prompt_off is not None:
+        progress.nickname_prompt_off = nickname_prompt_off
     if hidden is not None:
         progress.hidden = hidden
     if tz is not None:
@@ -362,6 +376,8 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
         },
         "nickname": progress.nickname,
         "avatar_url": avatar_service.urls_for(db, [user.id]).get(user.id),
+        # Ask for a nickname (pop-up) until one is chosen or the user says "don't ask again".
+        "nickname_prompt": not progress.nickname_chosen and not progress.nickname_prompt_off,
         "hidden": progress.hidden,
         "timezone": progress.timezone,
         "position": position_of(db, progress),
@@ -419,6 +435,7 @@ __all__ = [
     "answer_xp",
     "award",
     "award_summary",
+    "check_nickname",
     "expression_xp",
     "get_progress",
     "leaderboard",

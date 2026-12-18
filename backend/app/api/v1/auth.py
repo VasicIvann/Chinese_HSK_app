@@ -15,7 +15,8 @@ from app.db.session import get_db
 from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, TokenResponse, UserPublic
 from app.schemas.auth import ForgotPasswordRequest, GoogleSignInRequest, ResetPasswordRequest, TokenRequest
-from app.services import email_service, google_auth_service
+from app.api.v1.progress import nickname_http_error
+from app.services import email_service, google_auth_service, progress_service
 from app.services.captcha_service import require_human
 from app.services.auth_service import (
     EmailAlreadyRegisteredError,
@@ -54,6 +55,12 @@ def register(
     _: None = Depends(rate_limit("register")),
 ) -> TokenResponse:
     require_human(payload.captcha_token, client_ip(request))
+    nickname = None
+    if payload.nickname and payload.nickname.strip():
+        try:
+            nickname = progress_service.check_nickname(db, payload.nickname)
+        except progress_service.NicknameError as exc:
+            raise nickname_http_error(exc) from exc
     try:
         user = register_user(
             db,
@@ -65,6 +72,12 @@ def register(
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except EmailAlreadyRegisteredError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    if nickname:
+        try:
+            progress_service.set_profile(db, user.id, nickname=nickname, hidden=None, tz=None)
+        except progress_service.NicknameError:
+            pass  # taken in the meantime: the random nickname stays, the pop-up will ask again
+        db.commit()
 
     background.add_task(email_service.send, email_service.verification_email(user, payload.locale))
     token = create_access_token(subject=user.id)

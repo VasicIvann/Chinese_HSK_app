@@ -17,11 +17,28 @@ from app.services import avatar_service, progress_service
 router = APIRouter(tags=["progress"])
 
 
+def nickname_http_error(exc: progress_service.NicknameError) -> HTTPException:
+    if str(exc) == "taken":
+        return HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=tr("This nickname is already taken.", "Ce pseudo est déjà pris."),
+        )
+    return HTTPException(
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+        detail=tr(
+            "Nickname: 3 to 20 characters, letters, digits, spaces, . - _ or '.",
+            "Pseudo : 3 à 20 caractères, lettres, chiffres, espaces, . - _ ou '.",
+        ),
+    )
+
+
 class ProfileUpdate(BaseModel):
     nickname: str | None = Field(default=None, max_length=40)
     hidden: bool | None = None
     # IANA time zone of the browser (e.g. "Asia/Shanghai"): days of the streak follow it.
     timezone: str | None = Field(default=None, max_length=64)
+    # "Don't ask again" on the nickname pop-up.
+    nickname_prompt_off: bool | None = None
 
 
 @router.get("/progress/me", summary="XP, rank, streak and leaderboard place of the signed-in user.")
@@ -37,21 +54,15 @@ def put_profile(
 ) -> dict[str, Any]:
     try:
         progress_service.set_profile(
-            db, user.id, nickname=payload.nickname, hidden=payload.hidden, tz=payload.timezone
+            db,
+            user.id,
+            nickname=payload.nickname,
+            hidden=payload.hidden,
+            tz=payload.timezone,
+            nickname_prompt_off=payload.nickname_prompt_off,
         )
     except progress_service.NicknameError as exc:
-        if str(exc) == "taken":
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail=tr("This nickname is already taken.", "Ce pseudo est déjà pris."),
-            ) from exc
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail=tr(
-                "3 to 20 characters: letters, digits, spaces, . - _ or '.",
-                "3 à 20 caractères : lettres, chiffres, espaces, . - _ ou '.",
-            ),
-        ) from exc
+        raise nickname_http_error(exc) from exc
     data = progress_service.summary(db, user)
     db.commit()
     return data

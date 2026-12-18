@@ -41,3 +41,8 @@ Decisions (2026-12-18, Ivann):
   `PUT /v1/progress/avatar`, re-encoded by Pillow (256 px WebP, centred square crop, metadata
   dropped), served publicly at `/v1/avatars/<random token>.webp` (new token per upload).
   `ProfileAvatar`: photo or rank badge in large, rank badge in the bottom-right corner.
+- 2026-12-19: nickname. Sign-up form asks for a nickname (checked before the account is
+  created: 409 taken / 422 invalid). Pop-up for accounts still on a generated nickname
+  (`nickname_prompt` in /v1/progress/me): save, cross (asked again next visit, sessionStorage)
+  or "Don't ask again" (`nickname_prompt_off`). Migration 0018 marks nicknames that do not look
+  generated as already chosen.

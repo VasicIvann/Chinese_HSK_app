@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LeaderboardPage from "@/app/(app)/leaderboard/page";
+import { NicknamePrompt } from "@/components/progress/nickname-prompt";
 import { ProfileProgressView } from "@/components/progress/profile-progress";
 import { ProgressChips } from "@/components/progress/progress-chips";
 import { ProgressListener } from "@/components/progress/progress-listener";
@@ -33,6 +34,7 @@ function makeProgress(over: Partial<ProgressSummary> = {}): ProgressSummary {
     },
     nickname: "Tigre 0420",
     avatar_url: null,
+    nickname_prompt: false,
     hidden: false,
     timezone: "Europe/Paris",
     position: 3,
@@ -64,7 +66,9 @@ vi.mock("@/lib/api/client", async (importOriginal) => {
       if (path === "/v1/progress/profile") {
         const body = options.body ?? {};
         if (body.nickname === "Pris") throw new real.ApiError(409, "Ce pseudo est déjà pris.");
-        progress = { ...progress, ...body };
+        const { nickname_prompt_off, ...rest } = body;
+        progress = { ...progress, ...rest };
+        if (rest.nickname || nickname_prompt_off) progress = { ...progress, nickname_prompt: false };
         return progress;
       }
       throw new Error(`unexpected ${method} ${path}`);
@@ -203,6 +207,55 @@ describe("profile picture", () => {
     fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [big] } });
     expect(toastError).toHaveBeenCalledWith("L'image est trop lourde (5 Mo maximum).");
     expect(calls.some((c) => c.path === "/v1/progress/avatar")).toBe(false);
+  });
+});
+
+describe("nickname pop-up", () => {
+  beforeEach(() => sessionStorage.clear());
+
+  it("is not shown once a nickname was chosen", async () => {
+    wrap(<NicknamePrompt />);
+    await waitFor(() => expect(calls.some((c) => c.path === "/v1/progress/me")).toBe(true));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("saves the chosen nickname", async () => {
+    progress = makeProgress({ nickname_prompt: true, nickname: "Lantern 9272" });
+    wrap(<NicknamePrompt />);
+    const dialog = await screen.findByRole("dialog", { name: "Choisis ton pseudo" });
+    expect(within(dialog).getByText(/Pour l'instant, tu es « Lantern 9272 »/)).toBeInTheDocument();
+    const input = within(dialog).getByLabelText("Pseudo");
+    expect(input).toHaveFocus();
+
+    fireEvent.change(input, { target: { value: "a@b" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Enregistrer" }));
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(calls.some((c) => c.method === "PUT")).toBe(false);
+
+    fireEvent.change(input, { target: { value: "  Petit   Panda " } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Enregistrer" }));
+    await waitFor(() =>
+      expect(calls).toContainEqual({ method: "PUT", path: "/v1/progress/profile", body: { nickname: "Petit Panda" } })
+    );
+  });
+
+  it("can be closed for this visit, or turned off for good", async () => {
+    progress = makeProgress({ nickname_prompt: true });
+    const first = wrap(<NicknamePrompt />);
+    fireEvent.click(await screen.findByRole("button", { name: "Fermer" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    first.unmount();
+    wrap(<NicknamePrompt />); // same visit: not asked again
+    await waitFor(() => expect(calls.filter((c) => c.path === "/v1/progress/me").length).toBe(2));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    cleanup();
+
+    sessionStorage.clear(); // next visit
+    wrap(<NicknamePrompt />);
+    fireEvent.click(await screen.findByRole("button", { name: "Ne plus demander" }));
+    await waitFor(() =>
+      expect(calls).toContainEqual({ method: "PUT", path: "/v1/progress/profile", body: { nickname_prompt_off: true } })
+    );
   });
 });
 
