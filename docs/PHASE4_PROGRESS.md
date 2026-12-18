@@ -35,3 +35,9 @@ Decisions (2026-12-18, Ivann):
   are relabelled "Vocabulary streak" so they no longer compete with the new streak. Header:
   full menu from `xl` (hamburger below), wider container, XP figure only when the menu is
   collapsed; no horizontal overflow from 390 to 1920 px. `tests/progress.test.tsx` (10 tests).
+- 2026-12-19: 12 ranks (the 12 zodiac animals): Pig 猪 at 10 000 and Snake 蛇 at 200 000 added,
+  Tiger 500 000, Dragon 1 000 000 (Ivann). Tiers: clay 1–3, bronze 4–6, jade 7–9, gold 10–11,
+  imperial 12. Profile pictures: `user_avatars` (migration 0017), upload = raw body on
+  `PUT /v1/progress/avatar`, re-encoded by Pillow (256 px WebP, centred square crop, metadata
+  dropped), served publicly at `/v1/avatars/<random token>.webp` (new token per upload).
+  `ProfileAvatar`: photo or rank badge in large, rank badge in the bottom-right corner.

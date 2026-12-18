@@ -5,7 +5,7 @@ import { Snowflake, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { Flame, formatXp, RankBadge, useRankName } from "@/components/progress/rank";
+import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
 import { getProgress, PROGRESS_KEY, rankProgress, type ProgressSummary } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -81,7 +81,13 @@ export function ProgressChips() {
             <span className="block h-1 rounded-full bg-[#2f8a6c]" style={{ width: `${pct}%` }} />
           </span>
         </span>
-        <RankBadge index={data.rank.index} size={32} className="-ml-1 md:ml-0 xl:-ml-1" />
+        <ProfileAvatar
+          avatarUrl={data.avatar_url}
+          rankIndex={data.rank.index}
+          rankKey={data.rank.key}
+          size={32}
+          className="-ml-1 md:ml-0 xl:-ml-1"
+        />
       </Link>
     </div>
   );

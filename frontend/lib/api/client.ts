@@ -50,8 +50,10 @@ export async function apiRequest<TResponse>(
   const headers: Record<string, string> = {
     Accept: "application/json",
   };
+  // A Blob / File (e.g. a profile picture) is sent as is, with its own type.
+  const raw = typeof Blob !== "undefined" && body instanceof Blob;
   if (body !== undefined) {
-    headers["Content-Type"] = "application/json";
+    headers["Content-Type"] = raw ? body.type || "application/octet-stream" : "application/json";
   }
   const timeZone = browserTimeZone();
   if (timeZone) {
@@ -74,7 +76,7 @@ export async function apiRequest<TResponse>(
     res = await fetch(`${DEFAULT_BASE_URL}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: raw ? (body as Blob) : body !== undefined ? JSON.stringify(body) : undefined,
       signal,
     });
   } catch (error) {

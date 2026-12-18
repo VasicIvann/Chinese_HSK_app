@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -12,7 +12,7 @@ from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
-from app.services import progress_service
+from app.services import avatar_service, progress_service
 
 router = APIRouter(tags=["progress"])
 
@@ -62,3 +62,64 @@ def get_leaderboard(db: Session = Depends(get_db), user: User = Depends(get_curr
     data = progress_service.leaderboard(db, user)
     db.commit()
     return data
+
+
+@router.put(
+    "/progress/avatar",
+    summary="Upload a profile picture (JPEG, PNG, WebP or GIF, 5 MB max, sent as the raw body).",
+)
+async def put_avatar(
+    request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+) -> dict[str, Any]:
+    too_large = HTTPException(
+        status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+        detail=tr("The picture is too large (5 MB max).", "L'image est trop lourde (5 Mo maximum)."),
+    )
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > avatar_service.MAX_BYTES:
+        raise too_large
+    raw = bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw) > avatar_service.MAX_BYTES:
+            raise too_large
+    try:
+        avatar_service.set_avatar(db, user.id, bytes(raw))
+    except avatar_service.AvatarError as exc:
+        if str(exc) == "too_large":
+            raise too_large from exc
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=tr(
+                "This file is not a picture we can read (JPEG, PNG, WebP or GIF).",
+                "Ce fichier n'est pas une image lisible (JPEG, PNG, WebP ou GIF).",
+            ),
+        ) from exc
+    data = progress_service.summary(db, user)
+    db.commit()
+    return data
+
+
+@router.delete("/progress/avatar", summary="Remove the profile picture: the rank badge is shown again.")
+def delete_avatar(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
+    avatar_service.remove_avatar(db, user.id)
+    data = progress_service.summary(db, user)
+    db.commit()
+    return data
+
+
+@router.get(
+    "/avatars/{token}.webp",
+    summary="A profile picture (public, by its random token).",
+    response_class=Response,
+)
+def get_avatar(token: str, db: Session = Depends(get_db)) -> Response:
+    row = avatar_service.by_token(db, token) if len(token) == 32 else None
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=tr("Not found.", "Introuvable."))
+    return Response(
+        content=row.data,
+        media_type="image/webp",
+        # The token changes with every upload: the picture under one URL never changes.
+        headers={"Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"},
+    )
