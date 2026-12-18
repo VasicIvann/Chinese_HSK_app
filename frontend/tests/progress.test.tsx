@@ -13,6 +13,14 @@ import { announceXp, rankProgress, type Leaderboard, type ProgressSummary, type 
 const { toastSuccess, toastError } = vi.hoisted(() => ({ toastSuccess: vi.fn(), toastError: vi.fn() }));
 vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: toastError } }));
 
+// jsdom cannot decode pictures: the browser-side compression is replaced by a stub.
+const { compressAvatar } = vi.hoisted(() => ({ compressAvatar: vi.fn() }));
+vi.mock("@/lib/image-resize", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/image-resize")>()),
+  compressAvatar,
+}));
+const SMALL = new Blob([new Uint8Array([82, 73, 70, 70])], { type: "image/webp" });
+
 const RAT: RankInfo = { index: 1, key: "rat", hanzi: "鼠", floor: 0, next_key: "rooster", next_xp: 600 };
 const ROOSTER: RankInfo = { index: 2, key: "rooster", hanzi: "鸡", floor: 600, next_key: "rabbit", next_xp: 2000 };
 
@@ -87,6 +95,8 @@ beforeEach(() => {
   calls.length = 0;
   toastSuccess.mockClear();
   toastError.mockClear();
+  compressAvatar.mockReset();
+  compressAvatar.mockResolvedValue(SMALL);
 });
 
 describe("rankProgress", () => {
@@ -182,8 +192,9 @@ describe("profile picture", () => {
     const file = new File([new Uint8Array([137, 80, 78, 71])], "moi.png", { type: "image/png" });
     fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [file] } });
     await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("Photo de profil mise à jour."));
+    expect(compressAvatar).toHaveBeenCalledWith(file);
     const upload = calls.find((c) => c.method === "PUT" && c.path === "/v1/progress/avatar");
-    expect(upload?.body).toBe(file);
+    expect(upload?.body).toBe(SMALL); // only the compressed square is sent
 
     rerender(
       <QueryClientProvider client={new QueryClient()}>
@@ -198,15 +209,21 @@ describe("profile picture", () => {
     await waitFor(() => expect(progress.avatar_url).toBeNull());
   });
 
-  it("refuses other files before sending them", () => {
+  it("accepts big photos but refuses files that are not pictures", async () => {
     wrap(<ProfileProgressView progress={progress} />);
-    const svg = new File(["<svg/>"], "x.svg", { type: "image/svg+xml" });
-    fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [svg] } });
-    expect(toastError).toHaveBeenCalledWith("Choisis une image JPEG, PNG, WebP ou GIF.");
-    const big = new File([new Uint8Array(5 * 1024 * 1024 + 1)], "big.jpg", { type: "image/jpeg" });
-    fireEvent.change(screen.getByTestId("avatar-input"), { target: { files: [big] } });
-    expect(toastError).toHaveBeenCalledWith("L'image est trop lourde (5 Mo maximum).");
+    const input = screen.getByTestId("avatar-input");
+    fireEvent.change(input, { target: { files: [new File(["x"], "notes.pdf", { type: "application/pdf" })] } });
+    expect(toastError).toHaveBeenCalledWith("Ce fichier n'est pas une image lisible par ton navigateur.");
+
+    compressAvatar.mockRejectedValueOnce(new Error("decode"));
+    fireEvent.change(input, { target: { files: [new File(["x"], "broken.heic", { type: "image/heic" })] } });
+    await waitFor(() => expect(toastError).toHaveBeenCalledTimes(2));
     expect(calls.some((c) => c.path === "/v1/progress/avatar")).toBe(false);
+
+    // 12 MB photo: fine, it is compressed before sending.
+    const photo = new File([new Uint8Array(12 * 1024 * 1024)], "IMG_0001.jpg", { type: "image/jpeg" });
+    fireEvent.change(input, { target: { files: [photo] } });
+    await waitFor(() => expect(calls.some((c) => c.method === "PUT" && c.path === "/v1/progress/avatar")).toBe(true));
   });
 });
 

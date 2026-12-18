@@ -14,8 +14,6 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
 import {
-  AVATAR_MAX_BYTES,
-  AVATAR_TYPES,
   deleteAvatar,
   LEADERBOARD_KEY,
   PROGRESS_KEY,
@@ -25,6 +23,7 @@ import {
   type ProgressSummary,
 } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
+import { AVATAR_SOURCE_MAX_BYTES, compressAvatar } from "@/lib/image-resize";
 import { cn } from "@/lib/utils";
 
 const M = messages({
@@ -56,9 +55,10 @@ const M = messages({
     upload: "Upload a picture",
     replace: "Change picture",
     remove: "Use the rank badge",
-    photoHelp: "JPEG, PNG, WebP or GIF, 5 MB max. Shown on the leaderboard.",
-    tooLarge: "The picture is too large (5 MB max).",
-    badType: "Choose a JPEG, PNG, WebP or GIF picture.",
+    photoHelp: "Any photo: it is compressed before sending. Shown on the leaderboard.",
+    tooLarge: "This file is too large (40 MB max).",
+    badType: "This file is not a picture your browser can read.",
+    preparing: "Preparing the picture…",
     photoSaved: "Profile picture updated.",
     photoRemoved: "Your rank badge is your profile picture again.",
   },
@@ -90,9 +90,10 @@ const M = messages({
     upload: "Importer une photo",
     replace: "Changer la photo",
     remove: "Reprendre le badge du rang",
-    photoHelp: "JPEG, PNG, WebP ou GIF, 5 Mo maximum. Visible dans le classement.",
-    tooLarge: "L'image est trop lourde (5 Mo maximum).",
-    badType: "Choisis une image JPEG, PNG, WebP ou GIF.",
+    photoHelp: "N'importe quelle photo : elle est compressée avant l'envoi. Visible dans le classement.",
+    tooLarge: "Ce fichier est trop lourd (40 Mo maximum).",
+    badType: "Ce fichier n'est pas une image lisible par ton navigateur.",
+    preparing: "Préparation de la photo…",
     photoSaved: "Photo de profil mise à jour.",
     photoRemoved: "Ton badge de rang redevient ta photo de profil.",
   },
@@ -225,13 +226,23 @@ function AvatarEditor({ progress }: { progress: ProgressSummary }) {
   const onError = (err: unknown) => toast.error(err instanceof ApiError ? err.detail : String(err));
   const upload = useMutation({ mutationFn: putAvatar, onSuccess: (fresh) => onSuccess(fresh, t.photoSaved), onError });
   const remove = useMutation({ mutationFn: deleteAvatar, onSuccess: (fresh) => onSuccess(fresh, t.photoRemoved), onError });
-  const busy = upload.isPending || remove.isPending;
 
-  const pick = (file: File | undefined) => {
+
+  const [preparing, setPreparing] = useState(false);
+  const busy = preparing || upload.isPending || remove.isPending;
+  const pick = async (file: File | undefined) => {
     if (!file) return;
-    if (!AVATAR_TYPES.includes(file.type)) return toast.error(t.badType);
-    if (file.size > AVATAR_MAX_BYTES) return toast.error(t.tooLarge);
-    upload.mutate(file);
+    if (file.type && !file.type.startsWith("image/")) return toast.error(t.badType);
+    if (file.size > AVATAR_SOURCE_MAX_BYTES) return toast.error(t.tooLarge);
+    setPreparing(true);
+    try {
+      // Only a 512 px square leaves the phone; the original is never sent nor stored.
+      upload.mutate(await compressAvatar(file));
+    } catch {
+      toast.error(t.badType);
+    } finally {
+      setPreparing(false);
+    }
   };
 
   return (
@@ -261,7 +272,7 @@ function AvatarEditor({ progress }: { progress: ProgressSummary }) {
       <input
         ref={input}
         type="file"
-        accept={AVATAR_TYPES.join(",")}
+        accept="image/*"
         className="hidden"
         data-testid="avatar-input"
         onChange={(event) => {
@@ -289,7 +300,9 @@ function AvatarEditor({ progress }: { progress: ProgressSummary }) {
           </button>
         )}
       </div>
-      <p className="max-w-[12rem] text-center text-[11px] leading-snug text-muted-foreground">{t.photoHelp}</p>
+      <p className="max-w-[12rem] text-center text-[11px] leading-snug text-muted-foreground" aria-live="polite">
+        {preparing ? t.preparing : t.photoHelp}
+      </p>
     </div>
   );
 }
