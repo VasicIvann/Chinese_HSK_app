@@ -73,7 +73,7 @@ export function AccountDataSection() {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Accounts created with Google have no password: they confirm with their e-mail address.
-  const withPassword = user?.has_password !== false;
+  const withPassword = user?.has_password !== false;
 
   async function download() {
     setExporting(true);
@@ -96,11 +96,12 @@ export function AccountDataSection() {
         method: "DELETE",
         body: withPassword ? { password: secret } : { email: secret },
       });
+      // To the sign-in page (the app layout sends signed-out visitors there anyway).
       signOut();
       toast.success(t.deleted);
-      router.replace("/");
+      router.replace("/signin");
     } catch (err) {
-      setError(err instanceof ApiError && err.status !== 500 ? err.detail : t.failed);
+      setError(err instanceof ApiError && err.status !== 500 ? err.detail : t.failed);
       setDeleting(false);
     }
   }

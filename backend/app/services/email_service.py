@@ -173,7 +173,7 @@ def send(email: Email) -> bool:
     if not settings.RESEND_API_KEY:
         outbox.append(email)
         del outbox[:-50]
-        log.info("E-mail not sent (no RESEND_API_KEY) to %s: %s\n%s", email.to, email.subject, email.text)
+        log.warning("E-mail not sent (no RESEND_API_KEY) to %s: %s\n%s", email.to, email.subject, email.text)
         return True
     body = json.dumps(
         {"from": settings.EMAIL_FROM, "to": [email.to], "subject": email.subject, "html": email.html, "text": email.text}

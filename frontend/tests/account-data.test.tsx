@@ -34,7 +34,7 @@ describe("account data section", () => {
     fireEvent.click(confirm);
     await waitFor(() => expect(signOut).toHaveBeenCalled());
     expect(apiRequest).toHaveBeenCalledWith("/v1/account", { method: "DELETE", body: { password: "secret123" } });
-    expect(replace).toHaveBeenCalledWith("/");
+    expect(replace).toHaveBeenCalledWith("/signin");
   });
 
   it("shows the server's message on a wrong password and keeps the session", async () => {

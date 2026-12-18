@@ -70,11 +70,11 @@ export function GoogleSignIn() {
   const signIn = mutation.mutate;
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID || !container.current) return;
+    if (!GOOGLE_CLIENT_ID || !container.current) return;
     let cancelled = false;
     loadGoogle()
       .then((google) => {
-        if (cancelled || !container.current) return;
+        if (cancelled || !container.current) return;
         google.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: (response: { credential?: string }) => response.credential && signIn(response.credential),
