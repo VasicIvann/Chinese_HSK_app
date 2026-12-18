@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { CorrectionDemo, ReviewDemo } from "@/components/landing/demos";
+import { SiteFooter } from "@/components/legal/site-footer";
 import { TopNav } from "@/components/top-nav";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -30,7 +31,7 @@ const M = messages({
     writing: "Writing",
     writingText: "Reorder words into sentences, write characters and build sentences from a given word.",
     grammar: "Grammar",
-    grammarText: "210 grammar points explained, each with its own short quiz.",
+    grammarText: "Every point of the official grammar syllabus, explained, each with its own short quiz.",
     measure: "Measure words",
     measureText: "Learn which measure word goes with which noun, then use it in context.",
     tones: "Tones",
@@ -42,8 +43,6 @@ const M = messages({
       "Submit a short text on a topic at your level. Each mistake is marked in place, labelled by type and explained in plain English, with a note on what to work on next.",
     ctaTitle: "Start with the level you are preparing for",
     ctaText: "Free to use. Choose your level and your first review takes less than a minute.",
-    legal:
-      "HSK Trainer is an independent study tool, not affiliated with Chinese Testing International. HSK is a trademark of its owner.",
   },
   fr: {
     title: "Prépare le HSK avec des exercices fidèles au vrai examen",
@@ -63,7 +62,7 @@ const M = messages({
     writing: "Écriture",
     writingText: "Remets les mots dans l’ordre, écris les caractères, construis des phrases avec un mot imposé.",
     grammar: "Grammaire",
-    grammarText: "210 points de grammaire expliqués, chacun avec son petit quiz.",
+    grammarText: "Tous les points du programme officiel de grammaire, expliqués, chacun avec son petit quiz.",
     measure: "Classificateurs",
     measureText: "Apprends quel classificateur va avec quel nom, puis emploie-le en contexte.",
     tones: "Tons",
@@ -75,8 +74,6 @@ const M = messages({
       "Envoie un court texte sur un sujet de ton niveau. Chaque erreur est signalée à sa place, classée par type et expliquée simplement, avec un conseil pour la suite.",
     ctaTitle: "Commence par le niveau que tu prépares",
     ctaText: "Gratuit. Choisis ton niveau, ta première révision prend moins d’une minute.",
-    legal:
-      "HSK Trainer est un outil d’étude indépendant, sans lien avec Chinese Testing International. HSK est une marque de son propriétaire.",
   },
 });
 
@@ -189,12 +186,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
-          <p>© {new Date().getFullYear()} HSK Trainer</p>
-          <p className="max-w-xl sm:text-right">{t.legal}</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

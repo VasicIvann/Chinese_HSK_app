@@ -121,6 +121,17 @@ export default function SignUpPage() {
             <Button type="submit" disabled={mutation.isPending} size="lg">
               {mutation.isPending ? t.creating : t.createMine}
             </Button>
+            <p className="text-center text-xs leading-relaxed text-muted-foreground">
+              {t.acceptPrefix}
+              <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">
+                {t.acceptTerms}
+              </Link>
+              {t.acceptMiddle}
+              <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
+                {t.acceptPrivacy}
+              </Link>
+              .
+            </p>
           </form>
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t.already}{" "}

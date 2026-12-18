@@ -9,7 +9,8 @@ Decisions (2026-12-18):
 - Identity: non-professional publisher (free site) → legal notice lists the hosts only; the
   privacy policy names Ivann Vasic as data controller with a contact e-mail (no address, no
   phone). To revisit at phase 6 (paid plans = professional publisher).
-- Contact: Ivann's personal Gmail (address to confirm).
+- Contact: Ivann's personal Gmail (shown on the legal pages).
+- Database: Neon, AWS us-east-1 (Virginia) → stated in the privacy policy.
 
 ## Environment variables (new)
 
@@ -26,7 +27,7 @@ Decisions (2026-12-18):
 
 - [x] 1. Per-IP request limits
 - [x] 2. Account deletion + data export (GDPR)
-- [ ] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
+- [x] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
 - [ ] 4. E-mails: address verification + forgotten password (Resend)
 - [ ] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
 - [ ] 6. Sign in with Google
@@ -45,3 +46,8 @@ Decisions (2026-12-18):
   no password hash) and `DELETE /v1/account` (password, or the e-mail for accounts without one;
   rows deleted explicitly, not relying on ON DELETE CASCADE). `has_password` added to the user.
   Account page: "Your data" section (download, delete with confirmation).
+- 2026-12-18: step 3 — /privacy, /terms, /legal (EN/FR, `components/legal/`, facts in
+  `lib/legal.ts`). Legal notice: non-professional publisher (LCEN art. 1-1), hosts only.
+  Privacy policy: controller named, processors listed (incl. those of steps 4–7), US transfers,
+  rights + Account page buttons, CNIL, storage (no cookie banner needed), age 15. Shared footer
+  on landing and legal pages, compact links under app pages, acceptance line on sign-up.

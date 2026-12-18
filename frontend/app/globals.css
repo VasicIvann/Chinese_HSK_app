@@ -175,3 +175,36 @@
     border-top-width: 1px;
   }
 }
+
+/* Legal pages (privacy, terms, notice): long-form text, 75 characters a line at most. */
+.legal-prose {
+  max-width: 68ch;
+  line-height: 1.65;
+}
+.legal-prose h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+.legal-prose h3 {
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+.legal-prose p + p,
+.legal-prose p + ul,
+.legal-prose ul + p {
+  margin-top: 0.75rem;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose li + li {
+  margin-top: 0.35rem;
+}
+.legal-prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
