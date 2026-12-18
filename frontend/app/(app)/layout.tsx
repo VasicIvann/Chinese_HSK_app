@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 import { AppFooterLinks } from "@/components/legal/site-footer";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -32,6 +33,7 @@ export default function AuthenticatedLayout({
   return (
     <div className="flex min-h-full flex-col">
       <TopNav />
+      <VerifyEmailBanner />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-10">
         {children}
       </main>

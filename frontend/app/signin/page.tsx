@@ -18,6 +18,7 @@ import { postLogin } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useT } from "@/lib/i18n";
 import { AUTH_M } from "@/lib/i18n/auth-messages";
+import { EMAIL_M } from "@/lib/i18n/email-flow-messages";
 
 type Texts = typeof AUTH_M.en;
 
@@ -33,6 +34,7 @@ export default function SignInPage() {
   const router = useRouter();
   const { isAuthenticated, isHydrating, setSession } = useAuth();
   const t = useT(AUTH_M);
+  const tEmail = useT(EMAIL_M);
   const schema = useMemo(() => makeSchema(t), [t]);
 
   useEffect(() => {
@@ -85,7 +87,12 @@ export default function SignInPage() {
               )}
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="password">{t.password}</Label>
+              <div className="flex items-baseline justify-between gap-2">
+                <Label htmlFor="password">{t.password}</Label>
+                <Link href="/forgot-password" className="text-xs text-muted-foreground hover:text-foreground hover:underline">
+                  {tEmail.forgotLink}
+                </Link>
+              </div>
               <Input
                 id="password"
                 type="password"

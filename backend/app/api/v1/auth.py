@@ -1,21 +1,27 @@
-"""Auth endpoints: register, login, me."""
+"""Auth endpoints: register, login, me, e-mail verification, password reset."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, is_admin
+from app.api.deps import get_current_user, is_admin, verification_required
+from app.core.language import current_language, tr
 from app.core.rate_limit import rate_limit
-from app.core.security import create_access_token
+from app.core.security import create_access_token, hash_password
+from app.core.utc import utcnow
 from app.db.session import get_db
 from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, TokenResponse, UserPublic
+from app.schemas.auth import ForgotPasswordRequest, ResetPasswordRequest, TokenRequest
+from app.services import email_service
 from app.services.auth_service import (
     EmailAlreadyRegisteredError,
     InvalidCredentialsError,
     RegistrationNotAllowedError,
     authenticate_user,
+    get_user_by_id,
     register_user,
 )
 
@@ -23,7 +29,14 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 def public_user(user: User) -> UserPublic:
-    return UserPublic.model_validate(user).model_copy(update={"is_admin": is_admin(user), "has_password": bool(user.password_hash)})
+    return UserPublic.model_validate(user).model_copy(
+        update={
+            "is_admin": is_admin(user),
+            "has_password": bool(user.password_hash),
+            "email_verified": user.email_verified_at is not None,
+            "email_verification_required": verification_required(),
+        }
+    )
 
 
 @router.post(
@@ -34,6 +47,7 @@ def public_user(user: User) -> UserPublic:
 )
 def register(
     payload: RegisterRequest,
+    background: BackgroundTasks,
     db: Session = Depends(get_db),
     _: None = Depends(rate_limit("register")),
 ) -> TokenResponse:
@@ -49,6 +63,7 @@ def register(
     except EmailAlreadyRegisteredError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
 
+    background.add_task(email_service.send, email_service.verification_email(user, payload.locale))
     token = create_access_token(subject=user.id)
     return TokenResponse(access_token=token, user=public_user(user))
 
@@ -82,3 +97,84 @@ def login(
 )
 def me(current_user: User = Depends(get_current_user)) -> UserPublic:
     return public_user(current_user)
+
+
+_INVALID_LINK = (
+    "This link is invalid or has expired. Ask for a new one.",
+    "Ce lien est invalide ou a expiré. Demandes-en un nouveau.",
+)
+
+
+@router.post(
+    "/verify-email",
+    response_model=UserPublic,
+    summary="Confirm the e-mail address with the token of the link sent by e-mail.",
+)
+def verify_email(payload: TokenRequest, db: Session = Depends(get_db)) -> UserPublic:
+    try:
+        user_id = email_service.read_token(payload.token, "verify_email")
+        user = email_service.check_token_user(payload.token, "verify_email", get_user_by_id(db, user_id))
+    except email_service.InvalidLinkError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=tr(*_INVALID_LINK)) from exc
+    if user.email_verified_at is None:
+        user.email_verified_at = utcnow()
+        db.commit()
+    return public_user(user)
+
+
+@router.post(
+    "/resend-verification",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Send the confirmation e-mail again.",
+)
+def resend_verification(
+    background: BackgroundTasks,
+    current_user: User = Depends(get_current_user),
+    _: None = Depends(rate_limit("email")),
+) -> Response:
+    if current_user.email_verified_at is None:
+        background.add_task(
+            email_service.send, email_service.verification_email(current_user, current_language())
+        )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post(
+    "/forgot-password",
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="E-mail a password-reset link (same answer whether the account exists or not).",
+)
+def forgot_password(
+    payload: ForgotPasswordRequest,
+    background: BackgroundTasks,
+    db: Session = Depends(get_db),
+    _: None = Depends(rate_limit("email")),
+) -> dict[str, str]:
+    user = db.execute(select(User).where(User.email == payload.email.strip().lower())).scalars().first()
+    if user is not None:
+        background.add_task(email_service.send, email_service.reset_email(user, current_language()))
+    # Same answer either way: the form must not reveal who has an account.
+    return {"status": "sent"}
+
+
+@router.post(
+    "/reset-password",
+    response_model=TokenResponse,
+    summary="Set a new password with the token of the reset link, and sign in.",
+)
+def reset_password(
+    payload: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+    _: None = Depends(rate_limit("login")),
+) -> TokenResponse:
+    try:
+        user_id = email_service.read_token(payload.token, "reset_password")
+        user = email_service.check_token_user(payload.token, "reset_password", get_user_by_id(db, user_id))
+    except email_service.InvalidLinkError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=tr(*_INVALID_LINK)) from exc
+    user.password_hash = hash_password(payload.password)
+    # The link arrived in this mailbox: the address is confirmed too.
+    if user.email_verified_at is None:
+        user.email_verified_at = utcnow()
+    db.commit()
+    return TokenResponse(access_token=create_access_token(subject=user.id), user=public_user(user))

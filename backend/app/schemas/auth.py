@@ -30,6 +30,23 @@ class UserPublic(BaseModel):
     is_admin: bool = False
     # False for accounts created with Google: they confirm sensitive actions another way.
     has_password: bool = True
+    # The address was confirmed with the link sent by e-mail.
+    email_verified: bool = False
+    # The server asks for a confirmed address before Claude features (e-mails configured).
+    email_verification_required: bool = False
+
+
+class TokenRequest(BaseModel):
+    token: str = Field(min_length=10, max_length=2048)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(min_length=10, max_length=2048)
+    password: str = Field(min_length=6, max_length=128)
 
 
 class TokenResponse(BaseModel):

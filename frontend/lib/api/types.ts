@@ -19,6 +19,10 @@ export type UserPublic = {
   is_admin?: boolean;
   /** False for accounts created with Google (no password). */
   has_password?: boolean;
+  /** The address was confirmed with the link sent by e-mail. */
+  email_verified?: boolean;
+  /** The server requires a confirmed address for Claude features (e-mails configured). */
+  email_verification_required?: boolean;
 };
 
 export type TokenResponse = {

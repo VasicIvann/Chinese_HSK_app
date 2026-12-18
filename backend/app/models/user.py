@@ -16,6 +16,8 @@ class User(Base):
     email = Column(String(255), unique=True, nullable=False, index=True)
     password_hash = Column(String(255), nullable=False)
     locale = Column(String(10), nullable=False, default="fr")
+    # When the owner proved the address is theirs (link in an e-mail). NULL = not yet.
+    email_verified_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=utcnow, nullable=False)
     updated_at = Column(
         DateTime, default=utcnow, onupdate=utcnow, nullable=False
