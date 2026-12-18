@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     ALLOWED_REGISTRATION_EMAILS: str = ""
     # Accounts allowed to open the read-only Admin page (comma-separated). Empty = nobody.
     ADMIN_EMAILS: str = ""
+    # Per-IP request limits (app/core/rate_limit.py). Off only in tests.
+    RATE_LIMITS_ENABLED: bool = True
 
     @field_validator("HSK_DATABASE_URL")
     @classmethod

@@ -17,6 +17,8 @@ os.environ["JWT_SECRET_KEY"] = "test-secret-key-do-not-use-in-prod"
 os.environ["ANTHROPIC_API_KEY"] = "sk-test"
 os.environ["CORS_ORIGINS"] = "http://testserver"
 os.environ["ALLOWED_REGISTRATION_EMAILS"] = ""
+# Per-IP limits off: every test client shares one IP. tests/test_rate_limit.py turns them on.
+os.environ["RATE_LIMITS_ENABLED"] = "false"
 
 from fastapi.testclient import TestClient  # noqa: E402
 

@@ -52,7 +52,7 @@ def post_generate_example(
     if not llm_service.is_configured():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=tr("Anthropic API not configured on the server.", tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur.")),
+            detail=tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur."),
         )
 
     previous = example_service.list_examples(db, user_id=user.id, entry_id=entry.id, limit=10)

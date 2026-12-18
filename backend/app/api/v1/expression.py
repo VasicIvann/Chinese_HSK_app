@@ -54,7 +54,7 @@ def post_generate_subject(
     if not llm_service.is_configured():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=tr("Anthropic API not configured on the server.", tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur.")),
+            detail=tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur."),
         )
 
     try:
@@ -258,7 +258,7 @@ def post_correct(
     if not llm_service.is_configured():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=tr("Anthropic API not configured on the server.", tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur.")),
+            detail=tr("Anthropic API not configured on the server.", "API Anthropic non configurée côté serveur."),
         )
 
     return StreamingResponse(
