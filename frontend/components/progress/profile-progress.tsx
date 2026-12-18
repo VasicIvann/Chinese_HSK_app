@@ -70,7 +70,8 @@ const M = messages({
   },
 });
 
-const THRESHOLDS = [0, 300, 1_000, 2_500, 5_000, 10_000, 20_000, 35_000, 60_000, 100_000];
+// Same as RANKS in backend/app/services/progress_service.py.
+const THRESHOLDS = [0, 600, 2_000, 5_000, 10_000, 20_000, 40_000, 70_000, 120_000, 200_000];
 
 /** Top of the Account page: rank, XP, streak, the 10 ranks, nickname and visibility. */
 export function ProfileProgress() {
