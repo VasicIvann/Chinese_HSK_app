@@ -8,6 +8,7 @@ import { NicknamePrompt } from "@/components/progress/nickname-prompt";
 import { ProfileProgressView } from "@/components/progress/profile-progress";
 import { ProgressChips } from "@/components/progress/progress-chips";
 import { ProgressListener } from "@/components/progress/progress-listener";
+import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { announceXp, rankProgress, type Leaderboard, type ProgressSummary, type RankInfo } from "@/lib/api/progress";
 
 const { toastSuccess, toastError } = vi.hoisted(() => ({ toastSuccess: vi.fn(), toastError: vi.fn() }));
@@ -148,6 +149,20 @@ describe("profile block", () => {
     expect(screen.getByText(/^Cochon, 10\s000 XP$/)).toBeInTheDocument();
   });
 
+  it("opens the 12 ranks in large, with the XP of each", () => {
+    wrap(<ProfileProgressView progress={progress} />);
+    fireEvent.click(screen.getByRole("button", { name: "Voir les détails" }));
+    const dialog = screen.getByRole("dialog", { name: "Les 12 rangs du HSK Learner" });
+    expect(within(dialog).getAllByRole("listitem")).toHaveLength(12);
+    expect(within(dialog).getByRole("img", { name: "Dragon" })).toHaveAttribute("src", "/ranks/rank-12.svg");
+    expect(within(dialog).getByText(/^dès 1\s000\s000 XP$/)).toBeInTheDocument();
+    expect(within(dialog).getByText("Ton rang")).toBeInTheDocument(); // Coq, 900 XP
+    expect(within(dialog).getByText(/^encore 1\s100 XP$/)).toBeInTheDocument(); // Lapin at 2 000
+    expect(within(dialog).getByRole("button", { name: "Fermer" })).toHaveFocus();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("saves a nickname and shows the API's error when it is taken", async () => {
     wrap(<ProfileProgressView progress={progress} />);
     const input = screen.getByLabelText("Pseudo affiché");
@@ -273,6 +288,35 @@ describe("nickname pop-up", () => {
     await waitFor(() =>
       expect(calls).toContainEqual({ method: "PUT", path: "/v1/progress/profile", body: { nickname_prompt_off: true } })
     );
+  });
+});
+
+describe("XP of a session", () => {
+  function Session({ done, pending = false }: { done: boolean; pending?: boolean }) {
+    const baseline = useXpBaseline(true);
+    return done ? <SessionXp baseline={baseline} pending={pending} /> : <p>quiz</p>;
+  }
+
+  it("counts after saving, then refreshes on XP events", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const ui = (done: boolean, pending = false) => (
+      <QueryClientProvider client={client}>
+        <Session done={done} pending={pending} />
+      </QueryClientProvider>
+    );
+    const view = render(ui(false));
+    await waitFor(() => expect(calls.filter((c) => c.path === "/v1/progress/me").length).toBe(1));
+    progress = { ...progress, xp: 960 };
+    view.rerender(ui(true, true));
+    expect(screen.getByText("Calcul de tes XP…")).toBeInTheDocument();
+    view.rerender(ui(true, false));
+    expect(await screen.findByText("+60")).toBeInTheDocument();
+    expect(screen.getByText("XP gagnés")).toBeInTheDocument();
+    expect(screen.getByText(/encore 1\s040 XP avant Lapin/)).toBeInTheDocument();
+
+    progress = { ...progress, xp: 1000 }; // a set sent in the background
+    act(() => announceXp({ gained: 40, total: 1000, rank: ROOSTER, ranked_up: false }));
+    expect(await screen.findByText("+100")).toBeInTheDocument();
   });
 });
 
