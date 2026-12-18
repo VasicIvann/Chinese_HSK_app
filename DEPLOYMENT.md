@@ -30,7 +30,10 @@ In the `hsk-api` service → **Environment** tab → add:
 | `JWT_SECRET_KEY` | 64 random chars: `python -c "import secrets; print(secrets.token_urlsafe(64))"` |
 | `ANTHROPIC_API_KEY` | Anthropic API key |
 | `CORS_ORIGINS` | `<YOUR_VERCEL_URL>` (set the exact Vercel URL once the frontend is deployed) |
-| `ALLOWED_REGISTRATION_EMAILS` | `<YOUR_EMAIL>` — invite-only mode, blocks other sign-ups to protect API spend |
+| `ALLOWED_REGISTRATION_EMAILS` | `<YOUR_EMAIL>` — invite-only mode, blocks other sign-ups to protect API spend (empty = open to everyone) |
+| `RESEND_API_KEY` | resend.com → API Keys (Sending access, domain `hsktrainer.com`). Without it, e-mails are only logged |
+| `FRONTEND_URL` | `https://hsktrainer.com` — base of the links sent by e-mail |
+| `EMAIL_FROM` | optional, default `HSK Trainer <noreply@hsktrainer.com>` (the domain must be verified on Resend) |
 
 Save changes → Render rebuilds.
 

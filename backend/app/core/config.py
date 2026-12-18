@@ -38,6 +38,13 @@ class Settings(BaseSettings):
     ALLOWED_REGISTRATION_EMAILS: str = ""
     # Accounts allowed to open the read-only Admin page (comma-separated). Empty = nobody.
     ADMIN_EMAILS: str = ""
+    # E-mails (Resend). Without a key, e-mails are only written to the log (local development).
+    RESEND_API_KEY: str = ""
+    EMAIL_FROM: str = "HSK Trainer <noreply@hsktrainer.com>"
+    # Public address of the site, used in the links sent by e-mail.
+    FRONTEND_URL: str = "https://hsktrainer.com"
+    # Claude-powered features need a confirmed e-mail address. Off only in tests.
+    REQUIRE_VERIFIED_EMAIL: bool = True
     # Per-IP request limits (app/core/rate_limit.py). Off only in tests.
     RATE_LIMITS_ENABLED: bool = True
 

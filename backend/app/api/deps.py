@@ -56,6 +56,15 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
 
+    # E-mail verification and password-reset links are signed with the same key: they must
+    # never work as a session.
+    if payload.get("type", "access") != "access":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=tr("Invalid or expired token.", "Token invalide ou expiré."),
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
     subject = payload.get("sub")
     if not subject:
         raise HTTPException(
@@ -79,6 +88,12 @@ def get_current_user(
     return user
 
 
+def verification_required() -> bool:
+    """Claude features need a confirmed address, once e-mails can actually be sent."""
+    settings = get_settings()
+    return settings.REQUIRE_VERIFIED_EMAIL and bool(settings.RESEND_API_KEY)
+
+
 def enforce_quota(kind: str):
     """Dependency factory: 429 when the user has hit today's quota for `kind`."""
 
@@ -89,6 +104,17 @@ def enforce_quota(kind: str):
     ) -> User:
         # Per IP too, all accounts together: fresh accounts must not bypass the quotas.
         rate_limit_check(request, "claude")
+        # Claude costs money: only confirmed addresses (stops throwaway accounts).
+        if verification_required() and user.email_verified_at is None and not is_admin(user):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=tr(
+                    "Confirm your e-mail address to use this feature: open the link we sent you "
+                    "(check your spam folder too).",
+                    "Confirme ton adresse e-mail pour utiliser cette fonction : ouvre le lien que nous "
+                    "t'avons envoyé (regarde aussi dans les spams).",
+                ),
+            )
         limit = daily_quota(user, kind)
         if limit <= 0:
             return user

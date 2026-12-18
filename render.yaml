@@ -37,3 +37,9 @@ services:
       # E-mails allowed to open the read-only Admin page (comma-separated).
       - key: ADMIN_EMAILS
         sync: false
+      # Transactional e-mails (verification, password reset) — resend.com API key.
+      - key: RESEND_API_KEY
+        sync: false
+      # Address of the site used in the links of those e-mails.
+      - key: FRONTEND_URL
+        value: https://hsktrainer.com

@@ -28,7 +28,7 @@ Decisions (2026-12-18):
 - [x] 1. Per-IP request limits
 - [x] 2. Account deletion + data export (GDPR)
 - [x] 3. Legal pages (privacy, terms, legal notice) + links + acceptance at sign-up
-- [ ] 4. E-mails: address verification + forgotten password (Resend)
+- [x] 4. E-mails: address verification + forgotten password (Resend)
 - [ ] 5. CAPTCHA (Cloudflare Turnstile) on sign-up, sign-in, forgotten password
 - [ ] 6. Sign in with Google
 - [ ] 7. Monitoring: Sentry (API + site), outage alerts, automatic database backups
@@ -51,3 +51,13 @@ Decisions (2026-12-18):
   Privacy policy: controller named, processors listed (incl. those of steps 4–7), US transfers,
   rights + Account page buttons, CNIL, storage (no cookie banner needed), age 15. Shared footer
   on landing and legal pages, compact links under app pages, acceptance line on sign-up.
+- 2026-12-18: step 4 — `email_service.py`: Resend over HTTPS (no SDK), signed one-purpose
+  links (verify 3 days, tied to the address; reset 1 h, tied to the password hash so single
+  use), EN/FR HTML + text e-mails, logged instead of sent without `RESEND_API_KEY`.
+  `users.email_verified_at` (migration 0014; existing accounts marked verified). Endpoints:
+  verify-email, resend-verification (5/h/IP), forgot-password (same answer for unknown
+  addresses), reset-password (signs in). Confirmation is only required once RESEND_API_KEY is
+  set (`verification_required()`, exposed as `email_verification_required` for the banner). Access tokens must now be `type: access` (links can't
+  be used as sessions). Claude features need a confirmed address (`REQUIRE_VERIFIED_EMAIL`,
+  admins exempt). Frontend: /verify-email, /forgot-password, /reset-password, banner on app
+  pages with "send again", "Forgot your password?" on sign-in.

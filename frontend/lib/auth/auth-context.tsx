@@ -29,6 +29,8 @@ type AuthState = {
   isAuthenticated: boolean;
   isHydrating: boolean;
   setSession: (payload: TokenResponse) => void;
+  /** Replaces the signed-in user's details (e.g. once the e-mail address is confirmed). */
+  updateUser: (user: UserPublic) => void;
   signOut: () => void;
 };
 
@@ -61,6 +63,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setOverride({ user: payload.user, token: payload.access_token });
   }, []);
 
+  const updateUser = useCallback(
+    (next: UserPublic) => {
+      if (!token || next.id !== user?.id) return;
+      setStoredUser(next);
+      setOverride({ user: next, token });
+    },
+    [token, user?.id]
+  );
+
   const signOut = useCallback(() => {
     clearSession();
     setOverride(null);
@@ -85,9 +96,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: !!user && !!token,
       isHydrating,
       setSession,
+      updateUser,
       signOut,
     }),
-    [user, token, isHydrating, setSession, signOut]
+    [user, token, isHydrating, setSession, updateUser, signOut]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

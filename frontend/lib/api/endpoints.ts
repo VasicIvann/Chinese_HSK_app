@@ -51,6 +51,30 @@ export function getMe(token?: string) {
   return apiRequest<UserPublic>("/v1/auth/me", { token });
 }
 
+export function postVerifyEmail(token: string) {
+  return apiRequest<UserPublic>("/v1/auth/verify-email", { method: "POST", body: { token }, withAuth: false });
+}
+
+export function postResendVerification() {
+  return apiRequest<void>("/v1/auth/resend-verification", { method: "POST" });
+}
+
+export function postForgotPassword(email: string) {
+  return apiRequest<{ status: string }>("/v1/auth/forgot-password", {
+    method: "POST",
+    body: { email },
+    withAuth: false,
+  });
+}
+
+export function postResetPassword(token: string, password: string) {
+  return apiRequest<TokenResponse>("/v1/auth/reset-password", {
+    method: "POST",
+    body: { token, password },
+    withAuth: false,
+  });
+}
+
 // Quizzes
 
 /** Quizzes (levels) of one HSK version; the user's saved version when omitted. */
