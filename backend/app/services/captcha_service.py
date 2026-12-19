@@ -1,6 +1,7 @@
 """Cloudflare Turnstile: the anti-bot check on sign-up, sign-in and forgotten password.
 
-Without TURNSTILE_SECRET_KEY (local development, tests) the check is skipped. If Cloudflare
+Off while CAPTCHA_ENABLED is False (see app/core/config.py). Without TURNSTILE_SECRET_KEY
+(local development, tests) the check is skipped too. If Cloudflare
 cannot be reached, the request is let through (logged): an outage at Cloudflare must not lock
 everyone out, and the per-IP limits still apply.
 """
@@ -32,8 +33,9 @@ def _siteverify(secret: str, token: str, ip: str) -> dict:
 
 def require_human(token: str | None, ip: str) -> None:
     """Raises 400 when the Turnstile token is missing or refused."""
-    secret = get_settings().TURNSTILE_SECRET_KEY
-    if not secret:
+    settings = get_settings()
+    secret = settings.TURNSTILE_SECRET_KEY
+    if not settings.CAPTCHA_ENABLED or not secret:
         return
     refused = HTTPException(
         status_code=status.HTTP_400_BAD_REQUEST,
