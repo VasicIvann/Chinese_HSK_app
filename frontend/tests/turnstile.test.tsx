@@ -5,11 +5,13 @@ describe("Turnstile anti-bot check", () => {
   afterEach(() => {
     vi.resetModules();
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "";
+    delete process.env.NEXT_PUBLIC_CAPTCHA_ENABLED;
     delete window.turnstile;
   });
 
   it("renders the widget with the site key and hands over the token, reset after use", async () => {
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "site-key-test";
+    process.env.NEXT_PUBLIC_CAPTCHA_ENABLED = "true";
     let options: Record<string, unknown> = {};
     const api = {
       render: vi.fn((_el: HTMLElement, o: Record<string, unknown>) => {
@@ -54,5 +56,16 @@ describe("Turnstile anti-bot check", () => {
     }
     render(<Probe />);
     expect(screen.getByText("off")).toBeInTheDocument();
+  });
+});
+
+describe("Turnstile switched off", () => {
+  it("shows no widget even with a site key, and needs no token", async () => {
+    vi.resetModules();
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "site-key-test";
+    delete process.env.NEXT_PUBLIC_CAPTCHA_ENABLED;
+    const { TURNSTILE_SITE_KEY } = await import("@/components/auth/turnstile");
+    expect(TURNSTILE_SITE_KEY).toBe("");
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "";
   });
 });

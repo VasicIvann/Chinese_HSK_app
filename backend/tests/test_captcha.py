@@ -15,6 +15,7 @@ BODY = {"email": "bot@example.com", "password": "password123"}
 @pytest.fixture
 def turnstile(monkeypatch):
     monkeypatch.setattr(get_settings(), "TURNSTILE_SECRET_KEY", "secret")
+    monkeypatch.setattr(get_settings(), "CAPTCHA_ENABLED", True)
     calls = []
 
     def fake(secret, token, ip):
@@ -50,9 +51,17 @@ def test_login_and_forgot_password_are_checked_too(client, turnstile) -> None:
 
 def test_cloudflare_outage_lets_people_in(client, monkeypatch) -> None:
     monkeypatch.setattr(get_settings(), "TURNSTILE_SECRET_KEY", "secret")
+    monkeypatch.setattr(get_settings(), "CAPTCHA_ENABLED", True)
 
     def down(*_):
         raise urllib.error.URLError("down")
 
     monkeypatch.setattr(captcha_service, "_siteverify", down)
     assert client.post("/v1/auth/register", json={**BODY, "captcha_token": "anything"}).status_code == 201
+
+
+def test_switched_off_even_with_a_secret(client, monkeypatch) -> None:
+    """CAPTCHA_ENABLED=False (current setting): no token needed although Render has the secret."""
+    monkeypatch.setattr(get_settings(), "TURNSTILE_SECRET_KEY", "secret")
+    monkeypatch.setattr(get_settings(), "CAPTCHA_ENABLED", False)
+    assert client.post("/v1/auth/register", json=BODY).status_code == 201

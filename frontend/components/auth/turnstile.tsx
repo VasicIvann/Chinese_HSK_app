@@ -4,8 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useLanguage } from "@/lib/i18n";
 
+/**
+ * Anti-bot check switched off on 2026-12-19 at Ivann's request (the widget does not load from
+ * China). To switch it back on: default to true here and CAPTCHA_ENABLED in
+ * backend/app/core/config.py.
+ */
+const CAPTCHA_ENABLED = (process.env.NEXT_PUBLIC_CAPTCHA_ENABLED ?? "false") === "true";
+
 /** Public site key of the Cloudflare Turnstile widget (not a secret). Empty = no check. */
-export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "0x4AAAAAAG1uyUdefWXdo2cC";
+export const TURNSTILE_SITE_KEY = CAPTCHA_ENABLED
+  ? (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "0x4AAAAAAG1uyUdefWXdo2cC")
+  : "";
 
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 

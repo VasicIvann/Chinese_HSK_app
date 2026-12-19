@@ -50,6 +50,10 @@ class Settings(BaseSettings):
     SENTRY_ENVIRONMENT: str = "production"
     # Cloudflare Turnstile secret (anti-bot check). Empty = check skipped.
     TURNSTILE_SECRET_KEY: str = ""
+    # Anti-bot check switched off on 2026-12-19 at Ivann's request (the widget does not load
+    # from China). To switch it back on: True here and NEXT_PUBLIC_CAPTCHA_ENABLED in
+    # frontend/components/auth/turnstile.tsx. The secret above stays on Render.
+    CAPTCHA_ENABLED: bool = False
     # Claude-powered features need a confirmed e-mail address. Off only in tests.
     REQUIRE_VERIFIED_EMAIL: bool = True
     # Per-IP request limits (app/core/rate_limit.py). Off only in tests.
