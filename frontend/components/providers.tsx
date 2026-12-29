@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode, useEffect, useState } from "react";
 import { ThemeProvider } from "next-themes";
 
+import { DesignScenery } from "@/components/design/scenery";
 import { FeedbackHost } from "@/components/feedback/feedback";
 import { ServerStatusBanner } from "@/components/server-status-banner";
 import { VisitCounter } from "@/components/visit-counter";
@@ -42,6 +43,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <LanguageProvider>
           <ServerStatusBanner />
+          <DesignScenery />
           <VisitCounter />
           <AuthProvider>{children}</AuthProvider>
           <FeedbackHost />

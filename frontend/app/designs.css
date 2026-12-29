@@ -1,0 +1,566 @@
+/*
+ * The designs a learner can choose in Settings, on top of the "simple" one (globals.css).
+ *
+ * A design only dresses the page: colours, typefaces, corners, scenery. It never moves, hides or
+ * adds anything a learner uses. `data-design` on <html> turns one on (lib/design.ts); on any other
+ * element it gives that element the design's colours (the previews in Settings).
+ *
+ * This file is outside Tailwind's layers on purpose: its rules win over the utility classes.
+ */
+
+/* ------------------------------------------------------------------ Porcelain 青花 */
+
+[data-design="porcelain"] {
+  --background: oklch(0.972 0.009 245);
+  --foreground: oklch(0.27 0.085 265);
+  --card: oklch(0.998 0.002 245);
+  --card-foreground: oklch(0.27 0.085 265);
+  --popover: oklch(0.998 0.002 245);
+  --popover-foreground: oklch(0.27 0.085 265);
+  --primary: oklch(0.42 0.17 262);
+  --primary-foreground: oklch(0.985 0.008 245);
+  --secondary: oklch(0.93 0.022 250);
+  --secondary-foreground: oklch(0.3 0.09 264);
+  --muted: oklch(0.945 0.016 250);
+  --muted-foreground: oklch(0.47 0.065 260);
+  --accent: oklch(0.915 0.035 252);
+  --accent-foreground: oklch(0.33 0.12 262);
+  /* 矾红: the iron red painted over the glaze. */
+  --destructive: oklch(0.51 0.18 30);
+  --destructive-foreground: oklch(0.985 0.008 245);
+  --border: oklch(0.84 0.045 255);
+  --input: oklch(0.82 0.05 255);
+  --ring: oklch(0.42 0.17 262);
+  --radius: 1rem;
+  --mastery-new: #a9bfe6;
+  --mastery-learning: #5f86cf;
+  --mastery-mastered: #1f419b;
+  --design-line: color-mix(in oklch, var(--primary) 34%, transparent);
+}
+.dark[data-design="porcelain"],
+.dark [data-design="porcelain"] {
+  /* 蓝釉白花: white drawing on a blue glaze. */
+  --background: oklch(0.225 0.082 265);
+  --foreground: oklch(0.955 0.016 240);
+  --card: oklch(0.262 0.088 265);
+  --card-foreground: oklch(0.955 0.016 240);
+  --popover: oklch(0.262 0.088 265);
+  --popover-foreground: oklch(0.955 0.016 240);
+  --primary: oklch(0.87 0.06 238);
+  --primary-foreground: oklch(0.24 0.09 265);
+  --secondary: oklch(0.34 0.095 264);
+  --secondary-foreground: oklch(0.955 0.016 240);
+  --muted: oklch(0.31 0.09 264);
+  --muted-foreground: oklch(0.79 0.045 245);
+  --accent: oklch(0.38 0.1 262);
+  --accent-foreground: oklch(0.96 0.02 240);
+  --destructive: oklch(0.72 0.15 32);
+  --destructive-foreground: oklch(0.2 0.06 30);
+  --border: oklch(0.43 0.09 260);
+  --input: oklch(0.47 0.09 260);
+  --ring: oklch(0.87 0.06 238);
+  --mastery-new: #4a69ad;
+  --mastery-learning: #86a8e6;
+  --mastery-mastered: #dce9fb;
+  --viz-vocab: #6aa8ff;
+  --viz-expression: #3fb54a;
+  --viz-drawings: #ab9ff5;
+  --viz-writing: #2bbf8a;
+  --viz-listening: #f07f4f;
+}
+
+html[data-design="porcelain"] {
+  --font-heading: "Alegreya Variable", "Songti SC", serif;
+  --font-body: "Alegreya Sans", var(--font-inter), var(--font-noto-sc), sans-serif;
+}
+html[data-design="porcelain"] body {
+  font-family: var(--font-body);
+  /* Alegreya is drawn small: same apparent size as the simple design. */
+  font-size-adjust: 0.52;
+  /* Figures as tall as capitals (Alegreya's own go up and down); survives tabular-nums. */
+  font-feature-settings: "lnum";
+  word-spacing: 0.08em;
+}
+html[data-design="porcelain"] :is(button, input, select, textarea) {
+  word-spacing: inherit;
+}
+html[data-design="porcelain"] :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  letter-spacing: -0.005em;
+}
+html[data-design="porcelain"] :is(.hanzi, .word-list tbody th) {
+  font-size-adjust: none;
+}
+/* The sea at the foot of the vase. */
+html[data-design="porcelain"] body::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 90px;
+  pointer-events: none;
+  background: var(--primary);
+  opacity: 0.2;
+  mask: url("/designs/sea.svg") repeat-x center bottom;
+}
+/* 回纹: the rim, under the header. */
+html[data-design="porcelain"] header.sticky {
+  border-bottom-color: transparent;
+}
+html[data-design="porcelain"] header.sticky::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 11px;
+  pointer-events: none;
+  background: var(--background);
+}
+html[data-design="porcelain"] header.sticky::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 11px;
+  pointer-events: none;
+  background: var(--primary);
+  opacity: 0.55;
+  mask: url("/designs/meander.svg") repeat-x left top;
+}
+/* A plate has two painted lines along its edge. */
+html[data-design="porcelain"] .bg-card.border:is(.rounded-xl, .rounded-2xl, .rounded-3xl) {
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  outline: 1px solid var(--design-line);
+  outline-offset: -6px;
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--primary) 12%, transparent), 0 14px 30px -22px color-mix(in oklch, var(--primary) 60%, transparent);
+}
+html[data-design="porcelain"] .bg-card.shadow-2xl {
+  outline: 1px solid var(--design-line);
+  outline-offset: -7px;
+}
+/* The light on the glaze. */
+html[data-design="porcelain"] [data-slot="button"][data-variant="default"] {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 46%);
+}
+html[data-design="porcelain"] [data-slot="button"] {
+  border-radius: 999px;
+}
+html[data-design="porcelain"] footer.border-t {
+  position: relative;
+  border-top-color: transparent;
+}
+html[data-design="porcelain"] footer.border-t::before {
+  content: "";
+  position: absolute;
+  inset: -32px 0 auto;
+  height: 64px;
+  pointer-events: none;
+  background: var(--primary);
+  opacity: 0.4;
+  mask: url("/designs/vine.svg") repeat-x center;
+}
+
+/* ------------------------------------------------------------------ 8-bit */
+
+[data-design="pixel"] {
+  --background: #cfe8ff;
+  --foreground: #1b1838;
+  --card: #ffffff;
+  --card-foreground: #1b1838;
+  --popover: #ffffff;
+  --popover-foreground: #1b1838;
+  --primary: #3f35c9;
+  --primary-foreground: #ffffff;
+  --secondary: #ffe48a;
+  --secondary-foreground: #1b1838;
+  --muted: #e6ecfb;
+  --muted-foreground: #4a4a73;
+  --accent: #ffe48a;
+  --accent-foreground: #1b1838;
+  --destructive: #c8202f;
+  --destructive-foreground: #ffffff;
+  --border: #aab2dc;
+  --input: #8d95c7;
+  --ring: #c8202f;
+  --radius: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --mastery-new: #b3aef0;
+  --mastery-learning: #7a70e2;
+  --mastery-mastered: #3f35c9;
+  --design-ink: #1b1838;
+  --design-shade: rgb(27 24 56 / 0.22);
+}
+.dark[data-design="pixel"],
+.dark [data-design="pixel"] {
+  --background: #14143a;
+  --foreground: #f4f1ff;
+  --card: #211f52;
+  --card-foreground: #f4f1ff;
+  --popover: #211f52;
+  --popover-foreground: #f4f1ff;
+  --primary: #ffd23f;
+  --primary-foreground: #1b1838;
+  --secondary: #36337a;
+  --secondary-foreground: #f4f1ff;
+  --muted: #2b2966;
+  --muted-foreground: #bdb9e6;
+  --accent: #3d3a88;
+  --accent-foreground: #fff3c4;
+  --destructive: #ff7b7b;
+  --destructive-foreground: #1b1838;
+  --border: #4d4a96;
+  --input: #6562b0;
+  --ring: #ff9ecb;
+  --mastery-new: #7a6a2c;
+  --mastery-learning: #c9a22c;
+  --mastery-mastered: #ffe07a;
+  --viz-vocab: #5fa4ff;
+  --viz-expression: #3fc24a;
+  --viz-drawings: #a89bff;
+  --design-ink: #7b77d6;
+  --design-shade: rgb(0 0 0 / 0.4);
+}
+
+html[data-design="pixel"] {
+  --font-heading: "Jersey 10", var(--font-noto-sc), var(--font-inter), sans-serif;
+}
+html[data-design="pixel"] :is(h1, h2, h3, [data-slot="button"], header nav a) {
+  font-family: var(--font-heading);
+  font-size-adjust: 0.56;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+html[data-design="pixel"] :is(.rounded-full, .rounded) {
+  border-radius: 0;
+}
+html[data-design="pixel"] body::before,
+html[data-design="pixel"] body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+html[data-design="pixel"] body::before {
+  inset: auto 0 0;
+  height: 184px;
+  background: url("/designs/wall-day.svg") repeat-x center bottom;
+  /* Paler behind the column of text, so that reading always wins. */
+  --column: rgb(0 0 0 / 0.5);
+  mask-image: linear-gradient(90deg, #000 calc(50% - 600px), var(--column) calc(50% - 500px), var(--column) calc(50% + 500px), #000 calc(50% + 600px));
+}
+@media (max-width: 1023px) {
+  html[data-design="pixel"] body::before {
+    height: 138px;
+    background-size: auto 138px;
+  }
+}
+/* The home page has tinted bands: plain sky here, the outline of the text matches it. */
+html[data-design="pixel"] section.border-t {
+  background-color: transparent;
+}
+html[data-design="pixel"] body::after {
+  inset: 64px -1280px auto 0;
+  height: 600px;
+  background: url("/designs/clouds.svg") repeat-x 0 0, url("/designs/clouds.svg") repeat-x 520px 290px;
+  animation: pixel-clouds 160s steps(320) infinite;
+}
+html.dark[data-design="pixel"] body::before {
+  background-image: url("/designs/wall-night.svg");
+}
+html.dark[data-design="pixel"] body::after {
+  background: url("/designs/stars.svg") repeat 0 0;
+  animation: none;
+  /* A star next to a character would read as one of its strokes. */
+  --column: rgb(0 0 0 / 0.16);
+  mask-image: linear-gradient(90deg, #000 calc(50vw - 600px), var(--column) calc(50vw - 500px), var(--column) calc(50vw + 500px), #000 calc(50vw + 600px));
+}
+/* Text set straight on the scenery is outlined, like the subtitles of a game. */
+html[data-design="pixel"] :is(main, footer) {
+  text-shadow: var(--design-outline);
+}
+html[data-design="pixel"] :is(main, footer) :is(.bg-card, .bg-popover, .bg-primary, .bg-secondary, .bg-muted, .bg-accent, .bg-background, .bg-foreground, .border-2, input, textarea, select, svg, [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"])) {
+  text-shadow: none;
+}
+html[data-design="pixel"] {
+  --design-outline: 2px 0 var(--background), -2px 0 var(--background), 0 2px var(--background), 0 -2px var(--background), 1px 1px var(--background), -1px 1px var(--background), 1px -1px var(--background), -1px -1px var(--background), 3px 0 var(--background), -3px 0 var(--background);
+}
+/* One tile, 4 pixels at a time, as an old console would scroll it. */
+@keyframes pixel-clouds {
+  to {
+    transform: translateX(-1280px);
+  }
+}
+/* Corners with one pixel missing: four shadows and no border. */
+html[data-design="pixel"] .bg-card.border:is(.rounded-xl, .rounded-2xl, .rounded-3xl) {
+  border-color: transparent;
+  box-shadow: -4px 0 0 0 var(--design-ink), 4px 0 0 0 var(--design-ink), 0 -4px 0 0 var(--design-ink), 0 4px 0 0 var(--design-ink), 0 10px 0 0 var(--design-shade);
+}
+html[data-design="pixel"] .bg-card.shadow-2xl {
+  box-shadow: -4px 0 0 0 var(--design-ink), 4px 0 0 0 var(--design-ink), 0 -4px 0 0 var(--design-ink), 0 4px 0 0 var(--design-ink);
+}
+html[data-design="pixel"] [data-slot="button"]:is([data-variant="default"], [data-variant="destructive"], [data-variant="outline"], [data-variant="secondary"]) {
+  border-color: transparent;
+  box-shadow: inset 0 -4px 0 0 rgb(0 0 0 / 0.24), -2px 0 0 0 var(--design-ink), 2px 0 0 0 var(--design-ink), 0 -2px 0 0 var(--design-ink), 0 2px 0 0 var(--design-ink);
+}
+html[data-design="pixel"] [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) {
+  box-shadow: inset 0 -4px 0 0 rgb(0 0 0 / 0.1), -2px 0 0 0 var(--design-ink), 2px 0 0 0 var(--design-ink), 0 -2px 0 0 var(--design-ink), 0 2px 0 0 var(--design-ink);
+}
+html[data-design="pixel"] [data-slot="button"]:active {
+  box-shadow: inset 0 4px 0 0 rgb(0 0 0 / 0.2), -2px 0 0 0 var(--design-ink), 2px 0 0 0 var(--design-ink), 0 -2px 0 0 var(--design-ink), 0 2px 0 0 var(--design-ink);
+}
+html[data-design="pixel"] [data-slot="button"][data-variant="outline"]:not(:hover, .bg-primary) {
+  background-color: var(--card);
+}
+/* The focus ring is a shadow in Tailwind, replaced above: an outline instead. */
+html[data-design="pixel"] :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 4px solid var(--ring);
+  outline-offset: 4px;
+}
+html[data-design="pixel"] :is(input, textarea, select):focus-visible {
+  outline-offset: 0;
+}
+html[data-design="pixel"] header.sticky {
+  border-bottom: 4px solid var(--design-ink);
+}
+
+/* ------------------------------------------------------------------ Lanterns 天灯 */
+
+/* The scene itself is drawn by components/design/lantern-scene.tsx; dawn or night with the theme. */
+[data-design="lanterns"] {
+  --background: oklch(0.945 0.028 45);
+  --foreground: oklch(0.27 0.075 340);
+  --card: oklch(0.992 0.008 60);
+  --card-foreground: oklch(0.27 0.075 340);
+  --popover: oklch(0.992 0.008 60);
+  --popover-foreground: oklch(0.27 0.075 340);
+  --primary: oklch(0.51 0.19 18);
+  --primary-foreground: oklch(0.99 0.012 70);
+  --secondary: oklch(0.92 0.04 55);
+  --secondary-foreground: oklch(0.32 0.09 350);
+  --muted: oklch(0.945 0.022 50);
+  --muted-foreground: oklch(0.46 0.06 345);
+  --accent: oklch(0.905 0.055 50);
+  --accent-foreground: oklch(0.36 0.12 10);
+  --destructive: oklch(0.52 0.21 27);
+  --destructive-foreground: oklch(0.99 0.012 70);
+  --border: oklch(0.86 0.04 40);
+  --input: oklch(0.83 0.045 40);
+  --ring: oklch(0.51 0.19 18);
+  --radius: 1rem;
+  --mastery-new: #f0b88f;
+  --mastery-learning: #dd6a4c;
+  --mastery-mastered: #ab1f3a;
+  --design-glow: rgb(255 176 92 / 0.34);
+}
+.dark[data-design="lanterns"],
+.dark [data-design="lanterns"] {
+  --background: oklch(0.185 0.055 288);
+  --foreground: oklch(0.955 0.022 80);
+  --card: oklch(0.232 0.06 290);
+  --card-foreground: oklch(0.955 0.022 80);
+  --popover: oklch(0.232 0.06 290);
+  --popover-foreground: oklch(0.955 0.022 80);
+  --primary: oklch(0.81 0.145 66);
+  --primary-foreground: oklch(0.23 0.07 30);
+  --secondary: oklch(0.31 0.075 300);
+  --secondary-foreground: oklch(0.955 0.022 80);
+  --muted: oklch(0.285 0.065 292);
+  --muted-foreground: oklch(0.785 0.04 310);
+  --accent: oklch(0.355 0.085 330);
+  --accent-foreground: oklch(0.95 0.045 75);
+  --destructive: oklch(0.72 0.17 20);
+  --destructive-foreground: oklch(0.2 0.06 20);
+  --border: oklch(0.385 0.07 300);
+  --input: oklch(0.43 0.075 300);
+  --ring: oklch(0.81 0.145 66);
+  --mastery-new: #8a4a3f;
+  --mastery-learning: #e07a3f;
+  --mastery-mastered: #ffc56b;
+  --viz-vocab: #5fa0ff;
+  --viz-expression: #3bb547;
+  --viz-drawings: #a597f2;
+  --design-glow: rgb(255 170 80 / 0.2);
+}
+
+html[data-design="lanterns"] {
+  --font-heading: "Philosopher", var(--font-inter), var(--font-noto-sc), serif;
+}
+html[data-design="lanterns"] body {
+  /* Dawn: the last blue of the night over a peach horizon. */
+  background-image: linear-gradient(to bottom, #c3cdf0 0%, #e7d3ea 34%, #ffdcc4 68%, #ffc9ae 100%);
+  background-attachment: fixed;
+}
+html.dark[data-design="lanterns"] body {
+  background-image: linear-gradient(to bottom, #0d0a26 0%, #1b1240 45%, #3a1a52 78%, #5b2350 100%);
+}
+html[data-design="lanterns"] :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-size-adjust: 0.53;
+  letter-spacing: 0;
+}
+/* Titles set straight on the sky keep a halo of it, whatever flies behind. */
+html[data-design="lanterns"] main :is(h1, h2, p, label, dt, dd, a) {
+  text-shadow: 0 0 10px var(--design-halo), 0 0 22px var(--design-halo);
+}
+html[data-design="lanterns"] :is(.bg-card, .bg-popover, .bg-primary, .bg-muted, .bg-accent, .border-2, [data-slot="button"]) :is(h1, h2, h3, p, label, dt, dd, a),
+html[data-design="lanterns"] main :is(a, p):is(.bg-card, .bg-primary, [data-slot="button"]) {
+  text-shadow: none;
+}
+html[data-design="lanterns"] {
+  --design-halo: rgb(255 236 224 / 0.9);
+}
+html.dark[data-design="lanterns"] {
+  --design-halo: rgb(20 12 48 / 0.95);
+}
+html.dark[data-design="lanterns"] main h1 {
+  text-shadow: 0 0 10px var(--design-halo), 0 0 34px rgb(255 178 92 / 0.55);
+}
+html[data-design="lanterns"] header.sticky {
+  background-color: color-mix(in oklch, var(--background) 82%, transparent);
+}
+/* A card is a paper screen: the pointer carries a light behind it (--lx / --ly, set by the scene). */
+html[data-design="lanterns"] .bg-card.border:is(.rounded-xl, .rounded-2xl, .rounded-3xl) {
+  background-color: color-mix(in oklch, var(--card) 96%, transparent);
+  background-image: radial-gradient(circle 260px at var(--lx, -400px) var(--ly, -400px), var(--design-glow), transparent);
+  background-attachment: fixed;
+  border-color: color-mix(in oklch, var(--primary) 30%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary) 8%, transparent), 0 18px 50px -24px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+html[data-design="lanterns"] section.border-t {
+  background-color: color-mix(in oklch, var(--background) 55%, transparent);
+}
+/* The main button is a lit lantern. */
+html[data-design="lanterns"] [data-slot="button"][data-variant="default"] {
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.38) 48%, transparent 64%), linear-gradient(to top, rgb(255 214 140 / 0.42), transparent 70%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 130% 0, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 22px -4px color-mix(in oklch, var(--primary) 70%, transparent);
+}
+html[data-design="lanterns"]:not(.dark) [data-slot="button"][data-variant="outline"]:not(:hover, .bg-primary) {
+  background-color: var(--card);
+}
+@media (hover: hover) {
+  html[data-design="lanterns"]:not([data-motion="off"]) [data-slot="button"][data-variant="default"] {
+    transition: background-position 700ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 150ms;
+  }
+  html[data-design="lanterns"]:not([data-motion="off"]) [data-slot="button"][data-variant="default"]:hover {
+    background-position: -60% 0, 0 0;
+  }
+}
+/* Keyboard focus keeps its ring, drawn as an outline since the shadow is taken. */
+html[data-design="lanterns"] [data-slot="button"][data-variant="default"]:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ Shared */
+
+/* Answers to choose from, set straight on the page: on paper, never on the scenery. The coloured
+   ones (chosen, right, wrong) keep their colour over a blurred scenery. */
+html:is([data-design="pixel"], [data-design="lanterns"]) main .border-2:is(.rounded-lg, .rounded-xl, .rounded-2xl):not(.bg-card *, .bg-card) {
+  backdrop-filter: blur(14px);
+  text-shadow: none;
+}
+html:is([data-design="pixel"], [data-design="lanterns"]) main .border-2:is(.rounded-lg, .rounded-xl, .rounded-2xl):not(.bg-card *, .bg-card, [class*=" bg-"], :hover) {
+  background-color: var(--card);
+}
+
+/* "Moving scenery" switched off in Settings, or motion reduced on the device. */
+html[data-motion="off"] body::after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-design] body::after {
+    animation: none !important;
+  }
+}
+/* On paper, no scenery. */
+@media print {
+  html[data-design] body::before,
+  html[data-design] body::after {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Previews (Settings) */
+
+.design-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 148px;
+  overflow: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.design-preview-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(68%, 210px);
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+.design-preview-button {
+  display: block;
+  width: 56px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--primary);
+}
+.design-preview-porcelain::before,
+.design-preview-porcelain::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 11px;
+  background: var(--primary);
+  opacity: 0.6;
+  mask: url("/designs/meander.svg") repeat-x left top;
+}
+.design-preview-porcelain::after {
+  inset: auto 0 0;
+  height: 40px;
+  opacity: 0.3;
+  mask: url("/designs/sea.svg") repeat-x center top;
+}
+.design-preview-porcelain .design-preview-card {
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  outline: 1px solid var(--design-line);
+  outline-offset: -5px;
+}
+.design-preview-porcelain .design-preview-button {
+  border-radius: 99px;
+}
+.design-preview-pixel {
+  background-image: url("/designs/wall-day.svg"), url("/designs/clouds.svg");
+  background-repeat: repeat-x;
+  background-position: -60px 100%, -30px -10px;
+  background-size: 560px auto, 640px auto;
+}
+.dark .design-preview-pixel {
+  background-image: url("/designs/wall-night.svg"), url("/designs/stars.svg");
+}
+.design-preview-pixel .design-preview-card,
+.design-preview-pixel .design-preview-button {
+  border: 0;
+  border-radius: 0;
+  box-shadow: -3px 0 0 0 var(--design-ink), 3px 0 0 0 var(--design-ink), 0 -3px 0 0 var(--design-ink), 0 3px 0 0 var(--design-ink);
+}
+.design-preview-lanterns {
+  background-image: url("/designs/lanterns.svg"), linear-gradient(to bottom, #c3cdf0, #e7d3ea 40%, #ffdcc4 75%, #ffc9ae);
+  background-position: center;
+  background-size: cover;
+}
+.dark .design-preview-lanterns {
+  background-image: url("/designs/lanterns.svg"), linear-gradient(to bottom, #0d0a26, #1b1240 45%, #3a1a52 80%, #5b2350);
+}
+.design-preview-lanterns .design-preview-button {
+  box-shadow: 0 0 12px color-mix(in oklch, var(--primary) 75%, transparent);
+}

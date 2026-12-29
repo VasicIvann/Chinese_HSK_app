@@ -2,11 +2,21 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_SC } from "next/font/google";
 import { Toaster } from "sonner";
 
+import { DESIGN_SCRIPT } from "@/lib/design-script";
 import { Providers } from "@/components/providers";
 import { LEGAL } from "@/lib/legal";
 import { cn } from "@/lib/utils";
 
+// Typefaces of the designs (Settings): the files are only downloaded by the pages that use them.
+import "@fontsource-variable/alegreya";
+import "@fontsource/alegreya-sans/400.css";
+import "@fontsource/alegreya-sans/500.css";
+import "@fontsource/alegreya-sans/700.css";
+import "@fontsource/jersey-10";
+import "@fontsource/philosopher/700.css";
+
 import "./globals.css";
+import "./designs.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -69,6 +79,8 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Before anything is painted, so the chosen design never appears late. */}
+        <script dangerouslySetInnerHTML={{ __html: DESIGN_SCRIPT }} />
         <Providers>{children}</Providers>
         <Toaster richColors position="top-center" />
       </body>
