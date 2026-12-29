@@ -17,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/client";
 import { getQuizzes } from "@/lib/api/endpoints";
 import { PROGRESS_KEY, putProfile } from "@/lib/api/progress";
+import { countSignup } from "@/lib/api/site";
 import type { DailyGoal, HskLevel } from "@/lib/api/types";
 import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
 import { messages, useT } from "@/lib/i18n";
@@ -102,6 +103,12 @@ export function WelcomePage() {
   const settings = useStudySettings();
   const { data: progress } = useProgress();
   const quizzes = useQuery({ queryKey: ["quizzes", version], queryFn: () => getQuizzes(version) });
+
+  // Every new account passes here once, whether it was made by e-mail or with Google.
+  const { onboarding } = settings;
+  useEffect(() => {
+    if (onboarding) countSignup();
+  }, [onboarding]);
 
   const [step, setStep] = useState(1);
   const [pickedLevel, setLevel] = useState<HskLevel | null>(null);

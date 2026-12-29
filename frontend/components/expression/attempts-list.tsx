@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getAttempts } from "@/lib/api/endpoints";
 import type { ExpressionAttemptItem } from "@/lib/api/types";
 import { useLocale, useTr } from "@/lib/i18n";
+import { serverDate } from "@/lib/utils";
 
 export function AttemptsList({ limit = 5 }: { limit?: number }) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -34,7 +35,7 @@ export function AttemptsList({ limit = 5 }: { limit?: number }) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <History className="h-5 w-5 text-primary" />
-          {t("Recent texts", "Dernières productions")}
+          {t("Recent texts", "Derniers textes")}
         </CardTitle>
         <CardDescription>
           {t(`Your last ${Math.min(limit, query.data.length)} corrections.`, `Tes ${Math.min(limit, query.data.length)} dernières corrections.`)}
@@ -69,7 +70,7 @@ export function AttemptsList({ limit = 5 }: { limit?: number }) {
                   animate={{ opacity: 1, height: "auto" }}
                   className="border-t border-border p-3 text-sm"
                 >
-                  <p className="text-xs text-muted-foreground">{t("Your text", "Ta production")}</p>
+                  <p className="text-xs text-muted-foreground">{t("Your text", "Ton texte")}</p>
                   <p className="hanzi mt-1 text-base">{attempt.user_text}</p>
                   {attempt.correction.corrected_version && (
                     <>
@@ -78,7 +79,7 @@ export function AttemptsList({ limit = 5 }: { limit?: number }) {
                     </>
                   )}
                   <p className="mt-3 text-xs text-muted-foreground">
-                    {new Date(attempt.created_at).toLocaleString(locale)}
+                    {serverDate(attempt.created_at).toLocaleString(locale)}
                     {" · "}
                     {attempt.tokens_input + attempt.tokens_output} tokens
                   </p>

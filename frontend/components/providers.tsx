@@ -4,7 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode, useEffect, useState } from "react";
 import { ThemeProvider } from "next-themes";
 
+import { FeedbackHost } from "@/components/feedback/feedback";
 import { ServerStatusBanner } from "@/components/server-status-banner";
+import { VisitCounter } from "@/components/visit-counter";
 import { AuthProvider } from "@/lib/auth/auth-context";
 import { LanguageProvider } from "@/lib/i18n";
 import { initMonitoring } from "@/lib/monitoring";
@@ -40,7 +42,9 @@ export function Providers({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <LanguageProvider>
           <ServerStatusBanner />
+          <VisitCounter />
           <AuthProvider>{children}</AuthProvider>
+          <FeedbackHost />
         </LanguageProvider>
       </QueryClientProvider>
     </ThemeProvider>

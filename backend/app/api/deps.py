@@ -11,8 +11,9 @@ from app.core.monitoring import tag_user
 from app.core.language import tr
 from app.core.rate_limit import check as rate_limit_check
 from app.core.security import JWTError, decode_access_token
-from app.db.session import get_db
+from app.db.session import get_db, release
 from app.models import User
+from app.services import ai_budget
 from app.services.auth_service import get_user_by_id
 from app.services.expression_service import get_daily_usage
 
@@ -117,6 +118,17 @@ def enforce_quota(kind: str):
                     "t'avons envoyé (regarde aussi dans les spams).",
                 ),
             )
+        # The day's budget for the whole site; the admin can still check that things work.
+        if not is_admin(user) and ai_budget.exhausted(db):
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=tr(
+                    "AI corrections and generated exercises are very busy today and are paused until tomorrow. "
+                    "Everything else works as usual.",
+                    "Les corrections et les exercices générés par IA sont très demandés aujourd'hui : ils "
+                    "reprendront demain. Tout le reste fonctionne normalement.",
+                ),
+            )
         limit = daily_quota(user, kind)
         if limit <= 0:
             return user
@@ -129,6 +141,8 @@ def enforce_quota(kind: str):
                     f"Quota quotidien atteint ({usage.count}/{limit}). Réessaie demain.",
                 ),
             )
+        # The answer of Claude takes seconds: do not keep a database connection meanwhile.
+        release(db)
         return user
 
     return _check

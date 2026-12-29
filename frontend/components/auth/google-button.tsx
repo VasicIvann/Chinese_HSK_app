@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { ApiError } from "@/lib/api/client";
@@ -50,6 +50,11 @@ const M = messages({
   fr: { or: "ou", welcome: "Connecté avec Google.", failed: "La connexion avec Google a échoué. Réessaie." },
 });
 
+/** Google refuses to sign in inside the browsers of these apps ("disallowed_useragent"). */
+export function inAppBrowser(userAgent: string): boolean {
+  return /LinkedInApp|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(userAgent);
+}
+
 /** "Continue with Google", above the e-mail form of the sign-in and sign-up pages. */
 export function GoogleSignIn() {
   const t = useT(M);
@@ -57,6 +62,8 @@ export function GoogleSignIn() {
   const router = useRouter();
   const { setSession } = useAuth();
   const container = useRef<HTMLDivElement | null>(null);
+  // Blocked by the network (China), an extension or an app's browser: only the e-mail form is left.
+  const [unavailable, setUnavailable] = useState(false);
 
   const mutation = useMutation({
     mutationFn: (credential: string) => postGoogleSignIn(credential, language),
@@ -72,7 +79,7 @@ export function GoogleSignIn() {
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID || !container.current) return;
     let cancelled = false;
-    loadGoogle()
+    (inAppBrowser(navigator.userAgent) ? Promise.reject(new Error("in-app browser")) : loadGoogle())
       .then((google) => {
         if (cancelled || !container.current) return;
         google.initialize({
@@ -91,13 +98,13 @@ export function GoogleSignIn() {
           locale: language,
         });
       })
-      .catch(() => undefined); // blocked by the network or an extension: the e-mail form still works
+      .catch(() => !cancelled && setUnavailable(true));
     return () => {
       cancelled = true;
     };
   }, [language, signIn]);
 
-  if (!GOOGLE_CLIENT_ID) return null;
+  if (!GOOGLE_CLIENT_ID || unavailable) return null;
   return (
     <div className="mb-6 space-y-6">
       <div ref={container} className="flex min-h-[44px] justify-center" aria-busy={mutation.isPending} />

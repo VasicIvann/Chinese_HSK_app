@@ -181,7 +181,7 @@ describe("QuizSetup", () => {
     expect(await screen.findByRole("radio", { name: "HSK 2.0" })).toHaveAttribute("aria-checked", "true");
     await waitFor(() => expect(getQuizzes).toHaveBeenCalledWith("2.0"));
     await waitFor(() => expect(screen.queryByRole("button", { name: "HSK 3" })).toBeNull());
-    expect(screen.getByText(/examens jusqu'au 7 novembre 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/ne l'utilise plus depuis novembre 2026/)).toBeInTheDocument();
 
     // The 3.0 selection does not leak into 2.0.
     expect(screen.getByRole("button", { name: "HSK 1" })).toHaveAttribute("aria-pressed", "false");

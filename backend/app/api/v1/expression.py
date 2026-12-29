@@ -158,6 +158,8 @@ def _stream_correction_response(
             db.commit()
             return
 
+        db.commit()  # Claude takes seconds: no database connection meanwhile
+
         accumulated_input = 0
         accumulated_output = 0
         correction: dict | None = None
@@ -221,6 +223,12 @@ def _stream_correction_response(
             "persisted",
             {"attempt_id": attempt.id, "relearned_count": relearned},
         )
+    except GeneratorExit:
+        # Page closed before the end: Claude was called, so it counts in the user's quota.
+        db.rollback()
+        expression_service.increment_daily_usage(db, user_id=user_id, kind="expression_correction")
+        db.commit()
+        raise
     except Exception as exc:  # pragma: no cover - defensive
         db.rollback()
         yield _sse("error", {"message": tr(f"Server error: {exc}", f"Erreur serveur : {exc}")})

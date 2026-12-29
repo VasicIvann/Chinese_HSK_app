@@ -11,7 +11,7 @@ from app.core.language import current_language, tr
 from app.core.rate_limit import client_ip, rate_limit
 from app.core.security import create_access_token, hash_password
 from app.core.utc import utcnow
-from app.db.session import get_db
+from app.db.session import get_db, release
 from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, TokenResponse, UserPublic
 from app.schemas.auth import ForgotPasswordRequest, GoogleSignInRequest, ResetPasswordRequest, TokenRequest
@@ -80,8 +80,9 @@ def register(
         db.commit()
 
     background.add_task(email_service.send, email_service.verification_email(user, payload.locale))
-    token = create_access_token(subject=user.id)
-    return TokenResponse(access_token=token, user=public_user(user))
+    answer = TokenResponse(access_token=create_access_token(subject=user.id), user=public_user(user))
+    release(db)  # the e-mail leaves before the session is closed
+    return answer
 
 
 @router.post(
@@ -147,6 +148,7 @@ def verify_email(payload: TokenRequest, db: Session = Depends(get_db)) -> UserPu
 )
 def resend_verification(
     background: BackgroundTasks,
+    db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
     _: None = Depends(rate_limit("email")),
 ) -> Response:
@@ -154,6 +156,7 @@ def resend_verification(
         background.add_task(
             email_service.send, email_service.verification_email(current_user, current_language())
         )
+        release(db)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -173,6 +176,7 @@ def forgot_password(
     user = db.execute(select(User).where(User.email == payload.email.strip().lower())).scalars().first()
     if user is not None:
         background.add_task(email_service.send, email_service.reset_email(user, current_language()))
+        release(db)
     # Same answer either way: the form must not reveal who has an account.
     return {"status": "sent"}
 

@@ -48,9 +48,9 @@ export function CorrectionView({ isStreaming, tokensReceived, correction, relear
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="font-medium">{t("Claude is reading your text…", "Claude analyse ta production…")}</p>
+              <p className="font-medium">{t("Claude is reading your text…", "Claude lit ton texte…")}</p>
               <p className="text-xs text-muted-foreground">
-                {t(`${tokensReceived} tokens received`, `${tokensReceived} tokens reçus`)}
+                {tokensReceived > 0 ? t("The correction is being written…", "La correction s'écrit…") : t("About ten seconds.", "Une dizaine de secondes.")}
               </p>
             </CardContent>
           </Card>
@@ -101,8 +101,8 @@ export function CorrectionView({ isStreaming, tokensReceived, correction, relear
                   <RefreshCw className="h-4 w-4" />
                   <span>
                     {t(
-                      `${relearnedCount} word${relearnedCount > 1 ? "s" : ""} put back into your SRS review queue.`,
-                      `${relearnedCount} mot${relearnedCount > 1 ? "s" : ""} ré-injecté${relearnedCount > 1 ? "s" : ""} dans ta file de révision SRS.`
+                      `${relearnedCount} word${relearnedCount > 1 ? "s" : ""} put back into your reviews.`,
+                      `${relearnedCount} mot${relearnedCount > 1 ? "s" : ""} remis dans tes révisions.`
                     )}
                   </span>
                 </div>
@@ -142,7 +142,7 @@ export function CorrectionView({ isStreaming, tokensReceived, correction, relear
               ) : (
                 <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>{t("No mistakes found. Nice work.", "Aucune erreur détectée. Belle production.")}</span>
+                  <span>{t("No mistakes found. Nice work.", "Aucune erreur détectée. Bravo.")}</span>
                 </div>
               )}
 

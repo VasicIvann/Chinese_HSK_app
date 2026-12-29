@@ -24,7 +24,7 @@ from urllib.parse import quote
 from jose import JWTError, jwt
 
 from app.core.config import get_settings
-from app.models import User
+from app.models import Feedback, User
 
 log = logging.getLogger(__name__)
 
@@ -163,6 +163,18 @@ def reset_email(user: User, language: str) -> Email:
 
 # --- sending ----------------------------------------------------------------------------
 
+def feedback_notice(feedback: Feedback, address: str) -> Email:
+    """Tells the administrator that someone wrote (in French: only he reads it)."""
+    kind = {"idea": "une idée", "problem": "un problème", "praise": "un avis positif"}.get(feedback.kind, "un message")
+    lines = [f"Quelqu'un a envoyé {kind} depuis la page {feedback.page or '?'} :", feedback.message]
+    if feedback.email:
+        lines.append(f"Réponse possible à : {feedback.email}")
+    url = f"{get_settings().FRONTEND_URL.rstrip('/')}/admin"
+    footer = "Tu reçois cet e-mail parce que ton adresse est administratrice de HSK Trainer."
+    text = "\n\n".join([*lines, url, footer])
+    return Email(address, f"HSK Trainer : {kind}", text, _layout(lines, "Ouvrir l'admin", url, footer))
+
+
 # Last e-mails "sent" without a key: read by the tests, handy in local development.
 outbox: list[Email] = []
 
@@ -202,6 +214,7 @@ __all__ = [
     "Email",
     "InvalidLinkError",
     "check_token_user",
+    "feedback_notice",
     "make_token",
     "outbox",
     "read_token",

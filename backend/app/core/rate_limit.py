@@ -45,6 +45,9 @@ LIMITS: dict[str, Limit] = {
     # Calls that cost Claude credits, all accounts of one IP together (fresh accounts
     # created to get around the per-account daily quotas).
     "claude": Limit(150, 3600),
+    # Page views counted, and messages from the feedback form.
+    "visits": Limit(120, 60),
+    "feedback": Limit(5, 3600),
 }
 
 

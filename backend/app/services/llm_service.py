@@ -24,6 +24,7 @@ from anthropic import Anthropic, APIError
 
 from app.core.config import get_settings
 from app.core.language import current_language, tr
+from app.services import ai_budget
 from app.services import llm_prompts_en as EN
 
 LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
@@ -146,7 +147,17 @@ def _get_client() -> Anthropic:
                 "Aucune clé API Anthropic configurée. Ajoutez ANTHROPIC_API_KEY dans l'environnement.",
             )
         )
-    return Anthropic(api_key=api_key)
+    # Default: 10 minutes and 2 retries. A learner does not wait that long.
+    return Anthropic(api_key=api_key, timeout=90.0, max_retries=1)
+
+
+def _create(client: Anthropic, **kwargs: Any) -> Any:
+    """`messages.create`, counted in the day's budget even when the answer is not usable."""
+    message = client.messages.create(**kwargs)
+    ai_budget.spend(
+        int(getattr(message.usage, "input_tokens", 0) or 0), int(getattr(message.usage, "output_tokens", 0) or 0)
+    )
+    return message
 
 
 def _english() -> bool:
@@ -179,7 +190,8 @@ def generate_subject(level: int, theme: str | None = None) -> tuple[dict[str, An
         user_msg += " Génère un sujet adapté."
 
     try:
-        message = client.messages.create(
+        message = _create(
+            client,
             model=get_model_id(),
             max_tokens=300,
             system=[
@@ -248,7 +260,8 @@ def generate_example(
         user_msg += "Génère un exemple."
 
     try:
-        message = client.messages.create(
+        message = _create(
+            client,
             model=get_model_id(),
             max_tokens=700,
             system=[
@@ -331,6 +344,11 @@ def stream_correction(
             final = stream.get_final_message()
             input_tokens = int(getattr(final.usage, "input_tokens", 0) or 0)
             output_tokens = int(getattr(final.usage, "output_tokens", 0) or 0)
+            ai_budget.spend(input_tokens, output_tokens)
+    except GeneratorExit:
+        # The page was closed before the end: what was written so far is still paid for.
+        ai_budget.spend(len(user_payload) + 1500, len(accumulated_text))
+        raise
     except APIError as exc:
         yield StreamEvent(type="error", data={"message": str(exc)})
         return
@@ -576,7 +594,8 @@ def generate_exercises(
             user_msg += "Déjà utilisés (ne pas répéter) :\n" + "\n".join(f"- {a}" for a in avoid[:30]) + "\n"
         vocab_block = f"Vocabulaire autorisé (HSK {version}, niveaux 1 à {level}) :\n" + "、".join(vocabulary)
     try:
-        message = client.messages.create(
+        message = _create(
+            client,
             model=get_model_id(),
             max_tokens=6000,
             system=[
@@ -621,7 +640,8 @@ def check_sentence(*, word: str, sentence: str, level: int, meaning: str | None 
         word_line = f"Mot imposé : {word}" + (f" (sens : {meaning})" if meaning else "")
         prompt, content = SENTENCE_CHECK_PROMPT, f"Niveau : HSK {level}\n{word_line}\nPhrase : {sentence}"
     try:
-        message = client.messages.create(
+        message = _create(
+            client,
             model=get_model_id(),
             max_tokens=700,
             system=[{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}],
@@ -675,7 +695,8 @@ def check_structure(*, structure: str, sentence: str, level: int, meaning: str |
         line = f"Structure imposée : {structure}" + (f" (sens : {meaning})" if meaning else "")
         prompt, content = STRUCTURE_CHECK_PROMPT, f"Examen visé : HSK {level}\n{line}\nPhrase : {sentence}"
     try:
-        message = client.messages.create(
+        message = _create(
+            client,
             model=get_model_id(),
             max_tokens=800,
             system=[{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}],
@@ -749,7 +770,8 @@ def generate_classifier_sentences(
             user_msg += "Déjà utilisées (ne pas répéter) :\n" + "\n".join(f"- {a}" for a in avoid[:40]) + "\n"
         vocab_block = f"Vocabulaire autorisé (HSK {version}, niveaux 1 à {level}) :\n" + "、".join(vocabulary)
     try:
-        message = client.messages.create(
+        message = _create(
+            client,
             model=get_model_id(),
             max_tokens=3000,
             system=[

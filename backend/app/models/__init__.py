@@ -16,6 +16,7 @@ from app.models.progress import UserAchievement, UserAvatar, UserDailyActivity, 
 from app.models.quiz import Entry, Quiz, QuizEntry
 from app.models.review import ReviewLog
 from app.models.saved_word import SavedWord
+from app.models.site import Feedback, SiteCounter
 from app.models.user import User, UserSetting
 
 __all__ = [
@@ -23,11 +24,13 @@ __all__ = [
     "Entry",
     "ExerciseResult",
     "ExpressionAttempt",
+    "Feedback",
     "GeneratedExercise",
     "Quiz",
     "QuizEntry",
     "ReviewLog",
     "SavedWord",
+    "SiteCounter",
     "User",
     "UserAchievement",
     "UserAvatar",

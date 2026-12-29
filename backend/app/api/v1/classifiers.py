@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import enforce_quota, get_current_user, quota_remaining
 from app.api.v1.exercises import _llm_ready, _version
-from app.db.session import get_db
+from app.db.session import get_db, release
 from app.models import User
 from app.services import classifier_service, exercise_service, expression_service, llm_service
 from app.services.content_i18n import localize
@@ -78,6 +78,7 @@ def post_generate(
     if payload.hanzi and payload.hanzi not in known:
         raise HTTPException(status.HTTP_404_NOT_FOUND, tr(f"Measure word outside the level: {payload.hanzi}.", f"Classificateur hors du niveau : {payload.hanzi}."))
     _llm_ready()
+    release(db)  # Claude takes seconds: no database connection meanwhile
     try:
         raw_items, usage = llm_service.generate_classifier_sentences(
             version=version,

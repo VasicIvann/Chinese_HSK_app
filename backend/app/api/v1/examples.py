@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import enforce_quota, get_current_user, quota_remaining
-from app.db.session import get_db
+from app.db.session import get_db, release
 from app.models import User
 from app.schemas import ExampleGenerateRequest, ExampleGenerateResponse, WordExampleItem
 from app.services import example_service, expression_service, llm_service
@@ -56,6 +56,7 @@ def post_generate_example(
         )
 
     previous = example_service.list_examples(db, user_id=user.id, entry_id=entry.id, limit=10)
+    release(db)  # Claude takes seconds: no database connection meanwhile
     try:
         example, usage = llm_service.generate_example(
             hanzi=entry.hanzi,

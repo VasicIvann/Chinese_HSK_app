@@ -27,6 +27,7 @@ import { getAccountOverview } from "@/lib/api/endpoints";
 import { getStudyStats } from "@/lib/api/stats";
 import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
 import { messages, useLocale, useT } from "@/lib/i18n";
+import { serverDate } from "@/lib/utils";
 
 const M = messages({
   en: {
@@ -148,7 +149,7 @@ export default function AccountPage() {
     value: p.score,
   }));
 
-  const joined = new Date(profile.joined_at).toLocaleDateString(locale, {
+  const joined = serverDate(profile.joined_at).toLocaleDateString(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",

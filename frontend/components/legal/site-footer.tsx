@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { FeedbackButton } from "@/components/feedback/feedback";
 import { messages, useLanguage, useT } from "@/lib/i18n";
 import { FREE_RESOURCES } from "@/lib/public/links";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,7 @@ export function SiteFooter({ className }: { className?: string }) {
       </nav>
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-muted-foreground sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div className="space-y-2">
+          <FeedbackButton className="mb-3" />
           <p>© {new Date().getFullYear()} HSK Trainer</p>
           <nav aria-label={t.links} className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/privacy" className="underline-offset-4 hover:text-foreground hover:underline">
@@ -68,19 +70,22 @@ export function SiteFooter({ className }: { className?: string }) {
 export function AppFooterLinks() {
   const t = useT(M);
   return (
-    <nav
-      aria-label={t.links}
-      className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-4 gap-y-1 px-4 py-6 text-xs text-muted-foreground"
-    >
-      <Link href="/privacy" className="hover:text-foreground hover:underline">
-        {t.privacy}
-      </Link>
-      <Link href="/terms" className="hover:text-foreground hover:underline">
-        {t.terms}
-      </Link>
-      <Link href="/legal" className="hover:text-foreground hover:underline">
-        {t.notice}
-      </Link>
-    </nav>
+    <footer className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-6">
+      <FeedbackButton />
+      <nav
+        aria-label={t.links}
+        className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
+      >
+        <Link href="/privacy" className="hover:text-foreground hover:underline">
+          {t.privacy}
+        </Link>
+        <Link href="/terms" className="hover:text-foreground hover:underline">
+          {t.terms}
+        </Link>
+        <Link href="/legal" className="hover:text-foreground hover:underline">
+          {t.notice}
+        </Link>
+      </nav>
+    </footer>
   );
 }

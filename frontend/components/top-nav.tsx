@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Menu, Settings, X } from "lucide-react";
+import { LogOut, Menu, MessageSquarePlus, Settings, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import { ProgressChips } from "@/components/progress/progress-chips";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { useIsAdmin } from "@/lib/api/admin";
+import { openFeedback } from "@/lib/api/site";
 import { useAuth } from "@/lib/auth/auth-context";
 import { messages, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ const M = messages({
     leaderboard: "Leaderboard",
     settings: "Settings",
     admin: "Admin",
+    feedback: "Give feedback",
     signOut: "Sign out",
     signIn: "Sign in",
     signUp: "Create an account",
@@ -46,6 +48,7 @@ const M = messages({
     leaderboard: "Classement",
     settings: "Réglages",
     admin: "Admin",
+    feedback: "Donner mon avis",
     signOut: "Se déconnecter",
     signIn: "Se connecter",
     signUp: "Créer un compte",
@@ -184,6 +187,18 @@ export function TopNav() {
                 </li>
               );
             })}
+            <li>
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  openFeedback();
+                }}
+                className="flex w-full items-center gap-2 rounded-md px-4 py-3 text-left text-base font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+              >
+                <MessageSquarePlus className="h-5 w-5" />
+                {t.feedback}
+              </button>
+            </li>
             <li>
               <button
                 onClick={handleSignOut}

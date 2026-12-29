@@ -326,20 +326,20 @@ def set_profile(
 # --- read models ------------------------------------------------------------------------
 
 
-def week_days(db: Session, progress: UserProgress, today: date) -> list[dict]:
-    """Monday→Sunday of the current week: whether each day had activity."""
+def week_xp(db: Session, progress: UserProgress, today: date) -> dict[date, int]:
+    """XP of each day of the current week, Monday→Sunday."""
     monday = today - timedelta(days=today.weekday())
-    active = set(
-        db.scalars(
-            select(UserDailyActivity.day).where(
+    days = [monday + timedelta(days=i) for i in range(7)]
+    stored = dict(
+        db.execute(
+            select(UserDailyActivity.day, UserDailyActivity.xp).where(
                 UserDailyActivity.user_id == progress.user_id,
-                UserDailyActivity.day >= monday,
-                UserDailyActivity.day <= monday + timedelta(days=6),
-                UserDailyActivity.xp > 0,
+                UserDailyActivity.day >= days[0],
+                UserDailyActivity.day <= days[-1],
             )
-        )
+        ).all()
     )
-    return [{"date": (monday + timedelta(days=i)).isoformat(), "active": (monday + timedelta(days=i)) in active} for i in range(7)]
+    return {day: int(stored.get(day) or 0) for day in days}
 
 
 def position_of(db: Session, progress: UserProgress) -> int | None:
@@ -361,6 +361,7 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
     progress = get_progress(db, user.id)
     today = local_today(progress.timezone, now)
     streak, done_today = live_streak(progress, today)
+    week = week_xp(db, progress, today)
     next_milestone = (streak // MILESTONE_EVERY + 1) * MILESTONE_EVERY
     return {
         "xp": progress.xp,
@@ -373,7 +374,7 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
             "today_done": done_today,
             "next_milestone": next_milestone,
             "next_milestone_xp": milestone_bonus(next_milestone),
-            "week": week_days(db, progress, today),
+            "week": [{"date": day.isoformat(), "active": xp > 0} for day, xp in week.items()],
         },
         "nickname": progress.nickname,
         "avatar_url": avatar_service.urls_for(db, [user.id]).get(user.id),
@@ -382,17 +383,10 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
         "hidden": progress.hidden,
         "timezone": progress.timezone,
         "position": position_of(db, progress),
-        "today_xp": _today_xp(db, progress, today),
+        "today_xp": min(week[today], DAILY_CAP),
         "daily_cap": DAILY_CAP,
         "daily_goal": get_daily_goal(db, user.id),
     }
-
-
-def _today_xp(db: Session, progress: UserProgress, today: date) -> int:
-    xp = db.scalar(
-        select(UserDailyActivity.xp).where(UserDailyActivity.user_id == progress.user_id, UserDailyActivity.day == today)
-    )
-    return min(int(xp or 0), DAILY_CAP)
 
 
 def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime | None = None) -> dict:

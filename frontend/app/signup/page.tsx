@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
+import { FeedbackButton } from "@/components/feedback/feedback";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -83,7 +84,7 @@ export default function SignUpPage() {
   });
 
   return (
-    <div className="flex min-h-full flex-1 items-center justify-center px-4 py-10">
+    <div className="flex min-h-full flex-1 flex-col items-center justify-center gap-6 px-4 py-10">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>{t.signUpTitle}</CardTitle>
@@ -177,6 +178,7 @@ export default function SignUpPage() {
           </p>
         </CardContent>
       </Card>
+      <FeedbackButton />
     </div>
   );
 }
