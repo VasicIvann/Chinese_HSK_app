@@ -7,7 +7,7 @@ Goal: a site that holds, tells what the post brought, and reads well for a first
 | Visits without cookies, sign-ups by source, funnel | `services/traffic_service.py`, `lib/api/site.ts`, Admin page |
 | "Give feedback" on every page | `components/feedback/`, table `feedback`, Admin page + e-mail (10 a day at most) |
 | Load | see below |
-| Daily spending limit for Claude | `services/ai_budget.py`, `AI_DAILY_BUDGET_USD` (3 by default, on Render) |
+| Daily spending limit for Claude | `services/ai_budget.py`, `AI_DAILY_BUDGET_USD` (0.5 dollar by default, can be set on Render) |
 | New user journey on a phone, in French | wording, results table, Google button hidden in apps' browsers, UTC dates |
 | Learners who passed | `frontend/lib/public/stories.ts`: real people only, with their agreement and own words |
 
