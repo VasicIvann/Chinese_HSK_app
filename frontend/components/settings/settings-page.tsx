@@ -14,6 +14,7 @@ import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { AvatarEditor, LeaderboardSettings } from "@/components/progress/profile-progress";
 import { useProgress } from "@/components/progress/progress-chips";
 import { SwitchTrack } from "@/components/quiz/quiz-setup";
+import { DesignMotionSwitch, DesignPicker } from "@/components/settings/design-picker";
 import { GoalPicker } from "@/components/settings/goal-picker";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -29,7 +30,7 @@ import { cn } from "@/lib/utils";
 const M = messages({
   en: {
     title: "Settings",
-    intro: "Saved on your account, except the theme, which stays on this device.",
+    intro: "Saved on your account, except the theme and the design, which stay on this device.",
     study: "Study",
     version: "HSK test",
     level: "Your level",
@@ -47,6 +48,8 @@ const M = messages({
     light: "Light",
     dark: "Dark",
     system: "Automatic",
+    design: "Design",
+    designHow: "Only the look changes: your progress, the exercises and the pages stay the same.",
     profile: "Profile",
     account: "Account",
     email: "E-mail",
@@ -61,7 +64,7 @@ const M = messages({
   },
   fr: {
     title: "Réglages",
-    intro: "Enregistrés sur ton compte, sauf le thème, qui reste sur cet appareil.",
+    intro: "Enregistrés sur ton compte, sauf le thème et le design, qui restent sur cet appareil.",
     study: "Étude",
     version: "Test HSK",
     level: "Ton niveau",
@@ -79,6 +82,8 @@ const M = messages({
     light: "Clair",
     dark: "Sombre",
     system: "Automatique",
+    design: "Design",
+    designHow: "Seule l'apparence change : ta progression, les exercices et les pages restent les mêmes.",
     profile: "Profil",
     account: "Compte",
     email: "E-mail",
@@ -153,6 +158,10 @@ export function SettingsPage() {
       <Section id="display" title={t.look}>
         <Row label={t.language} control={<LanguagePicker label={t.language} />} />
         <Row label={t.theme} control={<ThemePicker />} />
+        <Row label={t.design} how={t.designHow}>
+          <DesignPicker />
+          <DesignMotionSwitch />
+        </Row>
       </Section>
 
       <Section id="profile" title={t.profile}>

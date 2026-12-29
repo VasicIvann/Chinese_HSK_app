@@ -12,7 +12,9 @@
  * Couleurs cinabre inspirées des sceaux 印章 chinois traditionnels.
  */
 
-:root {
+/* data-design="simple" on an element: these colours again, inside another design (previews). */
+:root,
+[data-design="simple"] {
   /* Study stats: one fixed colour per tab (validated categorical order, light surface). */
   --viz-vocab: #2a78d6;
   --viz-listening: #eb6834;
@@ -57,7 +59,8 @@
   --mastery-mastered: #ba2d1f;
 }
 
-.dark {
+.dark,
+.dark [data-design="simple"] {
   /* Same hues stepped for the dark surface (validated). */
   --viz-vocab: #3987e5;
   --viz-listening: #d95926;

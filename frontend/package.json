@@ -12,6 +12,10 @@
     "gen:api": "openapi-typescript http://localhost:8000/openapi.json -o lib/api/generated.ts"
   },
   "dependencies": {
+    "@fontsource-variable/alegreya": "^6.0.1",
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/jersey-10": "^6.0.0",
+    "@fontsource/philosopher": "^6.0.1",
     "@hookform/resolvers": "^5.9.2",
     "@radix-ui/react-slot": "^1.5.3",
     "@sentry/browser": "^11.28.0",
