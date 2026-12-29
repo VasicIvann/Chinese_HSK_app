@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api/client";
+import type { GameCard } from "@/lib/api/game";
 
 export type RankKey =
   | "rat"
@@ -51,6 +52,8 @@ export type ProgressSummary = {
   daily_cap: number;
   /** XP the user aims at each day (Settings). */
   daily_goal: number;
+  /** Coins, and chests won that are still closed. */
+  game?: { coins: number; chests: number };
 };
 
 export type LeaderboardEntry = {
@@ -61,6 +64,8 @@ export type LeaderboardEntry = {
   rank: RankInfo;
   streak: number;
   is_me: boolean;
+  /** Card this learner chose to show. */
+  card?: Pick<GameCard, "key" | "hanzi" | "pinyin" | "rarity" | "meaning" | "level"> | null;
 };
 
 export type Leaderboard = { top: LeaderboardEntry[]; me: LeaderboardEntry | null; players: number };
@@ -81,7 +86,10 @@ export type AchievementKey =
   | "grammar"
   | "tones"
   | "expression"
-  | "drawings";
+  | "drawings"
+  | "speaking"
+  | "handwriting"
+  | "cards";
 
 export type Achievement = {
   key: AchievementKey;

@@ -1,8 +1,10 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { Coin } from "@/components/game/chest";
 import { useRankName } from "@/components/progress/rank";
 import { getProgress, onXp, PROGRESS_KEY, rankProgress, type ProgressSummary } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
@@ -15,6 +17,9 @@ const M = messages({
     toNext: (xp: string, name: string) => `${xp} XP to ${name}`,
     top: "Highest rank reached",
     capped: "Daily limit reached: XP counts again tomorrow.",
+    coins: (n: string) => `+${n} coins`,
+    open: "Open a chest",
+    see: "See my chests",
   },
   fr: {
     earned: "XP gagnés",
@@ -22,8 +27,14 @@ const M = messages({
     toNext: (xp: string, name: string) => `encore ${xp} XP avant ${name}`,
     top: "Rang le plus élevé atteint",
     capped: "Limite du jour atteinte : les XP comptent de nouveau demain.",
+    coins: (n: string) => `+${n} pièces`,
+    open: "Ouvrir un coffre",
+    see: "Voir mes coffres",
   },
 });
+
+/** Price of the bamboo basket (backend/app/services/game_service.py). */
+const CHEAPEST_CHEST = 150;
 
 /** Always the server's current total (the cached one may predate the last answers). */
 function useFreshProgress() {
@@ -124,6 +135,16 @@ export function SessionXp({
               : t.top}
           </p>
           {capped && <p className="text-xs text-muted-foreground">{t.capped}</p>}
+          {now?.game && (
+            <Link
+              href="/cards"
+              className="mt-1 flex min-h-11 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold shadow-sm transition-colors hover:bg-accent"
+            >
+              <Coin />
+              {gained > 0 && <span className="tabular-nums">{t.coins(fmt(gained))}</span>}
+              <span className="text-primary">{now.game.chests > 0 || now.game.coins >= CHEAPEST_CHEST ? t.open : t.see}</span>
+            </Link>
+          )}
         </>
       )}
     </div>

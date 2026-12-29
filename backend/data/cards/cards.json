@@ -1,0 +1,1518 @@
+{
+ "families": [
+  {
+   "key": "zodiac",
+   "hanzi": "生肖",
+   "pinyin": "shēngxiào",
+   "name": {
+    "en": "Zodiac",
+    "fr": "Zodiaque"
+   }
+  },
+  {
+   "key": "food",
+   "hanzi": "美食",
+   "pinyin": "měishí",
+   "name": {
+    "en": "Food",
+    "fr": "Cuisine"
+   }
+  },
+  {
+   "key": "nature",
+   "hanzi": "自然",
+   "pinyin": "zìrán",
+   "name": {
+    "en": "Nature",
+    "fr": "Nature"
+   }
+  },
+  {
+   "key": "arts",
+   "hanzi": "雅艺",
+   "pinyin": "yǎyì",
+   "name": {
+    "en": "Arts",
+    "fr": "Arts"
+   }
+  },
+  {
+   "key": "festivals",
+   "hanzi": "节日",
+   "pinyin": "jiérì",
+   "name": {
+    "en": "Festivals",
+    "fr": "Fêtes"
+   }
+  },
+  {
+   "key": "places",
+   "hanzi": "名胜",
+   "pinyin": "míngshèng",
+   "name": {
+    "en": "Places",
+    "fr": "Lieux"
+   }
+  },
+  {
+   "key": "myths",
+   "hanzi": "神话",
+   "pinyin": "shénhuà",
+   "name": {
+    "en": "Myths",
+    "fr": "Mythes"
+   }
+  },
+  {
+   "key": "idioms",
+   "hanzi": "成语",
+   "pinyin": "chéngyǔ",
+   "name": {
+    "en": "Idioms",
+    "fr": "Proverbes"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "key": "zodiac.rat",
+   "family": "zodiac",
+   "hanzi": "鼠",
+   "pinyin": "shǔ",
+   "rarity": "common",
+   "meaning": {
+    "en": "rat",
+    "fr": "rat"
+   },
+   "note": {
+    "en": "First of the twelve: in the legend it rode on the ox's back and jumped off at the finish line.",
+    "fr": "Premier des douze : dans la légende, il fait la course sur le dos du bœuf et saute juste avant l'arrivée."
+   }
+  },
+  {
+   "key": "zodiac.ox",
+   "family": "zodiac",
+   "hanzi": "牛",
+   "pinyin": "niú",
+   "rarity": "common",
+   "meaning": {
+    "en": "ox",
+    "fr": "bœuf"
+   },
+   "note": {
+    "en": "牛 also means \"awesome\" in everyday slang: 真牛!",
+    "fr": "牛 veut aussi dire « trop fort » dans la langue de tous les jours : 真牛 !"
+   }
+  },
+  {
+   "key": "zodiac.tiger",
+   "family": "zodiac",
+   "hanzi": "虎",
+   "pinyin": "hǔ",
+   "rarity": "rare",
+   "meaning": {
+    "en": "tiger",
+    "fr": "tigre"
+   },
+   "note": {
+    "en": "The lines on a tiger's forehead look like 王, \"king\".",
+    "fr": "Les rayures sur le front du tigre ressemblent à 王, « roi »."
+   }
+  },
+  {
+   "key": "zodiac.rabbit",
+   "family": "zodiac",
+   "hanzi": "兔",
+   "pinyin": "tù",
+   "rarity": "common",
+   "meaning": {
+    "en": "rabbit",
+    "fr": "lapin"
+   },
+   "note": {
+    "en": "A jade rabbit is said to live on the Moon, pounding medicine.",
+    "fr": "On raconte qu'un lapin de jade vit sur la Lune et y prépare des remèdes."
+   }
+  },
+  {
+   "key": "zodiac.dragon",
+   "family": "zodiac",
+   "hanzi": "龙",
+   "pinyin": "lóng",
+   "rarity": "epic",
+   "meaning": {
+    "en": "dragon",
+    "fr": "dragon"
+   },
+   "note": {
+    "en": "The only imaginary animal of the zodiac. It brings rain and good fortune.",
+    "fr": "Le seul animal imaginaire du zodiaque. Il apporte la pluie et la chance."
+   }
+  },
+  {
+   "key": "zodiac.snake",
+   "family": "zodiac",
+   "hanzi": "蛇",
+   "pinyin": "shé",
+   "rarity": "common",
+   "meaning": {
+    "en": "snake",
+    "fr": "serpent"
+   },
+   "note": {
+    "en": "Also nicknamed 小龙, \"little dragon\".",
+    "fr": "On le surnomme aussi 小龙, « petit dragon »."
+   }
+  },
+  {
+   "key": "zodiac.horse",
+   "family": "zodiac",
+   "hanzi": "马",
+   "pinyin": "mǎ",
+   "rarity": "rare",
+   "meaning": {
+    "en": "horse",
+    "fr": "cheval"
+   },
+   "note": {
+    "en": "马上, literally \"on horseback\", means \"right away\".",
+    "fr": "马上, mot à mot « à cheval », veut dire « tout de suite »."
+   }
+  },
+  {
+   "key": "zodiac.goat",
+   "family": "zodiac",
+   "hanzi": "羊",
+   "pinyin": "yáng",
+   "rarity": "common",
+   "meaning": {
+    "en": "goat, sheep",
+    "fr": "chèvre, mouton"
+   },
+   "note": {
+    "en": "Put 羊 over 大 and you get 美, \"beautiful\".",
+    "fr": "Pose 羊 sur 大 et tu obtiens 美, « beau »."
+   }
+  },
+  {
+   "key": "zodiac.monkey",
+   "family": "zodiac",
+   "hanzi": "猴",
+   "pinyin": "hóu",
+   "rarity": "common",
+   "meaning": {
+    "en": "monkey",
+    "fr": "singe"
+   },
+   "note": {
+    "en": "The Monkey King, 孙悟空, is the hero of Journey to the West.",
+    "fr": "Le Roi Singe, 孙悟空, est le héros du Voyage en Occident."
+   }
+  },
+  {
+   "key": "zodiac.rooster",
+   "family": "zodiac",
+   "hanzi": "鸡",
+   "pinyin": "jī",
+   "rarity": "common",
+   "meaning": {
+    "en": "rooster",
+    "fr": "coq"
+   },
+   "note": {
+    "en": "鸡 sounds almost like 吉, \"lucky\", so it appears in many paper cuts.",
+    "fr": "鸡 sonne presque comme 吉, « de bon augure » : on le voit souvent en papier découpé."
+   }
+  },
+  {
+   "key": "zodiac.dog",
+   "family": "zodiac",
+   "hanzi": "狗",
+   "pinyin": "gǒu",
+   "rarity": "common",
+   "meaning": {
+    "en": "dog",
+    "fr": "chien"
+   },
+   "note": {
+    "en": "Its measure word is 只: 一只狗.",
+    "fr": "Son classificateur est 只 : 一只狗."
+   }
+  },
+  {
+   "key": "zodiac.pig",
+   "family": "zodiac",
+   "hanzi": "猪",
+   "pinyin": "zhū",
+   "rarity": "common",
+   "meaning": {
+    "en": "pig",
+    "fr": "cochon"
+   },
+   "note": {
+    "en": "Put a pig (豕) under a roof (宀) and you get 家, \"home\".",
+    "fr": "Mets un cochon (豕) sous un toit (宀) : tu obtiens 家, « la maison »."
+   }
+  },
+  {
+   "key": "food.rice",
+   "family": "food",
+   "hanzi": "米饭",
+   "pinyin": "mǐfàn",
+   "rarity": "common",
+   "meaning": {
+    "en": "cooked rice",
+    "fr": "riz cuit"
+   },
+   "note": {
+    "en": "米 is the raw grain, 饭 the cooked meal.",
+    "fr": "米, c'est le grain cru ; 饭, le repas cuit."
+   }
+  },
+  {
+   "key": "food.noodles",
+   "family": "food",
+   "hanzi": "面条",
+   "pinyin": "miàntiáo",
+   "rarity": "common",
+   "meaning": {
+    "en": "noodles",
+    "fr": "nouilles"
+   },
+   "note": {
+    "en": "Long noodles are eaten on birthdays: long noodles, long life.",
+    "fr": "On mange de longues nouilles aux anniversaires : longues nouilles, longue vie."
+   }
+  },
+  {
+   "key": "food.egg",
+   "family": "food",
+   "hanzi": "鸡蛋",
+   "pinyin": "jīdàn",
+   "rarity": "common",
+   "meaning": {
+    "en": "egg",
+    "fr": "œuf"
+   },
+   "note": {
+    "en": "Red-dyed eggs announce the birth of a baby.",
+    "fr": "Des œufs teints en rouge annoncent la naissance d'un bébé."
+   }
+  },
+  {
+   "key": "food.baozi",
+   "family": "food",
+   "hanzi": "包子",
+   "pinyin": "bāozi",
+   "rarity": "common",
+   "meaning": {
+    "en": "steamed bun",
+    "fr": "petit pain farci"
+   },
+   "note": {
+    "en": "包 means \"to wrap\", which is exactly how it is made.",
+    "fr": "包 veut dire « envelopper » : c'est exactement comme ça qu'on le fait."
+   }
+  },
+  {
+   "key": "food.tofu",
+   "family": "food",
+   "hanzi": "豆腐",
+   "pinyin": "dòufu",
+   "rarity": "common",
+   "meaning": {
+    "en": "tofu",
+    "fr": "tofu"
+   },
+   "note": {
+    "en": "Made from soya milk that is curdled, then pressed.",
+    "fr": "Du lait de soja caillé, puis pressé."
+   }
+  },
+  {
+   "key": "food.tea",
+   "family": "food",
+   "hanzi": "茶",
+   "pinyin": "chá",
+   "rarity": "common",
+   "meaning": {
+    "en": "tea",
+    "fr": "thé"
+   },
+   "note": {
+    "en": "Two fingers tapped on the table say thank you to the person pouring.",
+    "fr": "Tapoter la table avec deux doigts remercie celui qui te sert."
+   }
+  },
+  {
+   "key": "food.dumpling",
+   "family": "food",
+   "hanzi": "饺子",
+   "pinyin": "jiǎozi",
+   "rarity": "rare",
+   "meaning": {
+    "en": "dumplings",
+    "fr": "raviolis"
+   },
+   "note": {
+    "en": "Their shape recalls old gold ingots: they are eaten for good fortune at New Year.",
+    "fr": "Leur forme rappelle les anciens lingots d'or : on en mange au Nouvel An pour la fortune."
+   }
+  },
+  {
+   "key": "food.hotpot",
+   "family": "food",
+   "hanzi": "火锅",
+   "pinyin": "huǒguō",
+   "rarity": "rare",
+   "meaning": {
+    "en": "hotpot",
+    "fr": "fondue chinoise"
+   },
+   "note": {
+    "en": "Literally \"fire pot\": everyone cooks their own food in the shared broth.",
+    "fr": "Mot à mot « marmite de feu » : chacun cuit ses morceaux dans le bouillon commun."
+   }
+  },
+  {
+   "key": "food.mooncake",
+   "family": "food",
+   "hanzi": "月饼",
+   "pinyin": "yuèbǐng",
+   "rarity": "rare",
+   "meaning": {
+    "en": "mooncake",
+    "fr": "gâteau de lune"
+   },
+   "note": {
+    "en": "Shared at the Mid-Autumn Festival, round like the full moon.",
+    "fr": "On le partage à la fête de la Mi-Automne, rond comme la pleine lune."
+   }
+  },
+  {
+   "key": "food.tanghulu",
+   "family": "food",
+   "hanzi": "糖葫芦",
+   "pinyin": "tánghúlu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "candied hawthorn skewer",
+    "fr": "brochette de fruits caramélisés"
+   },
+   "note": {
+    "en": "A winter street treat of northern China, traditionally made with hawthorn berries.",
+    "fr": "Une douceur d'hiver des rues du nord, faite à l'origine avec des baies d'aubépine."
+   }
+  },
+  {
+   "key": "food.zongzi",
+   "family": "food",
+   "hanzi": "粽子",
+   "pinyin": "zòngzi",
+   "rarity": "rare",
+   "meaning": {
+    "en": "rice dumpling in leaves",
+    "fr": "riz gluant en feuilles"
+   },
+   "note": {
+    "en": "Eaten at the Dragon Boat Festival in memory of the poet Qu Yuan.",
+    "fr": "On en mange à la fête des Bateaux-Dragons, en mémoire du poète Qu Yuan."
+   }
+  },
+  {
+   "key": "food.duck",
+   "family": "food",
+   "hanzi": "烤鸭",
+   "pinyin": "kǎoyā",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Peking duck",
+    "fr": "canard laqué"
+   },
+   "note": {
+    "en": "Beijing's great speciality: crisp skin, thin pancakes, spring onion.",
+    "fr": "La grande spécialité de Pékin : peau croustillante, fines crêpes, ciboule."
+   }
+  },
+  {
+   "key": "nature.mountain",
+   "family": "nature",
+   "hanzi": "山",
+   "pinyin": "shān",
+   "rarity": "common",
+   "meaning": {
+    "en": "mountain",
+    "fr": "montagne"
+   },
+   "note": {
+    "en": "One of the oldest characters: a drawing of three peaks.",
+    "fr": "L'un des plus vieux caractères : le dessin de trois sommets."
+   }
+  },
+  {
+   "key": "nature.water",
+   "family": "nature",
+   "hanzi": "水",
+   "pinyin": "shuǐ",
+   "rarity": "common",
+   "meaning": {
+    "en": "water",
+    "fr": "eau"
+   },
+   "note": {
+    "en": "As a component it becomes 氵, three drops, as in 河 \"river\".",
+    "fr": "Comme composant, il devient 氵, trois gouttes, comme dans 河 « rivière »."
+   }
+  },
+  {
+   "key": "nature.wind",
+   "family": "nature",
+   "hanzi": "风",
+   "pinyin": "fēng",
+   "rarity": "common",
+   "meaning": {
+    "en": "wind",
+    "fr": "vent"
+   },
+   "note": {
+    "en": "风景, \"wind and scenery\", is a landscape.",
+    "fr": "风景, mot à mot « vent et vue », c'est un paysage."
+   }
+  },
+  {
+   "key": "nature.rain",
+   "family": "nature",
+   "hanzi": "雨",
+   "pinyin": "yǔ",
+   "rarity": "common",
+   "meaning": {
+    "en": "rain",
+    "fr": "pluie"
+   },
+   "note": {
+    "en": "Drops under a cloud. It sits on top of 雪 \"snow\" and 雷 \"thunder\".",
+    "fr": "Des gouttes sous un nuage. On le retrouve en haut de 雪 « neige » et 雷 « tonnerre »."
+   }
+  },
+  {
+   "key": "nature.snow",
+   "family": "nature",
+   "hanzi": "雪",
+   "pinyin": "xuě",
+   "rarity": "common",
+   "meaning": {
+    "en": "snow",
+    "fr": "neige"
+   },
+   "note": {
+    "en": "瑞雪兆丰年: a good snowfall promises a good harvest.",
+    "fr": "瑞雪兆丰年 : une belle neige annonce une bonne récolte."
+   }
+  },
+  {
+   "key": "nature.star",
+   "family": "nature",
+   "hanzi": "星",
+   "pinyin": "xīng",
+   "rarity": "common",
+   "meaning": {
+    "en": "star",
+    "fr": "étoile"
+   },
+   "note": {
+    "en": "日 \"sun\" over 生 \"to be born\".",
+    "fr": "日 « soleil » au-dessus de 生 « naître »."
+   }
+  },
+  {
+   "key": "nature.bamboo",
+   "family": "nature",
+   "hanzi": "竹",
+   "pinyin": "zhú",
+   "rarity": "common",
+   "meaning": {
+    "en": "bamboo",
+    "fr": "bambou"
+   },
+   "note": {
+    "en": "It bends without breaking: an image of integrity.",
+    "fr": "Il plie sans rompre : une image de la droiture."
+   }
+  },
+  {
+   "key": "nature.moon",
+   "family": "nature",
+   "hanzi": "月",
+   "pinyin": "yuè",
+   "rarity": "common",
+   "meaning": {
+    "en": "moon, month",
+    "fr": "lune, mois"
+   },
+   "note": {
+    "en": "The same character says \"moon\" and \"month\".",
+    "fr": "Le même caractère dit « lune » et « mois »."
+   }
+  },
+  {
+   "key": "nature.lotus",
+   "family": "nature",
+   "hanzi": "莲花",
+   "pinyin": "liánhuā",
+   "rarity": "rare",
+   "meaning": {
+    "en": "lotus",
+    "fr": "lotus"
+   },
+   "note": {
+    "en": "It rises clean from the mud, a symbol of purity.",
+    "fr": "Il sort propre de la boue : un symbole de pureté."
+   }
+  },
+  {
+   "key": "nature.plum",
+   "family": "nature",
+   "hanzi": "梅花",
+   "pinyin": "méihuā",
+   "rarity": "rare",
+   "meaning": {
+    "en": "plum blossom",
+    "fr": "fleur de prunier"
+   },
+   "note": {
+    "en": "It flowers in the cold at the end of winter: courage.",
+    "fr": "Elle fleurit dans le froid, à la fin de l'hiver : le courage."
+   }
+  },
+  {
+   "key": "nature.panda",
+   "family": "nature",
+   "hanzi": "熊猫",
+   "pinyin": "xióngmāo",
+   "rarity": "epic",
+   "meaning": {
+    "en": "giant panda",
+    "fr": "panda géant"
+   },
+   "note": {
+    "en": "Literally \"bear cat\". It spends most of its day eating bamboo.",
+    "fr": "Mot à mot « ours-chat ». Il passe presque toute sa journée à manger du bambou."
+   }
+  },
+  {
+   "key": "nature.galaxy",
+   "family": "nature",
+   "hanzi": "银河",
+   "pinyin": "yínhé",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Milky Way",
+    "fr": "Voie lactée"
+   },
+   "note": {
+    "en": "The \"silver river\" that parts the two lovers of the Qixi legend.",
+    "fr": "La « rivière d'argent » qui sépare les deux amoureux de la légende de Qixi."
+   }
+  },
+  {
+   "key": "arts.brush",
+   "family": "arts",
+   "hanzi": "毛笔",
+   "pinyin": "máobǐ",
+   "rarity": "common",
+   "meaning": {
+    "en": "writing brush",
+    "fr": "pinceau"
+   },
+   "note": {
+    "en": "Animal hair in a bamboo handle: the first of the four treasures of the study.",
+    "fr": "Des poils dans un manche en bambou : le premier des quatre trésors du lettré."
+   }
+  },
+  {
+   "key": "arts.ink",
+   "family": "arts",
+   "hanzi": "墨",
+   "pinyin": "mò",
+   "rarity": "common",
+   "meaning": {
+    "en": "ink",
+    "fr": "encre"
+   },
+   "note": {
+    "en": "黑 \"black\" over 土 \"earth\": the ink stick is ground with water.",
+    "fr": "黑 « noir » sur 土 « terre » : on frotte le bâton d'encre avec de l'eau."
+   }
+  },
+  {
+   "key": "arts.paper",
+   "family": "arts",
+   "hanzi": "纸",
+   "pinyin": "zhǐ",
+   "rarity": "common",
+   "meaning": {
+    "en": "paper",
+    "fr": "papier"
+   },
+   "note": {
+    "en": "Paper was perfected in China nearly two thousand years ago.",
+    "fr": "Le papier a été perfectionné en Chine il y a près de deux mille ans."
+   }
+  },
+  {
+   "key": "arts.umbrella",
+   "family": "arts",
+   "hanzi": "伞",
+   "pinyin": "sǎn",
+   "rarity": "common",
+   "meaning": {
+    "en": "umbrella",
+    "fr": "parapluie"
+   },
+   "note": {
+    "en": "The character looks like what it means.",
+    "fr": "Le caractère ressemble à ce qu'il veut dire."
+   }
+  },
+  {
+   "key": "arts.fan",
+   "family": "arts",
+   "hanzi": "扇子",
+   "pinyin": "shànzi",
+   "rarity": "common",
+   "meaning": {
+    "en": "fan",
+    "fr": "éventail"
+   },
+   "note": {
+    "en": "Scholars painted and wrote poems on theirs.",
+    "fr": "Les lettrés y peignaient et y écrivaient des poèmes."
+   }
+  },
+  {
+   "key": "arts.papercut",
+   "family": "arts",
+   "hanzi": "剪纸",
+   "pinyin": "jiǎnzhǐ",
+   "rarity": "rare",
+   "meaning": {
+    "en": "paper cutting",
+    "fr": "papier découpé"
+   },
+   "note": {
+    "en": "Red cut-outs are pasted on windows for the New Year.",
+    "fr": "On colle des découpages rouges aux fenêtres pour le Nouvel An."
+   }
+  },
+  {
+   "key": "arts.seal",
+   "family": "arts",
+   "hanzi": "印章",
+   "pinyin": "yìnzhāng",
+   "rarity": "rare",
+   "meaning": {
+    "en": "seal",
+    "fr": "sceau"
+   },
+   "note": {
+    "en": "Carved in stone and pressed in red paste: it signs a painting.",
+    "fr": "Gravé dans la pierre et trempé dans la pâte rouge : il signe un tableau."
+   }
+  },
+  {
+   "key": "arts.silk",
+   "family": "arts",
+   "hanzi": "丝绸",
+   "pinyin": "sīchóu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "silk",
+    "fr": "soie"
+   },
+   "note": {
+    "en": "It gave its name to the trade route between China and the West.",
+    "fr": "Elle a donné son nom à la route entre la Chine et l'Occident."
+   }
+  },
+  {
+   "key": "arts.kungfu",
+   "family": "arts",
+   "hanzi": "功夫",
+   "pinyin": "gōngfu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "kung fu",
+    "fr": "kung-fu"
+   },
+   "note": {
+    "en": "First of all it means the time and effort put into a skill.",
+    "fr": "Le mot désigne d'abord le temps et l'effort mis dans un savoir-faire."
+   }
+  },
+  {
+   "key": "arts.porcelain",
+   "family": "arts",
+   "hanzi": "青花瓷",
+   "pinyin": "qīnghuācí",
+   "rarity": "epic",
+   "meaning": {
+    "en": "blue-and-white porcelain",
+    "fr": "porcelaine bleu et blanc"
+   },
+   "note": {
+    "en": "Painted with cobalt under the glaze, then fired at very high heat.",
+    "fr": "Peinte au cobalt sous la glaçure, puis cuite à très haute température."
+   }
+  },
+  {
+   "key": "arts.opera",
+   "family": "arts",
+   "hanzi": "京剧",
+   "pinyin": "jīngjù",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Peking opera",
+    "fr": "opéra de Pékin"
+   },
+   "note": {
+    "en": "A red face is loyal, a white one is treacherous.",
+    "fr": "Un visage rouge est loyal, un visage blanc est fourbe."
+   }
+  },
+  {
+   "key": "arts.guqin",
+   "family": "arts",
+   "hanzi": "古琴",
+   "pinyin": "gǔqín",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "guqin",
+    "fr": "guqin"
+   },
+   "note": {
+    "en": "A seven-string zither more than two thousand years old, the instrument of Confucius and the scholars.",
+    "fr": "Une cithare à sept cordes vieille de plus de deux mille ans, l'instrument de Confucius et des lettrés."
+   }
+  },
+  {
+   "key": "festivals.redenvelope",
+   "family": "festivals",
+   "hanzi": "红包",
+   "pinyin": "hóngbāo",
+   "rarity": "common",
+   "meaning": {
+    "en": "red envelope",
+    "fr": "enveloppe rouge"
+   },
+   "note": {
+    "en": "Money given at New Year. You receive it with both hands.",
+    "fr": "De l'argent offert au Nouvel An. On la reçoit à deux mains."
+   }
+  },
+  {
+   "key": "festivals.lantern",
+   "family": "festivals",
+   "hanzi": "灯笼",
+   "pinyin": "dēnglong",
+   "rarity": "common",
+   "meaning": {
+    "en": "lantern",
+    "fr": "lanterne"
+   },
+   "note": {
+    "en": "The Lantern Festival closes the New Year, on the 15th day.",
+    "fr": "La fête des Lanternes clôt le Nouvel An, le 15e jour."
+   }
+  },
+  {
+   "key": "festivals.firecracker",
+   "family": "festivals",
+   "hanzi": "鞭炮",
+   "pinyin": "biānpào",
+   "rarity": "common",
+   "meaning": {
+    "en": "firecrackers",
+    "fr": "pétards"
+   },
+   "note": {
+    "en": "Their noise was meant to scare the monster Nian away.",
+    "fr": "Leur bruit devait faire fuir le monstre Nian."
+   }
+  },
+  {
+   "key": "festivals.couplet",
+   "family": "festivals",
+   "hanzi": "春联",
+   "pinyin": "chūnlián",
+   "rarity": "common",
+   "meaning": {
+    "en": "spring couplets",
+    "fr": "sentences du printemps"
+   },
+   "note": {
+    "en": "Two lines on red paper, one on each side of the door.",
+    "fr": "Deux vers sur papier rouge, un de chaque côté de la porte."
+   }
+  },
+  {
+   "key": "festivals.luck",
+   "family": "festivals",
+   "hanzi": "福",
+   "pinyin": "fú",
+   "rarity": "common",
+   "meaning": {
+    "en": "good fortune",
+    "fr": "bonheur"
+   },
+   "note": {
+    "en": "Hung upside down (倒), because it sounds like \"arrived\" (到).",
+    "fr": "On l'accroche à l'envers (倒), car ça sonne comme « arrivé » (到)."
+   }
+  },
+  {
+   "key": "festivals.happiness",
+   "family": "festivals",
+   "hanzi": "喜",
+   "pinyin": "xǐ",
+   "rarity": "common",
+   "meaning": {
+    "en": "joy",
+    "fr": "joie"
+   },
+   "note": {
+    "en": "Doubled as 囍 for weddings.",
+    "fr": "Doublé en 囍 pour les mariages."
+   }
+  },
+  {
+   "key": "festivals.newyear",
+   "family": "festivals",
+   "hanzi": "春节",
+   "pinyin": "Chūnjié",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Spring Festival",
+    "fr": "Nouvel An chinois"
+   },
+   "note": {
+    "en": "Literally \"Spring Festival\": the biggest family reunion of the year.",
+    "fr": "Mot à mot « fête du Printemps » : la plus grande réunion de famille de l'année."
+   }
+  },
+  {
+   "key": "festivals.midautumn",
+   "family": "festivals",
+   "hanzi": "中秋节",
+   "pinyin": "Zhōngqiūjié",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Mid-Autumn Festival",
+    "fr": "fête de la Mi-Automne"
+   },
+   "note": {
+    "en": "The 15th day of the 8th lunar month, when the family watches the full moon.",
+    "fr": "Le 15e jour du 8e mois lunaire, quand la famille admire la pleine lune."
+   }
+  },
+  {
+   "key": "festivals.dragonboat",
+   "family": "festivals",
+   "hanzi": "端午节",
+   "pinyin": "Duānwǔjié",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Dragon Boat Festival",
+    "fr": "fête des Bateaux-Dragons"
+   },
+   "note": {
+    "en": "The 5th day of the 5th lunar month: boat races and zongzi.",
+    "fr": "Le 5e jour du 5e mois lunaire : courses de bateaux et zongzi."
+   }
+  },
+  {
+   "key": "festivals.liondance",
+   "family": "festivals",
+   "hanzi": "舞狮",
+   "pinyin": "wǔshī",
+   "rarity": "epic",
+   "meaning": {
+    "en": "lion dance",
+    "fr": "danse du lion"
+   },
+   "note": {
+    "en": "Two dancers share one lion: one is the head, the other the back.",
+    "fr": "Deux danseurs pour un seul lion : l'un fait la tête, l'autre le dos."
+   }
+  },
+  {
+   "key": "festivals.qixi",
+   "family": "festivals",
+   "hanzi": "七夕",
+   "pinyin": "Qīxī",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Qixi, lovers' day",
+    "fr": "Qixi, fête des amoureux"
+   },
+   "note": {
+    "en": "Once a year, magpies form a bridge so that the Cowherd and the Weaver Girl can meet.",
+    "fr": "Une fois par an, les pies forment un pont pour réunir le Bouvier et la Tisserande."
+   }
+  },
+  {
+   "key": "festivals.nian",
+   "family": "festivals",
+   "hanzi": "年兽",
+   "pinyin": "niánshòu",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "the monster Nian",
+    "fr": "le monstre Nian"
+   },
+   "note": {
+    "en": "It came out every New Year's Eve. Red, light and noise drove it off, and the habits stayed.",
+    "fr": "Il sortait chaque veille de Nouvel An. Le rouge, la lumière et le bruit l'ont chassé : les coutumes sont restées."
+   }
+  },
+  {
+   "key": "places.hutong",
+   "family": "places",
+   "hanzi": "胡同",
+   "pinyin": "hútòng",
+   "rarity": "common",
+   "meaning": {
+    "en": "hutong lane",
+    "fr": "ruelle hutong"
+   },
+   "note": {
+    "en": "The old lanes of Beijing, lined with courtyard houses.",
+    "fr": "Les vieilles ruelles de Pékin, bordées de maisons à cour."
+   }
+  },
+  {
+   "key": "places.teahouse",
+   "family": "places",
+   "hanzi": "茶馆",
+   "pinyin": "cháguǎn",
+   "rarity": "common",
+   "meaning": {
+    "en": "teahouse",
+    "fr": "maison de thé"
+   },
+   "note": {
+    "en": "In Chengdu people spend whole afternoons in one.",
+    "fr": "À Chengdu, on y passe des après-midi entiers."
+   }
+  },
+  {
+   "key": "places.temple",
+   "family": "places",
+   "hanzi": "寺庙",
+   "pinyin": "sìmiào",
+   "rarity": "common",
+   "meaning": {
+    "en": "temple",
+    "fr": "temple"
+   },
+   "note": {
+    "en": "You step over the threshold, never on it.",
+    "fr": "On enjambe le seuil, on ne marche jamais dessus."
+   }
+  },
+  {
+   "key": "places.bridge",
+   "family": "places",
+   "hanzi": "桥",
+   "pinyin": "qiáo",
+   "rarity": "common",
+   "meaning": {
+    "en": "bridge",
+    "fr": "pont"
+   },
+   "note": {
+    "en": "The wood component 木 tells what the first ones were made of.",
+    "fr": "Le composant 木, « bois », rappelle de quoi étaient faits les premiers."
+   }
+  },
+  {
+   "key": "places.yellowriver",
+   "family": "places",
+   "hanzi": "黄河",
+   "pinyin": "Huánghé",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Yellow River",
+    "fr": "fleuve Jaune"
+   },
+   "note": {
+    "en": "It takes its colour from the silt it carries.",
+    "fr": "Il doit sa couleur au limon qu'il transporte."
+   }
+  },
+  {
+   "key": "places.yangtze",
+   "family": "places",
+   "hanzi": "长江",
+   "pinyin": "Cháng Jiāng",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Yangtze River",
+    "fr": "fleuve Yangtsé"
+   },
+   "note": {
+    "en": "\"Long river\": the longest in Asia, about 6,300 km.",
+    "fr": "« Long fleuve » : le plus long d'Asie, environ 6 300 km."
+   }
+  },
+  {
+   "key": "places.westlake",
+   "family": "places",
+   "hanzi": "西湖",
+   "pinyin": "Xī Hú",
+   "rarity": "rare",
+   "meaning": {
+    "en": "West Lake",
+    "fr": "lac de l'Ouest"
+   },
+   "note": {
+    "en": "Hangzhou's lake, sung by poets for a thousand years.",
+    "fr": "Le lac de Hangzhou, chanté par les poètes depuis mille ans."
+   }
+  },
+  {
+   "key": "places.bund",
+   "family": "places",
+   "hanzi": "外滩",
+   "pinyin": "Wàitān",
+   "rarity": "rare",
+   "meaning": {
+    "en": "the Bund",
+    "fr": "le Bund"
+   },
+   "note": {
+    "en": "Shanghai's riverfront, facing the towers of Pudong.",
+    "fr": "Le quai de Shanghai, face aux tours de Pudong."
+   }
+  },
+  {
+   "key": "places.terracotta",
+   "family": "places",
+   "hanzi": "兵马俑",
+   "pinyin": "bīngmǎyǒng",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Terracotta Army",
+    "fr": "armée de terre cuite"
+   },
+   "note": {
+    "en": "Thousands of soldiers found by farmers digging a well in 1974.",
+    "fr": "Des milliers de soldats découverts en 1974 par des paysans qui creusaient un puits."
+   }
+  },
+  {
+   "key": "places.forbiddencity",
+   "family": "places",
+   "hanzi": "故宫",
+   "pinyin": "Gùgōng",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Forbidden City",
+    "fr": "Cité interdite"
+   },
+   "note": {
+    "en": "Home of the emperors for about five centuries.",
+    "fr": "La demeure des empereurs pendant environ cinq siècles."
+   }
+  },
+  {
+   "key": "places.guilin",
+   "family": "places",
+   "hanzi": "桂林",
+   "pinyin": "Guìlín",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Guilin",
+    "fr": "Guilin"
+   },
+   "note": {
+    "en": "Its sugarloaf hills are printed on the back of the 20-yuan note.",
+    "fr": "Ses collines en pain de sucre figurent au dos du billet de 20 yuans."
+   }
+  },
+  {
+   "key": "places.greatwall",
+   "family": "places",
+   "hanzi": "长城",
+   "pinyin": "Chángchéng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Great Wall",
+    "fr": "Grande Muraille"
+   },
+   "note": {
+    "en": "\"He who has not reached the Great Wall is not a true man\", says a famous line.",
+    "fr": "« Qui n'est pas monté sur la Grande Muraille n'est pas un brave », dit un vers célèbre."
+   }
+  },
+  {
+   "key": "myths.ghost",
+   "family": "myths",
+   "hanzi": "鬼",
+   "pinyin": "guǐ",
+   "rarity": "common",
+   "meaning": {
+    "en": "ghost",
+    "fr": "fantôme"
+   },
+   "note": {
+    "en": "胆小鬼, \"small-gall ghost\", is a scaredy-cat.",
+    "fr": "胆小鬼, « fantôme au petit courage », c'est un froussard."
+   }
+  },
+  {
+   "key": "myths.fairy",
+   "family": "myths",
+   "hanzi": "仙女",
+   "pinyin": "xiānnǚ",
+   "rarity": "common",
+   "meaning": {
+    "en": "fairy",
+    "fr": "fée, immortelle"
+   },
+   "note": {
+    "en": "仙 is a person (人) beside a mountain (山): an immortal.",
+    "fr": "仙, c'est une personne (人) près d'une montagne (山) : un immortel."
+   }
+  },
+  {
+   "key": "myths.sword",
+   "family": "myths",
+   "hanzi": "宝剑",
+   "pinyin": "bǎojiàn",
+   "rarity": "common",
+   "meaning": {
+    "en": "treasured sword",
+    "fr": "épée précieuse"
+   },
+   "note": {
+    "en": "剑 is a double-edged sword, 刀 has a single edge.",
+    "fr": "剑 a deux tranchants, 刀 n'en a qu'un."
+   }
+  },
+  {
+   "key": "myths.treasure",
+   "family": "myths",
+   "hanzi": "宝贝",
+   "pinyin": "bǎobèi",
+   "rarity": "common",
+   "meaning": {
+    "en": "treasure, darling",
+    "fr": "trésor, chéri"
+   },
+   "note": {
+    "en": "贝 is a shell: shells were once used as money.",
+    "fr": "贝, c'est un coquillage : ils ont servi de monnaie."
+   }
+  },
+  {
+   "key": "myths.pixiu",
+   "family": "myths",
+   "hanzi": "貔貅",
+   "pinyin": "píxiū",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Pixiu",
+    "fr": "Pixiu"
+   },
+   "note": {
+    "en": "A winged creature that swallows gold and never lets it out.",
+    "fr": "Une créature ailée qui avale l'or et ne le rend jamais."
+   }
+  },
+  {
+   "key": "myths.moonrabbit",
+   "family": "myths",
+   "hanzi": "玉兔",
+   "pinyin": "yùtù",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Jade Rabbit",
+    "fr": "lapin de jade"
+   },
+   "note": {
+    "en": "China's first lunar rover carries its name.",
+    "fr": "Le premier rover lunaire chinois porte son nom."
+   }
+  },
+  {
+   "key": "myths.xuanwu",
+   "family": "myths",
+   "hanzi": "玄武",
+   "pinyin": "Xuánwǔ",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Black Tortoise",
+    "fr": "Tortue noire"
+   },
+   "note": {
+    "en": "A tortoise entwined with a snake, guardian of the north.",
+    "fr": "Une tortue enlacée par un serpent, gardienne du nord."
+   }
+  },
+  {
+   "key": "myths.baihu",
+   "family": "myths",
+   "hanzi": "白虎",
+   "pinyin": "Báihǔ",
+   "rarity": "epic",
+   "meaning": {
+    "en": "White Tiger",
+    "fr": "Tigre blanc"
+   },
+   "note": {
+    "en": "Guardian of the west and of autumn.",
+    "fr": "Gardien de l'ouest et de l'automne."
+   }
+  },
+  {
+   "key": "myths.change",
+   "family": "myths",
+   "hanzi": "嫦娥",
+   "pinyin": "Cháng'é",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Chang'e",
+    "fr": "Chang'e"
+   },
+   "note": {
+    "en": "She drank the elixir of immortality and flew to the Moon.",
+    "fr": "Elle a bu l'élixir d'immortalité et s'est envolée vers la Lune."
+   }
+  },
+  {
+   "key": "myths.qilin",
+   "family": "myths",
+   "hanzi": "麒麟",
+   "pinyin": "qílín",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Qilin",
+    "fr": "Qilin"
+   },
+   "note": {
+    "en": "So gentle that it does not bend the grass it walks on. It announces the birth of a sage.",
+    "fr": "Si doux qu'il ne plie pas l'herbe sous ses pas. Il annonce la naissance d'un sage."
+   }
+  },
+  {
+   "key": "myths.phoenix",
+   "family": "myths",
+   "hanzi": "凤凰",
+   "pinyin": "fènghuáng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "phoenix",
+    "fr": "phénix"
+   },
+   "note": {
+    "en": "Queen of the birds, she pairs with the dragon at weddings.",
+    "fr": "Reine des oiseaux, elle accompagne le dragon dans les mariages."
+   }
+  },
+  {
+   "key": "myths.wukong",
+   "family": "myths",
+   "hanzi": "孙悟空",
+   "pinyin": "Sūn Wùkōng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Sun Wukong, the Monkey King",
+    "fr": "Sun Wukong, le Roi Singe"
+   },
+   "note": {
+    "en": "Born from a stone, he masters 72 transformations and once turned Heaven upside down.",
+    "fr": "Né d'une pierre, il maîtrise 72 métamorphoses et a mis le Ciel sens dessus dessous."
+   }
+  },
+  {
+   "key": "idioms.mamahuhu",
+   "family": "idioms",
+   "hanzi": "马马虎虎",
+   "pinyin": "mǎmǎhūhū",
+   "rarity": "common",
+   "meaning": {
+    "en": "so-so, careless",
+    "fr": "couci-couça"
+   },
+   "note": {
+    "en": "Literally \"horse horse tiger tiger\".",
+    "fr": "Mot à mot « cheval cheval tigre tigre »."
+   }
+  },
+  {
+   "key": "idioms.sixinyiyi",
+   "family": "idioms",
+   "hanzi": "一心一意",
+   "pinyin": "yī xīn yī yì",
+   "rarity": "common",
+   "meaning": {
+    "en": "wholeheartedly",
+    "fr": "de tout son cœur"
+   },
+   "note": {
+    "en": "\"One heart, one mind\".",
+    "fr": "« Un seul cœur, une seule idée »."
+   }
+  },
+  {
+   "key": "idioms.renshan",
+   "family": "idioms",
+   "hanzi": "人山人海",
+   "pinyin": "rén shān rén hǎi",
+   "rarity": "common",
+   "meaning": {
+    "en": "huge crowd",
+    "fr": "foule immense"
+   },
+   "note": {
+    "en": "\"People mountain, people sea\": any station during the holidays.",
+    "fr": "« Montagne de gens, mer de gens » : n'importe quelle gare pendant les vacances."
+   }
+  },
+  {
+   "key": "idioms.jiayou",
+   "family": "idioms",
+   "hanzi": "加油",
+   "pinyin": "jiāyóu",
+   "rarity": "common",
+   "meaning": {
+    "en": "come on, keep going",
+    "fr": "allez, courage"
+   },
+   "note": {
+    "en": "Literally \"add oil\", shouted at every match and before every exam.",
+    "fr": "Mot à mot « ajoute de l'huile » : on le crie aux matchs et avant les examens."
+   }
+  },
+  {
+   "key": "idioms.snakefeet",
+   "family": "idioms",
+   "hanzi": "画蛇添足",
+   "pinyin": "huà shé tiān zú",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to overdo it",
+    "fr": "en faire trop"
+   },
+   "note": {
+    "en": "A man won a drawing contest, then lost it by adding feet to his snake.",
+    "fr": "Un homme gagnait un concours de dessin, puis il a perdu en ajoutant des pattes à son serpent."
+   }
+  },
+  {
+   "key": "idioms.rabbitstump",
+   "family": "idioms",
+   "hanzi": "守株待兔",
+   "pinyin": "shǒu zhū dài tù",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to wait for luck",
+    "fr": "attendre que ça tombe du ciel"
+   },
+   "note": {
+    "en": "A farmer saw a rabbit run into a stump, and waited there for the next one.",
+    "fr": "Un paysan a vu un lapin se cogner contre une souche, et il y a attendu le suivant."
+   }
+  },
+  {
+   "key": "idioms.wellfrog",
+   "family": "idioms",
+   "hanzi": "井底之蛙",
+   "pinyin": "jǐng dǐ zhī wā",
+   "rarity": "rare",
+   "meaning": {
+    "en": "narrow-minded person",
+    "fr": "esprit étroit"
+   },
+   "note": {
+    "en": "The frog at the bottom of the well believes the sky is as wide as the opening.",
+    "fr": "La grenouille au fond du puits croit que le ciel a la taille de l'ouverture."
+   }
+  },
+  {
+   "key": "idioms.cow",
+   "family": "idioms",
+   "hanzi": "对牛弹琴",
+   "pinyin": "duì niú tán qín",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to talk to a brick wall",
+    "fr": "parler dans le vide"
+   },
+   "note": {
+    "en": "\"To play the lute to a cow\".",
+    "fr": "« Jouer de la cithare à une vache »."
+   }
+  },
+  {
+   "key": "idioms.sheep",
+   "family": "idioms",
+   "hanzi": "亡羊补牢",
+   "pinyin": "wáng yáng bǔ láo",
+   "rarity": "rare",
+   "meaning": {
+    "en": "better late than never",
+    "fr": "mieux vaut tard que jamais"
+   },
+   "note": {
+    "en": "Mend the pen after losing a sheep: the others are still there.",
+    "fr": "Réparer l'enclos après avoir perdu un mouton : il reste les autres."
+   }
+  },
+  {
+   "key": "idioms.fishwater",
+   "family": "idioms",
+   "hanzi": "如鱼得水",
+   "pinyin": "rú yú dé shuǐ",
+   "rarity": "epic",
+   "meaning": {
+    "en": "in one's element",
+    "fr": "comme un poisson dans l'eau"
+   },
+   "note": {
+    "en": "French and Chinese found the same image.",
+    "fr": "Le français et le chinois ont trouvé la même image."
+   }
+  },
+  {
+   "key": "idioms.tigerfox",
+   "family": "idioms",
+   "hanzi": "狐假虎威",
+   "pinyin": "hú jiǎ hǔ wēi",
+   "rarity": "epic",
+   "meaning": {
+    "en": "to borrow someone's power",
+    "fr": "profiter du pouvoir d'un autre"
+   },
+   "note": {
+    "en": "The fox walks in front of the tiger and thinks everyone is afraid of him.",
+    "fr": "Le renard marche devant le tigre et fait croire que c'est lui qu'on craint."
+   }
+  },
+  {
+   "key": "idioms.dragoneyes",
+   "family": "idioms",
+   "hanzi": "画龙点睛",
+   "pinyin": "huà lóng diǎn jīng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "the finishing touch",
+    "fr": "la touche finale"
+   },
+   "note": {
+    "en": "A painter dotted the eyes of his dragons, and they flew off the wall.",
+    "fr": "Un peintre a ajouté les pupilles de ses dragons, et ils se sont envolés du mur."
+   }
+  }
+ ]
+}

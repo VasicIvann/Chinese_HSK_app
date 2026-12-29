@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 /** Pages behind the sign-in and one-off links: nothing to show in search results. */
 const PRIVATE = [
-  "account", "admin", "classifiers", "comprehension", "expression", "grammar", "leaderboard", "listening", "reading",
-  "settings", "tones", "welcome", "writing", "forgot-password", "reset-password", "verify-email",
+  "account", "admin", "cards", "classifiers", "comprehension", "expression", "grammar", "handwriting", "leaderboard", "listening", "reading",
+  "settings", "speaking", "tones", "welcome", "writing", "forgot-password", "reset-password", "verify-email",
 ];
 
 const nextConfig: NextConfig = {

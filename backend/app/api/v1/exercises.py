@@ -45,7 +45,7 @@ class Answer(BaseModel):
 
 
 class ResultRequest(BaseModel):
-    section: Literal["listening", "reading", "writing", "grammar", "classifiers", "tones"]
+    section: Literal["listening", "reading", "writing", "grammar", "classifiers", "tones", "speaking", "handwriting"]
     version: Version | None = None
     level: Level
     part: str = Field(min_length=1, max_length=32)

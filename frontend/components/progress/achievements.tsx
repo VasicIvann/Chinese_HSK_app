@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 const M = messages({
   en: {
     title: "Achievements",
-    intro: "Twelve seals to earn, each in three steps: clay, jade, then gold.",
+    intro: "Fifteen seals to earn, each in three steps: clay, jade, then gold.",
     count: (n: number, total: number) => `${n} of ${total}`,
     tier1: "clay seal",
     tier2: "jade seal",
@@ -46,6 +46,9 @@ const M = messages({
       tones: "Perfect pitch",
       expression: "Writer",
       drawings: "Calligrapher",
+      speaking: "Speaker",
+      handwriting: "Steady hand",
+      cards: "Collector",
     } as Record<AchievementKey, string>,
     units: {
       explorer: "kinds of practice tried",
@@ -60,11 +63,14 @@ const M = messages({
       tones: "tone sets",
       expression: "texts corrected",
       drawings: "characters drawn",
+      speaking: "speaking sets",
+      handwriting: "handwriting sets",
+      cards: "cards found",
     } as Record<AchievementKey, string>,
   },
   fr: {
     title: "Succès",
-    intro: "Douze sceaux à gagner, chacun en trois étapes\u00a0: argile, jade, puis or.",
+    intro: "Quinze sceaux à gagner, chacun en trois étapes\u00a0: argile, jade, puis or.",
     count: (n: number, total: number) => `${n} sur ${total}`,
     tier1: "sceau d'argile",
     tier2: "sceau de jade",
@@ -89,6 +95,9 @@ const M = messages({
       tones: "Oreille absolue",
       expression: "Rédaction",
       drawings: "Calligraphie",
+      speaking: "Beau parleur",
+      handwriting: "Main sûre",
+      cards: "Collection",
     } as Record<AchievementKey, string>,
     units: {
       explorer: "types d'entraînement essayés",
@@ -103,6 +112,9 @@ const M = messages({
       tones: "séries de tons",
       expression: "textes corrigés",
       drawings: "caractères dessinés",
+      speaking: "séries à l'oral",
+      handwriting: "séries à la main",
+      cards: "cartes trouvées",
     } as Record<AchievementKey, string>,
   },
 });
@@ -121,6 +133,9 @@ const SEAL: Record<AchievementKey, { hanzi: string; pinyin: string }> = {
   tones: { hanzi: "声", pinyin: "shēng" },
   expression: { hanzi: "文", pinyin: "wén" },
   drawings: { hanzi: "书", pinyin: "shū" },
+  speaking: { hanzi: "说", pinyin: "shuō" },
+  handwriting: { hanzi: "写", pinyin: "xiě" },
+  cards: { hanzi: "藏", pinyin: "cáng" },
 };
 
 // Clay, jade, gold: the same materials as the rank badges.
@@ -195,7 +210,7 @@ export function AchievementsListener() {
   return null;
 }
 
-/** Account page: the 12 seals with the way left to the next step of each. */
+/** Account page: the 15 seals with the way left to the next step of each. */
 export function AchievementsSection() {
   const t = useT(M);
   const { data, isError } = useAchievements();

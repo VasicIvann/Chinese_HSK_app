@@ -280,3 +280,46 @@
     animation: none;
   }
 }
+
+/* --- Speaking: the learner's melody, coloured by verdict and drawn from left to right --- */
+:root {
+  --melody-good: #059669;
+  --melody-close: #d97706;
+  --melody-wrong: #dc2626;
+}
+.dark {
+  --melody-good: #34d399;
+  --melody-close: #fbbf24;
+  --melody-wrong: #f87171;
+}
+.melody-mine {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: melody-draw 420ms ease-out forwards;
+}
+@keyframes melody-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .melody-mine {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- Handwriting: a wrong stroke flashes the edge of the board --- */
+.board-shake {
+  pointer-events: none;
+  border-radius: inherit;
+  animation: board-miss 380ms ease-out;
+}
+@keyframes board-miss {
+  from {
+    box-shadow: inset 0 0 0 6px var(--melody-wrong);
+  }
+  to {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}

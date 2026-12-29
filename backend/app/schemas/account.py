@@ -129,10 +129,13 @@ class TabActivityDay(BaseModel):
     date: date
     vocab: int  # cards answered
     listening: int  # questions answered (Écoute)
+    reading: int  # questions answered (Lecture)
     writing: int  # questions answered (Écriture HSK)
     grammar: int  # questions answered (Grammaire)
     classifiers: int  # questions answered (Classificateurs)
     tones: int  # words answered (Tons)
+    speaking: int  # words said (Parler)
+    handwriting: int  # words written (Écrire à la main)
     expression: int  # texts corrected
     drawings: int  # drawings saved
 
@@ -140,10 +143,13 @@ class TabActivityDay(BaseModel):
 class TabTotals(BaseModel):
     vocab: int
     listening: int
+    reading: int
     writing: int
     grammar: int
     classifiers: int
     tones: int
+    speaking: int
+    handwriting: int
     expression: int
     drawings: int
 

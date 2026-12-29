@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * Mandarin pronunciation with the browser's own text-to-speech (Web Speech API).
+ * Mandarin pronunciation: a native recording for most HSK words (lib/pronunciation/voices.ts),
+ * the browser's own text-to-speech (Web Speech API) for everything else.
  *
  * No backend, no API key: the device's Chinese voice reads the text. Quality and
  * availability depend on the device (iOS/Android ship a Chinese voice; desktop
@@ -11,6 +12,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { tr } from "@/lib/i18n/language";
+import { hasRecording, loadRecordedWords, voiceUrl } from "@/lib/pronunciation/voices";
 
 type VoiceLike = Pick<SpeechSynthesisVoice, "lang" | "localService" | "voiceURI" | "name">;
 
@@ -77,16 +79,23 @@ export function useChineseSpeech() {
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const current = useRef<SpeechSynthesisUtterance | null>(null);
 
+  const recording = useRef<HTMLAudioElement | null>(null);
+
+  // Known in advance, so that a click can play at once (browsers refuse a late start).
+  useEffect(() => {
+    void loadRecordedWords();
+  }, []);
+
   // Stop any audio when the component using the hook goes away (e.g. next card).
   useEffect(
     () => () => {
+      recording.current?.pause();
       if (isSupported() && current.current) window.speechSynthesis.cancel();
     },
     []
   );
 
-  /** Read `text` aloud. Returns an error message to show, or null when playback started. */
-  const speak = useCallback(
+  const synthesise = useCallback(
     (text: string, { key = text, rate = 0.85 }: SpeakOptions = {}): string | null => {
       if (!isSupported()) {
         return tr("Your browser cannot play audio. Try Chrome, Safari or Edge.", "Ton navigateur ne sait pas lire l'audio. Essaie Chrome, Safari ou Edge.");
@@ -123,7 +132,43 @@ export function useChineseSpeech() {
     [voiceUri]
   );
 
+  /** Read `text` aloud. Returns an error message to show, or null when playback started. */
+  const speak = useCallback(
+    (text: string, options: SpeakOptions = {}): string | null => {
+      recording.current?.pause();
+      recording.current = null;
+      if (!hasRecording(text)) return synthesise(text, options);
+      if (isSupported()) window.speechSynthesis.cancel();
+      const { key = text, rate = 0.85 } = options;
+      const audio = new Audio(voiceUrl(text));
+      // The recordings are already as slow as a synthetic voice at 0.85.
+      audio.playbackRate = Math.max(0.55, Math.min(1.2, rate / 0.85));
+      recording.current = audio;
+      setSpeakingKey(key);
+      const mine = () => recording.current === audio;
+      const done = () => {
+        if (!mine()) return;
+        recording.current = null;
+        setSpeakingKey(null);
+      };
+      const fallback = () => {
+        if (!mine()) return;
+        done();
+        synthesise(text, options); // not downloaded: the device's voice
+      };
+      audio.onended = done;
+      audio.onerror = fallback;
+      void Promise.resolve(audio.play()).catch((error: unknown) =>
+        error instanceof DOMException && error.name === "AbortError" ? done() : fallback()
+      );
+      return null;
+    },
+    [synthesise]
+  );
+
   const stop = useCallback(() => {
+    recording.current?.pause();
+    recording.current = null;
     if (isSupported()) window.speechSynthesis.cancel();
     current.current = null;
     setSpeakingKey(null);

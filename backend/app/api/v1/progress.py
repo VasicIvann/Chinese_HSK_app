@@ -13,9 +13,14 @@ from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
-from app.services import achievement_service, avatar_service, progress_service
+from app.services import achievement_service, avatar_service, game_service, progress_service
 
 router = APIRouter(tags=["progress"])
+
+
+def _summary(db: Session, user: User) -> dict[str, Any]:
+    data = progress_service.summary(db, user)
+    return {**data, "game": game_service.badge(db, progress_service.get_progress(db, user.id))}
 
 
 def nickname_http_error(exc: progress_service.NicknameError) -> HTTPException:
@@ -44,7 +49,7 @@ class ProfileUpdate(BaseModel):
 
 @router.get("/progress/me", summary="XP, rank, streak and leaderboard place of the signed-in user.")
 def get_my_progress(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
-    data = progress_service.summary(db, user)
+    data = _summary(db, user)
     db.commit()  # the progress row may just have been created
     return data
 
@@ -64,7 +69,7 @@ def put_profile(
         )
     except progress_service.NicknameError as exc:
         raise nickname_http_error(exc) from exc
-    data = progress_service.summary(db, user)
+    data = _summary(db, user)
     db.commit()
     return data
 
@@ -90,6 +95,10 @@ def post_achievements_seen(db: Session = Depends(get_db), user: User = Depends(g
 @router.get("/leaderboard", summary="Top 10 HSK Learners by XP, and the user's own place.")
 def get_leaderboard(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
     data = progress_service.leaderboard(db, user)
+    entries = [*data["top"], *([data["me"]] if data["me"] else [])]
+    cards = game_service.showcases(db, [e["user_id"] for e in entries])
+    for entry in entries:
+        entry["card"] = cards.get(entry.pop("user_id"))
     db.commit()
     return data
 
@@ -135,7 +144,7 @@ async def put_avatar(
                 "Ce fichier n'est pas une image lisible (JPEG, PNG, WebP ou GIF).",
             ),
         ) from exc
-    data = progress_service.summary(db, user)
+    data = _summary(db, user)
     db.commit()
     return data
 
@@ -143,7 +152,7 @@ async def put_avatar(
 @router.delete("/progress/avatar", summary="Remove the profile picture: the rank badge is shown again.")
 def delete_avatar(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
     avatar_service.remove_avatar(db, user.id)
-    data = progress_service.summary(db, user)
+    data = _summary(db, user)
     db.commit()
     return data
 

@@ -32,7 +32,7 @@ def _get(client, headers) -> dict:
 
 
 def test_tiers_are_increasing_and_counted() -> None:
-    assert len(ach.ACHIEVEMENTS) == 12
+    assert len(ach.ACHIEVEMENTS) == 15
     for _, steps in ach.ACHIEVEMENTS:
         assert list(steps) == sorted(set(steps))
     assert [ach.tier_for(v, (5, 25, 100)) for v in (0, 4, 5, 24, 25, 100, 999)] == [0, 0, 1, 1, 2, 3, 3]
@@ -40,7 +40,7 @@ def test_tiers_are_increasing_and_counted() -> None:
 
 def test_new_account_has_nothing_unlocked(client) -> None:
     body = _get(client, _signup(client, "a@example.com"))
-    assert (body["unlocked"], body["total"], body["fresh"]) == (0, 36, [])
+    assert (body["unlocked"], body["total"], body["fresh"]) == (0, 45, [])
     assert body["by_key"]["perfect"] == {
         "key": "perfect", "value": 0, "tier": 0, "steps": [1, 10, 50], "next": 1, "unlocked_at": None,
     }

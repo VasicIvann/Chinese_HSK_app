@@ -132,7 +132,7 @@ export function ago(iso: string | null, now = Date.now()): string {
   return tr(`${Math.round(d / 30)} months ago`, `il y a ${Math.round(d / 30)} mois`);
 }
 
-const totalQuestions = (u: AdminUser) => ADMIN_SECTIONS.reduce((n, s) => n + u.questions[s], 0);
+const totalQuestions = (u: AdminUser) => ADMIN_SECTIONS.reduce((n, s) => n + (u.questions[s] ?? 0), 0);
 
 export function AdminPage() {
   const [selected, setSelected] = useState<AdminUser | null>(null);

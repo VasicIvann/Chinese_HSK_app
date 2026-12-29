@@ -1,0 +1,412 @@
+/* Chests and cards. The cards keep their own colours in every design and theme: they are objects,
+   like the badges. See docs/GAME.md. */
+
+:root {
+  --rarity-common: #8d7f6b;
+  --rarity-rare: #2f6fd0;
+  --rarity-epic: #b3266b;
+  --rarity-legendary: #d99a12;
+}
+.dark {
+  --rarity-common: #b5a892;
+  --rarity-rare: #7fb0ff;
+  --rarity-epic: #f47bb0;
+  --rarity-legendary: #ffcf4d;
+}
+
+/* --- card ------------------------------------------------------------------------------- */
+@layer components {
+  /* In a layer, so that a width given with a utility class wins. */
+  .game-card,
+  .game-chest {
+    position: relative;
+    width: 100%;
+  }
+}
+.game-card {
+  container-type: inline-size;
+  aspect-ratio: 5 / 7;
+  user-select: none;
+}
+.game-card-body,
+.game-card-back,
+.game-card-missing {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 7cqw;
+  isolation: isolate;
+}
+.game-card-body {
+  --paper: linear-gradient(170deg, #fbf5e9, #efe3cc);
+  --ink: #2a211c;
+  --edge: #a8977a;
+  --seal: #b3311f;
+  --seal-ink: #fff6e6;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1.2cqw 4cqw rgb(40 25 10 / 0.22);
+}
+/* The designs outline the text laid over their scenery; the cards bring their own background. */
+.game-card :is(span, i),
+.game-stage :is(p, h2, span, button) {
+  text-shadow: none !important;
+}
+.game-card-body[data-rarity="rare"] {
+  --paper: linear-gradient(170deg, #fdfefe, #dbe8f7);
+  --ink: #17408f;
+  --edge: #2f63bd;
+}
+.game-card-body[data-rarity="epic"] {
+  --paper: radial-gradient(120% 90% at 50% 30%, #a02a55, #5b1238 60%, #37092a);
+  --ink: #ffdca6;
+  --edge: #f0b35c;
+  --seal: #f0b35c;
+  --seal-ink: #4d0f31;
+}
+.game-card-body[data-rarity="legendary"] {
+  --paper: linear-gradient(135deg, #f6d06a, #fff3c4 22%, #e6ad33 45%, #ffe9a3 62%, #cf8f1b 85%, #f7da83);
+  --ink: #6a1009;
+  --edge: #8f1d10;
+  --seal: #8f1d10;
+  --seal-ink: #ffedb0;
+}
+.game-card-motif {
+  z-index: -1;
+  color: var(--ink, #7a6a52);
+  opacity: 0.1;
+}
+.game-card-frame {
+  position: absolute;
+  inset: 3cqw;
+  border: 0.9cqw solid var(--edge);
+  border-radius: 4.6cqw;
+}
+.game-card-frame::after {
+  content: "";
+  position: absolute;
+  inset: 1.1cqw;
+  border: 0.4cqw solid var(--edge);
+  border-radius: 3.2cqw;
+  opacity: 0.55;
+}
+.game-card-body[data-max] .game-card-frame {
+  box-shadow:
+    0 0 0 0.9cqw var(--seal),
+    inset 0 0 6cqw var(--edge);
+}
+.game-card-seal {
+  position: absolute;
+  top: 7.5cqw;
+  left: 7.5cqw;
+  display: grid;
+  place-items: center;
+  width: 13cqw;
+  padding: 1cqw 0;
+  border-radius: 1.6cqw;
+  background: var(--seal);
+  color: var(--seal-ink);
+  font-size: 8.4cqw;
+  font-weight: 600;
+  line-height: 1.12;
+}
+.game-card-level {
+  position: absolute;
+  top: 8.5cqw;
+  right: 8.5cqw;
+  display: flex;
+  gap: 1.4cqw;
+}
+.game-card-level i {
+  width: 5cqw;
+  height: 5cqw;
+  rotate: 45deg;
+  border: 0.8cqw solid var(--edge);
+  border-radius: 0.8cqw;
+}
+.game-card-level i[data-on] {
+  background: var(--seal);
+  border-color: var(--seal);
+}
+.game-card-glyph {
+  position: absolute;
+  inset: 17cqw 10cqw 38cqw;
+  display: grid;
+  place-items: center;
+}
+.game-card-glyph svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+.game-card-glyph[data-length="2"] svg,
+.game-card-glyph[data-length="3"] svg {
+  height: 104%;
+}
+.game-card-text {
+  position: absolute;
+  inset: auto 7cqw 7.5cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 28cqw;
+  text-align: center;
+}
+.game-card-pinyin {
+  font-size: 9.4cqw;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.game-card-meaning {
+  margin-top: 1cqw;
+  font-size: 7.6cqw;
+  line-height: 1.12;
+  opacity: 0.86;
+  text-wrap: balance;
+}
+.game-card-meaning-long {
+  font-size: 6.4cqw;
+}
+
+/* Light on the epic and legendary cards: still in the collection, alive when one is held. */
+.game-card-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.4) 45%, transparent 58%);
+  opacity: 0.55;
+}
+.game-card-lively {
+  perspective: 900px;
+  touch-action: pan-y;
+}
+.game-card-lively .game-card-body {
+  transform: rotateY(calc((var(--x, 0.5) - 0.5) * 26deg)) rotateX(calc((0.5 - var(--y, 0.5)) * 20deg));
+  transition: transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.game-card-lively[data-lean] .game-card-body {
+  transition-duration: 60ms;
+}
+.game-card-lively .game-card-foil {
+  background:
+    radial-gradient(circle at calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%), rgb(255 255 255 / 0.55), transparent 45%),
+    repeating-linear-gradient(
+      115deg,
+      rgb(255 90 90 / 0.35) 0%,
+      rgb(255 220 90 / 0.35) 6%,
+      rgb(110 255 170 / 0.32) 12%,
+      rgb(90 190 255 / 0.35) 18%,
+      rgb(205 120 255 / 0.35) 24%,
+      rgb(255 90 90 / 0.35) 30%
+    );
+  background-size:
+    100% 100%,
+    240% 240%;
+  background-position:
+    0 0,
+    calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.5;
+}
+.game-card-lively:not([data-lean]) .game-card-foil {
+  animation: foil-drift 7s ease-in-out infinite alternate;
+}
+@keyframes foil-drift {
+  from {
+    background-position:
+      0 0,
+      0% 20%;
+  }
+  to {
+    background-position:
+      0 0,
+      100% 80%;
+  }
+}
+
+.game-card-back {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, #c33a28, #7d140f 75%);
+  color: #f7d58a;
+  box-shadow: 0 1.2cqw 4cqw rgb(40 10 5 / 0.35);
+}
+.game-card-back::after {
+  content: "";
+  position: absolute;
+  inset: 3.6cqw;
+  border: 0.9cqw solid #f0b95b;
+  border-radius: 4.6cqw;
+}
+.game-card-back .game-card-motif {
+  color: #ffdf9b;
+  opacity: 0.16;
+}
+.game-card-back span {
+  display: grid;
+  place-items: center;
+  width: 46cqw;
+  height: 46cqw;
+  border: 1.2cqw solid #f0b95b;
+  border-radius: 50%;
+  background: #8f1a12;
+  font-size: 27cqw;
+}
+
+.game-card-missing {
+  --tint: var(--rarity-common);
+  display: grid;
+  place-items: center;
+  border: 0.9cqw dashed color-mix(in srgb, var(--tint) 60%, transparent);
+  background: color-mix(in srgb, var(--tint) 8%, transparent);
+  color: color-mix(in srgb, var(--tint) 75%, transparent);
+}
+.game-card-missing[data-rarity="rare"] {
+  --tint: var(--rarity-rare);
+}
+.game-card-missing[data-rarity="epic"] {
+  --tint: var(--rarity-epic);
+}
+.game-card-missing[data-rarity="legendary"] {
+  --tint: var(--rarity-legendary);
+}
+.game-card-missing span {
+  font-size: 36cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+.game-card-missing i {
+  position: absolute;
+  bottom: 9cqw;
+  width: 7cqw;
+  height: 7cqw;
+  rotate: 45deg;
+  border-radius: 1cqw;
+  background: var(--tint);
+}
+
+/* A character written in front of the learner. */
+.glyph-stroke {
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.1;
+  animation: glyph-write 300ms cubic-bezier(0.4, 0, 0.5, 1) forwards;
+}
+@keyframes glyph-write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- chest ------------------------------------------------------------------------------ */
+.game-chest {
+  aspect-ratio: 6 / 5;
+  perspective: 700px;
+}
+.game-chest svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.game-chest-lid {
+  transform-origin: 50% 47%;
+  transition: transform 520ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.game-chest[data-open] .game-chest-lid {
+  transform: translateY(-13%) rotateX(62deg) scaleY(0.9);
+}
+.game-chest-glow {
+  position: absolute;
+  inset: 2% 12% 46%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow, #ffe9a8), transparent);
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.game-chest[data-open] .game-chest-glow {
+  opacity: 1;
+}
+
+/* --- opening ---------------------------------------------------------------------------- */
+.game-stage {
+  --glow: #ffe3a1;
+  background: radial-gradient(90% 60% at 50% 62%, color-mix(in srgb, var(--glow) 24%, #1d0f16), #12090f 70%);
+  color: #fff4e2;
+  transition: --glow 400ms;
+}
+.game-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--glow) 26%, transparent) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 6%, transparent 62%);
+  mask-image: radial-gradient(closest-side, #000 6%, transparent 62%);
+  animation: rays-turn 40s linear infinite;
+}
+@keyframes rays-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.game-flip {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.game-flip > * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.game-flip > :last-child {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-rays,
+  .game-card-lively:not([data-lean]) .game-card-foil {
+    animation: none;
+  }
+  .game-card-lively .game-card-body {
+    transform: none;
+  }
+  .glyph-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .game-chest-lid {
+    transition: none;
+  }
+}
+
+/* A chest that was won asks to be opened: a small hop now and then. */
+.chest-waiting {
+  animation: chest-hop 3.2s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+@keyframes chest-hop {
+  0%,
+  82%,
+  100% {
+    transform: none;
+  }
+  86% {
+    transform: translateY(-7%) rotate(-3deg);
+  }
+  90% {
+    transform: translateY(0) rotate(3deg) scaleY(0.96);
+  }
+  94% {
+    transform: translateY(-3%) rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chest-waiting {
+    animation: none;
+  }
+}

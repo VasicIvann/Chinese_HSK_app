@@ -285,7 +285,7 @@ export function generateExerciseSet(section: Section, level: ExerciseLevel, part
 }
 
 export function postExerciseResult(body: {
-  section: Section | "grammar" | "classifiers" | "tones";
+  section: Section | "grammar" | "classifiers" | "tones" | "speaking" | "handwriting";
   version?: HskVersion;
   level: ExerciseLevel;
   part: string;

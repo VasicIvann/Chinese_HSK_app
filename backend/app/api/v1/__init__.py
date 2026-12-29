@@ -9,6 +9,7 @@ from app.api.v1 import (
     examples,
     exercises,
     expression,
+    game,
     mastery,
     progress,
     quizzes,
@@ -33,6 +34,7 @@ api_router.include_router(admin.router)
 api_router.include_router(saved_words.router)
 api_router.include_router(reports.router)
 api_router.include_router(progress.router)
+api_router.include_router(game.router)
 api_router.include_router(site.router)
 
 __all__ = ["api_router"]

@@ -403,6 +403,7 @@ def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime |
     def entry(p: UserProgress, position: int) -> dict:
         streak, _ = live_streak(p, local_today(p.timezone, now))
         return {
+            "user_id": p.user_id,  # removed before the answer leaves (api/v1/progress.py)
             "position": position,
             "nickname": p.nickname,
             "avatar_url": avatars.get(p.user_id),
