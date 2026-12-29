@@ -117,7 +117,7 @@ def test_traffic_report_is_for_the_admin(client: TestClient, seed_quizzes: None)
     assert report["funnel"] == {"signups": 2, "practised": 1, "came_back": 0}
     assert len(report["per_day"]) == 7 and report["per_day"][-1]["signups"] == 2
     assert report["exercises"][0] == {"section": "vocabulary", "sets": 1, "questions": 1, "people": 1}
-    assert report["ai"] == {"spent_today": 0, "budget": 3.0}
+    assert report["ai"] == {"spent_today": 0, "budget": 0.5}
 
 
 def test_feedback_with_and_without_an_account(client: TestClient) -> None:
@@ -168,6 +168,8 @@ def test_daily_budget_pauses_claude_for_everyone_but_the_admin(client: TestClien
                 return type("M", (), {"content": [block], "usage": Usage})
 
     monkeypatch.setattr(llm_service, "_get_client", lambda: Client)
+    monkeypatch.setenv("AI_DAILY_BUDGET_USD", "3")
+    get_settings.cache_clear()
     ask = lambda headers: client.post("/v1/expression/subjects/generate", headers=headers, json={"level": 1})  # noqa: E731
     assert ask(user).status_code == 200  # 2.5
     assert ask(user).status_code == 200  # 5.0, over the 3 dollars
