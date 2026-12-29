@@ -1,4 +1,4 @@
-"""Achievements ("succès"): 12 seals, each with three tiers (clay, jade, gold).
+"""Achievements ("succès"): 15 seals, each with three tiers (clay, jade, gold).
 
 Everything is counted from what the server already records, so past practice counts. A tier,
 once reached, is stored in `user_achievements` and never lost (deleting drawings, or forgetting
@@ -11,7 +11,7 @@ from sqlalchemy import case, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import ExerciseResult, ExpressionAttempt, UserVocabMastery, WordDrawing
+from app.models import ExerciseResult, ExpressionAttempt, UserCard, UserVocabMastery, WordDrawing
 from app.models.progress import UserAchievement
 from app.services import progress_service
 from app.services.account_service import MASTERED_CONFIDENCE_THRESHOLD
@@ -31,10 +31,13 @@ ACHIEVEMENTS: list[tuple[str, tuple[int, int, int]]] = [
     ("tones", (5, 25, 100)),
     ("expression", (1, 10, 50)),  # texts corrected by Claude
     ("drawings", (10, 50, 200)),  # characters drawn
+    ("speaking", (5, 25, 100)),
+    ("handwriting", (5, 25, 100)),
+    ("cards", (12, 48, 96)),  # different cards found in the chests
 ]
 TIERS = 3
 PERFECT_MIN_QUESTIONS = 5
-_SECTIONS = ("listening", "reading", "writing", "grammar", "classifiers", "tones")
+_SECTIONS = ("listening", "reading", "writing", "grammar", "classifiers", "tones", "speaking", "handwriting")
 
 
 def values(db: Session, user_id: int) -> dict[str, int]:
@@ -64,6 +67,7 @@ def values(db: Session, user_id: int) -> dict[str, int]:
     ).one()
     texts = db.scalar(select(func.count()).select_from(ExpressionAttempt).where(ExpressionAttempt.user_id == user_id))
     drawings = db.scalar(select(func.count()).select_from(WordDrawing).where(WordDrawing.user_id == user_id))
+    cards = db.scalar(select(func.count()).select_from(UserCard).where(UserCard.user_id == user_id))
     tried = sum(1 for s in _SECTIONS if sets.get(s)) + bool(words) + bool(texts)
     return {
         "explorer": tried,
@@ -78,6 +82,9 @@ def values(db: Session, user_id: int) -> dict[str, int]:
         "tones": sets.get("tones", 0),
         "expression": int(texts or 0),
         "drawings": int(drawings or 0),
+        "speaking": sets.get("speaking", 0),
+        "handwriting": sets.get("handwriting", 0),
+        "cards": int(cards or 0),
     }
 
 

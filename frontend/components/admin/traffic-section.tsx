@@ -38,7 +38,7 @@ const M = messages({
     names: {
       direct: "Direct or unknown", mobile: "Phone", desktop: "Computer", en: "English", fr: "French", other: "Other",
       vocabulary: "Vocabulary", listening: "Listening", reading: "Reading", writing: "Writing", grammar: "Grammar",
-      classifiers: "Measure words", tones: "Tones", expression: "Free writing",
+      classifiers: "Measure words", tones: "Tones", expression: "Free writing", speaking: "Speaking", handwriting: "Handwriting",
     },
   },
   fr: {
@@ -68,7 +68,7 @@ const M = messages({
     names: {
       direct: "Direct ou inconnu", mobile: "Téléphone", desktop: "Ordinateur", en: "Anglais", fr: "Français", other: "Autre",
       vocabulary: "Vocabulaire", listening: "Écoute", reading: "Lecture", writing: "Écriture", grammar: "Grammaire",
-      classifiers: "Classificateurs", tones: "Tons", expression: "Expression",
+      classifiers: "Classificateurs", tones: "Tons", expression: "Expression", speaking: "Parler", handwriting: "Écrire à la main",
     },
   },
 });

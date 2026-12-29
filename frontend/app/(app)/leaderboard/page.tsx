@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 
 import { useProgress } from "@/components/progress/progress-chips";
+import { CardChip } from "@/components/game/card-chip";
 import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getLeaderboard, LEADERBOARD_KEY, type LeaderboardEntry } from "@/lib/api/progress";
@@ -107,6 +108,7 @@ export default function LeaderboardPage() {
                         <Flame size={12} lit={entry.streak > 0} /> {entry.streak}
                       </span>
                     </span>
+                    {entry.card && <CardChip card={entry.card} className="mt-1" />}
                   </div>
                   <div
                     className={cn("flex w-full flex-col items-center rounded-t-2xl pt-3 text-white", p.height)}
@@ -174,6 +176,7 @@ function Row({ entry, highlight = false }: { entry: LeaderboardEntry; highlight?
         </span>
         <span className={cn("text-xs", highlight ? "opacity-75" : "text-muted-foreground")}>
           {rankName(entry.rank.key)} <span className="hanzi">{entry.rank.hanzi}</span>
+          {entry.card && <CardChip card={entry.card} className="ml-2" />}
           <span className="sm:hidden">
             {" · "}
             <span aria-label={t.streakDays(entry.streak)}>

@@ -55,10 +55,10 @@ describe("language switch", () => {
       </>
     );
     expect(await screen.findByText("Bonjour · 3 mots")).toBeInTheDocument();
-    expect(screen.getAllByText("Écoute").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Compréhension").length).toBeGreaterThan(0);
     await act(async () => fireEvent.click(screen.getByTestId("language-toggle")));
     expect(screen.getByText("Hello · 3 words")).toBeInTheDocument();
-    expect(screen.getAllByText("Listening").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Vocabulary").length).toBeGreaterThan(0);
     expect(screen.getByTestId("language-toggle")).toHaveTextContent("EN");
     expect(window.localStorage.getItem("hsk.language")).toBe("en");
     expect(document.documentElement.lang).toBe("en");

@@ -1,9 +1,9 @@
 "use client";
 
-import { LogOut, Menu, MessageSquarePlus, Settings, X } from "lucide-react";
+import { ChevronDown, LogOut, Menu, MessageSquarePlus, Settings, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { LanguageToggle } from "@/components/language-toggle";
 import { ProgressChips } from "@/components/progress/progress-chips";
@@ -25,6 +25,12 @@ const M = messages({
     classifiers: "Measure words",
     tones: "Tones",
     expression: "Free writing",
+    speaking: "Speaking",
+    handwriting: "Handwriting",
+    cards: "Chests",
+    papers: "HSK papers",
+    basics: "Language",
+    produce: "Speak and write",
     account: "Account",
     leaderboard: "Leaderboard",
     settings: "Settings",
@@ -44,6 +50,12 @@ const M = messages({
     classifiers: "Classificateurs",
     tones: "Tons",
     expression: "Expression",
+    speaking: "Parler",
+    handwriting: "Écrire à la main",
+    cards: "Coffres",
+    papers: "Épreuves HSK",
+    basics: "Langue",
+    produce: "Parler et écrire",
     account: "Compte",
     leaderboard: "Classement",
     settings: "Réglages",
@@ -56,17 +68,98 @@ const M = messages({
   },
 });
 
-const NAV_LINKS = [
-  { href: "/comprehension", key: "comprehension" },
-  { href: "/listening", key: "listening" },
-  { href: "/reading", key: "reading" },
-  { href: "/writing", key: "writing" },
-  { href: "/grammar", key: "grammar" },
-  { href: "/classifiers", key: "classifiers" },
-  { href: "/tones", key: "tones" },
-  { href: "/expression", key: "expression" },
-  { href: "/account", key: "account" },
-] as const;
+type NavKey = "comprehension" | "listening" | "reading" | "writing" | "grammar" | "classifiers" | "tones" | "speaking" | "handwriting" | "expression" | "cards" | "account" | "admin";
+type NavItem = { key: NavKey } | { group: "papers" | "basics" | "produce"; keys: NavKey[] };
+
+/** Every section lives at /<key>. Related ones share a menu: a flat list no longer fits the bar. */
+const NAV: NavItem[] = [
+  { key: "comprehension" },
+  { group: "papers", keys: ["listening", "reading", "writing"] },
+  { group: "basics", keys: ["grammar", "classifiers", "tones"] },
+  { group: "produce", keys: ["speaking", "handwriting", "expression"] },
+  { key: "cards" },
+  { key: "account" },
+];
+
+const linkClass = (active: boolean) =>
+  cn(
+    "whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
+    active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+  );
+
+/** One menu of the bar: opens on click, closes on Escape, outside, or once a page is chosen. */
+function NavMenu({ label, links, pathname }: { label: string; links: { href: string; label: string }[]; pathname: string | null }) {
+  const [open, setOpen] = useState(false);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: MouseEvent) => {
+      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const active = links.some((l) => pathname?.startsWith(l.href));
+  return (
+    <div ref={wrapper} className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget && setOpen(false)}>
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className={cn(linkClass(active), "flex items-center gap-1")}
+      >
+        {label}
+        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+      {open && (
+        <ul id={id} className="absolute left-0 top-full z-50 mt-1.5 min-w-48 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl shadow-black/10">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname?.startsWith(link.href) ? "page" : undefined}
+                className={cn(linkClass(Boolean(pathname?.startsWith(link.href))), "block")}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function MobileLink({ href, label, pathname, onNavigate }: { href: string; label: string; pathname: string | null; onNavigate: () => void }) {
+  const active = Boolean(pathname?.startsWith(href));
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "block rounded-md px-3 py-3 text-base font-medium",
+        active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+      )}
+    >
+      {label}
+    </Link>
+  );
+}
 
 export function TopNav() {
   const pathname = usePathname();
@@ -76,10 +169,8 @@ export function TopNav() {
   // The Admin link only for accounts the server lists as admins (the API checks it again).
   const isAdmin = useIsAdmin();
   const t = useT(M);
-  const links = [...NAV_LINKS, ...(isAdmin ? [{ href: "/admin", key: "admin" } as const] : [])].map((l) => ({
-    href: l.href,
-    label: t[l.key],
-  }));
+  const link = (key: NavKey) => ({ href: `/${key}`, label: t[key] });
+  const items: NavItem[] = isAdmin ? [...NAV, { key: "admin" }] : NAV;
 
   const handleSignOut = () => {
     signOut();
@@ -101,30 +192,29 @@ export function TopNav() {
 
         {isAuthenticated && (
           <nav className="hidden items-center gap-0.5 xl:flex">
-            {links.map((link) => {
-              const active = pathname?.startsWith(link.href);
-              return (
+            {items.map((item) =>
+              "key" in item ? (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors 2xl:px-3",
-                    active
-                      ? "bg-accent text-accent-foreground"
-                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
-                  )}
+                  key={item.key}
+                  href={`/${item.key}`}
+                  aria-current={pathname?.startsWith(`/${item.key}`) ? "page" : undefined}
+                  className={linkClass(Boolean(pathname?.startsWith(`/${item.key}`)))}
                 >
-                  {link.label}
+                  {t[item.key]}
                 </Link>
-              );
-            })}
+              ) : (
+                <NavMenu key={item.group} label={t[item.group]} links={item.keys.map(link)} pathname={pathname} />
+              )
+            )}
           </nav>
         )}
 
         <div className="flex items-center gap-1">
           {isAuthenticated && <ProgressChips />}
-          <LanguageToggle />
-          <ThemeToggle />
+          <div className={cn("items-center gap-1", isAuthenticated ? "hidden sm:flex" : "flex")}>
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
           {isAuthenticated ? (
             <>
               <Button asChild variant="ghost" size="icon" className="hidden xl:inline-flex">
@@ -166,27 +256,31 @@ export function TopNav() {
       </div>
 
       {isAuthenticated && mobileOpen && (
-        <nav className="border-t border-border bg-background xl:hidden">
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden">
           <ul className="flex flex-col p-2">
-            {[...links, { href: "/leaderboard", label: t.leaderboard }, { href: "/settings", label: t.settings }].map((link) => {
-              const active = pathname?.startsWith(link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "block rounded-md px-4 py-3 text-base font-medium",
-                      active
-                        ? "bg-accent text-accent-foreground"
-                        : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
+            {[...items, { key: "leaderboard" as const }, { key: "settings" as const }].map((item) =>
+              "key" in item ? (
+                <li key={item.key}>
+                  <MobileLink href={`/${item.key}`} label={t[item.key]} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
                 </li>
-              );
-            })}
+              ) : (
+                <li key={item.group} className="my-1 rounded-xl bg-muted/50 px-1 pb-1 pt-2.5">
+                  <p className="px-3 text-xs font-semibold text-muted-foreground">{t[item.group]}</p>
+                  <ul>
+                    {item.keys.map((key) => (
+                      <li key={key}>
+                        <MobileLink href={`/${key}`} label={t[key]} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )
+            )}
+            {/* On phones these two leave the bar to the streak, the coins and the profile. */}
+            <li className="flex items-center gap-2 px-2 py-1 sm:hidden">
+              <LanguageToggle />
+              <ThemeToggle />
+            </li>
             <li>
               <button
                 onClick={() => {

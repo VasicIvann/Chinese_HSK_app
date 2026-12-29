@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { CorrectionDemo, ReviewDemo } from "@/components/landing/demos";
+import { PracticeShowcase } from "@/components/landing/practice-showcase";
 import { Stories } from "@/components/landing/stories";
 import { SiteFooter } from "@/components/legal/site-footer";
 import { FREE_RESOURCES } from "@/lib/public/links";
@@ -165,6 +166,8 @@ export function LandingPage() {
             </ul>
           </div>
         </section>
+
+        <PracticeShowcase />
 
         {/* Corrected writing */}
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-28">

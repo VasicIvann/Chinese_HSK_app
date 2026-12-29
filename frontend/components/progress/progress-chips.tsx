@@ -5,6 +5,7 @@ import { Snowflake, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { Coin } from "@/components/game/chest";
 import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
 import { getProgress, PROGRESS_KEY, rankProgress, type ProgressSummary } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
@@ -29,6 +30,7 @@ const M = messages({
     goal: "Daily goal",
     goalCount: (xp: string, goal: string) => `${xp} / ${goal} XP`,
     leaderboard: "Leaderboard",
+    cards: (coins: string, chests: number) => `${coins} coins${chests > 0 ? `, ${chests} chest${chests === 1 ? "" : "s"} to open` : ""}: see your chests`,
   },
   fr: {
     streakLabel: (n: number) => `Série : ${n} jour${n > 1 ? "s" : ""}`,
@@ -48,6 +50,7 @@ const M = messages({
     goal: "Objectif du jour",
     goalCount: (xp: string, goal: string) => `${xp} / ${goal} XP`,
     leaderboard: "Classement",
+    cards: (coins: string, chests: number) => `${coins} pièces${chests > 0 ? `, ${chests} coffre${chests > 1 ? "s" : ""} à ouvrir` : ""} : voir tes coffres`,
   },
 });
 
@@ -55,7 +58,12 @@ export function useProgress(enabled = true) {
   return useQuery({ queryKey: PROGRESS_KEY, queryFn: getProgress, staleTime: 30_000, enabled });
 }
 
-/** Streak, XP and rank in the top bar. */
+/** 950, 4,2 k: short enough for a phone's top bar. */
+function shortNumber(n: number, language: "en" | "fr") {
+  return new Intl.NumberFormat(language === "fr" ? "fr-FR" : "en-US", { notation: n >= 10_000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(n);
+}
+
+/** Streak, coins, XP and rank in the top bar. */
 export function ProgressChips() {
   const t = useT(M);
   const { language } = useLanguage();
@@ -66,6 +74,21 @@ export function ProgressChips() {
   return (
     <div className="flex items-center gap-1.5">
       <StreakButton progress={data} />
+      {data.game && (
+        <Link
+          href="/cards"
+          aria-label={t.cards(formatXp(data.game.coins, language), data.game.chests)}
+          className="relative flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card pl-2 pr-3 text-sm font-bold tabular-nums transition-colors hover:border-foreground/20"
+        >
+          <Coin />
+          {shortNumber(data.game.coins, language)}
+          {data.game.chests > 0 && (
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] text-primary-foreground" aria-hidden>
+              {data.game.chests}
+            </span>
+          )}
+        </Link>
+      )}
       <Link
         href="/leaderboard"
         aria-label={t.leaderboard}

@@ -37,7 +37,14 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
             <li>
               <strong>Your learning activity:</strong> settings (HSK version and level), reviews and their results,
               exercise results, saved words, the texts you write in free writing and their corrections, the
-              characters you draw, the example sentences and exercises generated for you, and the problems you report.
+              characters you draw, the example sentences and exercises generated for you, the problems you report, and
+              your coins, chests and cards.
+            </li>
+            <li>
+              <strong>Your voice:</strong> nothing. In the Speaking section, the recording is analysed on your device and
+              forgotten when you move on; it is neither sent nor saved. Only the average pitch of your voice is kept in
+              your browser, to grade you better. If you turn on “Also check the word”, your browser’s own speech
+              recognition sends the recording to its maker (Google for Chrome, Apple for Safari), under their terms.
             </li>
             <li>
               <strong>Technical data:</strong> your IP address is used, in memory only, to limit the number of
@@ -194,7 +201,15 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
             <li>
               <strong>Ton apprentissage :</strong> réglages (version et niveau HSK), révisions et leurs résultats,
               résultats d’exercices, mots sauvegardés, textes écrits en expression libre et leurs corrections,
-              caractères dessinés, phrases d’exemple et exercices générés pour toi, et les erreurs que tu signales.
+              caractères dessinés, phrases d’exemple et exercices générés pour toi, les erreurs que tu signales, et tes
+              pièces, coffres et cartes.
+            </li>
+            <li>
+              <strong>Ta voix :</strong> rien. Dans la partie Parler, l’enregistrement est analysé sur ton appareil et
+              oublié dès que tu passes à la suite ; il n’est ni envoyé, ni enregistré. Seule la hauteur moyenne de ta
+              voix est gardée dans ton navigateur, pour mieux te noter. Si tu actives « Vérifier aussi le mot », la
+              reconnaissance vocale de ton navigateur envoie l’enregistrement à son éditeur (Google pour Chrome, Apple
+              pour Safari), selon ses propres conditions.
             </li>
             <li>
               <strong>Données techniques :</strong> ton adresse IP sert, en mémoire uniquement, à limiter le nombre de

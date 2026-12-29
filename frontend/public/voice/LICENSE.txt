@@ -1,0 +1,4 @@
+Recordings: audio-cmn (https://github.com/hugolpz/audio-cmn), speaker Yue Tan,
+Nicolas Vion and Hugo Pierre Lopez, 2015. Licence: CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Files renamed by code point; the sound is unchanged.
+index.json (melody of each syllable, measured from these recordings) is shared under the same licence.
