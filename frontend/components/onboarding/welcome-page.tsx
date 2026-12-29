@@ -10,6 +10,7 @@ import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useProgress } from "@/components/progress/progress-chips";
 import { Flame, RankBadge } from "@/components/progress/rank";
+import { DesignPicker } from "@/components/settings/design-picker";
 import { GoalPicker } from "@/components/settings/goal-picker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,7 @@ import { getQuizzes } from "@/lib/api/endpoints";
 import { PROGRESS_KEY, putProfile } from "@/lib/api/progress";
 import { countSignup } from "@/lib/api/site";
 import type { DailyGoal, HskLevel } from "@/lib/api/types";
+import { markDesignOffered } from "@/lib/design";
 import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
 import { messages, useT } from "@/lib/i18n";
 import { cleanNickname, isValidNickname } from "@/lib/nickname";
@@ -46,6 +48,8 @@ const M = messages({
     nickname: "Your nickname",
     nicknameHow: "Shown on the leaderboard instead of your e-mail. Leave it empty to keep the one we picked.",
     badNickname: "3 to 20 characters: letters, digits, spaces, . - _ or '",
+    designTitle: "Pick your design",
+    designIntro: "Only the look changes. You can switch at any time in Settings.",
     readyTitle: "Ready for your first ten words",
     how1: "A word appears. Do you know its meaning and its pinyin?",
     how2: "Reveal the answer, then say how it went. A wrong answer is useful: the word comes back sooner.",
@@ -74,6 +78,8 @@ const M = messages({
     nickname: "Ton pseudo",
     nicknameHow: "Affiché dans le classement à la place de ton e-mail. Laisse vide pour garder celui qu'on t'a donné.",
     badNickname: "3 à 20 caractères : lettres, chiffres, espaces, . - _ ou '",
+    designTitle: "Choisis ton design",
+    designIntro: "Seule l'apparence change. Tu peux en changer à tout moment dans les réglages.",
     readyTitle: "Prêt pour tes dix premiers mots",
     how1: "Un mot s'affiche. Connais-tu son sens et son pinyin ?",
     how2: "Révèle la réponse, puis dis comment ça s'est passé. Une erreur est utile : le mot reviendra plus vite.",
@@ -91,10 +97,10 @@ const LEVELS: { level: HskLevel; hanzi: string }[] = [
   { level: 4, hanzi: "四" },
   { level: 5, hanzi: "五" },
 ];
-const STEPS = 3;
+const STEPS = 4;
 const FIRST_QUIZ_WORDS = 10;
 
-/** First visit of a new account: level, daily goal, first quiz. Reachable again from Settings. */
+/** First visit of a new account: level, daily goal, design, first quiz. Reachable again from Settings. */
 export function WelcomePage() {
   const t = useT(M);
   const router = useRouter();
@@ -148,7 +154,10 @@ export function WelcomePage() {
   };
 
   const leave = async (href: string) => {
-    if (await attempt(() => settings.save({ onboarding: false }))) router.replace(href);
+    if (!(await attempt(() => settings.save({ onboarding: false })))) return;
+    // Skipped or not, the prompt for returning learners is not for them.
+    markDesignOffered();
+    router.replace(href);
   };
 
   const next = async () => {
@@ -157,6 +166,7 @@ export function WelcomePage() {
       if (await attempt(() => settings.save({ hsk_level: level }))) setStep(2);
       return;
     }
+    if (step === 3) return setStep(4); // the design is applied and saved as soon as it is picked
     const name = cleanNickname(nickname);
     if (askNickname && name && !isValidNickname(name)) return setError(t.badNickname);
     const saved = await attempt(async () => {
@@ -270,6 +280,13 @@ export function WelcomePage() {
 
       {step === 3 && (
         <div className="space-y-6">
+          <Title ref={heading} title={t.designTitle} intro={t.designIntro} />
+          <DesignPicker compact />
+        </div>
+      )}
+
+      {step === STEPS && (
+        <div className="space-y-6">
           <Title ref={heading} title={t.readyTitle} />
           <ol className="space-y-5">
             <HowRow icon={<span className="hanzi-song text-3xl text-primary">你</span>}>{t.how1}</HowRow>
@@ -301,14 +318,14 @@ export function WelcomePage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
         )}
-        {step < 3 ? (
+        {step < STEPS ? (
           <Button
             type={step === 2 ? "submit" : "button"}
             form={step === 2 ? "welcome-goal" : undefined}
             size="lg"
             className="flex-1"
             disabled={busy || !level}
-            onClick={step === 1 ? next : undefined}
+            onClick={step === 2 ? undefined : next}
           >
             {t.next}
           </Button>
@@ -323,7 +340,7 @@ export function WelcomePage() {
           </Button>
         )}
       </div>
-      {step === 3 && (
+      {step === STEPS && (
         <Button variant="link" className="-mt-4 self-center" disabled={busy} onClick={() => leave("/comprehension")}>
           {t.explore}
         </Button>

@@ -1,10 +1,13 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DesignMotionSwitch, DesignPicker } from "@/components/settings/design-picker";
 import { DESIGNS, setDesign, setDesignMotion } from "@/lib/design";
+import { ReturningPrompts } from "@/components/returning-prompts";
 import { DESIGN_SCRIPT } from "@/lib/design-script";
+
+vi.mock("@/components/progress/nickname-prompt", () => ({ NicknamePrompt: () => <p>nickname question</p> }));
 
 const root = document.documentElement;
 /** What the page does before it is painted, on a fresh load. */
@@ -69,6 +72,48 @@ describe("choice of the design", () => {
     expect(root.dataset.motion).toBe("off");
     load();
     expect(root.dataset.motion).toBe("off");
+  });
+});
+
+describe("prompt for learners who already had an account", () => {
+  beforeEach(() => {
+    localStorage.removeItem("hsk.design");
+    localStorage.removeItem("hsk.designOffered");
+  });
+
+  it("offers the four designs once, and the nickname only at the next visit", () => {
+    const first = render(<ReturningPrompts />);
+    expect(screen.getByRole("dialog", { name: "Nouveau : choisis ton design" })).toBeInTheDocument();
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    fireEvent.click(screen.getByRole("radio", { name: /8 bits/ }));
+    expect(root.dataset.design).toBe("pixel");
+    fireEvent.click(screen.getByRole("button", { name: "Continuer avec ce design" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByText("nickname question")).toBeNull();
+    first.unmount();
+
+    render(<ReturningPrompts />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("nickname question")).toBeInTheDocument();
+    load();
+    expect(root.dataset.design).toBe("pixel");
+  });
+
+  it.each(["Fermer", "Escape"])("closed with %s, it changes nothing and does not come back", (how) => {
+    const first = render(<ReturningPrompts />);
+    if (how === "Escape") fireEvent.keyDown(document, { key: "Escape" });
+    else fireEvent.click(screen.getByRole("button", { name: how }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(root.dataset.design).toBeUndefined();
+    first.unmount();
+    render(<ReturningPrompts />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("is not shown to someone who already chose in Settings", () => {
+    localStorage.setItem("hsk.design", "lanterns");
+    render(<ReturningPrompts />);
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
 

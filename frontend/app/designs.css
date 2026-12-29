@@ -564,3 +564,19 @@ html[data-motion="off"] body::after {
 .design-preview-lanterns .design-preview-button {
   box-shadow: 0 0 12px color-mix(in oklch, var(--primary) 75%, transparent);
 }
+/* Welcome steps and prompt: two by two, on a phone too. */
+.design-preview-compact {
+  height: 96px;
+}
+.design-preview-compact .design-preview-card {
+  gap: 10px;
+  width: min(78%, 170px);
+  padding: 9px 11px;
+}
+.design-preview-compact .design-preview-button {
+  width: 40px;
+  height: 12px;
+}
+.design-preview-porcelain.design-preview-compact::after {
+  height: 28px;
+}

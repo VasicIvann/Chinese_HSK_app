@@ -11,6 +11,8 @@ export type Design = (typeof DESIGNS)[number];
 
 const DESIGN_KEY = "hsk.design";
 const MOTION_KEY = "hsk.designMotion";
+/** The four designs were shown on this device: in the welcome steps, the prompt or Settings. */
+const OFFERED_KEY = "hsk.designOffered";
 const CHANGED = "hsk:design";
 
 /** Designs whose scenery moves (Settings shows the switch that stops it). */
@@ -53,7 +55,21 @@ function apply(design: Design, motion: boolean) {
   window.dispatchEvent(new Event(CHANGED));
 }
 
+/** Whether to skip the prompt that presents the designs (components/design/design-prompt.tsx). */
+export function designOffered(): boolean {
+  try {
+    return localStorage.getItem(OFFERED_KEY) === "1" || localStorage.getItem(DESIGN_KEY) !== null;
+  } catch {
+    return true; // storage blocked: a choice would be lost, and the question would come back every time
+  }
+}
+
+export function markDesignOffered() {
+  write(OFFERED_KEY, "1");
+}
+
 export function setDesign(design: Design) {
+  markDesignOffered();
   write(DESIGN_KEY, design === "simple" ? null : design);
   apply(design, moving());
 }

@@ -8,6 +8,7 @@ import { WelcomePage } from "@/components/onboarding/welcome-page";
 import { AchievementsListener, AchievementsSection } from "@/components/progress/achievements";
 import { ProgressListener } from "@/components/progress/progress-listener";
 import { QuizSetup } from "@/components/quiz/quiz-setup";
+import { designOffered, setDesign } from "@/lib/design";
 import { SettingsPage } from "@/components/settings/settings-page";
 import type { Achievements, ProgressSummary } from "@/lib/api/progress";
 import { PROGRESS_KEY } from "@/lib/api/progress";
@@ -137,8 +138,16 @@ describe("welcome steps", () => {
     fireEvent.change(screen.getByLabelText("Ton pseudo"), { target: { value: "Petit Panda" } });
     fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
 
+    // Third step: the design, applied as soon as it is picked.
+    expect(await screen.findByRole("heading", { name: "Choisis ton design" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: /Porcelaine/ }));
+    expect(document.documentElement.dataset.design).toBe("porcelain");
+    fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
+
     fireEvent.click(await screen.findByRole("button", { name: "Lancer mon premier quiz" }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/comprehension?quiz=HSK3&count=10"));
+    expect(designOffered()).toBe(true); // no prompt after that
+    setDesign("simple");
     expect(puts("/v1/account/settings")).toEqual([{ hsk_level: 3 }, { daily_goal: 200 }, { onboarding: false }]);
     expect(puts("/v1/progress/profile")).toEqual([{ nickname: "Petit Panda" }]);
   });
