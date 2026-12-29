@@ -9,6 +9,10 @@ Settings → Display → Design. Four looks, each in light and dark, kept on the
 | `pixel` | an 8-bit console along the Great Wall | `frontend/app/designs.css` |
 | `lanterns` | 天灯: animated festival on the water, dawn or night | `designs.css` + `components/design/lantern-scene.tsx` |
 
+New accounts choose in the third welcome step. Learners who already had an account are asked once per
+device after signing in (`components/design/design-prompt.tsx`); the nickname question then waits for
+the next visit.
+
 Rules (checked by `tests/design.test.tsx`):
 
 - A design only dresses the page. No rule may hide, move or resize what a learner uses.

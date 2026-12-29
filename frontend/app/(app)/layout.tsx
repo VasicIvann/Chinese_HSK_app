@@ -5,9 +5,9 @@ import { useEffect } from "react";
 
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 import { AppFooterLinks } from "@/components/legal/site-footer";
-import { NicknamePrompt } from "@/components/progress/nickname-prompt";
 import { AchievementsListener } from "@/components/progress/achievements";
 import { ProgressListener } from "@/components/progress/progress-listener";
+import { ReturningPrompts } from "@/components/returning-prompts";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useStudySettings } from "@/lib/study-settings";
@@ -60,8 +60,8 @@ function SignedIn({ children }: { children: React.ReactNode }) {
       <AppFooterLinks />
       <ProgressListener />
       <AchievementsListener />
-      {/* New accounts choose their nickname in the welcome steps. */}
-      {onboarding === false && <NicknamePrompt />}
+      {/* New accounts choose their design and nickname in the welcome steps. */}
+      {onboarding === false && <ReturningPrompts />}
     </div>
   );
 }
