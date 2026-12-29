@@ -1,40 +1,47 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { getAccountSettings } from "@/lib/api/endpoints";
 import type { ExerciseLevel } from "@/lib/api/exercises";
+import { accountSettingsKey } from "@/lib/hsk-version";
 import { useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const KEY = "hsk.exercise-level";
 const LEVELS: ExerciseLevel[] = [1, 2, 3, 4, 5];
 
-function readLevel(fallback: ExerciseLevel): ExerciseLevel {
+function readLevel(): ExerciseLevel | null {
   try {
     const value = Number(window.localStorage.getItem(KEY));
-    return (LEVELS as number[]).includes(value) ? (value as ExerciseLevel) : fallback;
+    return (LEVELS as number[]).includes(value) ? (value as ExerciseLevel) : null;
   } catch {
-    return fallback;
+    return null;
+  }
+}
+
+/** Remembers the level for the exercise tabs of this device (also set by Settings). */
+export function rememberExerciseLevel(level: ExerciseLevel) {
+  try {
+    window.localStorage.setItem(KEY, String(level));
+  } catch {
+    // private mode: the choice just isn't remembered
   }
 }
 
 /**
  * Level shared by the exercise tabs and free writing (remembered on this device).
- * `fallback` is only the first-visit level, before anything is stored.
+ * Before anything is picked on this device: the level of the account's settings, else `fallback`.
  */
 export function useExerciseLevel(fallback: ExerciseLevel = 1): [ExerciseLevel, (level: ExerciseLevel) => void] {
-  const [level, setLevelState] = useState<ExerciseLevel>(() =>
-    typeof window === "undefined" ? fallback : readLevel(fallback)
-  );
+  const [picked, setPicked] = useState<ExerciseLevel | null>(() => (typeof window === "undefined" ? null : readLevel()));
+  const settings = useQuery({ queryKey: accountSettingsKey, queryFn: getAccountSettings, staleTime: 5 * 60_000 });
   const setLevel = (next: ExerciseLevel) => {
-    setLevelState(next);
-    try {
-      window.localStorage.setItem(KEY, String(next));
-    } catch {
-      // private mode: the choice just isn't remembered
-    }
+    setPicked(next);
+    rememberExerciseLevel(next);
   };
-  return [level, setLevel];
+  return [picked ?? settings.data?.hsk_level ?? fallback, setLevel];
 }
 
 export function LevelPicker({ level, onChange }: { level: ExerciseLevel; onChange: (level: ExerciseLevel) => void }) {

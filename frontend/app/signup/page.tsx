@@ -73,7 +73,7 @@ export default function SignUpPage() {
     onSuccess: (payload) => {
       setSession(payload);
       toast.success(t.created);
-      router.replace("/comprehension");
+      router.replace("/welcome");
     },
     onError: (error: unknown) => {
       captcha.reset(); // a token works once

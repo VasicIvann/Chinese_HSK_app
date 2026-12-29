@@ -37,7 +37,7 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
             </li>
             <li>One account per person. Accounts created by scripts or in bulk may be deleted.</li>
             <li>
-              You can delete your account at any time from your <Link href="/account">Account</Link> page.
+              You can delete your account at any time from your <Link href="/settings">Settings</Link> page.
             </li>
           </ul>
         ),
@@ -144,7 +144,7 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
             </li>
             <li>Un compte par personne. Les comptes créés par des scripts ou en masse peuvent être supprimés.</li>
             <li>
-              Tu peux supprimer ton compte à tout moment depuis ta page <Link href="/account">Compte</Link>.
+              Tu peux supprimer ton compte à tout moment depuis ta page <Link href="/settings">Réglages</Link>.
             </li>
           </ul>
         ),

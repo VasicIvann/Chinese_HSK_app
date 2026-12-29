@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Camera, Snowflake, X } from "lucide-react";
+import { Camera, Snowflake, Target, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -43,7 +43,6 @@ const M = messages({
     ranks: "The 12 ranks",
     rankAt: (name: string, xp: string) => `${name}, ${xp} XP`,
     reached: "reached",
-    leaderboard: "Leaderboard",
     position: (n: number) => `You are number ${n}.`,
     seeLeaderboard: "See the leaderboard",
     nickname: "Displayed nickname",
@@ -51,7 +50,10 @@ const M = messages({
     save: "Save",
     saved: "Saved.",
     hide: "Don't show me on the public leaderboard",
-    today: (xp: string, cap: string) => `Today: ${xp} XP (counted up to ${cap} XP a day)`,
+    capped: (cap: string) => `Up to ${cap} XP count each day.`,
+    goal: "Daily goal",
+    goalLeft: (xp: string) => `${xp} XP to go today`,
+    goalDone: "Reached today",
     seeDetails: "See details",
     ranksTitle: "The 12 ranks of the HSK Learner",
     ranksIntro: "One animal of the Chinese zodiac per rank. Every training earns XP.",
@@ -86,7 +88,6 @@ const M = messages({
     ranks: "Les 12 rangs",
     rankAt: (name: string, xp: string) => `${name}, ${xp} XP`,
     reached: "atteint",
-    leaderboard: "Classement",
     position: (n: number) => `Tu es ${n === 1 ? "1er" : `${n}e`}.`,
     seeLeaderboard: "Voir le classement",
     nickname: "Pseudo affiché",
@@ -94,7 +95,10 @@ const M = messages({
     save: "Enregistrer",
     saved: "Enregistré.",
     hide: "Ne pas apparaître dans le classement public",
-    today: (xp: string, cap: string) => `Aujourd'hui : ${xp} XP (comptés jusqu'à ${cap} XP par jour)`,
+    capped: (cap: string) => `Jusqu'à ${cap} XP comptent chaque jour.`,
+    goal: "Objectif du jour",
+    goalLeft: (xp: string) => `encore ${xp} XP aujourd'hui`,
+    goalDone: "Atteint aujourd'hui",
     seeDetails: "Voir les détails",
     ranksTitle: "Les 12 rangs du HSK Learner",
     ranksIntro: "Un animal du zodiaque chinois par rang. Chaque entraînement rapporte des XP.",
@@ -120,7 +124,7 @@ const M = messages({
 const HANZI = ["鼠", "鸡", "兔", "羊", "猪", "狗", "猴", "马", "牛", "蛇", "虎", "龙"];
 const THRESHOLDS = [0, 600, 2_000, 5_000, 10_000, 20_000, 40_000, 70_000, 120_000, 200_000, 500_000, 1_000_000];
 
-/** Top of the Account page: rank, XP, streak, the 12 ranks, nickname and visibility. */
+/** Top of the Account page: rank, XP, daily goal, streak and the 12 ranks. */
 export function ProfileProgress() {
   const { data } = useProgress();
   if (!data) return <Skeleton className="h-72 w-full rounded-3xl" />;
@@ -176,13 +180,34 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              {t.today(formatXp(progress.today_xp, language), formatXp(progress.daily_cap, language))}
+              {t.capped(formatXp(progress.daily_cap, language))}
+            </p>
+            <p className="text-sm">
+              {progress.position !== null && <span>{t.position(progress.position)} </span>}
+              <Link href="/leaderboard" className="text-primary underline-offset-4 hover:underline">
+                {t.seeLeaderboard}
+              </Link>
             </p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-400/25 dark:bg-emerald-950/30">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-900 dark:text-emerald-200">
+            <Target className="h-4 w-4" aria-hidden />
+            {t.goal}
+          </p>
+          <p className="text-2xl font-bold tabular-nums">
+            {formatXp(progress.today_xp, language)}
+            <span className="text-base font-semibold text-muted-foreground"> / {formatXp(progress.daily_goal, language)} XP</span>
+          </p>
+          <p className="text-xs text-emerald-900 dark:text-emerald-200">
+            {progress.today_xp >= progress.daily_goal
+              ? t.goalDone
+              : t.goalLeft(formatXp(progress.daily_goal - progress.today_xp, language))}
+          </p>
+        </div>
         <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4 dark:border-orange-400/25 dark:bg-orange-950/30">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-orange-800 dark:text-orange-300">
             <Flame size={16} lit={streak.today_done} />
@@ -232,7 +257,6 @@ export function ProfileProgressView({ progress }: { progress: ProgressSummary })
       </div>
       {details && <RanksDialog current={rank.index} xp={progress.xp} onClose={() => setDetails(false)} />}
 
-      <LeaderboardSettings progress={progress} />
     </section>
   );
 }
@@ -326,8 +350,8 @@ function RanksDialog({ current, xp, onClose }: { current: number; xp: number; on
   );
 }
 
-/** The profile picture of the Account page: a click on it opens the file picker. */
-function AvatarEditor({ progress }: { progress: ProgressSummary }) {
+/** The profile picture (Account and Settings pages): a click on it opens the file picker. */
+export function AvatarEditor({ progress }: { progress: ProgressSummary }) {
   const t = useT(M);
   const rankName = useRankName();
   const queryClient = useQueryClient();
@@ -421,7 +445,8 @@ function AvatarEditor({ progress }: { progress: ProgressSummary }) {
   );
 }
 
-function LeaderboardSettings({ progress }: { progress: ProgressSummary }) {
+/** Settings page: nickname and visibility on the leaderboard. */
+export function LeaderboardSettings({ progress }: { progress: ProgressSummary }) {
   const t = useT(M);
   const queryClient = useQueryClient();
   const [nickname, setNickname] = useState(progress.nickname);
@@ -438,16 +463,7 @@ function LeaderboardSettings({ progress }: { progress: ProgressSummary }) {
   });
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-semibold">{t.leaderboard}</h3>
-        <span className="text-sm text-muted-foreground">
-          {progress.position !== null && `${t.position(progress.position)} `}
-          <Link href="/leaderboard" className="text-primary underline-offset-4 hover:underline">
-            {t.seeLeaderboard}
-          </Link>
-        </span>
-      </div>
+    <div className="min-w-0 flex-1 space-y-4">
       <form
         className="space-y-1.5"
         onSubmit={(event) => {

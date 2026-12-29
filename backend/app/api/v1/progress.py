@@ -13,7 +13,7 @@ from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
-from app.services import avatar_service, progress_service
+from app.services import achievement_service, avatar_service, progress_service
 
 router = APIRouter(tags=["progress"])
 
@@ -67,6 +67,24 @@ def put_profile(
     data = progress_service.summary(db, user)
     db.commit()
     return data
+
+
+@router.get("/achievements", summary="The 12 achievements with their progress; stores the tiers just reached.")
+def get_achievements(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
+    data = achievement_service.refresh(db, user.id)
+    db.commit()
+    return data
+
+
+@router.post(
+    "/achievements/seen",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="The app has announced the new achievements.",
+)
+def post_achievements_seen(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> Response:
+    achievement_service.mark_seen(db, user.id)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/leaderboard", summary="Top 10 HSK Learners by XP, and the user's own place.")

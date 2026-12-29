@@ -109,7 +109,7 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
           <>
             <p>
               You can access, correct, export and delete your data, object to its processing or ask to restrict it.
-              Two of these are one click away on your <Link href="/account">Account</Link> page: “Download my data”
+              Two of these are one click away on your <Link href="/settings">Settings</Link> page: “Download my data”
               (a complete copy, in JSON) and “Delete my account”. For anything else, write to <ContactEmail />; you
               will get an answer within one month.
             </p>
@@ -253,7 +253,7 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
           <>
             <p>
               Tu peux accéder à tes données, les rectifier, les exporter, les supprimer, t’opposer à leur traitement ou
-              en demander la limitation. Deux de ces droits sont à un clic sur ta page <Link href="/account">Compte</Link>{" "}
+              en demander la limitation. Deux de ces droits sont à un clic sur ta page <Link href="/settings">Réglages</Link>{" "}
               : « Télécharger mes données » (une copie complète, en JSON) et « Supprimer mon compte ». Pour le reste,
               écris à <ContactEmail /> ; tu recevras une réponse sous un mois.
             </p>

@@ -26,6 +26,8 @@ const M = messages({
     jokersHow: "Used by themselves if you miss a day.",
     best: (n: number) => `Best streak: ${n} day${n === 1 ? "" : "s"}`,
     xpLabel: (xp: string, rank: string) => `${xp} XP, rank ${rank}: see your profile`,
+    goal: "Daily goal",
+    goalCount: (xp: string, goal: string) => `${xp} / ${goal} XP`,
     leaderboard: "Leaderboard",
   },
   fr: {
@@ -43,6 +45,8 @@ const M = messages({
     jokersHow: "Utilisés tout seuls si tu manques un jour.",
     best: (n: number) => `Record : ${n} jour${n > 1 ? "s" : ""}`,
     xpLabel: (xp: string, rank: string) => `${xp} XP, rang ${rank} : voir ton profil`,
+    goal: "Objectif du jour",
+    goalCount: (xp: string, goal: string) => `${xp} / ${goal} XP`,
     leaderboard: "Classement",
   },
 });
@@ -98,7 +102,9 @@ function StreakButton({ progress }: { progress: ProgressSummary }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const wrapper = useRef<HTMLDivElement>(null);
+  const { language } = useLanguage();
   const { streak } = progress;
+  const goalPct = Math.min(100, Math.round((progress.today_xp / progress.daily_goal) * 100));
   const lit = streak.today_done;
 
   useEffect(() => {
@@ -181,6 +187,18 @@ function StreakButton({ progress }: { progress: ProgressSummary }) {
               </li>
             ))}
           </ol>
+
+          <div className="space-y-2">
+            <div className="flex justify-between gap-2 text-xs">
+              <span className="font-semibold">{t.goal}</span>
+              <span className="tabular-nums text-muted-foreground">
+                {t.goalCount(formatXp(progress.today_xp, language), formatXp(progress.daily_goal, language))}
+              </span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted">
+              <div className="h-2 rounded-full bg-emerald-600" style={{ width: `${goalPct}%` }} />
+            </div>
+          </div>
 
           <div className="space-y-2">
             <div className="flex justify-between gap-2 text-xs">

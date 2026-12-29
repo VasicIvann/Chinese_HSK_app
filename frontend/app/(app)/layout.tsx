@@ -1,14 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 import { AppFooterLinks } from "@/components/legal/site-footer";
 import { NicknamePrompt } from "@/components/progress/nickname-prompt";
+import { AchievementsListener } from "@/components/progress/achievements";
 import { ProgressListener } from "@/components/progress/progress-listener";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/lib/auth/auth-context";
+import { useStudySettings } from "@/lib/study-settings";
 
 export default function AuthenticatedLayout({
   children,
@@ -32,6 +34,22 @@ export default function AuthenticatedLayout({
     );
   }
 
+  return <SignedIn>{children}</SignedIn>;
+}
+
+function SignedIn({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const welcome = usePathname() === "/welcome";
+  // New accounts (sign-up form or Google) go through the welcome steps once.
+  const { onboarding } = useStudySettings();
+  useEffect(() => {
+    if (onboarding && !welcome) router.replace("/welcome");
+  }, [onboarding, welcome, router]);
+
+  if (welcome) {
+    return <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-12">{children}</main>;
+  }
+
   return (
     <div className="flex min-h-full flex-col">
       <TopNav />
@@ -41,7 +59,9 @@ export default function AuthenticatedLayout({
       </main>
       <AppFooterLinks />
       <ProgressListener />
-      <NicknamePrompt />
+      <AchievementsListener />
+      {/* New accounts choose their nickname in the welcome steps. */}
+      {onboarding === false && <NicknamePrompt />}
     </div>
   );
 }

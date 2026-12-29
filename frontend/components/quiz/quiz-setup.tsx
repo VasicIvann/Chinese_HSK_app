@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getQuizzes, getStats, MAX_SESSION_SIZE } from "@/lib/api/endpoints";
+import { useStudySettings } from "@/lib/study-settings";
 import type { QuizMode } from "@/lib/hooks/use-quiz-session";
 import { quizLabel, useHskVersion, usePinyinLock, VERSION_INFO } from "@/lib/hsk-version";
 import { messages, useT } from "@/lib/i18n";
@@ -127,9 +128,13 @@ export function QuizSetup({ onStart, isLoading }: Props) {
   const t = useT(M);
   // Selection kept per version: switching back restores it.
   const [selectionByVersion, setSelectionByVersion] = useState<Record<string, string[]>>({});
-  const selectedQuizzes = selectionByVersion[version] ?? [];
+  const quizzesQuery = useQuery({ queryKey: ["quizzes", version], queryFn: () => getQuizzes(version) });
+  // Until something is picked here: the level of the account's settings.
+  const { level: accountLevel } = useStudySettings();
+  const preselected = quizzesQuery.data?.filter((q) => q.level !== null && q.level === accountLevel).map((q) => q.key) ?? [];
+  const selectedQuizzes = selectionByVersion[version] ?? preselected;
   const setSelectedQuizzes = (update: (current: string[]) => string[]) =>
-    setSelectionByVersion((all) => ({ ...all, [version]: update(all[version] ?? []) }));
+    setSelectionByVersion((all) => ({ ...all, [version]: update(all[version] ?? preselected) }));
   const [countChoice, setCountChoice] = useState<CountChoice>(10);
   const [customCount, setCustomCount] = useState("");
   const [words, setWords] = useState<WordSet>("all");
@@ -138,7 +143,6 @@ export function QuizSetup({ onStart, isLoading }: Props) {
   // Showing the pinyin would give the answer away when it has to be typed.
   const lockApplies = mode !== "pinyin-input";
 
-  const quizzesQuery = useQuery({ queryKey: ["quizzes", version], queryFn: () => getQuizzes(version) });
   const statsQuery = useQuery({
     queryKey: ["srs-stats", version, ...selectedQuizzes],
     queryFn: () => getStats(selectedQuizzes),
@@ -427,15 +431,15 @@ export function QuizSetup({ onStart, isLoading }: Props) {
   );
 }
 
-function SwitchTrack({ on }: { on: boolean }) {
+export function SwitchTrack({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors", on ? "bg-primary" : "bg-muted")}
+      className={cn("relative block h-7 w-12 shrink-0 rounded-full transition-colors", on ? "bg-primary" : "bg-muted")}
     >
       <span
         className={cn(
-          "absolute top-1 h-5 w-5 rounded-full bg-background shadow transition-transform",
+          "absolute left-0 top-1 h-5 w-5 rounded-full bg-background shadow transition-transform",
           on ? "translate-x-6" : "translate-x-1"
         )}
       />
