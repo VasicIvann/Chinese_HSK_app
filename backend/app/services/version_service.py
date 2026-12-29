@@ -11,13 +11,20 @@ from sqlalchemy.orm import Session
 from sqlalchemy.sql import Select
 
 from app.core.utc import utcnow
-from app.models import Entry, Quiz, QuizEntry, UserSetting
+from app.models import Entry, Quiz, QuizEntry, UserProgress, UserSetting
 
 HSK_VERSIONS = ("2.0", "3.0")
 DEFAULT_VERSION = "3.0"
 SETTING_KEY = "hsk_version"
 PINYIN_LOCK_KEY = "pinyin_locked"
 LANGUAGE_KEY = "language"
+LEVEL_KEY = "hsk_level"
+GOAL_KEY = "daily_goal"
+ONBOARDING_KEY = "onboarding_done"
+HSK_LEVELS = (1, 2, 3, 4, 5)
+# XP a day (10 vocabulary cards known = 50 XP).
+DAILY_GOALS = (50, 100, 200, 400)
+DEFAULT_GOAL = 100
 
 
 def get_user_version(db: Session, user_id: int) -> str:
@@ -60,6 +67,48 @@ def set_language(db: Session, user_id: int, language: str) -> str:
         raise ValueError(f"Unknown language: {language}")
     _put_setting(db, user_id, LANGUAGE_KEY, language)
     return language
+
+
+def _get_setting(db: Session, user_id: int, key: str) -> str | None:
+    return db.execute(
+        select(UserSetting.value).where(UserSetting.user_id == user_id, UserSetting.key == key)
+    ).scalar()
+
+
+def _choice(value: str | None, allowed: tuple[int, ...]) -> int | None:
+    return int(value) if value is not None and value.isdigit() and int(value) in allowed else None
+
+
+def get_hsk_level(db: Session, user_id: int) -> int | None:
+    """The level the user is preparing (1 to 5), None until chosen."""
+    return _choice(_get_setting(db, user_id, LEVEL_KEY), HSK_LEVELS)
+
+
+def set_hsk_level(db: Session, user_id: int, level: int) -> None:
+    if level not in HSK_LEVELS:
+        raise ValueError(f"Unknown HSK level: {level}")
+    _put_setting(db, user_id, LEVEL_KEY, str(level))
+
+
+def get_daily_goal(db: Session, user_id: int) -> int:
+    return _choice(_get_setting(db, user_id, GOAL_KEY), DAILY_GOALS) or DEFAULT_GOAL
+
+
+def set_daily_goal(db: Session, user_id: int, goal: int) -> None:
+    if goal not in DAILY_GOALS:
+        raise ValueError(f"Unknown daily goal: {goal}")
+    _put_setting(db, user_id, GOAL_KEY, str(goal))
+
+
+def needs_onboarding(db: Session, user_id: int) -> bool:
+    """The welcome steps are for new accounts: never finished nor skipped, and no practice yet."""
+    if _get_setting(db, user_id, ONBOARDING_KEY) == "1":
+        return False
+    return not db.execute(select(UserProgress.xp).where(UserProgress.user_id == user_id)).scalar()
+
+
+def finish_onboarding(db: Session, user_id: int) -> None:
+    _put_setting(db, user_id, ONBOARDING_KEY, "1")
 
 
 def _put_setting(db: Session, user_id: int, key: str, value: str) -> None:

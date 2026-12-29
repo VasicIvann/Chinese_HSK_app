@@ -16,7 +16,9 @@ const M = messages({
     gained: (n: number) => `+${n} XP`,
     newRank: "New rank",
     youAre: (name: string) => `You are now ${name}`,
-    reached: (xp: string) => `${xp} XP reached. Your new badge is now your profile picture.`,
+    reached: (xp: string) => `${xp} XP reached. Your new badge now goes with your nickname everywhere.`,
+    goalReached: "Daily goal reached",
+    goalReachedHow: (xp: string) => `${xp} XP today. Well done!`,
     next: (name: string, xp: string) => `Next rank: ${name}, at ${xp} XP.`,
     top: "You have reached the highest rank. Well done!",
     continue: "Continue",
@@ -26,7 +28,9 @@ const M = messages({
     gained: (n: number) => `+${n} XP`,
     newRank: "Nouveau rang",
     youAre: (name: string) => `Tu es maintenant ${name}`,
-    reached: (xp: string) => `${xp} XP atteints. Ton nouveau badge devient ta photo de profil.`,
+    reached: (xp: string) => `${xp} XP atteints. Ton nouveau badge accompagne maintenant ton pseudo partout.`,
+    goalReached: "Objectif du jour atteint",
+    goalReachedHow: (xp: string) => `${xp} XP aujourd'hui. Bravo !`,
     next: (name: string, xp: string) => `Prochain rang : ${name}, à ${xp} XP.`,
     top: "Tu as atteint le rang le plus élevé. Bravo !",
     continue: "Continuer",
@@ -46,13 +50,34 @@ export function ProgressListener() {
   const { data } = useProgress();
   const synced = useRef(false);
 
+  // Vocabulary answers earn XP without an event: a new rank also shows in the refreshed totals.
+  const [knownRank, setKnownRank] = useState<number | null>(null);
+  if (data && (knownRank === null || data.rank.index > knownRank)) {
+    setKnownRank(data.rank.index);
+    if (knownRank !== null) setRankUp({ rank: data.rank, total: data.xp });
+  }
+
+  // The goal is crossed between two readings of the same day's XP.
+  const before = useRef<{ xp: number; goal: number } | null>(null);
+  useEffect(() => {
+    if (!data) return;
+    const previous = before.current;
+    before.current = { xp: data.today_xp, goal: data.daily_goal };
+    if (previous && previous.goal === data.daily_goal && previous.xp < data.daily_goal && data.today_xp >= data.daily_goal) {
+      toast.success(t.goalReached, { description: t.goalReachedHow(String(data.today_xp)), duration: 5000 });
+    }
+  }, [data, t]);
+
   useEffect(
     () =>
       onXp((award) => {
         queryClient.invalidateQueries({ queryKey: PROGRESS_KEY });
         queryClient.invalidateQueries({ queryKey: LEADERBOARD_KEY });
         if (award.gained > 0) toast.success(t.gained(award.gained), { duration: 2500 });
-        if (award.ranked_up) setRankUp({ rank: award.rank, total: award.total });
+        if (award.ranked_up) {
+          setKnownRank((known) => Math.max(known ?? 0, award.rank.index));
+          setRankUp({ rank: award.rank, total: award.total });
+        }
       }),
     [queryClient, t]
   );

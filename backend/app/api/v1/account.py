@@ -27,9 +27,15 @@ from app.services.account_data_service import delete_user, export_user_data
 from app.services.account_service import get_overview
 from app.services.stats_service import PERIODS, study_stats
 from app.services.version_service import (
+    finish_onboarding,
+    get_daily_goal,
+    get_hsk_level,
     get_language,
     get_pinyin_locked,
     get_user_version,
+    needs_onboarding,
+    set_daily_goal,
+    set_hsk_level,
     set_language,
     set_pinyin_locked,
     set_user_version,
@@ -87,13 +93,16 @@ def _settings(db: Session, user_id: int) -> AccountSettings:
         hsk_version=get_user_version(db, user_id),
         pinyin_locked=get_pinyin_locked(db, user_id),
         language=get_language(db, user_id),
+        hsk_level=get_hsk_level(db, user_id),
+        daily_goal=get_daily_goal(db, user_id),
+        onboarding=needs_onboarding(db, user_id),
     )
 
 
 @router.get(
     "/settings",
     response_model=AccountSettings,
-    summary="The user's settings (HSK version, pinyin lock, interface language).",
+    summary="The user's settings (HSK version and level, daily goal, pinyin lock, interface language).",
 )
 def get_settings(
     db: Session = Depends(get_db),
@@ -118,6 +127,12 @@ def put_settings(
         set_pinyin_locked(db, user.id, payload.pinyin_locked)
     if payload.language is not None:
         set_language(db, user.id, payload.language)
+    if payload.hsk_level is not None:
+        set_hsk_level(db, user.id, payload.hsk_level)
+    if payload.daily_goal is not None:
+        set_daily_goal(db, user.id, payload.daily_goal)
+    if payload.onboarding is False:
+        finish_onboarding(db, user.id)
     return _settings(db, user.id)
 
 

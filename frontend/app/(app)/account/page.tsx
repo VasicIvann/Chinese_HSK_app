@@ -1,7 +1,9 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, BookOpen, Calendar, CalendarRange, Mail, Sparkles, Target, TrendingUp, UserCircle } from "lucide-react";
+import { BarChart3, BookOpen, Calendar, CalendarRange, Mail, Settings, Sparkles, Target, TrendingUp, UserCircle } from "lucide-react";
+
+import Link from "next/link";
 
 import { ActivityHeatmap } from "@/components/charts/activity-heatmap";
 import { MasteryDonut } from "@/components/charts/mastery-donut";
@@ -14,9 +16,10 @@ import { StudyStatsSection } from "@/components/dashboard/study-stats";
 import { AttemptsList } from "@/components/expression/attempts-list";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { MasterySections } from "@/components/mastery/mastery-sections";
-import { AccountDataSection } from "@/components/account/data-section";
+import { AchievementsSection } from "@/components/progress/achievements";
 import { ProfileProgress } from "@/components/progress/profile-progress";
 import { SavedWordsSection } from "@/components/vocab/saved-words";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DrawingsGallery } from "@/components/writing/drawings-gallery";
@@ -29,6 +32,7 @@ const M = messages({
   en: {
     loadFailed: "Could not load the dashboard.",
     title: "Dashboard",
+    settings: "Settings",
     intro: (label: string) => `Overview of your HSK progress. Levels and words follow ${label}.`,
     levels: "Progress by level",
     levelsHow: "Share of the words of each HSK level mastered, in progress and new.",
@@ -59,6 +63,7 @@ const M = messages({
   fr: {
     loadFailed: "Impossible de charger le tableau de bord.",
     title: "Tableau de bord",
+    settings: "Réglages",
     intro: (label: string) => `Vue d'ensemble de ta progression HSK. Niveaux et mots selon le ${label}.`,
     levels: "Progression par niveau",
     levelsHow: "Part des mots de chaque niveau HSK maîtrisés, en cours et nouveaux.",
@@ -156,10 +161,20 @@ export default function AccountPage() {
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
           <p className="mt-1 text-muted-foreground">{t.intro(VERSION_INFO[overviewQuery.data.hsk_version ?? "3.0"].label)}</p>
         </div>
-        <HskVersionToggle />
+        <div className="flex flex-wrap items-center gap-2">
+          <HskVersionToggle />
+          <Button asChild variant="outline">
+            <Link href="/settings">
+              <Settings className="h-4 w-4" aria-hidden />
+              {t.settings}
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <ProfileProgress />
+
+      <AchievementsSection />
 
       <KpiTiles streak={streak} successRate={success_rate} upcoming={upcoming} />
 
@@ -310,8 +325,6 @@ export default function AccountPage() {
       <DrawingsGallery />
 
       <AttemptsList limit={50} />
-
-      <AccountDataSection />
     </div>
   );
 }

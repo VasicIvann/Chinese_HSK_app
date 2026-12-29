@@ -64,7 +64,16 @@ export type AccountSettings = {
   pinyin_locked: boolean;
   /** Interface language; null until the user picks one. */
   language?: "en" | "fr" | null;
+  /** Level being prepared, 1 to 5; null until chosen. */
+  hsk_level?: HskLevel | null;
+  /** XP aimed at each day (one of DAILY_GOALS). */
+  daily_goal?: DailyGoal;
+  /** New account that has neither finished nor skipped the welcome steps. */
+  onboarding?: boolean;
 };
+
+export type HskLevel = 1 | 2 | 3 | 4 | 5;
+export type DailyGoal = 50 | 100 | 200 | 400;
 
 export type EntryPublic = {
   id: number;

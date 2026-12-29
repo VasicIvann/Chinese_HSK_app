@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Menu, X } from "lucide-react";
+import { LogOut, Menu, Settings, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -26,6 +26,7 @@ const M = messages({
     expression: "Free writing",
     account: "Account",
     leaderboard: "Leaderboard",
+    settings: "Settings",
     admin: "Admin",
     signOut: "Sign out",
     signIn: "Sign in",
@@ -43,6 +44,7 @@ const M = messages({
     expression: "Expression",
     account: "Compte",
     leaderboard: "Classement",
+    settings: "Réglages",
     admin: "Admin",
     signOut: "Se déconnecter",
     signIn: "Se connecter",
@@ -122,6 +124,11 @@ export function TopNav() {
           <ThemeToggle />
           {isAuthenticated ? (
             <>
+              <Button asChild variant="ghost" size="icon" className="hidden xl:inline-flex">
+                <Link href="/settings" aria-label={t.settings} title={t.settings}>
+                  <Settings className="h-5 w-5" />
+                </Link>
+              </Button>
               <Button
                 variant="ghost"
                 size="icon"
@@ -158,7 +165,7 @@ export function TopNav() {
       {isAuthenticated && mobileOpen && (
         <nav className="border-t border-border bg-background xl:hidden">
           <ul className="flex flex-col p-2">
-            {[...links, { href: "/leaderboard", label: t.leaderboard }].map((link) => {
+            {[...links, { href: "/leaderboard", label: t.leaderboard }, { href: "/settings", label: t.settings }].map((link) => {
               const active = pathname?.startsWith(link.href);
               return (
                 <li key={link.href}>

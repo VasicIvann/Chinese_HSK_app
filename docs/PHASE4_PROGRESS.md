@@ -46,3 +46,16 @@ Decisions (2026-12-18, Ivann):
   (`nickname_prompt` in /v1/progress/me): save, cross (asked again next visit, sessionStorage)
   or "Don't ask again" (`nickname_prompt_off`). Migration 0018 marks nicknames that do not look
   generated as already chosen.
+- 2026-12-29: end of phase 4.
+  - Welcome steps (`/welcome`): HSK level, daily goal (+ nickname when still generated), first
+    10-word quiz (`/comprehension?quiz=HSK3&count=10`). New accounts only: `onboarding` in
+    `/v1/account/settings` is true until finished or skipped, and never once XP was earned.
+  - Settings page (`/settings`): HSK test and level, goal, pinyin, language, theme, photo,
+    nickname, leaderboard visibility, password link, data export and account deletion (the last
+    five moved from Account). `hsk_level` and `daily_goal` are rows of `user_settings`; the
+    level is preselected in the vocabulary quiz and the exercise tabs.
+  - Daily goal: 50 / 100 / 200 / 400 XP, shown in the streak panel and on Account. It does not
+    change the streak rule (any practice counts).
+  - Achievements: 12 seals x 3 tiers (`achievement_service.py`, table `user_achievements`,
+    migration 0019), counted from history, never lost, no XP attached.
+  - A new rank reached with vocabulary answers now opens the dialog too.

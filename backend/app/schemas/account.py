@@ -103,6 +103,11 @@ class AccountSettings(BaseModel):
     pinyin_locked: bool = False
     # Interface language; None until the user picks one (the browser language is used meanwhile).
     language: Literal["en", "fr"] | None = None
+    # Level being prepared (None until chosen) and XP aimed at each day.
+    hsk_level: Literal[1, 2, 3, 4, 5] | None = None
+    daily_goal: Literal[50, 100, 200, 400] = 100
+    # True for a new account that has neither finished nor skipped the welcome steps.
+    onboarding: bool = False
 
 
 class AccountSettingsUpdate(BaseModel):
@@ -111,6 +116,10 @@ class AccountSettingsUpdate(BaseModel):
     hsk_version: Literal["2.0", "3.0"] | None = None
     pinyin_locked: bool | None = None
     language: Literal["en", "fr"] | None = None
+    hsk_level: Literal[1, 2, 3, 4, 5] | None = None
+    daily_goal: Literal[50, 100, 200, 400] | None = None
+    # false = the welcome steps are finished or skipped (they never come back by themselves).
+    onboarding: Literal[False] | None = None
 
 
 # --------------------------------------------------------------------------- /account/stats

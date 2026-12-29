@@ -82,7 +82,7 @@ const M = messages({
 export default function ComprehensionPage() {
   // Arriving from the account page (?saved=1) starts loading right away.
   const [phase, setPhase] = useState<Phase>(() =>
-    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("saved") === "1"
+    typeof window !== "undefined" && /[?&](saved=1|quiz=)/.test(window.location.search)
       ? "loading"
       : "setup"
   );
@@ -194,6 +194,22 @@ export default function ComprehensionPage() {
         setPhase("setup");
       });
     // Once on arrival; t/session are only read for this first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Arriving from the welcome steps (?quiz=HSK1&count=10): that session starts right away.
+  const linkStarted = useRef(false);
+  useEffect(() => {
+    if (linkStarted.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const quiz = params.get("quiz");
+    if (!quiz) return;
+    linkStarted.current = true;
+    // Reloading the page later must not start another session.
+    window.history.replaceState(null, "", window.location.pathname);
+    const count = Math.min(50, Math.max(1, Number(params.get("count")) || 10));
+    void Promise.resolve().then(() => handleStart({ quizzes: [quiz], count, mode: "auto-assess", words: "all" }));
+    // Once on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

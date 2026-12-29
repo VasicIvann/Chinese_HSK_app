@@ -70,7 +70,7 @@ export default function LeaderboardPage() {
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.title}</h1>
         <p className="max-w-xl text-muted-foreground">
           {t.intro}{" "}
-          <Link href="/account#progress" className="text-primary underline-offset-4 hover:underline">
+          <Link href="/settings#profile" className="text-primary underline-offset-4 hover:underline">
             {t.settings}
           </Link>
         </p>

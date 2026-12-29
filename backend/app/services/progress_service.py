@@ -32,6 +32,7 @@ from app.core.utc import utcnow
 from app.models import User
 from app.models.progress import UserDailyActivity, UserProgress
 from app.services import avatar_service
+from app.services.version_service import get_daily_goal
 
 ANSWER_XP = 2
 CORRECT_XP = 3
@@ -383,6 +384,7 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
         "position": position_of(db, progress),
         "today_xp": _today_xp(db, progress, today),
         "daily_cap": DAILY_CAP,
+        "daily_goal": get_daily_goal(db, user.id),
     }
 
 

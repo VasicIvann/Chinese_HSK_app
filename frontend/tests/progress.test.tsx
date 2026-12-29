@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LeaderboardPage from "@/app/(app)/leaderboard/page";
 import { NicknamePrompt } from "@/components/progress/nickname-prompt";
-import { ProfileProgressView } from "@/components/progress/profile-progress";
+import { LeaderboardSettings, ProfileProgressView } from "@/components/progress/profile-progress";
 import { ProgressChips } from "@/components/progress/progress-chips";
 import { ProgressListener } from "@/components/progress/progress-listener";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
@@ -49,6 +49,7 @@ function makeProgress(over: Partial<ProgressSummary> = {}): ProgressSummary {
     position: 3,
     today_xp: 120,
     daily_cap: 3000,
+    daily_goal: 100,
     ...over,
   };
 }
@@ -164,7 +165,7 @@ describe("profile block", () => {
   });
 
   it("saves a nickname and shows the API's error when it is taken", async () => {
-    wrap(<ProfileProgressView progress={progress} />);
+    wrap(<LeaderboardSettings progress={progress} />);
     const input = screen.getByLabelText("Pseudo affiché");
     const save = screen.getByRole("button", { name: "Enregistrer" });
     expect(save).toBeDisabled();
@@ -181,7 +182,7 @@ describe("profile block", () => {
   });
 
   it("can leave the public leaderboard", async () => {
-    wrap(<ProfileProgressView progress={progress} />);
+    wrap(<LeaderboardSettings progress={progress} />);
     fireEvent.click(screen.getByLabelText("Ne pas apparaître dans le classement public"));
     await waitFor(() =>
       expect(calls).toContainEqual({ method: "PUT", path: "/v1/progress/profile", body: { hidden: true } })

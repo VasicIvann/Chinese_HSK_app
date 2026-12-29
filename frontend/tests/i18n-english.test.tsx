@@ -476,3 +476,21 @@ describe("English: account and admin", () => {
     expectNoFrench(container);
   });
 });
+
+describe("English: welcome steps and settings", () => {
+  it("welcome steps", async () => {
+    const { WelcomePage } = await import("@/components/onboarding/welcome-page");
+    const { container } = renderEn(<WelcomePage />);
+    expect(await screen.findByText("Where are you with Chinese?")).toBeInTheDocument();
+    expectNoFrench(container);
+  });
+
+  it("settings", async () => {
+    const { SettingsPage } = await import("@/components/settings/settings-page");
+    const { container } = renderEn(<SettingsPage />);
+    expect(await screen.findByText("Daily goal")).toBeInTheDocument();
+    // The language's own name stays in its language.
+    screen.getByRole("radio", { name: "Français" }).remove();
+    expectNoFrench(container);
+  });
+});

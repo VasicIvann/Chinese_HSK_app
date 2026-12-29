@@ -49,6 +49,8 @@ export type ProgressSummary = {
   position: number | null;
   today_xp: number;
   daily_cap: number;
+  /** XP the user aims at each day (Settings). */
+  daily_goal: number;
 };
 
 export type LeaderboardEntry = {
@@ -67,6 +69,42 @@ export type Leaderboard = { top: LeaderboardEntry[]; me: LeaderboardEntry | null
 export type XpAward = { gained: number; total: number; rank: RankInfo; ranked_up: boolean };
 
 export const PROGRESS_KEY = ["progress"] as const;
+export type AchievementKey =
+  | "explorer"
+  | "streak"
+  | "words"
+  | "mastered"
+  | "sets"
+  | "perfect"
+  | "listening"
+  | "reading"
+  | "grammar"
+  | "tones"
+  | "expression"
+  | "drawings";
+
+export type Achievement = {
+  key: AchievementKey;
+  value: number;
+  /** Tier reached: 0 (none) to 3. */
+  tier: number;
+  /** Value needed for tiers 1, 2 and 3. */
+  steps: number[];
+  /** Value of the next tier (null once the third is reached). */
+  next: number | null;
+  unlocked_at: string | null;
+};
+
+export type Achievements = {
+  items: Achievement[];
+  /** Tiers reached, out of `total`. */
+  unlocked: number;
+  total: number;
+  /** Reached but not announced yet. */
+  fresh: { key: AchievementKey; tier: number }[];
+};
+
+export const ACHIEVEMENTS_KEY = ["achievements"] as const;
 export const LEADERBOARD_KEY = ["leaderboard"] as const;
 
 export function getProgress() {
@@ -89,6 +127,14 @@ export function putAvatar(file: Blob) {
 
 export function deleteAvatar() {
   return apiRequest<ProgressSummary>("/v1/progress/avatar", { method: "DELETE" });
+}
+
+export function getAchievements() {
+  return apiRequest<Achievements>("/v1/achievements");
+}
+
+export function postAchievementsSeen() {
+  return apiRequest<void>("/v1/achievements/seen", { method: "POST" });
 }
 
 export function getLeaderboard() {

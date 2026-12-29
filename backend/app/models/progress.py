@@ -76,3 +76,17 @@ class UserAvatar(Base):
     token = Column(String(32), nullable=False, unique=True)
     data = Column(LargeBinary, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class UserAchievement(Base):
+    """One tier of an achievement, once reached (see app/services/achievement_service.py)."""
+
+    __tablename__ = "user_achievements"
+    __table_args__ = {"extend_existing": True}
+
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    key = Column(String(20), primary_key=True)
+    tier = Column(Integer, primary_key=True, autoincrement=False)
+    unlocked_at = Column(DateTime, default=utcnow, nullable=False)
+    # False until the app has announced it.
+    seen = Column(Boolean, nullable=False, default=False)

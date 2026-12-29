@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import ExpressionPage from "@/app/(app)/expression/page";
@@ -13,11 +13,19 @@ vi.mock("@/lib/api/endpoints", () => ({
     subject_generation: { remaining: 15, limit: 15 },
   }),
   getSubjects: async () => [],
+  getAccountSettings: async () => ({ hsk_version: "3.0", pinyin_locked: false, hsk_level: accountLevel }),
   getAttempts: async () => [],
   postGenerateSubject: async () => ({ subject: "x", keywords: [], quota_remaining: 14 }),
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+let accountLevel: number | null = null;
+const hookWrapper = () => {
+  const client = new QueryClient();
+  return function Wrapper({ children }: { children: React.ReactNode }) {
+    return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  };
+};
 const wrap = (ui: React.ReactNode) =>
   render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);
 
@@ -25,16 +33,28 @@ describe("useExerciseLevel", () => {
   beforeEach(() => window.localStorage.removeItem("hsk.exercise-level"));
 
   it("uses the fallback only before a level is stored", () => {
-    expect(renderHook(() => useExerciseLevel(2)).result.current[0]).toBe(2);
+    expect(renderHook(() => useExerciseLevel(2), { wrapper: hookWrapper() }).result.current[0]).toBe(2);
     window.localStorage.setItem("hsk.exercise-level", "4");
-    expect(renderHook(() => useExerciseLevel(2)).result.current[0]).toBe(4);
+    expect(renderHook(() => useExerciseLevel(2), { wrapper: hookWrapper() }).result.current[0]).toBe(4);
   });
 
   it("persists the chosen level under the shared key", () => {
-    const { result } = renderHook(() => useExerciseLevel(2));
+    const { result } = renderHook(() => useExerciseLevel(2), { wrapper: hookWrapper() });
     act(() => result.current[1](5));
     expect(result.current[0]).toBe(5);
     expect(window.localStorage.getItem("hsk.exercise-level")).toBe("5");
+  });
+});
+
+describe("level of the account", () => {
+  it("is used on a device where nothing was picked yet", async () => {
+    window.localStorage.removeItem("hsk.exercise-level");
+    accountLevel = 4;
+    const { result } = renderHook(() => useExerciseLevel(2), { wrapper: hookWrapper() });
+    await waitFor(() => expect(result.current[0]).toBe(4));
+    act(() => result.current[1](1)); // picking a level here wins
+    expect(result.current[0]).toBe(1);
+    accountLevel = null;
   });
 });
 
