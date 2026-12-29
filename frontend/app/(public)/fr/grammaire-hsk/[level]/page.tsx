@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { GRAMMAR, GrammarLevel } from "@/components/public/grammar";
+import { grammarOfLevel, LEVELS } from "@/lib/public/content";
+import { findLevel, grammarLevelPaths } from "@/lib/public/routes";
+import { pageMetadata } from "@/lib/public/seo";
+
+type Props = { params: Promise<{ level: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LEVELS.map((level) => ({ level: `hsk-${level}` }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const level = findLevel((await params).level);
+  if (!level) return {};
+  const n = grammarOfLevel(level, "fr").length;
+  return pageMetadata({
+    lang: "fr",
+    paths: grammarLevelPaths(level),
+    title: GRAMMAR.fr.levelMeta(level, n),
+    description: GRAMMAR.fr.levelDescription(level, n),
+    image: "grammar",
+  });
+}
+
+export default async function Page({ params }: Props) {
+  const level = findLevel((await params).level);
+  if (!level) notFound();
+  return <GrammarLevel lang="fr" level={level} />;
+}

@@ -209,6 +209,56 @@
   text-underline-offset: 4px;
 }
 
+/* Public word lists: the rows are plain HTML (up to 1,600 of them), styled from here. */
+.word-list table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.word-list thead th {
+  border-bottom: 2px solid color-mix(in oklch, var(--foreground) 70%, transparent);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.word-list tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+.word-list tbody th,
+.word-list tbody td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  vertical-align: baseline;
+}
+.word-list tbody th {
+  font-family: var(--font-noto-sc), var(--font-inter), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.word-list tbody td:nth-child(2) {
+  white-space: nowrap;
+}
+.word-list :is(th, td):nth-child(4) {
+  width: 22%;
+  padding-right: 0;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+@media (max-width: 639px) {
+  .word-list :is(th, td):nth-child(4) {
+    display: none;
+  }
+  .word-list tbody td:nth-child(2) {
+    white-space: normal;
+  }
+}
+.word-list[data-hide="hanzi"] tbody tr:not(:hover) th,
+.word-list[data-hide="pinyin"] tbody tr:not(:hover) td:nth-child(2),
+.word-list[data-hide="meaning"] tbody tr:not(:hover) td:nth-child(3) {
+  color: transparent;
+  background: linear-gradient(var(--muted), var(--muted)) left center / calc(100% - 0.75rem) 1.5rem no-repeat;
+}
+
 /* New-rank dialog: the badge arrives once (one orchestrated moment), nothing else moves. */
 @keyframes rank-up-badge {
   from {
