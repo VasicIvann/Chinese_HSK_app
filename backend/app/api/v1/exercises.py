@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import enforce_quota, get_current_user, quota_remaining
 from app.core.language import tr
-from app.db.session import get_db
+from app.db.session import get_db, release
 from app.models import User
 from app.services import (
     dictation_service,
@@ -187,6 +187,7 @@ def post_generate(
         wanted = max(1, count // group) if group else count
         wanted = min(wanted, 10)
         existing = exercise_service.pool(db, user.id, version, payload.level, item_type)
+        release(db)  # Claude takes seconds: no database connection meanwhile
         try:
             raw_items, usage = llm_service.generate_exercises(
                 item_type=item_type,
@@ -252,6 +253,7 @@ def post_check_sentence(
     user: User = Depends(enforce_quota("exercise_check")),
 ) -> dict[str, Any]:
     _llm_ready()
+    release(db)  # Claude takes seconds: no database connection meanwhile
     try:
         result, usage = llm_service.check_sentence(
             word=payload.word, sentence=payload.sentence.strip(), level=payload.level, meaning=payload.meaning
@@ -307,6 +309,7 @@ def post_check_structure(
     user: User = Depends(enforce_quota("exercise_check")),
 ) -> dict[str, Any]:
     _llm_ready()
+    release(db)  # Claude takes seconds: no database connection meanwhile
     try:
         result, usage = llm_service.check_structure(
             structure=payload.structure, meaning=payload.meaning, sentence=payload.sentence.strip(), level=payload.level

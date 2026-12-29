@@ -45,6 +45,15 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
               access logs. If an error happens, a technical report (page, browser, error message) may be sent to our
               error-tracking service.
             </li>
+            <li>
+              <strong>Visit counts:</strong> how many times each page was opened, which site visits come from
+              (LinkedIn, Google…), phone or computer, and language. These are totals per day: no identifier, no IP
+              address and nothing that links a count to you or to your account.
+            </li>
+            <li>
+              <strong>Your feedback:</strong> the message you send with “Give feedback”, the page it was sent from,
+              your account if you are signed in, and your e-mail address if you type it to get an answer.
+            </li>
           </ul>
         ),
       },
@@ -59,6 +68,9 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
             <li>
               To keep the service secure and working: request limits, anti-bot check, error reports, backups
               (legitimate interest, art. 6(1)(f)).
+            </li>
+            <li>
+              To read your feedback, answer it and improve the site (legitimate interest, art. 6(1)(f)).
             </li>
             <li>
               To send you the e-mails the service needs: confirming your address, resetting your password. No
@@ -99,7 +111,8 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
           <p>
             Your data is kept as long as your account exists. When you delete your account, everything is erased
             from the database immediately; it disappears from the backups when they expire, within 30 days.
-            Request-limit counters are kept in memory for one hour at most.
+            Request-limit counters are kept in memory for one hour at most. Feedback sent without an account is
+            kept for one year at most; you can ask for it to be deleted earlier.
           </p>
         ),
       },
@@ -124,7 +137,8 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
         title: "Cookies and browser storage",
         body: (
           <p>
-            HSK Trainer sets no advertising or analytics cookies. Your browser’s local storage keeps what the site
+            HSK Trainer sets no advertising or analytics cookies; visits are counted without storing anything on
+            your device. Your browser’s local storage keeps what the site
             needs to work: your session, your language, theme and level choices, and a few drafts. The anti-bot
             check may use Cloudflare’s own technical storage. As this is strictly necessary, no consent banner is
             needed.
@@ -188,6 +202,15 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
               conservent des journaux d’accès de courte durée. En cas d’erreur, un rapport technique (page,
               navigateur, message d’erreur) peut être envoyé à notre service de suivi des erreurs.
             </li>
+            <li>
+              <strong>Le nombre de visites :</strong> combien de fois chaque page est ouverte, de quel site viennent les
+              visites (LinkedIn, Google…), téléphone ou ordinateur, et la langue. Ce sont des totaux par jour : ni
+              identifiant, ni adresse IP, et rien qui relie un chiffre à toi ou à ton compte.
+            </li>
+            <li>
+              <strong>Tes avis :</strong> le message envoyé avec « Donner mon avis », la page d’où il part, ton compte si
+              tu es connecté, et ton adresse e-mail si tu l’écris pour recevoir une réponse.
+            </li>
           </ul>
         ),
       },
@@ -202,6 +225,9 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
             <li>
               Pour que le service reste sûr et fonctionne : limites de requêtes, vérification anti-robot, rapports
               d’erreurs, sauvegardes (intérêt légitime, art. 6.1.f).
+            </li>
+            <li>
+              Pour lire tes avis, y répondre et améliorer le site (intérêt légitime, art. 6.1.f).
             </li>
             <li>
               Pour t’envoyer les e-mails nécessaires au service : confirmer ton adresse, réinitialiser ton mot de
@@ -243,7 +269,8 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
           <p>
             Tes données sont conservées tant que ton compte existe. Quand tu supprimes ton compte, tout est effacé de
             la base de données immédiatement ; les données disparaissent des sauvegardes à leur expiration, sous 30
-            jours. Les compteurs de limites de requêtes restent en mémoire une heure au plus.
+            jours. Les compteurs de limites de requêtes restent en mémoire une heure au plus. Les avis envoyés
+            sans compte sont gardés un an au plus ; tu peux demander leur suppression avant.
           </p>
         ),
       },
@@ -268,7 +295,8 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
         title: "Cookies et stockage du navigateur",
         body: (
           <p>
-            HSK Trainer ne dépose aucun cookie publicitaire ni de mesure d’audience. Le stockage local de ton
+            HSK Trainer ne dépose aucun cookie publicitaire ni de mesure d’audience ; les visites sont comptées sans rien
+            enregistrer sur ton appareil. Le stockage local de ton
             navigateur garde ce dont le site a besoin pour fonctionner : ta session, ta langue, ton thème, tes choix de
             niveau et quelques brouillons. La vérification anti-robot peut utiliser un stockage technique propre à
             Cloudflare. Comme tout cela est strictement nécessaire, aucun bandeau de consentement n’est requis.

@@ -15,13 +15,13 @@ export const VERSION_INFO: Record<HskVersion, { label: string; hint: string }> =
   "2.0": {
     label: "HSK 2.0",
     get hint() {
-      return tr("Previous format: exams until 7 November 2026.", "Ancien format : examens jusqu'au 7 novembre 2026.");
+      return tr("Previous format: no longer used for the exam since November 2026.", "Ancien format : l'examen ne l'utilise plus depuis novembre 2026.");
     },
   },
   "3.0": {
     label: "HSK 3.0",
     get hint() {
-      return tr("New format: exams from 13 December 2026.", "Nouveau format : examens à partir du 13 décembre 2026.");
+      return tr("New format: used for the exam since 13 December 2026.", "Nouveau format : celui de l'examen depuis le 13 décembre 2026.");
     },
   },
 };

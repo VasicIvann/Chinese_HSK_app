@@ -10,6 +10,7 @@ import type { RatingEnum } from "@/lib/api/types";
 import type { HistoryItem } from "@/lib/hooks/use-quiz-session";
 import { messages, useT } from "@/lib/i18n";
 import { COMMON } from "@/lib/i18n/common";
+import { serverDate } from "@/lib/utils";
 
 const RATING_TONE: Record<RatingEnum, string> = {
   again: "text-destructive",
@@ -38,8 +39,8 @@ const M = messages({
     details: "Words in this session",
     word: "Word",
     meaning: "Meaning",
-    rating: "Rating",
-    next: "Next",
+    rating: "Answer",
+    next: "Next review",
   },
   fr: {
     now: "tout de suite",
@@ -60,14 +61,14 @@ const M = messages({
     details: "Détail des mots vus",
     word: "Mot",
     meaning: "Traduction",
-    rating: "Rating",
-    next: "Prochaine",
+    rating: "Réponse",
+    next: "À revoir",
   },
 });
 
 function formatNextReview(iso: string | null | undefined, t: typeof M.en): string {
   if (!iso) return "—";
-  const ms = new Date(iso).getTime() - Date.now();
+  const ms = serverDate(iso).getTime() - Date.now();
   if (ms <= 0) return t.now;
   const minutes = Math.round(ms / 60_000);
   if (minutes < 60) return t.inMin(minutes);
@@ -156,23 +157,27 @@ export function QuizSummary({
           <table className="w-full text-sm">
             <thead className="border-b border-border bg-muted/50 text-muted-foreground">
               <tr>
-                <th className="px-4 py-2 text-left">{t.word}</th>
-                <th className="px-4 py-2 text-left">Pinyin</th>
-                <th className="px-4 py-2 text-left">{t.meaning}</th>
-                <th className="px-4 py-2 text-left">{t.rating}</th>
-                <th className="px-4 py-2 text-left">{t.next}</th>
+                <th className="px-2 first:pl-4 last:pr-4 sm:px-4 py-2 text-left">{t.word}</th>
+                <th className="hidden px-2 first:pl-4 last:pr-4 sm:px-4 py-2 text-left sm:table-cell">Pinyin</th>
+                <th className="px-2 first:pl-4 last:pr-4 sm:px-4 py-2 text-left">{t.meaning}</th>
+                <th className="px-2 first:pl-4 last:pr-4 sm:px-4 py-2 text-left">{t.rating}</th>
+                <th className="px-2 first:pl-4 last:pr-4 sm:px-4 py-2 text-left">{t.next}</th>
               </tr>
             </thead>
             <tbody>
               {history.map((item) => (
                 <tr key={item.entry.id} className="border-b border-border last:border-0">
-                  <td className="hanzi px-4 py-3 text-lg">{item.entry.hanzi}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{item.entry.pinyin}</td>
-                  <td className="px-4 py-3">{item.entry.translation}</td>
-                  <td className={`px-4 py-3 font-medium ${RATING_TONE[item.rating]}`}>
+                  <td className="px-2 first:pl-4 last:pr-4 sm:px-4 py-3">
+                    <span className="hanzi whitespace-nowrap text-lg">{item.entry.hanzi}</span>
+                    {/* On phones the pinyin goes under the word: the table fits the screen. */}
+                    <span className="block text-xs text-muted-foreground sm:hidden">{item.entry.pinyin}</span>
+                  </td>
+                  <td className="hidden px-2 first:pl-4 last:pr-4 sm:px-4 py-3 text-muted-foreground sm:table-cell">{item.entry.pinyin}</td>
+                  <td className="px-2 first:pl-4 last:pr-4 sm:px-4 py-3">{item.entry.translation}</td>
+                  <td className={`px-2 first:pl-4 last:pr-4 sm:px-4 py-3 font-medium ${RATING_TONE[item.rating]}`}>
                     {c.ratings[item.rating]}
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground">
+                  <td className="px-2 first:pl-4 last:pr-4 sm:px-4 py-3 text-muted-foreground">
                     {formatNextReview(item.nextReviewAt, t)}
                   </td>
                 </tr>

@@ -14,6 +14,7 @@ from app.api.v1 import (
     quizzes,
     reports,
     saved_words,
+    site,
     srs,
 )
 
@@ -32,5 +33,6 @@ api_router.include_router(admin.router)
 api_router.include_router(saved_words.router)
 api_router.include_router(reports.router)
 api_router.include_router(progress.router)
+api_router.include_router(site.router)
 
 __all__ = ["api_router"]

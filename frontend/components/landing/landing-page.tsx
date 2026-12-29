@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { CorrectionDemo, ReviewDemo } from "@/components/landing/demos";
+import { Stories } from "@/components/landing/stories";
 import { SiteFooter } from "@/components/legal/site-footer";
 import { FREE_RESOURCES } from "@/lib/public/links";
 import { TopNav } from "@/components/top-nav";
@@ -173,6 +174,8 @@ export function LandingPage() {
           </div>
           <CorrectionDemo />
         </section>
+
+        <Stories />
 
         {/* Public pages */}
         <section className="border-t border-border bg-card/60">

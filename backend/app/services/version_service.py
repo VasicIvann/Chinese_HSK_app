@@ -28,9 +28,7 @@ DEFAULT_GOAL = 100
 
 
 def get_user_version(db: Session, user_id: int) -> str:
-    value = db.execute(
-        select(UserSetting.value).where(UserSetting.user_id == user_id, UserSetting.key == SETTING_KEY)
-    ).scalar()
+    value = _get_setting(db, user_id, SETTING_KEY)
     return value if value in HSK_VERSIONS else DEFAULT_VERSION
 
 
@@ -43,10 +41,7 @@ def set_user_version(db: Session, user_id: int, version: str) -> str:
 
 def get_pinyin_locked(db: Session, user_id: int) -> bool:
     """Whether the vocabulary quiz shows the pinyin from the start of every card."""
-    value = db.execute(
-        select(UserSetting.value).where(UserSetting.user_id == user_id, UserSetting.key == PINYIN_LOCK_KEY)
-    ).scalar()
-    return value == "1"
+    return _get_setting(db, user_id, PINYIN_LOCK_KEY) == "1"
 
 
 def set_pinyin_locked(db: Session, user_id: int, locked: bool) -> bool:
@@ -56,9 +51,7 @@ def set_pinyin_locked(db: Session, user_id: int, locked: bool) -> bool:
 
 def get_language(db: Session, user_id: int) -> str | None:
     """Interface language chosen on the account ("en" / "fr"), None if never chosen."""
-    value = db.execute(
-        select(UserSetting.value).where(UserSetting.user_id == user_id, UserSetting.key == LANGUAGE_KEY)
-    ).scalar()
+    value = _get_setting(db, user_id, LANGUAGE_KEY)
     return value if value in ("en", "fr") else None
 
 
@@ -70,9 +63,12 @@ def set_language(db: Session, user_id: int, language: str) -> str:
 
 
 def _get_setting(db: Session, user_id: int, key: str) -> str | None:
-    return db.execute(
-        select(UserSetting.value).where(UserSetting.user_id == user_id, UserSetting.key == key)
-    ).scalar()
+    # All the user's settings in one query, kept for the rest of the request (the session).
+    cached = db.info.setdefault("user_settings", {})
+    if user_id not in cached:
+        rows = db.execute(select(UserSetting.key, UserSetting.value).where(UserSetting.user_id == user_id))
+        cached[user_id] = {name: value for name, value in rows}
+    return cached[user_id].get(key)
 
 
 def _choice(value: str | None, allowed: tuple[int, ...]) -> int | None:
@@ -122,6 +118,7 @@ def _put_setting(db: Session, user_id: int, key: str, value: str) -> None:
         row.value = value
         row.updated_at = now
     db.flush()
+    db.info.get("user_settings", {}).pop(user_id, None)
 
 
 def version_entries(version: str) -> Select:

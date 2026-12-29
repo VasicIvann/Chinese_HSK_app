@@ -58,7 +58,7 @@ export function RatingButtons({
         >
           <span>{tr(btn.label.en, btn.label.fr)}</span>
           {enableShortcuts && (
-            <span className="text-xs font-normal opacity-60">[{btn.key}]</span>
+            <span className="hidden text-xs font-normal opacity-60 pointer-fine:inline">[{btn.key}]</span>
           )}
         </Button>
       ))}

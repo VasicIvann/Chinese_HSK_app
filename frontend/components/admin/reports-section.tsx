@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { getAdminReports, patchAdminReport, type ContentReport } from "@/lib/api/reports";
 import { messages, useLocale, useT } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
+import { cn, serverDate } from "@/lib/utils";
 
 const M = messages({
   en: {
@@ -114,7 +114,7 @@ export function ReportsSection() {
                   </p>
                   {report.comment && <p className="mt-0.5 break-words">{report.comment}</p>}
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {new Date(report.created_at).toLocaleString(locale)}
+                    {serverDate(report.created_at).toLocaleString(locale)}
                   </p>
                 </div>
                 <Button

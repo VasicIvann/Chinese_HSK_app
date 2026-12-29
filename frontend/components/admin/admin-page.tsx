@@ -5,7 +5,9 @@ import { ArrowLeft, Lock, Search, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { FeedbackSection } from "@/components/admin/feedback-section";
 import { ReportsSection } from "@/components/admin/reports-section";
+import { TrafficSection } from "@/components/admin/traffic-section";
 import { StudyStatsSection, useTabInfo } from "@/components/dashboard/study-stats";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -181,6 +183,9 @@ export function AdminPage() {
         <Tile value={summary.reviews_7d} label={t.reviews7} />
         <Tile value={summary.claude_tokens} label={t.tokens} />
       </div>
+
+      <TrafficSection />
+      <FeedbackSection />
 
       <Card>
         <CardHeader>

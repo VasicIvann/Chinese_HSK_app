@@ -34,6 +34,13 @@ class Settings(BaseSettings):
     ANTHROPIC_API_KEY: str = ""
     HSK_CLAUDE_MODEL: str = "claude-haiku-4-5-20251001"
 
+    # Spending limit for Claude, all accounts together, per day (0 = no limit). Above it, the
+    # features that use Claude pause until the next day (app/services/ai_budget.py).
+    AI_DAILY_BUDGET_USD: float = 3.0
+    # Price of HSK_CLAUDE_MODEL in dollars per million tokens (Claude Haiku 4.5).
+    AI_PRICE_INPUT_USD: float = 1.0
+    AI_PRICE_OUTPUT_USD: float = 5.0
+
     CORS_ORIGINS: str = "http://localhost:3000"
     ALLOWED_REGISTRATION_EMAILS: str = ""
     # Accounts allowed to open the read-only Admin page (comma-separated). Empty = nobody.

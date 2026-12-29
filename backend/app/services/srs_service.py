@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from enum import Enum
 
 from fsrs import Card, Rating, Scheduler, State
-from sqlalchemy import delete, select
+from sqlalchemy import and_, case, delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.language import tr
@@ -287,23 +287,19 @@ def _fetch_mastery_for_quizzes(
     return {row.entry_id: row for row in rows}
 
 
-def _vocab_for_quizzes(db: Session, quiz_keys: list[str]) -> list[tuple[Entry, int]]:
-    """Active words listed under the given quizzes, with the quiz each one came from
-    (a word appears once even if two of the quizzes list it)."""
+def _vocab_for_quizzes(db: Session, quiz_keys: list[str]) -> dict[int, int]:
+    """Active words listed under the given quizzes: entry id -> the quiz each one came from
+    (a word appears once even if two of the quizzes list it). Only ids: a level holds up to
+    1,600 words, of which a session shows ten."""
     stmt = (
-        select(Entry, QuizEntry.quiz_id)
+        select(Entry.id, func.min(QuizEntry.quiz_id))
         .join(QuizEntry, QuizEntry.entry_id == Entry.id)
         .join(Quiz, Quiz.id == QuizEntry.quiz_id)
         .where(Quiz.key.in_(quiz_keys), Entry.is_active.is_(True))
-        .order_by(Entry.id, QuizEntry.quiz_id)
+        .group_by(Entry.id)
+        .order_by(Entry.id)
     )
-    seen: set[int] = set()
-    vocab: list[tuple[Entry, int]] = []
-    for entry, quiz_id in db.execute(stmt).all():
-        if entry.id not in seen:
-            seen.add(entry.id)
-            vocab.append((entry, quiz_id))
-    return vocab
+    return {entry_id: quiz_id for entry_id, quiz_id in db.execute(stmt)}
 
 
 def _is_new(record: UserVocabMastery | None) -> bool:
@@ -334,22 +330,24 @@ def select_due_entries(
     if not keys or count <= 0:
         return []
 
-    pairs = _vocab_for_quizzes(db, keys)
-    if not pairs:
+    quiz_of = _vocab_for_quizzes(db, keys)
+    if not quiz_of:
         return []
-    quiz_of = {entry.id: quiz_id for entry, quiz_id in pairs}
-    vocab = [entry for entry, _ in pairs]
+
+    def load(ids: list[int]) -> list[tuple[Entry, int]]:
+        entries = {e.id: e for e in db.scalars(select(Entry).where(Entry.id.in_(ids)))} if ids else {}
+        return [(entries[i], quiz_of[i]) for i in ids]
 
     mastery = _fetch_mastery_for_quizzes(db, user_id, keys)
     rng = random.Random(seed)
     now_naive = utcnow()
 
-    due_bucket: list[Entry] = []
-    upcoming_bucket: list[Entry] = []
-    new_bucket: list[Entry] = []
+    due_bucket: list[int] = []
+    upcoming_bucket: list[int] = []
+    new_bucket: list[int] = []
 
-    for entry in vocab:
-        record = mastery.get(entry.id)
+    for entry in quiz_of:
+        record = mastery.get(entry)
         if _is_new(record):
             new_bucket.append(entry)
         elif record.fsrs_due_at <= now_naive:
@@ -359,33 +357,33 @@ def select_due_entries(
 
     rng.shuffle(new_bucket)
     if only_new:
-        return [(e, quiz_of[e.id]) for e in new_bucket[:count]]
+        return load(new_bucket[:count])
 
     due_bucket.sort(
         key=lambda e: (
-            mastery[e.id].fsrs_due_at or now_naive,
-            mastery[e.id].fsrs_stability or 0.0,
+            mastery[e].fsrs_due_at or now_naive,
+            mastery[e].fsrs_stability or 0.0,
             rng.random(),
         )
     )
-    upcoming_bucket.sort(key=lambda e: mastery[e.id].fsrs_due_at or now_naive)
+    upcoming_bucket.sort(key=lambda e: mastery[e].fsrs_due_at or now_naive)
     if only_seen:
-        return [(e, quiz_of[e.id]) for e in (due_bucket + upcoming_bucket)[:count]]
+        return load((due_bucket + upcoming_bucket)[:count])
 
     desired_new = max(1, int(round(count * new_ratio))) if new_bucket else 0
     desired_due = max(0, count - desired_new)
 
-    selected: list[Entry] = []
+    selected: list[int] = []
     used: set[int] = set()
 
-    def take(source: list[Entry], amount: int) -> None:
+    def take(source: list[int], amount: int) -> None:
         for entry in source:
             if amount <= 0:
                 return
-            if entry.id in used:
+            if entry in used:
                 continue
             selected.append(entry)
-            used.add(entry.id)
+            used.add(entry)
             amount -= 1
 
     take(due_bucket, desired_due)
@@ -401,7 +399,7 @@ def select_due_entries(
     if remaining > 0:
         take(upcoming_bucket, remaining)
 
-    return [(e, quiz_of[e.id]) for e in selected[: min(count, len(selected))]]
+    return load(selected[:count])
 
 
 def get_due_count(
@@ -412,29 +410,27 @@ def get_due_count(
 ) -> dict[str, int]:
     """Return a {due, new, upcoming} counts summary over the given quizzes (all the
     quizzes of `version` — or every quiz — if None)."""
-    summary = {"due": 0, "new": 0, "upcoming": 0}
-    now_naive = utcnow()
-
     keys = _normalize_quiz_keys(quiz_keys)
-    if not keys:
-        all_quizzes = select(Quiz.key)
-        if version is not None:
-            all_quizzes = all_quizzes.where(Quiz.version == version)
-        keys = list(db.execute(all_quizzes).scalars().all())
-    if not keys:
-        return summary
-
-    entry_ids = [entry.id for entry, _ in _vocab_for_quizzes(db, keys)]
-    mastery = _fetch_mastery_for_quizzes(db, user_id, keys)
-    for entry_id in entry_ids:
-        record = mastery.get(entry_id)
-        if _is_new(record):
-            summary["new"] += 1
-        elif record.fsrs_due_at <= now_naive:
-            summary["due"] += 1
-        else:
-            summary["upcoming"] += 1
-    return summary
+    listed = select(QuizEntry.entry_id).join(Quiz, Quiz.id == QuizEntry.quiz_id)
+    if keys:
+        listed = listed.where(Quiz.key.in_(keys))
+    elif version is not None:
+        listed = listed.where(Quiz.version == version)
+    due_at = UserVocabMastery.fsrs_due_at
+    # Counted by the database: the page used to load every word of the version.
+    total, due, upcoming = db.execute(
+        select(
+            func.count(Entry.id),
+            func.count(case((due_at <= utcnow(), 1))),
+            func.count(case((due_at > utcnow(), 1))),
+        )
+        .select_from(Entry)
+        .outerjoin(
+            UserVocabMastery, and_(UserVocabMastery.entry_id == Entry.id, UserVocabMastery.user_id == user_id)
+        )
+        .where(Entry.is_active.is_(True), Entry.id.in_(listed))
+    ).one()
+    return {"due": int(due), "new": int(total) - int(due) - int(upcoming), "upcoming": int(upcoming)}
 
 
 def queue_entries_for_relearn(db: Session, user_id: int, entry_ids: list[int]) -> int:

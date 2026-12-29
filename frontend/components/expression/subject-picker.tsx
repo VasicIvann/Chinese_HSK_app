@@ -39,7 +39,7 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
     onSuccess: (payload) => {
       onSelectSubject({ subject: payload.subject, keywords: payload.keywords });
       toast.success(t("New topic generated", "Nouveau sujet généré"), {
-        description: t(`Remaining today: ${payload.quota_remaining}`, `Quota restant : ${payload.quota_remaining}`),
+        description: t(`Remaining today: ${payload.quota_remaining}`, `Reste aujourd'hui : ${payload.quota_remaining}`),
       });
       queryClient.invalidateQueries({ queryKey: ["expression-quota"] });
     },
@@ -61,7 +61,7 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
       <CardHeader>
         <CardTitle>{t("Topic", "Sujet")}</CardTitle>
         <CardDescription>
-          {t("Pick a curated topic, have a new one generated or write your own.", "Choisis un sujet curaté, fais-en générer un nouveau ou écris le tien.")}
+          {t("Pick a topic, have a new one generated or write your own.", "Choisis un sujet, fais-en générer un nouveau ou écris le tien.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -71,7 +71,7 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
         </div>
 
         <div>
-          <Label className="mb-2 block">{t("Curated topics", "Pool curaté")}</Label>
+          <Label className="mb-2 block">{t("Suggested topics", "Sujets proposés")}</Label>
           {subjectsQuery.isLoading ? (
             <div className="space-y-2">
               <Skeleton className="h-10 w-full" />

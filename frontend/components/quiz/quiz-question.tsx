@@ -61,7 +61,7 @@ const M = messages({
     expectedPinyin: (p: string) => `Pinyin attendu : ${p}`,
     hideSolution: "Masquer la solution",
     showSolution: "Afficher la solution",
-    howDidItGo: "Comment t'as senti sur ce mot ?",
+    howDidItGo: "Connaissais-tu ce mot\u00a0?",
   },
 });
 
@@ -264,7 +264,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
               {hintVisible && !hanziMode && (
                 <>
                   <p className="text-base text-muted-foreground">{entry.translation}</p>
-                  {entry.alt_translations && (
+                  {entry.alt_translations && entry.alt_translations !== entry.translation && (
                     <p className="mt-1 text-xs text-muted-foreground">{entry.alt_translations}</p>
                   )}
                 </>
