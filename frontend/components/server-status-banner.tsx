@@ -2,11 +2,13 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { CloudOff, Loader2 } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/api/client";
 import { useTr } from "@/lib/i18n";
+import { worksWithoutServer } from "@/lib/public/links";
 import { getServerStatus, subscribeServerStatus, type ServerStatus } from "@/lib/api/server-status";
 
 /** While the server is down, check again this often. */
@@ -33,6 +35,7 @@ function useElapsedSeconds(since: number | null) {
  */
 export function ServerStatusBanner() {
   const status: ServerStatus = useSyncExternalStore(subscribeServerStatus, getServerStatus, getServerStatus);
+  const readable = worksWithoutServer(usePathname());
   const queryClient = useQueryClient();
   const tr = useTr();
   const previous = useRef(status.state);
@@ -60,7 +63,7 @@ export function ServerStatusBanner() {
     return () => clearInterval(timer);
   }, [status.state]);
 
-  if (status.state === "ok") return null;
+  if (status.state === "ok" || readable) return null;
 
   const retry = async () => {
     setChecking(true);

@@ -25,6 +25,8 @@ CONTENT_FILES = (
 )
 # Fields that are never French: pinyin, ids, Chinese text.
 SKIP_KEYS = {"pinyin", "_source", "id", "code", "type", "section", "word", "answer_text"}
+# Always French, even a single word ("livre"), which elsewhere looks like an identifier.
+FRENCH_KEYS = {"fr", "options_fr"}
 _LATIN = re.compile(r"[A-Za-zÀ-ÿ]{2}")
 _TOKEN = re.compile(r"[A-Za-z0-9_\-:.#/]+")
 
@@ -37,7 +39,7 @@ def _walk(value, key, out: dict[str, None]) -> None:
     elif isinstance(value, list):
         for v in value:
             _walk(v, key, out)
-    elif isinstance(value, str) and _LATIN.search(value) and not _TOKEN.fullmatch(value):
+    elif isinstance(value, str) and _LATIN.search(value) and (key in FRENCH_KEYS or not _TOKEN.fullmatch(value)):
         out.setdefault(value, None)
 
 

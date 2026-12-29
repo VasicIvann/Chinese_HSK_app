@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_SC } from "next/font/google";
 import { Toaster } from "sonner";
 
 import { Providers } from "@/components/providers";
+import { LEGAL } from "@/lib/legal";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -22,6 +23,7 @@ const notoSansSC = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(LEGAL.siteUrl),
   title: {
     default: "HSK Trainer",
     template: "%s — HSK Trainer",
@@ -32,8 +34,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: "default", title: "HSK Trainer" },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

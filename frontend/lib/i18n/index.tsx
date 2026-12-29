@@ -105,6 +105,30 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
+/**
+ * For pages written in one language (the public pages): everything inside uses `language`.
+ * Choosing the other language there saves the choice, then calls `onLeave` to change page.
+ */
+export function FixedLanguage({
+  language,
+  onLeave,
+  children,
+}: {
+  language: Language;
+  onLeave: () => void;
+  children: ReactNode;
+}) {
+  const { setLanguage } = useLanguage();
+  const value = {
+    language,
+    setLanguage: (next: Language) => {
+      setLanguage(next);
+      if (next !== language) onLeave();
+    },
+  };
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
 export function useLanguage(): Ctx {
   return useContext(LanguageContext) ?? { language: getLanguage(), setLanguage: rememberLanguage };
 }
