@@ -8,9 +8,9 @@ import { toast } from "sonner";
 import { useProgress } from "@/components/progress/progress-chips";
 import { DEFAULT_TIME, REMINDER_TEXT } from "@/components/settings/reminder-setting";
 import { Button } from "@/components/ui/button";
-import { getReminder, REMINDER_KEY } from "@/lib/api/reminders";
+import { REMINDER_KEY } from "@/lib/api/reminders";
 import { messages, useT } from "@/lib/i18n";
-import { PushRefused, pushSupport, PushUnreachable, turnOn } from "@/lib/reminders";
+import { loadReminder, neverAsked, PushRefused, PushUnreachable, turnOn } from "@/lib/reminders";
 
 const M = messages({
   en: {
@@ -56,10 +56,10 @@ function markAsked() {
 /** Offers the daily reminder, once, after a second day in a row. Settings has it afterwards. */
 export function ReminderPrompt() {
   const { data: progress } = useProgress();
-  const [closed, setClosed] = useState(() => asked() || pushSupport() !== "ok" || Notification.permission !== "default");
+  const [closed, setClosed] = useState(() => asked() || !neverAsked());
   const days = progress?.streak.current ?? 0;
   const worth = !closed && days >= FROM_DAYS && !!progress?.streak.today_done;
-  const { data: reminder } = useQuery({ queryKey: REMINDER_KEY, queryFn: getReminder, enabled: worth });
+  const { data: reminder } = useQuery({ queryKey: REMINDER_KEY, queryFn: loadReminder, enabled: worth });
   if (!worth || !reminder || reminder.time) return null;
   return (
     <ReminderDialog

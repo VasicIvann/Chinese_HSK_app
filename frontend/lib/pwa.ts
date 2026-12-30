@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { inIosApp } from "@/lib/native";
+
 /**
  * The site as an application: service worker (public/sw.js), installation on the home screen,
  * and whether the page runs in a browser tab, installed, or in the Android app (android/).
@@ -33,7 +35,8 @@ export function isStandalone(): boolean {
   return (
     window.matchMedia?.("(display-mode: standalone)").matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true ||
-    inAndroidApp()
+    inAndroidApp() ||
+    inIosApp()
   );
 }
 

@@ -10,6 +10,7 @@ import { Particles } from "@/components/game/particles";
 import type { CardFamily, ChestKind, DrawnCard, OpenedChest, Rarity } from "@/lib/api/game";
 import { sounds } from "@/lib/game/sounds";
 import { messages, useLanguage, useT } from "@/lib/i18n";
+import { haptic } from "@/lib/native";
 import { hanCharacters, loadStrokes } from "@/lib/strokes";
 import { cn } from "@/lib/utils";
 
@@ -148,7 +149,8 @@ export function ChestOpening({ kind, opening, families, onAgain, onClose }: Prop
           setTurned(true);
           sounds.reveal(next.rarity);
           if (next.rarity !== "common") setBurst((b) => b + 1);
-          if (next.rarity === "epic" || next.rarity === "legendary") navigator.vibrate?.(next.rarity === "legendary" ? [40, 60, 120] : 40);
+          if (next.rarity === "legendary") haptic("success", [40, 60, 120]);
+          else haptic(next.rarity === "epic" ? "heavy" : "light", next.rarity === "epic" ? 40 : 0);
         }, wait)
       );
     },
@@ -160,7 +162,7 @@ export function ChestOpening({ kind, opening, families, onAgain, onClose }: Prop
     const n = knocks + 1;
     setKnocks(n);
     sounds.knock(n);
-    navigator.vibrate?.(12 * n);
+    haptic(n >= KNOCKS ? "heavy" : "light", 12 * n);
     void chest.start({
       rotate: [0, -3 * n, 3 * n, -2 * n, 0],
       scale: [1, 1 + 0.03 * n, 1],
