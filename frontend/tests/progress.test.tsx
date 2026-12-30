@@ -69,6 +69,12 @@ vi.mock("@/lib/api/client", async (importOriginal) => {
       calls.push({ method, path, body: options.body });
       if (path === "/v1/progress/me") return progress;
       if (path === "/v1/leaderboard") return board;
+      if (path.startsWith("/v1/leaderboard/more")) {
+        const from = Number(path.split("=")[1]);
+        const upTo = Math.min(board.players, from + 50);
+        const one = (position: number) => ({ ...board.top[0], position, nickname: `Joueur ${position}`, is_me: position === 11 });
+        return { players: board.players, entries: Array.from({ length: upTo - from }, (_, i) => one(from + i + 1)) };
+      }
       if (path === "/v1/progress/avatar") {
         if (method === "DELETE") progress = { ...progress, avatar_url: null };
         else progress = { ...progress, avatar_url: "/v1/avatars/" + "a".repeat(32) + ".webp" };
@@ -348,6 +354,20 @@ describe("leaderboard page", () => {
     expect(screen.getByText("Joueur 10")).toBeInTheDocument();
     expect(within(screen.getByRole("list", { name: "Toi" })).getByText("Toi · Moi")).toBeInTheDocument();
     expect(screen.getByText("31 learners classés")).toBeInTheDocument();
+  });
+
+  it("unfolds to the last learner, fifty at a time", async () => {
+    board = { top: Array.from({ length: 10 }, (_, i) => entry(i + 1, `Joueur ${i + 1}`, 900)), me: entry(11, "Moi", 100, true), players: 70 };
+    wrap(<LeaderboardPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Voir tout le classement" }));
+    expect(await screen.findByText("Joueur 60")).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Toi" })).toBeNull(); // now in the list
+    fireEvent.click(screen.getByRole("button", { name: "En voir 10 de plus" }));
+    expect(await screen.findByText("Joueur 70")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /de plus/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Revenir au top 10" }));
+    expect(screen.queryByText("Joueur 60")).toBeNull();
+    expect(screen.getByRole("list", { name: "Toi" })).toBeInTheDocument();
   });
 
   it("says so when I am hidden", async () => {

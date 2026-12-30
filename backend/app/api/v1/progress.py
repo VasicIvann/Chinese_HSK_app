@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi.concurrency import run_in_threadpool
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -94,7 +94,18 @@ def post_achievements_seen(db: Session = Depends(get_db), user: User = Depends(g
 
 @router.get("/leaderboard", summary="Top 10 HSK Learners by XP, and the user's own place.")
 def get_leaderboard(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
-    data = progress_service.leaderboard(db, user)
+    return _with_cards(db, progress_service.leaderboard(db, user))
+
+
+@router.get("/leaderboard/more", summary="The learners after the first `offset` ones, up to 50 at a time.")
+def get_more_leaderboard(
+    offset: int = Query(10, ge=0, le=1_000_000), db: Session = Depends(get_db), user: User = Depends(get_current_user)
+) -> dict[str, Any]:
+    data = _with_cards(db, progress_service.leaderboard(db, user, limit=50, offset=offset))
+    return {"entries": data["top"], "players": data["players"]}
+
+
+def _with_cards(db: Session, data: dict[str, Any]) -> dict[str, Any]:
     entries = [*data["top"], *([data["me"]] if data["me"] else [])]
     cards = game_service.showcases(db, [e["user_id"] for e in entries])
     for entry in entries:

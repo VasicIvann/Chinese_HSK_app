@@ -389,11 +389,13 @@ def summary(db: Session, user: User, now: datetime | None = None) -> dict:
     }
 
 
-def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime | None = None) -> dict:
+def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime | None = None, offset: int = 0) -> dict:
+    """`offset`: the learners after the ones already shown."""
     rows = db.scalars(
         select(UserProgress)
         .where(UserProgress.hidden.is_(False), UserProgress.xp > 0)
         .order_by(UserProgress.xp.desc(), UserProgress.user_id)
+        .offset(offset)
         .limit(limit)
     ).all()
 
@@ -413,7 +415,7 @@ def leaderboard(db: Session, user: User | None, limit: int = 10, now: datetime |
             "is_me": user is not None and p.user_id == user.id,
         }
 
-    top = [entry(p, i + 1) for i, p in enumerate(rows)]
+    top = [entry(p, offset + i + 1) for i, p in enumerate(rows)]
     me = None
     if me_progress is not None:
         if not me_progress.hidden and not any(e["is_me"] for e in top):
