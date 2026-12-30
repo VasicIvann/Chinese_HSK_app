@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 
-import { CardBack, CardFace, CARD_TEXT } from "@/components/game/card-face";
+import { cardArt, CardBack, CardFace, CARD_TEXT } from "@/components/game/card-face";
 import { Chest, CHEST_GLOW, CHEST_TEXT, Coin } from "@/components/game/chest";
 import { Particles } from "@/components/game/particles";
 import type { CardFamily, ChestKind, DrawnCard, OpenedChest, Rarity } from "@/lib/api/game";
@@ -106,6 +106,9 @@ export function ChestOpening({ kind, opening, families, onAgain, onClose }: Prop
         if (!alive) return;
         setResult(opened);
         // Ready to be written when their turn comes.
+        opened.cards.forEach((c) => {
+          new Image().src = cardArt(c.key);
+        });
         opened.cards.forEach((c) => hanCharacters(c.hanzi).forEach((char) => void loadStrokes(char).catch(() => undefined)));
       })
       .catch(() => alive && onClose()); // the page shows why

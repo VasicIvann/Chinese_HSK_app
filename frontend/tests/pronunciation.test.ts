@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { cardArt } from "@/components/game/card-face";
 import { adviceFor } from "@/lib/pronunciation/advice";
 import { SAMPLE_RATE, trackPitch } from "@/lib/pronunciation/pitch";
 import { checkWord } from "@/lib/pronunciation/recognition";
@@ -122,7 +123,7 @@ describe("word understood by the browser", () => {
 
 describe("files of the site", () => {
   const root = path.join(__dirname, "..", "public");
-  it("has a recording for each word of the index, and the strokes of every card", () => {
+  it("has a recording for each word of the index, and the strokes and picture of every card", () => {
     const index = JSON.parse(fs.readFileSync(path.join(root, "voice/index.json"), "utf8")) as Record<string, number[][]>;
     const words = Object.keys(index);
     expect(words.length).toBeGreaterThan(3000);
@@ -131,8 +132,12 @@ describe("files of the site", () => {
     const missing = words.filter((w) => !files.has(`${[...w].map((c) => c.codePointAt(0)!.toString(16)).join("-")}.mp3`));
     expect(missing).toEqual([]);
 
-    const { cards } = JSON.parse(fs.readFileSync(path.join(root, "../../backend/data/cards/cards.json"), "utf8")) as { cards: { hanzi: string; family: string }[] };
+    const { cards } = JSON.parse(fs.readFileSync(path.join(root, "../../backend/data/cards/cards.json"), "utf8")) as { cards: { key: string; hanzi: string; family: string }[] };
     for (const card of cards) {
+      // The picture behind the word: enough for a large card, light enough for a page of them.
+      const picture = fs.statSync(path.join(root, cardArt(card.key)));
+      expect(picture.size, card.key).toBeGreaterThan(5_000);
+      expect(picture.size, card.key).toBeLessThan(110_000);
       const family = JSON.parse(fs.readFileSync(path.join(root, `strokes/cards/${card.family}.json`), "utf8")) as Record<string, string[]>;
       for (const char of card.hanzi) {
         expect(family[char]?.length, card.hanzi).toBeGreaterThan(0);

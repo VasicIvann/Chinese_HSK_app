@@ -48,7 +48,7 @@ const LEARNER = [
   { contour: [-1.6, -2.4, -2.7, -2.1, -1.2, -0.8, -0.1, 0.8], verdict: "good" as const },
 ];
 
-type Shown = Pick<GameCard, "family" | "hanzi" | "pinyin" | "rarity" | "meaning" | "level">;
+type Shown = Pick<GameCard, "key" | "family" | "hanzi" | "pinyin" | "rarity" | "meaning" | "level">;
 
 /** Home page: speaking, handwriting and the cards, each shown with the real component. */
 export function PracticeShowcase() {
@@ -72,9 +72,9 @@ export function PracticeShowcase() {
   }, []);
 
   const cards: Shown[] = [
-    { family: "food", hanzi: "饺子", pinyin: "jiǎozi", rarity: "rare", meaning: t.dumplings, level: 2 },
-    { family: "myths", hanzi: "凤凰", pinyin: "fènghuáng", rarity: "legendary", meaning: t.phoenix, level: 3 },
-    { family: "nature", hanzi: "熊猫", pinyin: "xióngmāo", rarity: "epic", meaning: t.panda, level: 1 },
+    { key: "food.dumpling", family: "food", hanzi: "饺子", pinyin: "jiǎozi", rarity: "rare", meaning: t.dumplings, level: 2 },
+    { key: "myths.phoenix", family: "myths", hanzi: "凤凰", pinyin: "fènghuáng", rarity: "legendary", meaning: t.phoenix, level: 3 },
+    { key: "nature.panda", family: "nature", hanzi: "熊猫", pinyin: "xióngmāo", rarity: "epic", meaning: t.panda, level: 1 },
   ];
 
   return (

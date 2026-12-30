@@ -43,6 +43,8 @@
   --edge: #a8977a;
   --seal: #b3311f;
   --seal-ink: #fff6e6;
+  /* Colour of the paper, around the word and under the text, so that both stay clear over the picture. */
+  --halo: 255 250 240;
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 1.2cqw 4cqw rgb(40 25 10 / 0.22);
@@ -54,11 +56,13 @@
 }
 .game-card-body[data-rarity="rare"] {
   --paper: linear-gradient(170deg, #fdfefe, #dbe8f7);
+  --halo: 244 249 255;
   --ink: #17408f;
   --edge: #2f63bd;
 }
 .game-card-body[data-rarity="epic"] {
   --paper: radial-gradient(120% 90% at 50% 30%, #a02a55, #5b1238 60%, #37092a);
+  --halo: 44 8 34;
   --ink: #ffdca6;
   --edge: #f0b35c;
   --seal: #f0b35c;
@@ -66,6 +70,7 @@
 }
 .game-card-body[data-rarity="legendary"] {
   --paper: linear-gradient(135deg, #f6d06a, #fff3c4 22%, #e6ad33 45%, #ffe9a3 62%, #cf8f1b 85%, #f7da83);
+  --halo: 255 241 190;
   --ink: #6a1009;
   --edge: #8f1d10;
   --seal: #8f1d10;
@@ -75,6 +80,30 @@
   z-index: -1;
   color: var(--ink, #7a6a52);
   opacity: 0.1;
+}
+.game-card-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game-card-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(var(--halo) / 0.96) 15%, rgb(var(--halo) / 0.8) 24%, rgb(var(--halo) / 0) 36%),
+    radial-gradient(62% 42% at 50% 42%, rgb(var(--halo) / 0.22), rgb(var(--halo) / 0.1) 70%, transparent);
+  transition: opacity 250ms;
+}
+/* The picture alone. */
+.game-card-body :is(.game-card-glyph, .game-card-text, .game-card-seal, .game-card-level) {
+  transition: opacity 250ms;
+}
+.game-card-body[data-bare] :is(.game-card-veil, .game-card-glyph, .game-card-text, .game-card-seal, .game-card-level, .game-card-foil) {
+  opacity: 0;
 }
 .game-card-frame {
   position: absolute;
@@ -123,6 +152,7 @@
   rotate: 45deg;
   border: 0.8cqw solid var(--edge);
   border-radius: 0.8cqw;
+  background: rgb(var(--halo) / 0.75);
 }
 .game-card-level i[data-on] {
   background: var(--seal);
@@ -138,6 +168,18 @@
   width: auto;
   height: 100%;
   max-width: 100%;
+}
+/* The brush strokes keep their shape and colour; a thin edge of paper sets them off the picture. */
+.game-card-glyph :not(clipPath) > path:not(.glyph-stroke) {
+  paint-order: stroke;
+  stroke: rgb(var(--halo));
+  stroke-width: 46;
+  stroke-linejoin: round;
+}
+.game-card-glyph:has(.glyph-stroke) svg {
+  --edge-size: 0.9cqw;
+  filter: drop-shadow(var(--edge-size) 0 0 rgb(var(--halo))) drop-shadow(calc(-1 * var(--edge-size)) 0 0 rgb(var(--halo)))
+    drop-shadow(0 var(--edge-size) 0 rgb(var(--halo))) drop-shadow(0 calc(-1 * var(--edge-size)) 0 rgb(var(--halo)));
 }
 .game-card-glyph[data-length="2"] svg,
 .game-card-glyph[data-length="3"] svg {
@@ -208,6 +250,10 @@
     calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%);
   mix-blend-mode: color-dodge;
   opacity: 0.5;
+}
+/* Gold is bright already: a lighter touch keeps its picture visible. */
+.game-card-lively .game-card-body[data-rarity="legendary"] .game-card-foil {
+  opacity: 0.28;
 }
 .game-card-lively:not([data-lean]) .game-card-foil {
   animation: foil-drift 7s ease-in-out infinite alternate;

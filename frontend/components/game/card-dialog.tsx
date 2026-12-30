@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowUp, Check, PenLine, Star, X } from "lucide-react";
+import { ArrowUp, Check, ImageIcon, PenLine, Star, Type, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
@@ -38,6 +38,8 @@ const M = messages({
     show: "Show on the leaderboard",
     shown: "Shown on the leaderboard",
     failed: "That did not work. Check your connection.",
+    picture: "See the picture",
+    word: "Show the word",
   },
   fr: {
     close: "Fermer",
@@ -56,6 +58,8 @@ const M = messages({
     show: "Afficher au classement",
     shown: "Affichée au classement",
     failed: "Ça n'a pas marché. Vérifie ta connexion.",
+    picture: "Voir l'illustration",
+    word: "Afficher le mot",
   },
 });
 
@@ -70,6 +74,7 @@ export function CardDialog({ card, game, onClose }: Props) {
   const board = useRef<BoardHandle>(null);
   const [writing, setWriting] = useState(false);
   const [raised, setRaised] = useState(0);
+  const [bare, setBare] = useState(false);
   const family = game.families.find((f) => f.key === card.family);
   const chars = hanCharacters(card.hanzi);
   // A different character at each level, for the words of several characters.
@@ -170,8 +175,12 @@ export function CardDialog({ card, game, onClose }: Props) {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-[15rem_1fr] sm:gap-7">
-            <div className="mx-auto w-48 sm:w-full">
-              <CardFace key={raised} card={card} seal={family?.hanzi} written lively />
+            <div className="mx-auto flex w-56 flex-col gap-2 sm:w-full">
+              <CardFace key={raised} card={card} seal={family?.hanzi} written lively bare={bare} />
+              <Button variant="ghost" size="sm" onClick={() => setBare((b) => !b)} aria-pressed={bare}>
+                {bare ? <Type className="h-4 w-4" /> : <ImageIcon className="h-4 w-4" />}
+                {bare ? t.word : t.picture}
+              </Button>
             </div>
             <div className="flex min-w-0 flex-col gap-4">
               <div className="sm:pr-10">
