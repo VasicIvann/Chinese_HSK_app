@@ -300,10 +300,10 @@ export function postExerciseResult(body: {
   });
 }
 
-/** One word written by hand or said during a vocabulary quiz. */
+/** One word written by hand, said, or whose tones were given, outside a set. */
 export function postWordPractice(body: {
   entry_id: number;
-  mode: "guided" | "memory" | "repeat" | "read";
+  mode: "guided" | "memory" | "repeat" | "read" | "tones";
   correct: boolean;
 }) {
   return apiRequest<{ xp?: XpAward }>("/v1/exercises/word", { method: "POST", body }).then((result) => {

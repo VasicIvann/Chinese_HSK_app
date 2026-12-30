@@ -413,7 +413,7 @@ def build_set(
 # set, and that many of them count as one set for the quests and the badges.
 WORD_PART = "quiz-"
 WORDS_PER_SET = 5
-_WORD_SECTIONS = {"guided": "handwriting", "memory": "handwriting", "repeat": "speaking", "read": "speaking"}
+_WORD_SECTIONS = {"guided": "handwriting", "memory": "handwriting", "repeat": "speaking", "read": "speaking", "tones": "tones"}
 
 
 def is_word_practice(part_key: str) -> bool:

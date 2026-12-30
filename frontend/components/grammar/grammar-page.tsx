@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpenCheck, Check, ChevronDown, Search, Shuffle, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { LevelPicker, useExerciseLevel } from "@/components/exercises/level-picker";
 import { TextChoices } from "@/components/exercises/choices";
@@ -215,11 +215,17 @@ export function GrammarPage() {
 
 function PointCard({ point, level }: { point: GrammarPoint; level: ExerciseLevel }) {
   const t = useT(M);
-  const [open, setOpen] = useState(false);
+  // Arriving from the weak points (?point=1-01): that one is open.
+  const [asked] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("point") === point.id);
+  const [open, setOpen] = useState(asked);
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (asked) card.current?.scrollIntoView?.({ block: "start" });
+  }, [asked]);
   const [showPinyin, setShowPinyin] = useState(level < 3);
   const status = !point.last ? null : isDone(point) ? "ok" : "ko";
   return (
-    <Card className={cn(open && "border-primary/40")}>
+    <Card ref={card} className={cn("scroll-mt-20", open && "border-primary/40")}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

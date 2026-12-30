@@ -27,7 +27,7 @@ const M = messages({
     alt: (right: number, total: number) => `Picture of your session: ${right} out of ${total}`,
     sections: {
       vocab: "Vocabulary quiz", listening: "Listening", reading: "Reading", writing: "Writing",
-      classifiers: "Measure words", tones: "Tones", speaking: "Speaking", handwriting: "Handwriting",
+      classifiers: "Measure words", tones: "Tones", speaking: "Speaking", handwriting: "Handwriting", weak: "Weak points",
     },
     right: { words: "words right", questions: "right answers" },
     rank: (name: string) => `Rank: ${name}`,
@@ -45,7 +45,7 @@ const M = messages({
     alt: (right: number, total: number) => `Image de ta session : ${right} sur ${total}`,
     sections: {
       vocab: "Quiz de vocabulaire", listening: "Écoute", reading: "Lecture", writing: "Écriture",
-      classifiers: "Classificateurs", tones: "Tons", speaking: "Parler", handwriting: "Écrire à la main",
+      classifiers: "Classificateurs", tones: "Tons", speaking: "Parler", handwriting: "Écrire à la main", weak: "Points faibles",
     },
     right: { words: "mots justes", questions: "bonnes réponses" },
     rank: (name: string) => `Rang ${name}`,
@@ -119,7 +119,7 @@ function ShareDialog({ kind, right, total, onClose }: { kind: SessionKind; right
       rankLabel: `${t.rank(rankName(progress.rank.key))} ${progress.rank.hanzi}`,
       right,
       total,
-      rightLabel: t.right[["vocab", "tones", "speaking", "handwriting"].includes(kind) ? "words" : "questions"],
+      rightLabel: t.right[["vocab", "tones", "speaking", "handwriting", "weak"].includes(kind) ? "words" : "questions"],
       section: t.sections[kind],
       streakLabel: progress.streak.current > 1 ? t.streak(progress.streak.current) : "",
       date: new Date().toLocaleDateString(language === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" }),

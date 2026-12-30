@@ -8,6 +8,7 @@ import { useState } from "react";
 import { ExamCard } from "@/components/exam/exam-card";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { Button } from "@/components/ui/button";
+import { WeakCard } from "@/components/weak/weak-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -201,6 +202,7 @@ export function QuizSetup({ onStart, isLoading }: Props) {
       </div>
 
       <ExamCard onStart={onStart} disabled={isLoading} />
+      <WeakCard />
 
       {statsQuery.data && (
         <div className="grid grid-cols-3 gap-3 sm:max-w-md">

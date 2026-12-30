@@ -150,7 +150,7 @@ type QuestionProps = { word: ToneWord; onChecked: (correct: boolean) => void; on
 
 // --------------------------------------------------------------------------- mode 1: hanzi → tones
 
-function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
+export function ReadQuestion({ word, onChecked, onNext, last }: QuestionProps) {
   const n = word.syllables.length;
   const [tones, setTones] = useState<(Tone | null)[]>(() => Array(n).fill(null));
   const [active, setActive] = useState(0);
