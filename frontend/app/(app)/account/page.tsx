@@ -17,6 +17,7 @@ import { AttemptsList } from "@/components/expression/attempts-list";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { MasterySections } from "@/components/mastery/mastery-sections";
 import { AchievementsSection } from "@/components/progress/achievements";
+import { ExamSection } from "@/components/exam/exam-section";
 import { ProfileProgress } from "@/components/progress/profile-progress";
 import { SavedWordsSection } from "@/components/vocab/saved-words";
 import { Button } from "@/components/ui/button";
@@ -174,6 +175,8 @@ export default function AccountPage() {
       </div>
 
       <ProfileProgress />
+
+      <ExamSection />
 
       <AchievementsSection />
 

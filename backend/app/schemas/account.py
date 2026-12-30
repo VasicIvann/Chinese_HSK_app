@@ -122,6 +122,43 @@ class AccountSettingsUpdate(BaseModel):
     onboarding: Literal[False] | None = None
 
 
+# ---------------------------------------------------------------------------- /account/exam
+
+
+class ExamUpdate(BaseModel):
+    level: Literal[1, 2, 3, 4, 5]
+    date: date
+    # "all": the words of the levels below count too.
+    scope: Literal["level", "all"] = "level"
+
+
+class ExamDay(BaseModel):
+    date: date
+    seen: int
+
+
+class ExamPlan(BaseModel):
+    level: int
+    version: str
+    scope: Literal["level", "all"]
+    date: date
+    start: date
+    target: date  # last day for new words
+    days_left: int
+    phase: Literal["learn", "review", "day", "passed"]
+    quizzes: list[str]
+    total: int
+    seen: int
+    seen_at_start: int
+    per_day: int
+    new_today: int
+    left_today: int
+    due: int
+    ahead: int  # words, negative when behind
+    ahead_days: int
+    series: list[ExamDay]
+
+
 # --------------------------------------------------------------------------- /account/stats
 
 

@@ -9,6 +9,7 @@ import { type ReactNode, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 
 import { AccountDataSection } from "@/components/account/data-section";
+import { ExamSetting } from "@/components/exam/exam-form";
 import { LevelPicker, rememberExerciseLevel } from "@/components/exercises/level-picker";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { AvatarEditor, LeaderboardSettings } from "@/components/progress/profile-progress";
@@ -39,6 +40,8 @@ const M = messages({
     levelHow: "Selected for you in the vocabulary quiz and the exercise tabs. You can still pick another one there.",
     goal: "Daily goal",
     goalHow: "The streak only needs one practice a day; the goal is there to push you a little further.",
+    exam: "Exam goal",
+    examHow: "Choose a date: the quiz tells you how many new words to learn each day, and keeps the last week for reviews.",
     pinyin: "Always show pinyin",
     pinyinHow: "In the vocabulary quiz, except when you type the pinyin yourself.",
     welcome: "Welcome steps",
@@ -73,6 +76,8 @@ const M = messages({
     levelHow: "Choisi d'avance dans le quiz de vocabulaire et les onglets d'exercices. Tu peux toujours en prendre un autre là-bas.",
     goal: "Objectif quotidien",
     goalHow: "La série ne demande qu'un entraînement par jour ; l'objectif sert à aller un peu plus loin.",
+    exam: "Objectif d'examen",
+    examHow: "Choisis une date : le quiz te dit combien de nouveaux mots apprendre chaque jour, et garde la dernière semaine pour réviser.",
     pinyin: "Pinyin toujours affiché",
     pinyinHow: "Dans le quiz de vocabulaire, sauf quand tu tapes toi-même le pinyin.",
     welcome: "Premiers pas",
@@ -129,6 +134,9 @@ export function SettingsPage() {
         </Row>
         <Row label={t.goal} how={t.goalHow}>
           <GoalPicker value={goal} onChange={(next) => void save({ daily_goal: next }).catch(() => undefined)} />
+        </Row>
+        <Row label={t.exam} how={t.examHow}>
+          <ExamSetting />
         </Row>
         <ReminderSetting />
         <Row
