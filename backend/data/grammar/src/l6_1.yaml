@@ -1,0 +1,416 @@
+# HSK 6 grammar points (official numbers 358-380), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+358:
+  title: "Préfixes : 超-、多-、反-、无-、亚-、准-"
+  title_en: "Prefixes: 超-、多-、反-、无-、亚-、准-"
+  explanation: |-
+    Ils se placent devant un nom ou un adjectif : 超- = super, au-delà (超市、超能力) · 多- = multi (多功能) · 反- = anti, contre (反作用) · 无- = sans (无人机、无条件) · 亚- = sous-, second (亚健康、亚军) · 准- = futur, presque (准妈妈).
+  explanation_en: |-
+    They go before a noun or an adjective: 超- = super, beyond (超市、超能力) · 多- = multi (多功能) · 反- = anti, counter (反作用) · 无- = without (无人机、无条件) · 亚- = sub-, second (亚健康、亚军) · 准- = -to-be, nearly (准妈妈).
+  pattern: "超 / 多 / 反 / 无 / 亚 / 准 + nom"
+  pattern_en: "超 / 多 / 反 / 无 / 亚 / 准 + noun"
+  examples:
+    - ["这是一种多功能手表，可以测心跳。", "C'est une montre multifonction, elle mesure le rythme cardiaque.", "This is a multi-function watch; it can measure your heart rate."]
+    - ["很多上班族处于亚健康状态。", "Beaucoup d'employés de bureau sont dans un état de santé fragile.", "Many office workers are in a state of sub-optimal health."]
+  quiz:
+    - q: 他下个月就要结婚了，现在是（　）新郎。
+      options: ["准", "亚", "反"]
+      why: Pas encore marié, mais bientôt → 准.
+      why_en: Not married yet, but soon → 准.
+
+359:
+  title: "Suffixes : -化、-式、-型、-性"
+  title_en: "Suffixes: -化、-式、-型、-性"
+  explanation: |-
+    -化 = -iser, devenir (现代化、绿化) · -式 = à la manière de, style (中式、西式) · -型 = de type (大型、新型) · -性 = caractère, -ité (重要性、可能性).
+  explanation_en: |-
+    -化 = -ize, become (现代化、绿化) · -式 = in the style of (中式、西式) · -型 = of the type (大型、新型) · -性 = -ness, -ity (重要性、可能性).
+  pattern: "mot + 化 / 式 / 型 / 性"
+  pattern_en: "word + 化 / 式 / 型 / 性"
+  examples:
+    - ["大家都明白了环保的重要性。", "Tout le monde a compris l'importance de protéger l'environnement.", "Everyone has understood the importance of protecting the environment."]
+    - ["他们在这里举行了一场中式婚礼。", "Ils ont célébré ici un mariage à la chinoise.", "They held a Chinese-style wedding here."]
+  quiz:
+    - q: 今天下雨的可能（　）很大，你带把伞吧。
+      options: ["性", "化", "型"]
+      why: 可能性 = la possibilité, la probabilité.
+      why_en: 可能性 = possibility, likelihood.
+
+360:
+  title: "本、此 : ce, le présent (écrit)"
+  title_en: "本、此: this, the present (formal)"
+  explanation: |-
+    本 désigne ce à quoi on appartient ou ce qui est en cours : 本校 (notre école), 本次 (cette fois-ci), 本人 (moi-même). 此 = ce, ceci, à l'écrit : 此事、此时、在此.
+  explanation_en: |-
+    本 points to what one belongs to or what is under way: 本校 (our school), 本次 (this time), 本人 (I myself). 此 = this, in writing: 此事、此时、在此.
+  pattern: "本 / 此 + (classificateur) + nom"
+  pattern_en: "本 / 此 + (measure word) + noun"
+  examples:
+    - ["本店周末照常营业。", "Notre magasin est ouvert comme d'habitude le week-end.", "Our shop is open as usual at the weekend."]
+    - ["此事我完全不知道。", "Je ne suis pas du tout au courant de cette affaire.", "I know nothing at all about this matter."]
+  quiz:
+    - q: 欢迎乘坐（　）次列车，我们的终点站是上海。
+      options: ["本", "该", "各"]
+      why: Le train dans lequel on parle → 本次列车.
+      why_en: The train the speaker is on → 本次列车.
+
+361:
+  title: "Classificateurs : 餐、串、滴、副、股、集、枝"
+  title_en: "Measure words: 餐、串、滴、副、股、集、枝"
+  explanation: |-
+    餐 = repas (一餐饭) · 串 = grappe, brochette, trousseau (一串葡萄、一串钥匙) · 滴 = goutte (一滴水) · 副 = paire, jeu complet (一副眼镜、一副手套) · 股 = filet, bouffée (一股香味、一股力量) · 集 = épisode (一集电视剧) · 枝 = tige (一枝花).
+  explanation_en: |-
+    餐 = meal (一餐饭) · 串 = bunch, string, skewer (一串葡萄、一串钥匙) · 滴 = drop (一滴水) · 副 = pair, set (一副眼镜、一副手套) · 股 = stream, whiff (一股香味、一股力量) · 集 = episode (一集电视剧) · 枝 = stem (一枝花).
+  pattern: "nombre + 餐 / 串 / 滴 / 副 / 股 / 集 / 枝 + nom"
+  pattern_en: "number + 餐 / 串 / 滴 / 副 / 股 / 集 / 枝 + noun"
+  examples:
+    - ["厨房里传来一股香味。", "Une bonne odeur vient de la cuisine.", "A lovely smell is coming from the kitchen."]
+    - ["这部电视剧一共有四十集。", "Cette série compte quarante épisodes en tout.", "This TV series has forty episodes in total."]
+  quiz:
+    - q: 他戴着一（　）黑色的眼镜。
+      options: ["副", "串", "股"]
+      why: Lunettes, gants, ce qui va ensemble → 副.
+      why_en: Glasses, gloves, things that form a set → 副.
+
+362:
+  title: "番、声、趟 : compter les actions"
+  title_en: "番、声、趟: counting actions"
+  explanation: |-
+    番 = une fois, avec du temps et des efforts (考虑一番), et « multiplier par deux » avec 翻 (翻了一番) · 声 = un cri, un mot (喊一声、说一声) · 趟 = un aller-retour, un voyage (去一趟).
+  explanation_en: |-
+    番 = once, with time and effort (考虑一番), and "to double" with 翻 (翻了一番) · 声 = a shout, a word (喊一声、说一声) · 趟 = a trip there and back (去一趟).
+  pattern: "verbe + nombre + 番 / 声 / 趟"
+  pattern_en: "verb + number + 番 / 声 / 趟"
+  examples:
+    - ["你走的时候跟我说一声。", "Préviens-moi quand tu pars.", "Let me know when you leave."]
+    - ["经过一番努力，他终于成功了。", "Après bien des efforts, il a fini par réussir.", "After a good deal of effort, he finally succeeded."]
+  quiz:
+    - q: 我明天得去一（　）银行，办点儿事。
+      options: ["趟", "声", "番"]
+      why: Un déplacement aller-retour → 趟.
+      why_en: A trip there and back → 趟.
+
+363:
+  title: "特、异常 : très, extrêmement"
+  title_en: "特、异常: very, extremely"
+  explanation: |-
+    特 = très, à l'oral (特好、特喜欢). 异常 = extraordinairement, plutôt à l'écrit, devant un adjectif de deux syllabes (异常激动). 异常 est aussi un adjectif : « anormal » (情况异常).
+  explanation_en: |-
+    特 = very, in speech (特好、特喜欢). 异常 = extraordinarily, mostly in writing, before a two-syllable adjective (异常激动). 异常 is also an adjective: "abnormal" (情况异常).
+  pattern: "特 / 异常 + adjectif"
+  pattern_en: "特 / 异常 + adjective"
+  examples:
+    - ["这家店的面条特好吃。", "Les nouilles de ce restaurant sont super bonnes.", "The noodles here are really good."]
+    - ["听到这个消息，他异常激动。", "À cette nouvelle, il fut extrêmement ému.", "On hearing the news he was extremely excited."]
+  quiz:
+    - q: 比赛进行得（　）激烈，两队不分上下。
+      options: ["异常", "一同", "时时"]
+      why: Il faut un adverbe de degré devant 激烈 → 异常.
+      why_en: A degree adverb is needed before 激烈 → 异常.
+
+364:
+  title: "尽、净、一齐、一同 : seulement, ensemble"
+  title_en: "尽、净、一齐、一同: nothing but, together"
+  explanation: |-
+    尽 et 净 = rien que, tout le temps (oral, souvent un reproche) : 净说些没用的话. 一齐 = tous en même temps (一齐鼓掌). 一同 = ensemble, au même endroit (一同出发).
+  explanation_en: |-
+    尽 and 净 = nothing but, all the time (spoken, often a reproach): 净说些没用的话. 一齐 = all at the same moment (一齐鼓掌). 一同 = together, in the same place (一同出发).
+  pattern: "尽 / 净 / 一齐 / 一同 + verbe"
+  pattern_en: "尽 / 净 / 一齐 / 一同 + verb"
+  examples:
+    - ["别净想着玩儿，作业还没写呢。", "Ne pense pas qu'à jouer, tes devoirs ne sont pas faits.", "Don't think only about playing; your homework isn't done yet."]
+    - ["听完演讲，大家一齐站起来鼓掌。", "Après le discours, tout le monde s'est levé en même temps pour applaudir.", "After the speech everyone stood up at once and applauded."]
+  quiz:
+    - q: 你怎么（　）吃零食，不吃饭？
+      options: ["净", "一齐", "一同"]
+      why: Rien que des grignotages, avec un reproche → 净.
+      why_en: Nothing but snacks, said as a reproach → 净.
+
+365:
+  title: "时时、一时、早晚 : à tout moment, un moment, tôt ou tard"
+  title_en: "时时、一时、早晚: constantly, for a moment, sooner or later"
+  explanation: |-
+    时时 = à chaque instant, souvent · 一时 = sur le moment, pour un temps (一时想不起来) · 早晚 = tôt ou tard, un jour ou l'autre (早晚会知道).
+  explanation_en: |-
+    时时 = at every moment, often · 一时 = for the moment, temporarily (一时想不起来) · 早晚 = sooner or later (早晚会知道).
+  pattern: "时时 / 一时 / 早晚 + verbe"
+  pattern_en: "时时 / 一时 / 早晚 + verb"
+  examples:
+    - ["我认识他，可是一时想不起他的名字。", "Je le connais, mais son nom m'échappe sur le moment.", "I know him, but I can't think of his name just now."]
+    - ["你这样不注意身体，早晚会生病的。", "À négliger ainsi ta santé, tu tomberas malade tôt ou tard.", "If you go on neglecting your health like this, you'll fall ill sooner or later."]
+  quiz:
+    - q: 这件事他（　）会知道，不如现在就告诉他。
+      options: ["早晚", "一时", "赶忙"]
+      why: Il le saura un jour ou l'autre → 早晚.
+      why_en: He will find out one day or another → 早晚.
+
+366:
+  title: "便 : alors, aussitôt (就 à l'écrit)"
+  title_en: "便: then, at once (written 就)"
+  explanation: |-
+    便 a le sens de 就 (aussitôt, alors, donc) dans la langue écrite. Il se place après le sujet, devant le verbe : 他听完便走了.
+  explanation_en: |-
+    便 means 就 (at once, then) in written Chinese. It goes after the subject and before the verb: 他听完便走了.
+  pattern: "sujet + 便 + verbe"
+  pattern_en: "subject + 便 + verb"
+  examples:
+    - ["天刚亮，他便出发了。", "Le jour à peine levé, il est parti.", "Day had only just broken when he set off."]
+    - ["如果有问题，便可以打这个电话。", "En cas de problème, on peut appeler ce numéro.", "If there is a problem, you can call this number."]
+  quiz:
+    - q: 他从小（　）喜欢画画儿。
+      options: ["便", "若", "据"]
+      why: Déjà, dès l'enfance, avec la valeur de 就 → 便.
+      why_en: Already as a child, with the value of 就 → 便.
+
+367:
+  title: "不禁、赶忙、亲眼、特地、特意 : la manière d'agir"
+  title_en: "不禁、赶忙、亲眼、特地、特意: how something is done"
+  explanation: |-
+    不禁 = sans pouvoir s'en empêcher (不禁笑了起来) · 赶忙 = vite, en se dépêchant · 亲眼 = de ses propres yeux (亲眼看见) · 特地 / 特意 = exprès, spécialement pour.
+  explanation_en: |-
+    不禁 = cannot help (不禁笑了起来) · 赶忙 = quickly, hurriedly · 亲眼 = with one's own eyes (亲眼看见) · 特地 / 特意 = on purpose, specially.
+  pattern: "不禁 / 赶忙 / 亲眼 / 特地 / 特意 + verbe"
+  pattern_en: "不禁 / 赶忙 / 亲眼 / 特地 / 特意 + verb"
+  examples:
+    - ["这是我特意给你买的礼物。", "C'est un cadeau que j'ai acheté exprès pour toi.", "This is a present I bought specially for you."]
+    - ["看到这张老照片，她不禁流下了眼泪。", "En voyant cette vieille photo, elle n'a pu retenir ses larmes.", "Seeing this old photo, she couldn't hold back her tears."]
+  quiz:
+    - q: 这是我（　）看见的，绝对不会错。
+      options: ["亲眼", "特地", "不禁"]
+      why: Vu de ses propres yeux → 亲眼.
+      why_en: Seen with one's own eyes → 亲眼.
+
+368:
+  title: "仿佛 : comme si"
+  title_en: "仿佛: as if"
+  explanation: |-
+    仿佛 = comme si, on dirait que ; plus littéraire que 好像. Souvent avec 一样 / 似的 à la fin : 仿佛做梦一样.
+  explanation_en: |-
+    仿佛 = as if, it seems that; more literary than 好像. Often with 一样 / 似的 at the end: 仿佛做梦一样.
+  pattern: "仿佛 + verbe / proposition (+ 一样 / 似的)"
+  pattern_en: "仿佛 + verb / clause (+ 一样 / 似的)"
+  examples:
+    - ["站在山顶，仿佛能摸到白云。", "Au sommet, on croirait pouvoir toucher les nuages.", "At the top of the mountain it is as if you could touch the clouds."]
+    - ["他仿佛什么都没听见，继续看书。", "Comme s'il n'avait rien entendu, il a continué à lire.", "As if he had heard nothing, he went on reading."]
+  quiz:
+    - q: 看着这些照片，我（　）又回到了童年。
+      options: ["仿佛", "不料", "凡是"]
+      why: Une impression, comme si → 仿佛.
+      why_en: An impression, as if → 仿佛.
+
+369:
+  title: "才、刚好、偏、恰好 : contradiction et hasard"
+  title_en: "才、刚好、偏、恰好: contradiction and chance"
+  explanation: |-
+    才……呢 contredit avec force : 我才不去呢 ! · 刚好 / 恰好 = justement, par chance (au bon moment, la bonne quantité) · 偏 = exprès, contre ce qu'on attend : 你不让我去，我偏去.
+  explanation_en: |-
+    才……呢 contradicts strongly: 我才不去呢! · 刚好 / 恰好 = just then, by luck (the right time, the right amount) · 偏 = on purpose, against what is expected: 你不让我去，我偏去.
+  pattern: "才 + (不) + verbe + 呢 · 刚好 / 恰好 / 偏 + verbe"
+  pattern_en: "才 + (不) + verb + 呢 · 刚好 / 恰好 / 偏 + verb"
+  examples:
+    - ["我才不相信他说的话呢！", "Ses histoires, moi, je n'y crois pas du tout !", "I don't believe a word he says!"]
+    - ["我到车站的时候，车恰好来了。", "Quand je suis arrivé à l'arrêt, le bus arrivait justement.", "When I got to the stop, the bus was just arriving."]
+  quiz:
+    - q: 大家都劝他别去，他（　）要去。
+      options: ["偏", "恰好", "刚好"]
+      why: Il fait le contraire de ce qu'on lui demande → 偏.
+      why_en: He does the opposite of what he is told → 偏.
+
+370:
+  title: "于 : à, en, dans (écrit)"
+  title_en: "于: at, in, on (formal)"
+  explanation: |-
+    于 introduit le lieu ou le temps à l'écrit. Il se place souvent après le verbe : 生于 (né en), 位于 (situé à), 成立于 (fondé en).
+  explanation_en: |-
+    于 introduces a place or a time in writing. It often follows the verb: 生于 (born in), 位于 (located in), 成立于 (founded in).
+  pattern: "verbe + 于 + lieu / temps · 于 + temps + verbe"
+  pattern_en: "verb + 于 + place / time · 于 + time + verb"
+  examples:
+    - ["这所大学成立于1905年。", "Cette université a été fondée en 1905.", "This university was founded in 1905."]
+    - ["会议将于下周一举行。", "La réunion se tiendra lundi prochain.", "The meeting will be held next Monday."]
+  quiz:
+    - q: 这座城市位（　）黄河边上。
+      options: ["于", "据", "除"]
+      why: Situé à → 位于.
+      why_en: Located at → 位于.
+
+371:
+  title: "沿（着） : le long de"
+  title_en: "沿（着）: along"
+  explanation: |-
+    沿 ou 沿着 = le long de, en suivant une route, une rivière, un mur. 沿着 s'emploie aussi au figuré : 沿着这个方向努力.
+  explanation_en: |-
+    沿 or 沿着 = along, following a road, a river, a wall. 沿着 is also figurative: 沿着这个方向努力.
+  pattern: "沿（着） + route / rivière + verbe"
+  pattern_en: "沿（着） + road / river + verb"
+  examples:
+    - ["沿着这条路一直走，就能看见邮局。", "Suivez cette route tout droit et vous verrez la poste.", "Go straight along this road and you'll see the post office."]
+    - ["他们每天早上沿河跑步。", "Ils courent tous les matins le long de la rivière.", "They run along the river every morning."]
+  quiz:
+    - q: 我们（　）海边慢慢地走，一边走一边聊。
+      options: ["沿着", "至于", "由于"]
+      why: On suit le bord de la mer → 沿着.
+      why_en: Following the seaside → 沿着.
+
+372:
+  title: "同、与 : avec (écrit)"
+  title_en: "同、与: with (formal)"
+  explanation: |-
+    Prépositions qui introduisent la personne avec qui on agit ou à qui on compare, comme 跟 et 和, mais dans un style plus soutenu : 同他商量、与众不同.
+  explanation_en: |-
+    Prepositions for the person one acts with or is compared to, like 跟 and 和 but more formal: 同他商量、与众不同.
+  pattern: "同 / 与 + personne + verbe"
+  pattern_en: "同 / 与 + person + verb"
+  examples:
+    - ["这个问题我得同家人商量一下。", "Je dois en parler avec ma famille.", "I need to discuss this with my family."]
+    - ["今年的情况与去年不同。", "La situation de cette année est différente de celle de l'an dernier.", "This year's situation is different from last year's."]
+  quiz:
+    - q: 这种产品（　）其他产品相比，质量更好。
+      options: ["与", "于", "因"]
+      why: Comparé à → 与……相比.
+      why_en: Compared with → 与……相比.
+
+373:
+  title: "至于 : quant à"
+  title_en: "至于: as for"
+  explanation: |-
+    至于 en tête de proposition passe à un autre sujet : 至于价格，我们可以再谈. À ne pas confondre avec 不至于 (« pas au point de »).
+  explanation_en: |-
+    至于 at the head of a clause moves on to another topic: 至于价格，我们可以再谈. Not to be confused with 不至于 ("not go so far as to").
+  pattern: "……，至于 + nouveau sujet，……"
+  pattern_en: "……，至于 + new topic，……"
+  examples:
+    - ["我只知道他走了，至于去哪儿，我不清楚。", "Je sais seulement qu'il est parti ; quant à savoir où, je l'ignore.", "I only know he has left; as for where he went, I'm not sure."]
+    - ["先决定去不去，至于怎么去，以后再说。", "Décidons d'abord si on y va ; pour le moyen, on verra plus tard.", "Let's first decide whether to go; as for how, we can talk about it later."]
+  quiz:
+    - q: 考试已经结束了，（　）成绩，下周才能知道。
+      options: ["至于", "沿着", "按照"]
+      why: On passe à un autre sujet → 至于.
+      why_en: Moving on to another topic → 至于.
+
+374:
+  title: "因 : à cause de (écrit)"
+  title_en: "因: because of (formal)"
+  explanation: |-
+    因 = 因为 dans la langue écrite, devant un nom ou une courte proposition : 因病请假. Souvent suivi de 而 : 因天气而改变计划.
+  explanation_en: |-
+    因 = 因为 in writing, before a noun or a short clause: 因病请假. Often followed by 而: 因天气而改变计划.
+  pattern: "因 + raison + (而) + verbe"
+  pattern_en: "因 + reason + (而) + verb"
+  examples:
+    - ["他因病没能参加比赛。", "Malade, il n'a pas pu participer à la compétition.", "He couldn't take part in the competition because of illness."]
+    - ["飞机因大雾晚点了两个小时。", "L'avion a eu deux heures de retard à cause du brouillard.", "The plane was two hours late because of heavy fog."]
+  quiz:
+    - q: 运动会（　）下雨而推迟了。
+      options: ["因", "与", "沿"]
+      why: La raison, avec 而 → 因……而…….
+      why_en: The reason, with 而 → 因……而…….
+
+375:
+  title: "除 : excepté, à part (écrit)"
+  title_en: "除: except, apart from (formal)"
+  explanation: |-
+    除 = 除了, plus écrit, souvent avec 外 ou 以外. Avec 都 : « tous sauf » ; avec 还 / 也 : « en plus de ».
+  explanation_en: |-
+    除 = 除了, more formal, often with 外 or 以外. With 都: "all except"; with 还 / 也: "besides".
+  pattern: "除 + nom + 外，…… 都 / 还 ……"
+  pattern_en: "除 + noun + 外，…… 都 / 还 ……"
+  examples:
+    - ["除周一外，博物馆每天都开放。", "Le musée est ouvert tous les jours sauf le lundi.", "The museum is open every day except Monday."]
+    - ["除英语外，他还会说法语和日语。", "Outre l'anglais, il parle aussi français et japonais.", "Besides English, he also speaks French and Japanese."]
+  quiz:
+    - q: （　）小王外，其他人都到了。
+      options: ["除", "同", "据"]
+      why: Tous sauf lui → 除……外，都…….
+      why_en: Everyone except him → 除……外，都…….
+
+376:
+  title: "据 : selon, d'après"
+  title_en: "据: according to"
+  explanation: |-
+    据 cite une source : 据报道 (selon la presse), 据说 (on dit que), 据调查 (d'après une enquête), 据我所知 (à ma connaissance).
+  explanation_en: |-
+    据 quotes a source: 据报道 (according to reports), 据说 (it is said that), 据调查 (according to a survey), 据我所知 (as far as I know).
+  pattern: "据 + source / verbe，……"
+  pattern_en: "据 + source / verb，……"
+  examples:
+    - ["据报道，今年的游客比去年多了一倍。", "Selon la presse, il y a deux fois plus de touristes que l'an dernier.", "According to reports, there are twice as many tourists as last year."]
+    - ["据我所知，他还没结婚。", "À ma connaissance, il n'est pas encore marié.", "As far as I know, he isn't married yet."]
+  quiz:
+    - q: （　）天气预报说，明天有大雪。
+      options: ["据", "因", "除"]
+      why: On cite une source → 据.
+      why_en: Quoting a source → 据.
+
+377:
+  title: "而、同、与 : relier deux mots"
+  title_en: "而、同、与: joining two words"
+  explanation: |-
+    同 et 与 relient des noms (父母同子女、理想与现实). 而 relie des adjectifs ou des verbes : « et » (美丽而安静) ou « mais » (少而精).
+  explanation_en: |-
+    同 and 与 join nouns (父母同子女、理想与现实). 而 joins adjectives or verbs: "and" (美丽而安静) or "but" (少而精).
+  pattern: "nom + 同 / 与 + nom · adjectif + 而 + adjectif"
+  pattern_en: "noun + 同 / 与 + noun · adjective + 而 + adjective"
+  examples:
+    - ["这是一座古老而美丽的城市。", "C'est une ville ancienne et belle.", "It is an old and beautiful city."]
+    - ["他写了一本关于科学与艺术的书。", "Il a écrit un livre sur la science et l'art.", "He wrote a book about science and art."]
+  quiz:
+    - q: 她的声音温柔（　）清晰。
+      options: ["而", "同", "据"]
+      why: Entre deux adjectifs → 而.
+      why_en: Between two adjectives → 而.
+
+378:
+  title: "不料、可、若 : relier deux propositions"
+  title_en: "不料、可、若: joining two clauses"
+  explanation: |-
+    不料 = contre toute attente (en tête de la seconde proposition) · 可 = mais (oral) · 若 = si (écrit) : 若有问题，请与我联系.
+  explanation_en: |-
+    不料 = unexpectedly (at the head of the second clause) · 可 = but (spoken) · 若 = if (formal): 若有问题，请与我联系.
+  pattern: "……，不料 / 可 …… · 若……，(就)……"
+  pattern_en: "……，不料 / 可 …… · 若……，(就)……"
+  examples:
+    - ["早上还是晴天，不料下午下起了大雨。", "Il faisait beau ce matin, et contre toute attente il a plu à verse l'après-midi.", "It was sunny this morning, but unexpectedly it poured in the afternoon."]
+    - ["若明天下雨，活动就取消。", "S'il pleut demain, l'activité est annulée.", "If it rains tomorrow, the activity is cancelled."]
+  quiz:
+    - q: 他以为自己能赢，（　）第一场就输了。
+      options: ["不料", "若", "至于"]
+      why: Le contraire de ce qu'il attendait → 不料.
+      why_en: The opposite of what he expected → 不料.
+
+379:
+  title: "所 : ce que l'on…"
+  title_en: "所: that which one…"
+  explanation: |-
+    所 + verbe (+ 的) forme un groupe nominal : 我所知道的 = ce que je sais. Plus écrit que la forme sans 所. Le nom peut suivre : 他所说的话.
+  explanation_en: |-
+    所 + verb (+ 的) makes a noun phrase: 我所知道的 = what I know. More formal than without 所. A noun can follow: 他所说的话.
+  pattern: "sujet + 所 + verbe + 的 (+ nom)"
+  pattern_en: "subject + 所 + verb + 的 (+ noun)"
+  examples:
+    - ["这正是我所担心的。", "C'est justement ce qui m'inquiète.", "That is exactly what I am worried about."]
+    - ["他所做的一切都是为了孩子。", "Tout ce qu'il fait, c'est pour ses enfants.", "Everything he does is for his children."]
+  quiz:
+    - q: 我（　）了解的情况就是这些。
+      options: ["所", "便", "偏"]
+      why: Ce que je sais → 我所了解的.
+      why_en: What I know → 我所了解的.
+
+380:
+  title: "罢了、啦、嘛 : particules finales"
+  title_en: "罢了、啦、嘛: final particles"
+  explanation: |-
+    罢了 = c'est tout, rien de plus (souvent avec 只是、不过) · 啦 = 了 + 啊, ton vif (太好啦！) · 嘛 = c'est évident, voyons : 有话就说嘛.
+  explanation_en: |-
+    罢了 = that's all, nothing more (often with 只是、不过) · 啦 = 了 + 啊, lively tone (太好啦!) · 嘛 = it's obvious, you know: 有话就说嘛.
+  pattern: "只是 / 不过……罢了 · ……啦 · ……嘛"
+  pattern_en: "只是 / 不过……罢了 · ……啦 · ……嘛"
+  examples:
+    - ["我只是开个玩笑罢了，你别生气。", "Je plaisantais, c'est tout, ne te fâche pas.", "I was only joking, that's all; don't be angry."]
+    - ["他还是个孩子嘛，慢慢教就行了。", "Ce n'est qu'un enfant, voyons ; il faut lui apprendre peu à peu.", "He's only a child, after all; just teach him little by little."]
+  quiz:
+    - q: 我不过是说说（　），你别当真。
+      options: ["罢了", "所", "而"]
+      why: 不过是……罢了 = ce n'est que…, rien de plus.
+      why_en: 不过是……罢了 = it is only…, nothing more.
