@@ -2466,7 +2466,7 @@
      "fr": "drapeau",
      "also": [],
      "levels": {
-      "3.0": null,
+      "3.0": 6,
       "2.0": null
      }
     }
@@ -9152,6 +9152,1916 @@
       "3.0": 5,
       "2.0": null
      }
+    }
+   ]
+  },
+  {
+   "hanzi": "串",
+   "pinyin": "chuàn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les choses enfilées ou en grappe : brochettes, clés, raisin, perles.",
+   "explanation": "串 compte ce qui tient ensemble sur un fil, un bâton ou une tige : 一串钥匙, 一串葡萄, 两串羊肉. Aussi une suite de chiffres : 一串数字.",
+   "traps": "Une seule clé : 一把钥匙 ; le trousseau : 一串钥匙.",
+   "nouns": [
+    {
+     "zh": "钥匙",
+     "fr": "clé (trousseau)",
+     "also": [
+      "把"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "葡萄",
+     "fr": "raisin (grappe)",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "数字",
+     "fr": "chiffre (suite)",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他从口袋里拿出一串钥匙。",
+     "fr": "Il a sorti un trousseau de clés de sa poche."
+    },
+    {
+     "zh": "妈妈买了一串葡萄。",
+     "fr": "Maman a acheté une grappe de raisin."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "串-01",
+     "zh": "他从口袋里拿出一{串}钥匙。",
+     "answer": "串",
+     "wrong": [
+      "张",
+      "辆",
+      "匹",
+      "座",
+      "层"
+     ],
+     "fr": "Il a sorti un trousseau de clés de sa poche.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "alt": {
+      "把": "« une seule clé »"
+     }
+    },
+    {
+     "id": "串-02",
+     "zh": "妈妈买了一{串}葡萄。",
+     "answer": "串",
+     "wrong": [
+      "张",
+      "辆",
+      "匹",
+      "座",
+      "层"
+     ],
+     "fr": "Maman a acheté une grappe de raisin.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "串-03",
+     "zh": "纸上写着一{串}数字，像是电话号码。",
+     "answer": "串",
+     "wrong": [
+      "匹",
+      "辆",
+      "座",
+      "套",
+      "首"
+     ],
+     "fr": "Sur le papier était écrite une suite de chiffres, sans doute un numéro de téléphone.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "滴",
+   "pinyin": "dī",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les gouttes de liquide.",
+   "explanation": "滴 compte les gouttes : 一滴水, 几滴眼泪, 两滴油. Répété, 一滴一滴 veut dire « goutte à goutte ».",
+   "traps": "Une gorgée ou un verre : 一口水, 一杯水 ; 滴 est la plus petite quantité.",
+   "nouns": [
+    {
+     "zh": "水",
+     "fr": "eau (goutte)",
+     "also": [
+      "杯",
+      "口"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "眼泪",
+     "fr": "larme",
+     "also": [],
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "zh": "汗水",
+     "fr": "sueur (goutte)",
+     "also": [],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我们应该节约每一滴水。",
+     "fr": "Nous devons économiser chaque goutte d'eau."
+    },
+    {
+     "zh": "她的脸上流下了几滴眼泪。",
+     "fr": "Quelques larmes ont coulé sur son visage."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "滴-01",
+     "zh": "我们应该节约每一{滴}水。",
+     "answer": "滴",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Nous devons économiser chaque goutte d'eau.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "alt": {
+      "杯": "« chaque verre d'eau »"
+     }
+    },
+    {
+     "id": "滴-02",
+     "zh": "她的脸上流下了几{滴}眼泪。",
+     "answer": "滴",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Quelques larmes ont coulé sur son visage.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "滴-03",
+     "zh": "他忙得连一{滴}水都没喝。",
+     "answer": "滴",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "条"
+     ],
+     "fr": "Il était si occupé qu'il n'a même pas bu une goutte d'eau.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "口"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "股",
+   "pinyin": "gǔ",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les courants, odeurs et élans : ce qu'on sent passer.",
+   "explanation": "股 compte ce qui arrive comme un courant : une odeur (一股香味), un souffle (一股冷风), une force (一股力量).",
+   "traps": "Pour une odeur en général, « une sorte de » : 一种味道 ; 股 insiste sur ce qu'on sent arriver.",
+   "nouns": [
+    {
+     "zh": "香味",
+     "fr": "parfum, bonne odeur",
+     "also": [
+      "种",
+      "阵"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "力量",
+     "fr": "force, énergie",
+     "also": [
+      "种"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "热情",
+     "fr": "enthousiasme",
+     "also": [],
+     "levels": {
+      "3.0": 2,
+      "2.0": 2
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "一进门，我就闻到一股香味。",
+     "fr": "Dès l'entrée, j'ai senti une bonne odeur."
+    },
+    {
+     "zh": "他的话给了我一股力量。",
+     "fr": "Ses paroles m'ont donné de la force."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "股-01",
+     "zh": "一进门，我就闻到一{股}香味。",
+     "answer": "股",
+     "wrong": [
+      "本",
+      "件",
+      "张",
+      "双",
+      "辆"
+     ],
+     "fr": "Dès l'entrée, j'ai senti une bonne odeur.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "阵",
+      "种"
+     ]
+    },
+    {
+     "id": "股-02",
+     "zh": "他的话给了我一{股}力量。",
+     "answer": "股",
+     "wrong": [
+      "本",
+      "件",
+      "张",
+      "双",
+      "辆"
+     ],
+     "fr": "Ses paroles m'ont donné de la force.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "种"
+     ]
+    },
+    {
+     "id": "股-03",
+     "zh": "窗外吹进来一{股}冷风。",
+     "answer": "股",
+     "wrong": [
+      "本",
+      "件",
+      "张",
+      "双",
+      "辆"
+     ],
+     "fr": "Un souffle d'air froid est entré par la fenêtre.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "阵"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "栋",
+   "pinyin": "dòng",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les bâtiments : immeubles, maisons, villas.",
+   "explanation": "栋 compte un bâtiment entier : 一栋楼, 一栋别墅, 两栋房子.",
+   "traps": "栋 = le bâtiment ; 套 = un appartement ; 层 = un étage ; 间 = une pièce.",
+   "nouns": [
+    {
+     "zh": "楼",
+     "fr": "immeuble",
+     "also": [
+      "座"
+     ],
+     "levels": {
+      "3.0": 2,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "房子",
+     "fr": "maison",
+     "also": [
+      "座",
+      "套",
+      "所"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "别墅",
+     "fr": "villa",
+     "also": [
+      "座",
+      "套",
+      "所"
+     ],
+     "levels": {
+      "3.0": null,
+      "2.0": null
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "我家住在那栋白色的楼里。",
+     "fr": "J'habite dans cet immeuble blanc."
+    },
+    {
+     "zh": "学校旁边新建了两栋楼。",
+     "fr": "Deux nouveaux immeubles ont été construits à côté de l'école."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "栋-01",
+     "zh": "我家住在那{栋}白色的楼里。",
+     "answer": "栋",
+     "wrong": [
+      "辆",
+      "匹",
+      "双",
+      "本",
+      "篇"
+     ],
+     "fr": "J'habite dans cet immeuble blanc.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "座"
+     ]
+    },
+    {
+     "id": "栋-02",
+     "zh": "学校旁边新建了两{栋}楼。",
+     "answer": "栋",
+     "wrong": [
+      "匹",
+      "双",
+      "本",
+      "篇",
+      "顿"
+     ],
+     "fr": "Deux nouveaux immeubles ont été construits à côté de l'école.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "座"
+     ],
+     "alt": {
+      "层": "« deux étages »"
+     }
+    },
+    {
+     "id": "栋-03",
+     "zh": "这{栋}别墅有三层，还有一个花园。",
+     "answer": "栋",
+     "wrong": [
+      "匹",
+      "双",
+      "本",
+      "篇",
+      "顿"
+     ],
+     "fr": "Cette villa a trois étages et un jardin.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "座",
+      "套",
+      "所"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "艘",
+   "pinyin": "sōu",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les bateaux.",
+   "explanation": "艘 compte les bateaux, surtout les grands : 一艘船, 两艘轮船.",
+   "traps": "Une petite barque se compte plutôt avec 条 : 一条小船.",
+   "nouns": [
+    {
+     "zh": "船",
+     "fr": "bateau",
+     "also": [
+      "条"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "轮船",
+     "fr": "navire",
+     "also": [],
+     "levels": {
+      "3.0": 6,
+      "2.0": 5
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "海面上有一艘大船。",
+     "fr": "Il y a un grand bateau sur la mer."
+    },
+    {
+     "zh": "这艘船能坐三千人。",
+     "fr": "Ce bateau peut transporter trois mille personnes."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "艘-01",
+     "zh": "海面上有一{艘}大船。",
+     "answer": "艘",
+     "wrong": [
+      "辆",
+      "架",
+      "匹",
+      "座",
+      "头"
+     ],
+     "fr": "Il y a un grand bateau sur la mer.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "条"
+     ]
+    },
+    {
+     "id": "艘-02",
+     "zh": "这{艘}船能坐三千人。",
+     "answer": "艘",
+     "wrong": [
+      "辆",
+      "架",
+      "匹",
+      "座",
+      "头"
+     ],
+     "fr": "Ce bateau peut transporter trois mille personnes.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "条"
+     ]
+    },
+    {
+     "id": "艘-03",
+     "zh": "港口里停着十几{艘}轮船。",
+     "answer": "艘",
+     "wrong": [
+      "辆",
+      "架",
+      "匹",
+      "座",
+      "头"
+     ],
+     "fr": "Une dizaine de navires sont à quai dans le port.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "条"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "户",
+   "pinyin": "hù",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les foyers, les familles (statistiques, voisinage).",
+   "explanation": "户 compte les foyers d'un village ou d'un immeuble : 村里有五十户人家.",
+   "traps": "Pour une famille en général : 一家人, 一个家庭 ; 户 est un terme de recensement.",
+   "nouns": [
+    {
+     "zh": "人家",
+     "fr": "foyer, famille",
+     "also": [
+      "家"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "居民",
+     "fr": "résident (foyer)",
+     "also": [
+      "个",
+      "名",
+      "位"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这个小村子只有二十户人家。",
+     "fr": "Ce petit village n'a que vingt foyers."
+    },
+    {
+     "zh": "这栋楼一共住着六十户居民。",
+     "fr": "Cet immeuble compte soixante foyers en tout."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "户-01",
+     "zh": "这个小村子只有二十{户}人家。",
+     "answer": "户",
+     "wrong": [
+      "辆",
+      "双",
+      "本",
+      "件",
+      "顿"
+     ],
+     "fr": "Ce petit village n'a que vingt foyers.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "户-02",
+     "zh": "这栋楼一共住着六十{户}居民。",
+     "answer": "户",
+     "wrong": [
+      "辆",
+      "双",
+      "本",
+      "件",
+      "顿"
+     ],
+     "fr": "Cet immeuble compte soixante foyers en tout.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "名",
+      "位",
+      "个"
+     ]
+    },
+    {
+     "id": "户-03",
+     "zh": "每{户}家庭都收到了一份通知。",
+     "answer": "户",
+     "wrong": [
+      "辆",
+      "双",
+      "本",
+      "件",
+      "顿"
+     ],
+     "fr": "Chaque foyer a reçu un avis.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "粒",
+   "pinyin": "lì",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les tout petits grains : riz, sable, comprimés.",
+   "explanation": "粒 compte ce qui est petit et rond comme un grain : 一粒米, 一粒沙子, 两粒药.",
+   "traps": "粒 et 颗 se recouvrent ; 颗 va aussi pour ce qui est plus gros (dents, étoiles, cœur).",
+   "nouns": [
+    {
+     "zh": "米",
+     "fr": "grain de riz",
+     "also": [
+      "颗"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "药",
+     "fr": "comprimé",
+     "also": [
+      "片",
+      "颗"
+     ],
+     "levels": {
+      "3.0": 2,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "种子",
+     "fr": "graine",
+     "also": [
+      "颗"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "碗里一粒米都没剩。",
+     "fr": "Il ne reste pas un seul grain de riz dans le bol."
+    },
+    {
+     "zh": "这种药每天吃两次，每次三粒。",
+     "fr": "Ce médicament se prend deux fois par jour, trois comprimés à chaque fois."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "粒-01",
+     "zh": "碗里一{粒}米都没剩。",
+     "answer": "粒",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Il ne reste pas un seul grain de riz dans le bol.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "颗"
+     ]
+    },
+    {
+     "id": "粒-02",
+     "zh": "这种药每天吃两次，每次三{粒}。",
+     "answer": "粒",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Ce médicament se prend deux fois par jour, trois comprimés à chaque fois.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "片",
+      "颗"
+     ]
+    },
+    {
+     "id": "粒-03",
+     "zh": "他把几{粒}种子放进了土里。",
+     "answer": "粒",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Il a mis quelques graines dans la terre.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "颗"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "株",
+   "pinyin": "zhū",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les plantes et les arbres (registre écrit).",
+   "explanation": "株 compte les plantes sur pied, surtout à l'écrit : 一株花, 一株小树.",
+   "traps": "À l'oral, on dit plutôt 棵 : 一棵树, 一棵草.",
+   "nouns": [
+    {
+     "zh": "植物",
+     "fr": "plante",
+     "also": [
+      "棵",
+      "种"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "树",
+     "fr": "arbre",
+     "also": [
+      "棵"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "阳台上种着几株植物。",
+     "fr": "Quelques plantes poussent sur le balcon."
+    },
+    {
+     "zh": "这株古树已经有一千年的历史了。",
+     "fr": "Cet arbre ancien a déjà mille ans."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "株-01",
+     "zh": "阳台上种着几{株}植物。",
+     "answer": "株",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Quelques plantes poussent sur le balcon.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "棵",
+      "种"
+     ]
+    },
+    {
+     "id": "株-02",
+     "zh": "这{株}古树已经有一千年的历史了。",
+     "answer": "株",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Cet arbre ancien a déjà mille ans.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "棵"
+     ]
+    },
+    {
+     "id": "株-03",
+     "zh": "春天到了，院子里那{株}桃树开花了。",
+     "answer": "株",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Le printemps est là, le pêcher de la cour est en fleurs.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "棵"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "局",
+   "pinyin": "jú",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les parties et manches d'un jeu.",
+   "explanation": "局 compte les parties d'échecs, de cartes, ou les manches d'un match : 下一局棋, 第三局比赛.",
+   "traps": "场 = le match entier ; 局 = une manche.",
+   "nouns": [
+    {
+     "zh": "棋",
+     "fr": "partie d'échecs",
+     "also": [
+      "盘"
+     ],
+     "levels": {
+      "3.0": 6,
+      "2.0": 5
+     }
+    },
+    {
+     "zh": "比赛",
+     "fr": "manche (d'un match)",
+     "also": [
+      "场"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "爷爷每天都要跟邻居下一局棋。",
+     "fr": "Grand-père fait chaque jour une partie d'échecs avec le voisin."
+    },
+    {
+     "zh": "这场比赛一共打了五局。",
+     "fr": "Ce match s'est joué en cinq manches."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "局-01",
+     "zh": "爷爷每天都要跟邻居下一{局}棋。",
+     "answer": "局",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Grand-père fait chaque jour une partie d'échecs avec le voisin.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "盘"
+     ]
+    },
+    {
+     "id": "局-02",
+     "zh": "这场比赛一共打了五{局}。",
+     "answer": "局",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Ce match s'est joué en cinq manches.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "局-03",
+     "zh": "前两{局}他都输了，后来才赢回来。",
+     "answer": "局",
+     "wrong": [
+      "辆",
+      "双",
+      "件",
+      "座",
+      "本"
+     ],
+     "fr": "Il a perdu les deux premières manches avant de se rattraper.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "场",
+      "盘"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "款",
+   "pinyin": "kuǎn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les modèles d'un produit.",
+   "explanation": "款 compte les modèles : téléphones, voitures, vêtements, applications. 这款手机 = ce modèle de téléphone.",
+   "traps": "一部手机 = un appareil ; 一款手机 = un modèle.",
+   "nouns": [
+    {
+     "zh": "手机",
+     "fr": "téléphone (modèle)",
+     "also": [
+      "部",
+      "个",
+      "种"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "软件",
+     "fr": "logiciel, application",
+     "also": [
+      "个",
+      "种"
+     ],
+     "levels": {
+      "3.0": 5,
+      "2.0": 5
+     }
+    },
+    {
+     "zh": "车",
+     "fr": "voiture (modèle)",
+     "also": [
+      "辆",
+      "种"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这款手机今年卖得最好。",
+     "fr": "C'est ce modèle de téléphone qui se vend le mieux cette année."
+    },
+    {
+     "zh": "公司最近推出了三款新车。",
+     "fr": "L'entreprise vient de lancer trois nouveaux modèles de voiture."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "款-01",
+     "zh": "这{款}手机今年卖得最好。",
+     "answer": "款",
+     "wrong": [
+      "匹",
+      "座",
+      "顿",
+      "首",
+      "篇"
+     ],
+     "fr": "C'est ce modèle de téléphone qui se vend le mieux cette année.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "种",
+      "个",
+      "部"
+     ]
+    },
+    {
+     "id": "款-02",
+     "zh": "公司最近推出了三{款}新车。",
+     "answer": "款",
+     "wrong": [
+      "匹",
+      "座",
+      "顿",
+      "首",
+      "篇"
+     ],
+     "fr": "L'entreprise vient de lancer trois nouveaux modèles de voiture.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "种",
+      "辆"
+     ]
+    },
+    {
+     "id": "款-03",
+     "zh": "你用过这{款}学习软件吗？",
+     "answer": "款",
+     "wrong": [
+      "匹",
+      "座",
+      "顿",
+      "首",
+      "篇"
+     ],
+     "fr": "As-tu déjà utilisé cette application pour apprendre ?",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "种",
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "盘",
+   "pinyin": "pán",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les plats servis dans une assiette ; les parties d'échecs.",
+   "explanation": "盘 compte ce qui est servi sur une assiette (一盘饺子, 两盘菜) et les parties d'échecs (一盘棋).",
+   "traps": "道 compte les plats d'un menu ; 盘 l'assiette posée sur la table.",
+   "nouns": [
+    {
+     "zh": "饺子",
+     "fr": "raviolis (assiette)",
+     "also": [
+      "个",
+      "碗"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 4
+     }
+    },
+    {
+     "zh": "菜",
+     "fr": "plat",
+     "also": [
+      "个",
+      "道"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    },
+    {
+     "zh": "水果",
+     "fr": "fruits (assiette)",
+     "also": [
+      "个",
+      "种"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "服务员，再来一盘饺子。",
+     "fr": "Garçon, encore une assiette de raviolis, s'il vous plaît."
+    },
+    {
+     "zh": "桌子上放着一盘水果。",
+     "fr": "Une assiette de fruits est posée sur la table."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "盘-01",
+     "zh": "服务员，再来一{盘}饺子。",
+     "answer": "盘",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "首"
+     ],
+     "fr": "Garçon, encore une assiette de raviolis, s'il vous plaît.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "碗",
+      "份"
+     ]
+    },
+    {
+     "id": "盘-02",
+     "zh": "桌子上放着一{盘}水果。",
+     "answer": "盘",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "首"
+     ],
+     "fr": "Une assiette de fruits est posée sur la table.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "份"
+     ],
+     "alt": {
+      "个": "« un fruit »",
+      "种": "« une sorte de fruit »"
+     }
+    },
+    {
+     "id": "盘-03",
+     "zh": "三个人点了五{盘}菜，太多了。",
+     "answer": "盘",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "首"
+     ],
+     "fr": "À trois, ils ont commandé cinq plats, c'est trop.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "个",
+      "道",
+      "份"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "轮",
+   "pinyin": "lún",
+   "kind": "both",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les tours, les cycles : discussions, compétitions.",
+   "explanation": "轮 compte ce qui se fait par tours : 第一轮比赛, 新一轮讨论. Aussi la lune, à l'écrit : 一轮明月.",
+   "traps": "次 compte simplement les fois ; 轮 dit qu'il y a des tours successifs.",
+   "nouns": [
+    {
+     "zh": "比赛",
+     "fr": "tour (de compétition)",
+     "also": [
+      "场",
+      "次"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "讨论",
+     "fr": "série de discussions",
+     "also": [
+      "次",
+      "场"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 4
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "他在第一轮比赛中就输了。",
+     "fr": "Il a perdu dès le premier tour."
+    },
+    {
+     "zh": "双方进行了三轮讨论，终于达成了一致。",
+     "fr": "Après trois séries de discussions, les deux parties sont enfin parvenues à un accord."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "轮-01",
+     "zh": "他在第一{轮}比赛中就输了。",
+     "answer": "轮",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "首"
+     ],
+     "fr": "Il a perdu dès le premier tour.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "场",
+      "次"
+     ]
+    },
+    {
+     "id": "轮-02",
+     "zh": "双方进行了三{轮}讨论，终于达成了一致。",
+     "answer": "轮",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "首"
+     ],
+     "fr": "Après trois séries de discussions, les deux parties sont enfin parvenues à un accord.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "次",
+      "场"
+     ]
+    },
+    {
+     "id": "轮-03",
+     "zh": "第二{轮}面试由经理亲自负责。",
+     "answer": "轮",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "首"
+     ],
+     "fr": "Le deuxième tour des entretiens est mené par le directeur lui-même.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "场",
+      "次"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "章",
+   "pinyin": "zhāng",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les chapitres d'un livre.",
+   "explanation": "章 compte les chapitres : 第一章, 这本书有十章. Une 章 se divise en 节 (sections).",
+   "traps": "章 (chapitre) et 张 (feuille) se prononcent pareil : attention à l'écrit.",
+   "nouns": [
+    {
+     "zh": "小说",
+     "fr": "roman (chapitre)",
+     "also": [
+      "本",
+      "部",
+      "篇"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "这本小说一共有三十章。",
+     "fr": "Ce roman compte trente chapitres."
+    },
+    {
+     "zh": "我刚看到第五章，别告诉我结果。",
+     "fr": "Je n'en suis qu'au cinquième chapitre, ne me dis pas la fin."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "章-01",
+     "zh": "这本小说一共有三十{章}。",
+     "answer": "章",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "件",
+      "顿"
+     ],
+     "fr": "Ce roman compte trente chapitres.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "章-02",
+     "zh": "我刚看到第五{章}，别告诉我结果。",
+     "answer": "章",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "件",
+      "顿"
+     ],
+     "fr": "Je n'en suis qu'au cinquième chapitre, ne me dis pas la fin.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "章-03",
+     "zh": "论文的最后一{章}还没有写完。",
+     "answer": "章",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "件",
+      "顿"
+     ],
+     "fr": "Le dernier chapitre du mémoire n'est pas encore terminé.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "节",
+      "部分",
+      "段"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "卷",
+   "pinyin": "juǎn",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les rouleaux : papier, ruban, pellicule.",
+   "explanation": "卷 compte ce qui est enroulé : 一卷纸, 一卷胶带. Lu juàn, il compte les volumes d'un ouvrage : 第一卷.",
+   "traps": "Une feuille : 一张纸 ; un rouleau : 一卷纸.",
+   "nouns": [
+    {
+     "zh": "纸",
+     "fr": "papier (rouleau)",
+     "also": [
+      "张"
+     ],
+     "levels": {
+      "3.0": 3,
+      "2.0": 2
+     }
+    },
+    {
+     "zh": "胶带",
+     "fr": "ruban adhésif",
+     "also": [],
+     "levels": {
+      "3.0": 6,
+      "2.0": 5
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "家里没有纸了，你去买两卷回来。",
+     "fr": "Il n'y a plus de papier à la maison, va en acheter deux rouleaux."
+    },
+    {
+     "zh": "搬家的时候，我们用了五卷胶带。",
+     "fr": "Pour le déménagement, nous avons utilisé cinq rouleaux de ruban adhésif."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "卷-01",
+     "zh": "家里没有纸了，你去买两{卷}回来。",
+     "answer": "卷",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "顿",
+      "首"
+     ],
+     "fr": "Il n'y a plus de papier à la maison, va en acheter deux rouleaux.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "包"
+     ],
+     "alt": {
+      "张": "« deux feuilles »"
+     }
+    },
+    {
+     "id": "卷-02",
+     "zh": "搬家的时候，我们用了五{卷}胶带。",
+     "answer": "卷",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "顿",
+      "首"
+     ],
+     "fr": "Pour le déménagement, nous avons utilisé cinq rouleaux de ruban adhésif.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "卷-03",
+     "zh": "他从包里拿出一{卷}画，慢慢打开。",
+     "answer": "卷",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "顿",
+      "首"
+     ],
+     "fr": "Il a sorti de son sac une peinture roulée et l'a ouverte lentement.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "alt": {
+      "张": "« une peinture (à plat) »",
+      "幅": "« un tableau »"
+     }
+    }
+   ]
+  },
+  {
+   "hanzi": "顶",
+   "pinyin": "dǐng",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les chapeaux et les tentes : ce qui a un sommet.",
+   "explanation": "顶 compte ce qui couvre par le haut : 一顶帽子, 一顶帐篷.",
+   "traps": "À l'oral, 个 passe aussi : 一个帽子 ; mais jamais 件, réservé aux hauts.",
+   "nouns": [
+    {
+     "zh": "帽子",
+     "fr": "chapeau",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": 4,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "帐篷",
+     "fr": "tente",
+     "also": [
+      "个"
+     ],
+     "levels": {
+      "3.0": null,
+      "2.0": null
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "外面太阳很大，戴顶帽子吧。",
+     "fr": "Il y a beaucoup de soleil dehors, mets un chapeau."
+    },
+    {
+     "zh": "他头上戴着一顶红色的帽子。",
+     "fr": "Il porte un chapeau rouge."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "顶-01",
+     "zh": "外面太阳很大，戴{顶}帽子吧。",
+     "answer": "顶",
+     "wrong": [
+      "辆",
+      "双",
+      "本",
+      "条",
+      "件"
+     ],
+     "fr": "Il y a beaucoup de soleil dehors, mets un chapeau.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "顶-02",
+     "zh": "他头上戴着一{顶}红色的帽子。",
+     "answer": "顶",
+     "wrong": [
+      "辆",
+      "双",
+      "本",
+      "条",
+      "件"
+     ],
+     "fr": "Il porte un chapeau rouge.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    },
+    {
+     "id": "顶-03",
+     "zh": "我们在湖边搭了两{顶}帐篷。",
+     "answer": "顶",
+     "wrong": [
+      "辆",
+      "双",
+      "本",
+      "条",
+      "件"
+     ],
+     "fr": "Nous avons monté deux tentes au bord du lac.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "个"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "番",
+   "pinyin": "fān",
+   "kind": "both",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Une fois faite à fond ; le double (翻一番).",
+   "explanation": "番 compte une action qui demande du soin ou du temps : 考虑一番, 一番努力. 翻一番 veut dire « doubler ».",
+   "traps": "次 dit seulement « une fois » ; 番 dit que l'on y a mis du temps et du soin. Avec 番, le nombre est presque toujours 一.",
+   "nouns": [
+    {
+     "zh": "努力",
+     "fr": "effort (série d')",
+     "also": [],
+     "levels": {
+      "3.0": 3,
+      "2.0": 3
+     }
+    },
+    {
+     "zh": "话",
+     "fr": "paroles (discours)",
+     "also": [
+      "句",
+      "段"
+     ],
+     "levels": {
+      "3.0": 1,
+      "2.0": 1
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "经过一番努力，他终于成功了。",
+     "fr": "Après bien des efforts, il a enfin réussi."
+    },
+    {
+     "zh": "他认真考虑了一番，才做出决定。",
+     "fr": "Il a mûrement réfléchi avant de se décider."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "番-01",
+     "zh": "经过一{番}努力，他终于成功了。",
+     "answer": "番",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "张"
+     ],
+     "fr": "Après bien des efforts, il a enfin réussi.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     }
+    },
+    {
+     "id": "番-02",
+     "zh": "他认真考虑了一{番}，才做出决定。",
+     "answer": "番",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "张"
+     ],
+     "fr": "Il a mûrement réfléchi avant de se décider.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "下"
+     ]
+    },
+    {
+     "id": "番-03",
+     "zh": "今年公司的收入翻了一{番}。",
+     "answer": "番",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "张"
+     ],
+     "fr": "Cette année, les revenus de l'entreprise ont doublé.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "倍"
+     ]
+    }
+   ]
+  },
+  {
+   "hanzi": "枝",
+   "pinyin": "zhī",
+   "kind": "nominal",
+   "levels": {
+    "3.0": 6,
+    "2.0": null
+   },
+   "usage": "Les branches et les fleurs avec leur tige.",
+   "explanation": "枝 compte une fleur coupée avec sa tige ou une branche : 一枝花, 一枝梅花. Pour les stylos, on écrit 支.",
+   "traps": "朵 = la fleur seule ; 枝 = la fleur avec sa tige ; 束 = un bouquet.",
+   "nouns": [
+    {
+     "zh": "花",
+     "fr": "fleur (avec sa tige)",
+     "also": [
+      "朵",
+      "束"
+     ],
+     "levels": {
+      "3.0": 2,
+      "2.0": 3
+     }
+    }
+   ],
+   "examples": [
+    {
+     "zh": "花瓶里插着一枝花。",
+     "fr": "Il y a une fleur dans le vase."
+    },
+    {
+     "zh": "他每年都送给妈妈一枝红花。",
+     "fr": "Chaque année, il offre une fleur rouge à sa mère."
+    }
+   ],
+   "sentences": [
+    {
+     "id": "枝-01",
+     "zh": "花瓶里插着一{枝}花。",
+     "answer": "枝",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "顿"
+     ],
+     "fr": "Il y a une fleur dans le vase.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "朵"
+     ],
+     "alt": {
+      "束": "« un bouquet »"
+     }
+    },
+    {
+     "id": "枝-02",
+     "zh": "他每年都送给妈妈一{枝}红花。",
+     "answer": "枝",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "顿"
+     ],
+     "fr": "Chaque année, il offre une fleur rouge à sa mère.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "朵"
+     ],
+     "alt": {
+      "束": "« un bouquet »"
+     }
+    },
+    {
+     "id": "枝-03",
+     "zh": "她从树上剪下几{枝}桃花。",
+     "answer": "枝",
+     "wrong": [
+      "辆",
+      "双",
+      "座",
+      "本",
+      "顿"
+     ],
+     "fr": "Elle a coupé quelques branches de pêcher en fleurs.",
+     "levels": {
+      "3.0": 6,
+      "2.0": null
+     },
+     "ok": [
+      "朵"
+     ]
     }
    ]
   }

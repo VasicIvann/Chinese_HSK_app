@@ -48,7 +48,7 @@ backend/    FastAPI service (Python 3.12)
     models/        SQLAlchemy ORM
     schemas/       Pydantic v2 request/response models
   alembic/         migrations (0001 baseline)
-  data/            HSK 3.0 (2025 syllabus) and HSK 2.0 (2012 lists) vocabulary, levels 1-5 + writing subjects
+  data/            HSK 3.0 (2025 syllabus) and HSK 2.0 (2012 lists) vocabulary, levels 1-6 (6 in the new format only) + writing subjects
   tests/           pytest (Anthropic fully mocked)
 
 frontend/   Next.js 16 app (TypeScript)

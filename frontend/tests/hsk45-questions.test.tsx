@@ -1,8 +1,12 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { spokenPieces } from "@/lib/speech";
 import { ExerciseRunner } from "@/components/exercises/runner";
 import type { ExerciseSet } from "@/lib/api/exercises";
 
@@ -32,6 +36,19 @@ function wrap(ui: ReactNode) {
 beforeEach(() => {
   postExerciseResult.mockReset();
   postExerciseResult.mockResolvedValue({ id: 1, score: 0, total: 0 });
+});
+
+describe("long recordings", () => {
+  it("are spoken piece by piece, without losing a character", () => {
+    const bank = JSON.parse(readFileSync(join(process.cwd(), "../backend/data/exercises/bank.json"), "utf8")) as { items: { audio?: { t: string }[] }[] };
+    const lines = bank.items.flatMap((i) => i.audio ?? []).map((l) => l.t);
+    expect(lines.some((t) => t.length > 200)).toBe(true);
+    for (const t of lines) {
+      expect(spokenPieces(t).join("")).toBe(t);
+      expect(Math.max(...spokenPieces(t).map((x) => x.length))).toBeLessThanOrEqual(60);
+    }
+    expect(spokenPieces("你好！")).toEqual(["你好！"]);
+  });
 });
 
 describe("HSK 4-5 reading", () => {
@@ -70,6 +87,42 @@ describe("HSK 4-5 reading", () => {
     fireEvent.click(screen.getByRole("button", { name: /我不喜欢/ }));
     // The text's translation only after the last blank.
     expect(screen.getByText("Un supermarché a ouvert en bas de chez nous.")).toBeInTheDocument();
+  });
+
+  it("HSK 6: sentences to put back, chosen in one list of six", () => {
+    const options = ["因此也最容易疲劳", "这是为什么呢", "大雁喜欢吃鱼", "就能省力气", "会照顾它", "力量是有限的"];
+    const set: ExerciseSet = {
+      version: "3.0",
+      level: 6,
+      section: "reading",
+      part: "R2",
+      parts: [
+        {
+          ...part("R2", "51-52", "cloze", 2),
+          items: [
+            {
+              id: "c6",
+              type: "cloze",
+              kind: "sentences",
+              level: 6,
+              text: "大雁排成人字形，{1}？\n后面的大雁{2}。",
+              fr: "Les oies volent en V.",
+              items: [
+                { options, options_fr: [], answer: 1 },
+                { options, options_fr: [], answer: 3 },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    wrap(<ExerciseRunner set={set} onExit={() => {}} />);
+    expect(screen.getByText("F")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /这是为什么呢/ }));
+    expect(screen.getByTestId("blank")).toHaveTextContent("这是为什么呢");
+    fireEvent.click(screen.getByRole("button", { name: /Question suivante/ }));
+    fireEvent.click(screen.getByRole("button", { name: /就能省力气/ }));
+    expect(screen.getByText("Les oies volent en V.")).toBeInTheDocument();
   });
 
   it("order of five paragraphs: one answer, five questions scored by position", async () => {

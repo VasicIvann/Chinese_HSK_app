@@ -64,7 +64,9 @@ export function AudioPanel({
           ? t("Audio is not available in this browser.", "Audio indisponible dans ce navigateur.")
           : playing
             ? t("Listening…", "Écoute…")
-            : t("Listen to the recording (played twice).", "Écoute l'enregistrement (lu deux fois).")}
+            : times === 1
+              ? t("Listen to the recording (played once, as in the exam).", "Écoute l'enregistrement (lu une fois, comme à l'examen).")
+              : t("Listen to the recording (played twice).", "Écoute l'enregistrement (lu deux fois).")}
       </p>
       {playing ? (
         <Button type="button" variant="outline" size="sm" onClick={stop}>

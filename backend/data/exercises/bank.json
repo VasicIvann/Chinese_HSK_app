@@ -53,7 +53,12 @@
   "L5 read_mcq": 20,
   "L5 read_passage": 13,
   "L5 reorder": 24,
-  "L5 short_mcq": 40
+  "L5 short_mcq": 40,
+  "L6 cloze": 7,
+  "L6 essay": 16,
+  "L6 passage_group": 16,
+  "L6 passage_mcq": 16,
+  "L6 read_passage": 10
  },
  "items": [
   {
@@ -23231,6 +23236,3225 @@
    "id": "5-read_passage-013",
    "versions": [
     "2.0",
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "近日，某市图书馆推出了\"夜间书房\"服务，每天开放到凌晨一点。馆方表示，这项服务主要面向白天忙于工作的年轻人，座位须提前一天在手机上预约。开放首周，预约人数就超过了三千，周末更是一座难求。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "La bibliothèque d'une ville vient de lancer un service de « salle de lecture nocturne », ouverte chaque jour jusqu'à une heure du matin. Selon la bibliothèque, il s'adresse surtout aux jeunes pris par leur travail dans la journée, et les places doivent être réservées la veille sur téléphone. Dès la première semaine, les réservations ont dépassé trois mille, et le week-end il est presque impossible d'avoir une place.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "第一周来的人非常少",
+    "夜间书房只在周末开放",
+    "夜间书房的座位需要预约",
+    "这项服务主要面向老年人"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "6-passage_mcq-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "一项针对两千名上班族的调查显示，近六成受访者午饭时间不到二十分钟，其中不少人习惯一边看手机一边吃饭。医生提醒，吃得太快会加重胃的负担，长期如此还容易发胖，每顿饭最好吃够二十分钟以上。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Une enquête auprès de deux mille employés montre que près de 60 % des personnes interrogées consacrent moins de vingt minutes au déjeuner, et beaucoup ont l'habitude de manger en regardant leur téléphone. Les médecins rappellent que manger trop vite fatigue l'estomac et, à la longue, fait grossir ; mieux vaut consacrer plus de vingt minutes à chaque repas.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "多数人午饭吃一个小时",
+    "吃饭太快对身体不好",
+    "边吃饭边看手机能减肥",
+    "调查的对象是医生"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "6-passage_mcq-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "为了减少浪费，不少餐厅开始提供\"小份菜\"。顾客可以用一半的价格买到一半的量，一个人也能多尝几种味道。有经营者说，推出小份菜之后，剩菜明显少了，客人反而来得更勤了，收入不但没有下降，还略有增加。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Pour réduire le gaspillage, de nombreux restaurants proposent des « petites portions ». Pour la moitié du prix, on a la moitié de la quantité, et même seul on peut goûter plusieurs plats. Selon un gérant, depuis qu'il propose ces petites portions, il y a nettement moins de restes, les clients viennent même plus souvent, et loin de baisser, les recettes ont légèrement augmenté.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "小份菜的价格和原来一样",
+    "小份菜没有影响餐厅的收入",
+    "小份菜只卖给老顾客",
+    "推出小份菜后客人变少了"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "6-passage_mcq-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "上周末，一场特别的马拉松在海边举行。参赛者一边跑步，一边把沿途看到的垃圾捡起来。比赛不看谁跑得快，而是看谁捡得多。组织者介绍，两个小时内，五百名选手一共清理了将近一吨垃圾，其中大部分是塑料瓶。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Le week-end dernier, un marathon un peu spécial a eu lieu au bord de la mer : les participants couraient tout en ramassant les déchets rencontrés en chemin. Ce n'est pas le plus rapide qui gagne, mais celui qui en ramasse le plus. Selon les organisateurs, en deux heures, les cinq cents coureurs ont ramassé près d'une tonne de déchets, surtout des bouteilles en plastique.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "垃圾大部分是旧衣服",
+    "跑得最快的人获得冠军",
+    "比赛看谁捡的垃圾多",
+    "比赛一共进行了五个小时"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "6-passage_mcq-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "某小学最近把教室搬到了菜地里。学生们每周有一节种植课，从播种、浇水到收获，全部由自己完成。老师发现，原来挑食的孩子对自己种出来的蔬菜格外珍惜，午餐时盘子里几乎不再剩菜了。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Une école primaire a récemment installé la classe dans un potager. Les élèves ont chaque semaine un cours de culture : semer, arroser, récolter, ils font tout eux-mêmes. Les enseignants ont constaté que les enfants difficiles à table tiennent beaucoup aux légumes qu'ils ont fait pousser : à midi, il ne reste presque plus rien dans les assiettes.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "学校取消了午餐",
+    "种植课每天都有",
+    "孩子们比以前更挑食了",
+    "学生们自己种蔬菜"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "6-passage_mcq-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "从下个月起，本市地铁将试行\"安静车厢\"。每列车的第一节和最后一节车厢内，乘客须关闭手机外放声音，并尽量避免大声交谈。工作人员表示，如果有人违反规定，他们会以提醒为主，暂时不会罚款。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "À partir du mois prochain, le métro de la ville teste des « voitures silencieuses ». Dans la première et la dernière voiture de chaque rame, les passagers doivent couper le haut-parleur de leur téléphone et éviter autant que possible de parler fort. Selon le personnel, en cas d'infraction, on se contentera surtout d'un rappel ; il n'y aura pas d'amende pour l'instant.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "安静车厢里不能带手机",
+    "安静车厢已经实行一年了",
+    "所有车厢都不能说话",
+    "违反规定的人暂时不会被罚款"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "6-passage_mcq-006",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "考古人员在一座古墓中发现了一盒保存完好的茶叶。经检测，这些茶叶距今约两千年，全部由嫩芽制成。专家认为，这一发现说明当时的贵族已经有了饮茶的习惯，也为研究茶叶的历史提供了重要证据。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Des archéologues ont découvert dans une tombe ancienne une boîte de thé parfaitement conservée. Les analyses montrent que ce thé, vieux d'environ deux mille ans, était entièrement fait de jeunes bourgeons. Selon les experts, cela prouve que les nobles de l'époque buvaient déjà du thé, et c'est un témoignage important pour l'histoire du thé.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "茶叶已经全部坏了",
+    "这些茶叶大约有两千年的历史",
+    "茶叶是在一条船上发现的",
+    "当时的普通人都喝茶"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "6-passage_mcq-007",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "一家快递公司近日在山区启用了无人机送货。过去，从镇上到最远的村子开车需要两个多小时，下雪天甚至无法通行。如今，无人机只用十五分钟就能把药品送到村民手中。公司计划明年把这项服务推广到更多地区。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Une entreprise de livraison utilise depuis peu des drones en montagne. Autrefois, il fallait plus de deux heures de voiture pour aller du bourg au village le plus éloigné, et par temps de neige la route était même impraticable. Aujourd'hui, un drone apporte des médicaments aux habitants en quinze minutes seulement. L'entreprise compte étendre ce service à d'autres régions l'an prochain.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "山区的路已经修好了",
+    "无人机只能送食品",
+    "无人机送货大大节省了时间",
+    "公司打算停止这项服务"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "6-passage_mcq-008",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "研究人员发现，睡前一小时使用手机的人，入睡平均要多花二十多分钟，第二天的注意力也更差。他们建议，把手机放在卧室外面，睡前改看纸质书，或者听一些轻柔的音乐，坚持两周就能看到明显的效果。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Des chercheurs ont constaté que ceux qui utilisent leur téléphone dans l'heure précédant le coucher mettent en moyenne plus de vingt minutes de plus à s'endormir, et se concentrent moins bien le lendemain. Ils conseillent de laisser le téléphone hors de la chambre et de lire plutôt un livre papier ou d'écouter de la musique douce ; en deux semaines, l'effet est net.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "最好把手机放在床边",
+    "睡前看手机会影响睡眠",
+    "听音乐让人更难入睡",
+    "研究只进行了一天"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "6-passage_mcq-009",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "今年的城市花展以\"阳台上的春天\"为主题，展出的不是名贵花卉，而是普通市民在自家阳台上种的花草。参观者除了欣赏，还可以用一本旧书换一盆小花。主办方说，希望借此让更多人把绿色带回家。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "La fête des fleurs de la ville a cette année pour thème « le printemps sur le balcon » : on n'y expose pas de fleurs rares et chères, mais les plantes que de simples habitants cultivent chez eux. En plus d'admirer, les visiteurs peuvent échanger un vieux livre contre un petit pot de fleurs. Les organisateurs espèrent ainsi que plus de gens ramèneront un peu de vert à la maison.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "参观者必须自己带花来",
+    "展出的都是名贵花卉",
+    "参观者可以用旧书换花",
+    "花展在郊区的农场举行"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "6-passage_mcq-010",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "有家公司最近试行每周工作四天的制度，工资保持不变。半年后的统计显示，员工的工作效率提高了，请病假的次数减少了三分之一。不过，也有客户抱怨周五找不到人，公司因此安排了轮流值班。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Une entreprise teste depuis peu la semaine de quatre jours, à salaire égal. Au bout de six mois, les chiffres montrent que les employés sont plus efficaces et que les arrêts maladie ont baissé d'un tiers. Certains clients se plaignent toutefois de ne trouver personne le vendredi ; l'entreprise a donc organisé une permanence à tour de rôle.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "员工的工资降低了",
+    "客户对新制度非常满意",
+    "员工请病假的次数减少了",
+    "公司决定恢复五天工作制"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "6-passage_mcq-011",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "受冷空气影响，今天夜间到明天，本省北部将有大到暴雪，部分高速公路可能封闭。气象部门提醒市民尽量减少外出，确需出行的，请提前了解路况。预计后天雪势减弱，气温逐渐回升。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Sous l'effet d'une masse d'air froid, de fortes chutes de neige sont attendues cette nuit et demain dans le nord de la province, et certaines autoroutes pourraient être fermées. Les services météo conseillent de limiter les sorties et, si le déplacement est indispensable, de se renseigner avant sur l'état des routes. La neige devrait faiblir après-demain et les températures remonter peu à peu.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "高速公路全部开放",
+    "全省都有大雨",
+    "明天气温会升高",
+    "后天的雪会变小"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "6-passage_mcq-012",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "一位七十二岁的老人最近大学毕业了。她年轻时因为家里困难放弃了学业，退休后才重新拿起课本，用四年时间学完了历史专业的全部课程。毕业典礼上，她说自己学习不是为了文凭，而是想弥补年轻时的遗憾。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Une femme de soixante-douze ans vient d'obtenir son diplôme universitaire. Jeune, elle avait abandonné ses études parce que sa famille était dans le besoin ; elle n'a repris les livres qu'à la retraite, et a suivi en quatre ans tous les cours de la licence d'histoire. À la remise des diplômes, elle a déclaré qu'elle n'étudiait pas pour le diplôme, mais pour réparer un regret de jeunesse.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "老人学的是历史专业",
+    "老人年轻时就上过大学",
+    "老人用了两年就毕业了",
+    "老人是为了找工作而学习"
+   ],
+   "options_fr": [],
+   "answer": 0,
+   "id": "6-passage_mcq-013",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "据报道，一种会\"报警\"的牛奶包装已经研制成功。包装上有一个小圆点，牛奶新鲜时是绿色的，一旦变质就会变成红色，比看生产日期更加可靠。研究人员称，这种包装的成本不高，有望在两年内进入超市。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "On vient de mettre au point un emballage de lait qui « donne l'alerte ». Une petite pastille y est verte quand le lait est frais et devient rouge dès qu'il tourne : c'est plus fiable que la date de production. Selon les chercheurs, cet emballage coûte peu et pourrait arriver en supermarché d'ici deux ans.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "这种牛奶已经在超市销售",
+    "包装上没有生产日期",
+    "这种包装的成本非常高",
+    "牛奶变质后圆点会变红"
+   ],
+   "options_fr": [],
+   "answer": 3,
+   "id": "6-passage_mcq-014",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "由于游客过多，某古镇决定从本月起限制人数，每天最多接待八千人，门票须在网上购买。镇上的居民对此表示支持，他们说，以前节假日连出门买菜都困难，现在生活终于恢复了平静。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Face à l'afflux de touristes, un vieux bourg a décidé de limiter leur nombre à partir de ce mois : huit mille personnes par jour au maximum, avec des billets vendus uniquement en ligne. Les habitants approuvent : avant, disent-ils, pendant les vacances, il était difficile ne serait-ce que de sortir faire ses courses ; maintenant, la vie a enfin retrouvé son calme.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "古镇的游客越来越少",
+    "当地居民支持限制游客人数",
+    "古镇从此不再接待游客",
+    "门票可以在门口购买"
+   ],
+   "options_fr": [],
+   "answer": 1,
+   "id": "6-passage_mcq-015",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_mcq",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "近年来，\"共享厨房\"在一些社区悄悄流行起来。居民花十块钱就能使用两个小时，锅、油、盐一应俱全。来这里做饭的大多是独自居住的年轻人和老人。有人说，在这里吃的不只是饭，更是一份热闹。"
+    }
+   ],
+   "question": "下列哪项与原文内容相符？",
+   "fr": "Depuis quelques années, les « cuisines partagées » se répandent discrètement dans certains quartiers. Pour dix yuans, on peut les utiliser deux heures, avec casseroles, huile et sel à disposition. Ceux qui y cuisinent sont surtout des jeunes et des personnes âgées vivant seuls. Comme le dit l'un d'eux, on n'y vient pas seulement manger, mais chercher un peu de chaleur humaine.",
+   "question_fr": "Quelle phrase correspond à ce que tu as entendu ?",
+   "options": [
+    "使用共享厨房是免费的",
+    "共享厨房需要自己带锅",
+    "很多独居的人来共享厨房做饭",
+    "共享厨房只对老人开放"
+   ],
+   "options_fr": [],
+   "answer": 2,
+   "id": "6-passage_mcq-016",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "很多人以为，竹子一直长得很快。事实上，毛竹在最初的四年里只长了几厘米，看上去几乎没有变化。可是从第五年春天开始，它每天能长几十厘米，六周左右就能长到十几米高。那么，前四年它在做什么呢？原来，它把力气都用在了地下，根向四周伸展，面积可以达到几百平方米。正因为有了这样的根，它后来才能站得稳、长得高。做事情也是如此，看不见成绩的日子并不等于浪费，那往往是在扎根。"
+    }
+   ],
+   "fr": "Beaucoup croient que le bambou pousse toujours vite. En réalité, le bambou moso ne grandit que de quelques centimètres pendant ses quatre premières années : on ne voit presque aucun changement. Mais à partir du printemps de la cinquième année, il pousse de plusieurs dizaines de centimètres par jour et dépasse dix mètres en six semaines environ. Que faisait-il donc avant ? Il mettait toute sa force sous terre : ses racines s'étendent sur plusieurs centaines de mètres carrés. C'est grâce à elles qu'il peut ensuite tenir debout et monter si haut. Il en va de même dans la vie : les jours sans résultat visible ne sont pas perdus, on y prend souvent racine.",
+   "items": [
+    {
+     "question": "毛竹在前四年有什么特点？",
+     "question_fr": "Que se passe-t-il pendant les quatre premières années du bambou moso ?",
+     "options": [
+      "叶子非常茂盛",
+      "很容易死去",
+      "每天长几十厘米",
+      "几乎看不出变化"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "毛竹从什么时候开始快速生长？",
+     "question_fr": "Quand le bambou moso commence-t-il à pousser vite ?",
+     "options": [
+      "第一年夏天",
+      "第六周以后",
+      "第五年春天",
+      "第四年冬天"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "前四年毛竹把力气用在哪儿了？",
+     "question_fr": "Où le bambou met-il sa force pendant les quatre premières années ?",
+     "options": [
+      "开花和结果",
+      "抵抗寒冷的天气",
+      "让根向四周伸展",
+      "长出更多叶子"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "这段话主要想告诉我们什么？",
+     "question_fr": "Que veut surtout nous dire ce texte ?",
+     "options": [
+      "做事要越快越好",
+      "成功要靠运气",
+      "竹子的用处很多",
+      "积累的过程很重要"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "你有没有过这样的经历：明明刚吃完饭，一看到甜点，又觉得自己吃得下？这并不是嘴馋那么简单。科学家发现，当我们反复吃同一种味道时，大脑对它的兴趣会逐渐降低，于是产生\"饱了\"的感觉。这时如果出现一种完全不同的味道，大脑又会重新兴奋起来，胃也会随之放松，腾出一些空间。这种现象在远古时代很有好处，它促使人们吃各种各样的食物，从而获得全面的营养。不过在食物丰富的今天，它却容易让人吃得过多。专家建议，吃甜点之前不妨先等二十分钟，那时候你也许就不想吃了。"
+    }
+   ],
+   "fr": "As-tu déjà vécu ça : tu viens de finir de manger, mais à la vue d'un dessert, tu te sens de nouveau capable d'avaler quelque chose ? Ce n'est pas simplement de la gourmandise. Les scientifiques ont découvert que lorsqu'on mange longtemps la même saveur, le cerveau s'y intéresse de moins en moins, d'où l'impression d'être rassasié. Si une saveur toute différente apparaît alors, le cerveau se réveille, et l'estomac se détend et libère un peu de place. Aux temps anciens, ce phénomène était très utile : il poussait à manger des aliments variés, donc à bien se nourrir. Mais aujourd'hui que la nourriture abonde, il fait facilement trop manger. Les experts conseillent d'attendre vingt minutes avant le dessert : tu n'en auras peut-être plus envie.",
+   "items": [
+    {
+     "question": "人为什么会产生\"饱了\"的感觉？",
+     "question_fr": "D'où vient l'impression d'être rassasié ?",
+     "options": [
+      "胃里完全没有空间了",
+      "食物的味道不好",
+      "大脑对同一种味道失去兴趣",
+      "吃饭的时间太长了"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "看到不同味道的食物时，胃会怎么样？",
+     "question_fr": "Que fait l'estomac devant une saveur différente ?",
+     "options": [
+      "停止工作",
+      "开始感到疼痛",
+      "放松并腾出空间",
+      "变得更小"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "这种现象在远古时代有什么好处？",
+     "question_fr": "Quel était l'avantage de ce phénomène aux temps anciens ?",
+     "options": [
+      "让人节省食物",
+      "让人吃得更慢",
+      "让人获得全面的营养",
+      "让人更容易入睡"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "专家有什么建议？",
+     "question_fr": "Que conseillent les experts ?",
+     "options": [
+      "每天只吃一种食物",
+      "饭前吃甜点",
+      "吃甜点前先等一会儿",
+      "完全不要吃甜点"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "北宋有一位画家叫文同，他画的竹子远近闻名。为了画好竹子，他在屋子周围种了许多竹子，不论春夏秋冬、刮风下雨，他都要到竹林里去观察。时间长了，竹子在不同季节、不同天气里的样子，他都记得清清楚楚。因此，每次作画，他根本不需要画草稿，拿起笔来就能画得十分生动。有人问他有什么秘诀，他的朋友替他回答说：\"他画竹子的时候，心里早就有了现成的竹子。\"后来，人们就用\"胸有成竹\"来形容做事之前已经有了充分的准备和把握。"
+    }
+   ],
+   "fr": "Sous les Song du Nord vivait un peintre, Wen Tong, dont les bambous étaient célèbres partout. Pour bien les peindre, il en avait planté beaucoup autour de sa maison et allait les observer en toute saison, qu'il vente ou qu'il pleuve. À la longue, il connaissait parfaitement leur aspect selon la saison et le temps. Aussi, pour peindre, il n'avait besoin d'aucune esquisse : il prenait son pinceau et le résultat était plein de vie. À ceux qui demandaient son secret, un ami répondit à sa place : « Quand il peint un bambou, il l'a déjà tout prêt dans son cœur. » Depuis, on dit « avoir le bambou achevé dans la poitrine » de celui qui est bien préparé et sûr de lui avant d'agir.",
+   "items": [
+    {
+     "question": "文同为什么在屋子周围种竹子？",
+     "question_fr": "Pourquoi Wen Tong plante-t-il des bambous autour de sa maison ?",
+     "options": [
+      "为了挡风",
+      "为了观察竹子",
+      "为了卖钱",
+      "为了招待朋友"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "文同画竹子时有什么特点？",
+     "question_fr": "Comment Wen Tong peint-il les bambous ?",
+     "options": [
+      "画得非常慢",
+      "不需要先画草稿",
+      "要先请教朋友",
+      "只在春天画"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "是谁解释了文同的秘诀？",
+     "question_fr": "Qui explique le secret de Wen Tong ?",
+     "options": [
+      "他的学生",
+      "他的朋友",
+      "他自己",
+      "他的父亲"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "\"胸有成竹\"形容什么？",
+     "question_fr": "Que décrit l'expression 胸有成竹 ?",
+     "options": [
+      "画画的水平很高",
+      "身体十分健康",
+      "做事前很有把握",
+      "非常喜欢植物"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "城市里的路灯看似普通，其实大有学问。过去的路灯只管照明，天一黑就亮，天一亮就灭，后半夜街上几乎没有人，灯却依然亮着，十分浪费。如今，一些城市换上了\"聪明\"的路灯：有人或车经过时，它自动变亮；没有人时，它只保持微弱的光。据统计，仅这一项改变，每年就能节约一半以上的电。除此以外，灯杆上还装有摄像头和测量空气质量的设备，有的甚至能给电动汽车充电。不过，也有居民担心，灯杆上的摄像头会不会侵犯个人隐私。对此，管理部门表示，所有数据只用于交通管理，保存三十天后自动删除。"
+    }
+   ],
+   "fr": "Les lampadaires des villes ont l'air ordinaires, mais il y a beaucoup à en dire. Autrefois, ils ne servaient qu'à éclairer : allumés à la tombée de la nuit, éteints au lever du jour ; après minuit, les rues étaient presque vides mais ils restaient allumés, quel gaspillage ! Aujourd'hui, certaines villes ont installé des lampadaires « intelligents » : ils s'éclairent davantage au passage d'une personne ou d'une voiture, et ne gardent qu'une faible lueur le reste du temps. Selon les statistiques, ce seul changement économise plus de la moitié de l'électricité chaque année. Les poteaux portent aussi des caméras et des appareils qui mesurent la qualité de l'air ; certains peuvent même recharger les voitures électriques. Des habitants craignent toutefois que les caméras portent atteinte à leur vie privée. Les autorités répondent que toutes les données servent uniquement à gérer la circulation et sont effacées automatiquement au bout de trente jours.",
+   "items": [
+    {
+     "question": "过去的路灯有什么问题？",
+     "question_fr": "Quel était le problème des anciens lampadaires ?",
+     "options": [
+      "经常坏",
+      "数量太少",
+      "不够亮",
+      "浪费电"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "\"聪明\"的路灯什么时候会变亮？",
+     "question_fr": "Quand les lampadaires « intelligents » s'éclairent-ils davantage ?",
+     "options": [
+      "下雨的时候",
+      "空气质量不好时",
+      "有人或车经过时",
+      "后半夜"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "有些居民担心什么？",
+     "question_fr": "Que craignent certains habitants ?",
+     "options": [
+      "充电不安全",
+      "电费会上涨",
+      "路灯太亮影响睡眠",
+      "个人隐私受到侵犯"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "关于收集的数据，可以知道什么？",
+     "question_fr": "Que sait-on des données recueillies ?",
+     "options": [
+      "永远保存",
+      "由居民自己管理",
+      "会卖给汽车公司",
+      "三十天后会自动删除"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "学习一门外语，究竟是先背单词好，还是先开口说好？一位研究语言学习三十年的教授给出了这样的答案：先听。他带领的团队把学生分成两组，第一组从第一天起就练习说话，第二组在头一个月里只听不说，通过图片和动作来理解意思。结果出乎意料，三个月后，第二组学生不仅听力更好，发音也更标准，而且更敢开口。教授解释说，婴儿也是先听了一年多才开始说话的。过早地要求学习者说，会使他们紧张，反而养成错误的发音习惯。当然，他也强调，听并不是随便听听，内容必须大致能听懂，否则效果会大打折扣。"
+    }
+   ],
+   "fr": "Pour apprendre une langue étrangère, vaut-il mieux commencer par mémoriser des mots ou par parler ? Un professeur qui étudie la question depuis trente ans répond : d'abord écouter. Son équipe a réparti des étudiants en deux groupes : le premier s'exerçait à parler dès le premier jour ; le second, pendant un mois, ne faisait qu'écouter, en comprenant le sens grâce à des images et des gestes. Résultat inattendu : au bout de trois mois, le second groupe comprenait mieux, prononçait mieux et osait davantage parler. Le professeur explique que les bébés aussi écoutent plus d'un an avant de parler. Exiger trop tôt que l'on parle rend nerveux et donne de mauvaises habitudes de prononciation. Bien sûr, il souligne qu'il ne s'agit pas d'écouter n'importe quoi : il faut comprendre à peu près le contenu, sinon l'effet est bien moindre.",
+   "items": [
+    {
+     "question": "第二组学生在头一个月里做什么？",
+     "question_fr": "Que fait le second groupe pendant le premier mois ?",
+     "options": [
+      "只听不说",
+      "跟外国人聊天",
+      "练习写汉字",
+      "每天背单词"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "三个月后，第二组学生怎么样？",
+     "question_fr": "Comment est le second groupe au bout de trois mois ?",
+     "options": [
+      "发音更标准",
+      "听力没有进步",
+      "更不敢开口",
+      "单词量很少"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "教授为什么提到婴儿？",
+     "question_fr": "Pourquoi le professeur parle-t-il des bébés ?",
+     "options": [
+      "说明学外语要趁早",
+      "说明先听后说是自然的",
+      "说明孩子不怕犯错",
+      "说明婴儿学得很慢"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "教授强调了什么？",
+     "question_fr": "Sur quoi le professeur insiste-t-il ?",
+     "options": [
+      "每天至少听三个小时",
+      "一定要听新闻",
+      "听的内容要大致能听懂",
+      "听得越多越好，懂不懂没关系"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "骆驼为什么能在沙漠里长时间不喝水？许多人认为，它的驼峰里装满了水。其实，驼峰里储存的是脂肪。当食物不足的时候，这些脂肪可以转化成能量，帮助骆驼坚持一个月左右。骆驼真正的省水本领藏在别处：它的体温可以随着气温变化，白天升高，夜里降低，这样就很少出汗；它的鼻子还能把呼出的水分重新吸收回来。更让人惊讶的是，一旦找到水源，骆驼可以在十几分钟之内喝下一百多升水。正是靠着这些特殊的本领，骆驼才成了沙漠里最可靠的运输工具，被称为\"沙漠之舟\"。"
+    }
+   ],
+   "fr": "Pourquoi le chameau peut-il rester longtemps sans boire dans le désert ? Beaucoup pensent que ses bosses sont pleines d'eau. En fait, elles contiennent de la graisse. Quand la nourriture manque, cette graisse se transforme en énergie et lui permet de tenir environ un mois. Son vrai talent pour économiser l'eau est ailleurs : la température de son corps change avec celle de l'air, plus haute le jour, plus basse la nuit, si bien qu'il transpire très peu ; son nez récupère même l'humidité de l'air qu'il expire. Plus étonnant encore : quand il trouve de l'eau, il peut en boire plus de cent litres en une dizaine de minutes. C'est grâce à ces capacités que le chameau est devenu le moyen de transport le plus sûr du désert, surnommé « le bateau du désert ».",
+   "items": [
+    {
+     "question": "驼峰里储存的是什么？",
+     "question_fr": "Que contient la bosse du chameau ?",
+     "options": [
+      "脂肪",
+      "食物",
+      "空气",
+      "水分"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "骆驼为什么很少出汗？",
+     "question_fr": "Pourquoi le chameau transpire-t-il peu ?",
+     "options": [
+      "体温会随气温变化",
+      "很少运动",
+      "白天一直在睡觉",
+      "身上的毛很短"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "骆驼的鼻子有什么特别的作用？",
+     "question_fr": "À quoi sert le nez du chameau ?",
+     "options": [
+      "降低气温",
+      "吸收呼出的水分",
+      "闻到远处的危险",
+      "储存食物"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "骆驼找到水源以后会怎么样？",
+     "question_fr": "Que fait le chameau quand il trouve de l'eau ?",
+     "options": [
+      "短时间内喝下大量的水",
+      "先休息一个月",
+      "只喝很少的水",
+      "把水带回家"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-006",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "有一家书店，书架上的书都用牛皮纸包着，看不见书名，也看不见作者，纸上只写着几句简单的介绍，比如\"适合在雨天读\"\"写给刚刚失恋的你\"。老板说，现在的人买书，往往先看排行榜和评分，结果大家读的都是同样的书。他想让读者重新体验\"遇见\"一本书的惊喜。刚开始，很多人觉得这样做很冒险，谁会花钱买一本不知道内容的书呢？没想到，这种\"盲选\"的方式吸引了大批年轻人，店里的销售额比去年翻了一番。有顾客说，拆开包装的那一刻，就像收到了一份礼物。即使书不完全合自己的口味，也打开了一扇新的窗户。"
+    }
+   ],
+   "fr": "Dans une certaine librairie, tous les livres sont enveloppés de papier kraft : on ne voit ni le titre ni l'auteur, seulement quelques mots de présentation, comme « à lire un jour de pluie » ou « pour toi qui viens d'avoir un chagrin d'amour ». Selon le patron, les gens regardent aujourd'hui d'abord les classements et les notes, si bien que tout le monde lit la même chose. Il veut faire redécouvrir la surprise de « rencontrer » un livre. Au début, beaucoup trouvaient cela risqué : qui paierait pour un livre dont il ignore le contenu ? Contre toute attente, ce « choix à l'aveugle » a attiré quantité de jeunes, et les ventes ont doublé en un an. Un client raconte qu'au moment de déchirer l'emballage, on a l'impression de recevoir un cadeau. Même si le livre n'est pas tout à fait à son goût, il ouvre une nouvelle fenêtre.",
+   "items": [
+    {
+     "question": "这家书店有什么特别之处？",
+     "question_fr": "Qu'est-ce que cette librairie a de particulier ?",
+     "options": [
+      "只卖旧书",
+      "书都放在地上",
+      "看不见书名和作者",
+      "晚上不关门"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "老板为什么这样做？",
+     "question_fr": "Pourquoi le patron fait-il cela ?",
+     "options": [
+      "因为书太贵了",
+      "为了保护书不变脏",
+      "为了节省空间",
+      "让读者体验遇见书的惊喜"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "这种做法的结果怎么样？",
+     "question_fr": "Quel est le résultat ?",
+     "options": [
+      "只有老人喜欢",
+      "很多人来退书",
+      "销售额翻了一番",
+      "书店关门了"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "顾客觉得拆开包装像什么？",
+     "question_fr": "À quoi ressemble, pour un client, l'ouverture de l'emballage ?",
+     "options": [
+      "收到礼物",
+      "参加考试",
+      "回到童年",
+      "打开窗户"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-007",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "心理学上有一个著名的\"破窗理论\"：如果一座房子的窗户破了，没有人去修理，过不了多久，其他的窗户也会被人打破。同样，一面干净的墙上如果出现了几笔乱画而没有及时清除，很快就会被画得乱七八糟。这个理论说明，环境对人有很强的暗示作用。坏的现象如果得不到制止，就会让人觉得\"反正别人也这样做\"，从而不断扩大。因此，不论是管理一座城市，还是管理一个班级，都应该重视小问题，及时解决。反过来，好的行为同样能够传递。有人做过试验，在十分整洁的街道上，乱扔垃圾的人比平时减少了一大半。"
+    }
+   ],
+   "fr": "En psychologie, il existe une célèbre « théorie de la vitre brisée » : si une fenêtre d'une maison est cassée et que personne ne la répare, les autres seront bientôt brisées aussi. De même, si quelques gribouillages apparaissent sur un mur propre et ne sont pas effacés à temps, il en sera vite couvert. Cette théorie montre que l'environnement influence fortement les gens. Si on ne met pas fin à un mauvais comportement, chacun se dit « de toute façon, les autres font pareil » et le mal s'étend. C'est pourquoi, qu'on gère une ville ou une classe, il faut prendre au sérieux les petits problèmes et les régler à temps. À l'inverse, les bons comportements se transmettent aussi : une expérience a montré que dans une rue très propre, le nombre de gens qui jettent des déchets par terre baisse de plus de moitié.",
+   "items": [
+    {
+     "question": "破了的窗户没有人修，会怎么样？",
+     "question_fr": "Que se passe-t-il si personne ne répare la fenêtre cassée ?",
+     "options": [
+      "其他窗户也会被打破",
+      "房子会很快卖掉",
+      "邻居会来帮忙",
+      "小偷会离开"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "\"破窗理论\"说明了什么？",
+     "question_fr": "Que montre la théorie de la vitre brisée ?",
+     "options": [
+      "人天生喜欢破坏",
+      "窗户的质量很重要",
+      "旧房子应该拆掉",
+      "环境对人有暗示作用"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "根据这个理论，管理者应该怎么做？",
+     "question_fr": "Selon cette théorie, que doit faire un responsable ?",
+     "options": [
+      "只关心大问题",
+      "及时解决小问题",
+      "不让别人画画",
+      "多换几次窗户"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "在整洁的街道上，人们会怎么样？",
+     "question_fr": "Que font les gens dans une rue propre ?",
+     "options": [
+      "走路更快",
+      "更容易迷路",
+      "更爱聊天",
+      "更少乱扔垃圾"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-008",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "说起中国的\"四大发明\"，很多人都知道造纸术。在纸出现以前，人们把字写在竹片、木片或者丝绸上。竹片很重，据说有位皇帝每天要看的文件重达几十公斤；丝绸虽然轻便，价格却非常昂贵，普通人根本用不起。到了东汉，一位名叫蔡伦的官员总结了前人的经验，用树皮、破布和旧渔网作为原料，造出了既便宜又好用的纸。从此，知识不再只属于少数人，书籍的数量也迅速增加。后来，这项技术沿着商路传到了阿拉伯，又传到了欧洲，对整个世界的文化发展都产生了深远的影响。"
+    }
+   ],
+   "fr": "Quand on parle des « quatre grandes inventions » de la Chine, beaucoup pensent au papier. Avant lui, on écrivait sur des lattes de bambou ou de bois, ou sur de la soie. Le bambou était lourd : on dit qu'un empereur devait lire chaque jour des dizaines de kilos de documents ; la soie, légère, coûtait très cher et n'était pas à la portée des gens ordinaires. Sous les Han orientaux, un fonctionnaire nommé Cai Lun rassembla l'expérience de ses prédécesseurs et, avec de l'écorce, des chiffons et de vieux filets de pêche, fabriqua un papier bon marché et pratique. Dès lors, le savoir n'appartint plus à quelques-uns, et le nombre de livres augmenta vite. La technique gagna ensuite le monde arabe par les routes commerciales, puis l'Europe, et marqua profondément la culture du monde entier.",
+   "items": [
+    {
+     "question": "在丝绸上写字有什么缺点？",
+     "question_fr": "Quel est l'inconvénient d'écrire sur la soie ?",
+     "options": [
+      "价格太贵",
+      "重量太重",
+      "颜色不好看",
+      "容易着火"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "蔡伦用什么造纸？",
+     "question_fr": "Avec quoi Cai Lun fabrique-t-il le papier ?",
+     "options": [
+      "草和石头",
+      "丝绸和棉花",
+      "竹片和木片",
+      "树皮、破布和旧渔网"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "纸的出现带来了什么变化？",
+     "question_fr": "Qu'a changé l'apparition du papier ?",
+     "options": [
+      "更多人能够获得知识",
+      "皇帝不用看文件了",
+      "丝绸变便宜了",
+      "竹子越来越少"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "造纸术后来怎么样了？",
+     "question_fr": "Qu'est devenue la technique du papier ?",
+     "options": [
+      "很快就失传了",
+      "传到了阿拉伯和欧洲",
+      "只在中国使用",
+      "被印刷代替了"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-009",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "n",
+     "t": "搬家的时候，你会发现自己有许多从来没用过的东西。那么，怎样判断一件物品该不该留下呢？有人提出了\"一年法则\"：一年之内没有用过的东西，以后用到的可能性也不大，可以送人或者卖掉。听起来简单，做起来却不容易，因为我们常常会想\"万一哪天用得着呢\"。其实，留着这些东西也是有代价的，它们占据空间，需要打扫，还让我们在找东西时浪费时间。不过，对于有纪念意义的物品，不必勉强自己扔掉，可以拍张照片，或者选出最珍贵的几件放进一个盒子里。整理房间，说到底是在整理自己的生活。"
+    }
+   ],
+   "fr": "Quand on déménage, on découvre quantité de choses dont on ne s'est jamais servi. Comment décider de garder ou non un objet ? Certains proposent la « règle d'un an » : ce qui n'a pas servi depuis un an ne servira probablement plus, on peut le donner ou le vendre. C'est simple à dire, moins à faire, car on pense souvent : « et si un jour j'en avais besoin ? » En réalité, garder ces choses a aussi un coût : elles prennent de la place, il faut les nettoyer, et elles nous font perdre du temps quand on cherche quelque chose. Pour les objets qui ont une valeur de souvenir, inutile toutefois de se forcer à les jeter : on peut les prendre en photo, ou choisir les plus précieux et les ranger dans une boîte. Au fond, ranger sa chambre, c'est mettre de l'ordre dans sa vie.",
+   "items": [
+    {
+     "question": "\"一年法则\"是什么意思？",
+     "question_fr": "Que veut dire la « règle d'un an » ?",
+     "options": [
+      "一年没用过的东西可以处理掉",
+      "每年只能买一件东西",
+      "每年要搬一次家",
+      "东西用一年就会坏"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "为什么很多人做不到？",
+     "question_fr": "Pourquoi beaucoup n'y arrivent-ils pas ?",
+     "options": [
+      "没有时间打扫",
+      "担心以后用得着",
+      "家里空间很大",
+      "东西卖不出去"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "留着不用的东西有什么代价？",
+     "question_fr": "Quel est le coût des objets qu'on garde sans les utiliser ?",
+     "options": [
+      "让朋友不高兴",
+      "占空间、浪费时间",
+      "会影响健康",
+      "要交更多的税"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "对有纪念意义的物品，可以怎么做？",
+     "question_fr": "Que faire des objets souvenirs ?",
+     "options": [
+      "拍照留念",
+      "每天使用",
+      "送给邻居",
+      "全部扔掉"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "kind": "talk",
+   "id": "6-passage_group-010",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "f",
+     "t": "各位听众，今天我们请到了古书修复师陈先生。陈先生，您是怎么走上这条路的？"
+    },
+    {
+     "s": "m",
+     "t": "说来很偶然。大学毕业那年，我陪同学去图书馆应聘，结果他没被录取，我却留下来了。"
+    },
+    {
+     "s": "f",
+     "t": "修复一本古书需要多长时间？"
+    },
+    {
+     "s": "m",
+     "t": "这要看损坏的程度。简单的几天就行，复杂的可能要一两年。我修过一本被水泡过的书，每一页都粘在一起，光是把它们分开就花了三个月。"
+    },
+    {
+     "s": "f",
+     "t": "这项工作最难的是什么？"
+    },
+    {
+     "s": "m",
+     "t": "不是技术，是耐心。我们有一个原则，叫\"修旧如旧\"，就是修好以后不能让它看上去像新的，要保留历史的痕迹。"
+    },
+    {
+     "s": "f",
+     "t": "现在有了电子扫描技术，古书的内容都可以保存在电脑里，您觉得修复还有必要吗？"
+    },
+    {
+     "s": "m",
+     "t": "当然有必要。电脑能保存文字，但保存不了纸张、墨色和前人留下的手印。那些东西，也是历史的一部分。"
+    }
+   ],
+   "fr": "F : Chers auditeurs, nous recevons aujourd'hui M. Chen, restaurateur de livres anciens. M. Chen, comment en êtes-vous arrivé là ? H : Tout à fait par hasard. L'année de mon diplôme, j'ai accompagné un camarade à un entretien d'embauche à la bibliothèque ; lui n'a pas été pris, et moi je suis resté. F : Combien de temps faut-il pour restaurer un livre ancien ? H : Cela dépend des dégâts. Quelques jours pour les cas simples, un ou deux ans pour les plus complexes. J'ai réparé un livre qui avait trempé dans l'eau : toutes les pages étaient collées, rien que pour les séparer il a fallu trois mois. F : Qu'y a-t-il de plus difficile ? H : Pas la technique : la patience. Nous avons un principe, « restaurer l'ancien en le laissant ancien » : une fois réparé, le livre ne doit pas avoir l'air neuf, il faut garder les traces de l'histoire. F : Avec la numérisation, le contenu peut être conservé sur ordinateur ; la restauration est-elle encore nécessaire ? H : Bien sûr. L'ordinateur conserve le texte, mais pas le papier, ni la couleur de l'encre, ni les empreintes laissées par nos prédécesseurs. Cela aussi fait partie de l'histoire.",
+   "items": [
+    {
+     "question": "男的是怎么开始做这份工作的？",
+     "question_fr": "Comment l'homme a-t-il commencé ce métier ?",
+     "options": [
+      "从小就有这个理想",
+      "在网上看到了广告",
+      "陪同学应聘时被留下了",
+      "父亲教给他的"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "那本被水泡过的书，分开书页用了多久？",
+     "question_fr": "Combien de temps a-t-il fallu pour séparer les pages du livre trempé ?",
+     "options": [
+      "三个星期",
+      "三个月",
+      "几天",
+      "一两年"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "\"修旧如旧\"是什么意思？",
+     "question_fr": "Que signifie 修旧如旧 ?",
+     "options": [
+      "修好后保留历史痕迹",
+      "修得跟新书一样",
+      "只修很旧的书",
+      "用旧的工具来修"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "男的认为修复古书怎么样？",
+     "question_fr": "Que pense l'homme de la restauration des livres anciens ?",
+     "options": [
+      "收入非常高",
+      "比以前更容易",
+      "可以用电脑代替",
+      "仍然很有必要"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "kind": "interview",
+   "id": "6-passage_group-011",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "f",
+     "t": "您原来是银行经理，收入很高，为什么会回到农村养蜜蜂呢？"
+    },
+    {
+     "s": "m",
+     "t": "四十岁那年我生了一场大病，在医院躺了两个月。那时候我就想，以后要换一种活法。"
+    },
+    {
+     "s": "f",
+     "t": "家里人支持您吗？"
+    },
+    {
+     "s": "m",
+     "t": "开始时全家反对，尤其是我父亲。他说，我们辛辛苦苦供你读书，就是为了让你离开农村，你怎么又回来了？"
+    },
+    {
+     "s": "f",
+     "t": "养蜜蜂顺利吗？"
+    },
+    {
+     "s": "m",
+     "t": "第一年损失惨重，因为没有经验，冬天冻死了一大半。后来我跟着村里的老人学，又上网查资料，第三年才开始赚钱。"
+    },
+    {
+     "s": "f",
+     "t": "现在您的蜂蜜在网上卖得非常好，有什么诀窍？"
+    },
+    {
+     "s": "m",
+     "t": "我每天拍一段短视频，告诉大家蜜蜂在做什么，花开得怎么样。顾客买的不仅是蜂蜜，还有对这片土地的信任。"
+    },
+    {
+     "s": "f",
+     "t": "您后悔过吗？"
+    },
+    {
+     "s": "m",
+     "t": "钱是比以前少了，但是我晚上睡得着觉了。"
+    }
+   ],
+   "fr": "F : Vous étiez directeur dans une banque, avec un bon salaire ; pourquoi être retourné à la campagne élever des abeilles ? H : À quarante ans, je suis tombé gravement malade et j'ai passé deux mois à l'hôpital. Je me suis alors dit qu'il fallait vivre autrement. F : Votre famille vous a-t-elle soutenu ? H : Au début, tout le monde était contre, surtout mon père. Il disait : « On s'est donné tant de mal pour payer tes études, justement pour que tu quittes la campagne, et voilà que tu reviens ? » F : L'élevage s'est-il bien passé ? H : La première année, les pertes ont été lourdes : faute d'expérience, plus de la moitié des abeilles sont mortes de froid. Ensuite j'ai appris avec les anciens du village, j'ai cherché sur internet, et je n'ai gagné de l'argent qu'à partir de la troisième année. F : Votre miel se vend maintenant très bien en ligne ; quel est votre secret ? H : Je filme chaque jour une courte vidéo pour montrer ce que font les abeilles, où en sont les fleurs. Les clients n'achètent pas que du miel, mais aussi la confiance en cette terre. F : Avez-vous des regrets ? H : Je gagne moins qu'avant, c'est vrai, mais la nuit, je dors.",
+   "items": [
+    {
+     "question": "男的为什么改变了生活？",
+     "question_fr": "Pourquoi l'homme a-t-il changé de vie ?",
+     "options": [
+      "想赚更多的钱",
+      "生了一场大病",
+      "被银行辞退了",
+      "父亲要求他回家"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "父亲当时是什么态度？",
+     "question_fr": "Quelle était l'attitude de son père ?",
+     "options": [
+      "非常高兴",
+      "不关心",
+      "支持",
+      "反对"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "第一年养蜜蜂的结果怎么样？",
+     "question_fr": "Quel a été le résultat la première année ?",
+     "options": [
+      "没有任何变化",
+      "得了奖",
+      "赚了不少钱",
+      "损失很大"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "男的怎么让顾客信任他？",
+     "question_fr": "Comment gagne-t-il la confiance des clients ?",
+     "options": [
+      "降低价格",
+      "每天拍短视频",
+      "送礼物给顾客",
+      "请明星做广告"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "kind": "interview",
+   "id": "6-passage_group-012",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "f",
+     "t": "欢迎您，王教练。您带的盲人足球队去年拿了全国冠军，很多人好奇，看不见怎么踢球呢？"
+    },
+    {
+     "s": "m",
+     "t": "我们的球里面装了铃铛，滚动时会响，队员靠耳朵来判断球的位置。所以比赛的时候，观众必须保持安静，进球以后才能鼓掌。"
+    },
+    {
+     "s": "f",
+     "t": "训练中最大的困难是什么？"
+    },
+    {
+     "s": "m",
+     "t": "害怕。一个看不见的人要在场上全力奔跑，这需要极大的勇气。刚开始，有的孩子连走路都要扶着墙。"
+    },
+    {
+     "s": "f",
+     "t": "那您是怎么帮助他们克服的？"
+    },
+    {
+     "s": "m",
+     "t": "我把自己的眼睛蒙上，跟他们一起跑，一起摔倒。只有这样，我才知道他们在怕什么，才知道该怎么喊话。"
+    },
+    {
+     "s": "f",
+     "t": "这些年您印象最深的是哪件事？"
+    },
+    {
+     "s": "m",
+     "t": "有个队员第一次进球以后哭了。他说，以前总是别人为他让路，这是第一次，别人为他欢呼。"
+    }
+   ],
+   "fr": "F : Bienvenue, entraîneur Wang. Votre équipe de football pour aveugles a remporté le championnat national l'an dernier. Beaucoup se demandent : comment jouer sans voir ? H : Notre ballon contient un grelot qui sonne quand il roule ; les joueurs le situent à l'oreille. Pendant le match, le public doit donc rester silencieux ; on n'applaudit qu'après un but. F : Quelle est la plus grande difficulté à l'entraînement ? H : La peur. Courir de toutes ses forces sur un terrain sans rien voir demande un immense courage. Au début, certains enfants devaient se tenir au mur même pour marcher. F : Comment les avez-vous aidés à la surmonter ? H : Je me suis bandé les yeux, j'ai couru avec eux, je suis tombé avec eux. C'est seulement ainsi que j'ai su de quoi ils avaient peur et comment leur crier les consignes. F : Quel souvenir vous a le plus marqué ? H : Un joueur a pleuré après son premier but. Il a dit que jusque-là les autres s'écartaient pour le laisser passer ; c'était la première fois qu'on l'acclamait.",
+   "items": [
+    {
+     "question": "队员怎么知道球在哪里？",
+     "question_fr": "Comment les joueurs savent-ils où est le ballon ?",
+     "options": [
+      "教练拉着他们",
+      "球会发光",
+      "用手摸",
+      "听球里铃铛的声音"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "比赛时观众要注意什么？",
+     "question_fr": "À quoi le public doit-il faire attention pendant le match ?",
+     "options": [
+      "不停地鼓掌",
+      "保持安静",
+      "不能坐下",
+      "帮忙喊话"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "教练怎么帮助队员克服害怕？",
+     "question_fr": "Comment l'entraîneur aide-t-il les joueurs à surmonter leur peur ?",
+     "options": [
+      "请医生帮忙",
+      "蒙上眼睛跟他们一起跑",
+      "让他们扶着墙走",
+      "减少训练时间"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "那个队员为什么哭了？",
+     "question_fr": "Pourquoi ce joueur a-t-il pleuré ?",
+     "options": [
+      "想念家人",
+      "比赛输了",
+      "第一次有人为他欢呼",
+      "摔倒受伤了"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "kind": "interview",
+   "id": "6-passage_group-013",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "f",
+     "t": "李博士，您研究睡眠已经二十年了。人们常说每天要睡够八个小时，有科学根据吗？"
+    },
+    {
+     "s": "m",
+     "t": "八小时只是一个平均数。有的人睡六个半小时就精神十足，有的人却需要九个小时。关键不是数字，而是第二天的状态。"
+    },
+    {
+     "s": "f",
+     "t": "周末补觉有用吗？"
+    },
+    {
+     "s": "m",
+     "t": "可以缓解一些疲劳，但不能完全弥补。而且周日睡到中午，晚上就睡不着，周一反而更累。最好周末起床的时间比平时晚不超过一个小时。"
+    },
+    {
+     "s": "f",
+     "t": "很多人睡不着的时候会数羊，您怎么看？"
+    },
+    {
+     "s": "m",
+     "t": "数羊来自英语国家，因为英语里\"羊\"和\"睡\"的发音相近。对说中文的人来说，恐怕没什么效果。如果二十分钟还睡不着，不如起来，到光线暗一点儿的地方坐一会儿，困了再回床上。"
+    },
+    {
+     "s": "f",
+     "t": "您自己有失眠的时候吗？"
+    },
+    {
+     "s": "m",
+     "t": "有啊，尤其是上节目的前一天晚上。"
+    }
+   ],
+   "fr": "F : Docteur Li, vous étudiez le sommeil depuis vingt ans. On dit souvent qu'il faut dormir huit heures ; est-ce fondé scientifiquement ? H : Huit heures, ce n'est qu'une moyenne. Certains sont en pleine forme après six heures et demie, d'autres ont besoin de neuf heures. L'essentiel n'est pas le chiffre, mais l'état dans lequel on est le lendemain. F : Est-ce utile de rattraper son sommeil le week-end ? H : Cela soulage un peu la fatigue, mais ne compense pas tout. Et si on dort jusqu'à midi le dimanche, on ne trouve pas le sommeil le soir, et le lundi on est encore plus fatigué. Le mieux est de ne pas se lever plus d'une heure plus tard que d'habitude. F : Beaucoup comptent les moutons quand ils n'arrivent pas à dormir ; qu'en pensez-vous ? H : Cela vient des pays anglophones, car en anglais « mouton » et « dormir » se prononcent presque pareil. Pour un sinophone, je crains que ce ne soit guère efficace. Si au bout de vingt minutes on ne dort toujours pas, mieux vaut se lever, s'asseoir un moment dans un endroit peu éclairé, et se recoucher quand on a sommeil. F : Vous arrive-t-il de faire des insomnies ? H : Oh oui, surtout la veille d'une émission.",
+   "items": [
+    {
+     "question": "关于每天睡八个小时，李博士怎么看？",
+     "question_fr": "Que pense le docteur Li des huit heures de sommeil ?",
+     "options": [
+      "每个人都必须做到",
+      "因人而异",
+      "完全没有根据",
+      "八小时太短"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "周末应该怎么睡？",
+     "question_fr": "Comment faut-il dormir le week-end ?",
+     "options": [
+      "睡到中午再起床",
+      "晚上不要睡觉",
+      "起床时间不要比平时晚太多",
+      "把一周的觉都补回来"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "为什么数羊对说中文的人没什么效果？",
+     "question_fr": "Pourquoi compter les moutons est-il peu efficace pour un sinophone ?",
+     "options": [
+      "中国的羊比较少",
+      "中文里\"羊\"和\"睡\"发音不同",
+      "数数会让人兴奋",
+      "中国人不喜欢羊"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "睡不着的时候，李博士建议怎么做？",
+     "question_fr": "Que conseille le docteur Li quand on n'arrive pas à dormir ?",
+     "options": [
+      "起来坐一会儿，困了再睡",
+      "出门跑步",
+      "一直躺在床上",
+      "看一会儿手机"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "kind": "interview",
+   "id": "6-passage_group-014",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "f",
+     "t": "您的公司专门帮助老人学习使用智能手机，是什么让您想到做这件事的？"
+    },
+    {
+     "s": "m",
+     "t": "最初的想法来自我奶奶。有一次她去医院，因为不会在手机上挂号，在大厅里站了一个上午。"
+    },
+    {
+     "s": "f",
+     "t": "那你们是怎么教老人的呢？"
+    },
+    {
+     "s": "m",
+     "t": "我们不讲理论，只解决具体问题。今天学挂号，明天学叫车。教材用的是大字，每一步都配有图片。"
+    },
+    {
+     "s": "f",
+     "t": "老人学得慢，志愿者会不会着急？"
+    },
+    {
+     "s": "m",
+     "t": "所以我们对志愿者有一条规定：同一个问题，被问第十遍也要像第一遍那样回答。"
+    },
+    {
+     "s": "f",
+     "t": "您觉得老人最需要学会什么？"
+    },
+    {
+     "s": "m",
+     "t": "防骗。不少骗子专门打老人的主意。我们每节课最后都会留出十分钟，讲一个真实的例子。"
+    },
+    {
+     "s": "f",
+     "t": "今后有什么计划？"
+    },
+    {
+     "s": "m",
+     "t": "希望每个社区都有这样的课堂。总有一天，我们也会老，也会遇到自己不懂的新东西。"
+    }
+   ],
+   "fr": "F : Votre entreprise aide les personnes âgées à se servir d'un smartphone ; d'où vous est venue cette idée ? H : L'idée vient de ma grand-mère. Un jour, à l'hôpital, elle est restée debout toute une matinée dans le hall parce qu'elle ne savait pas prendre rendez-vous sur son téléphone. F : Et comment enseignez-vous aux personnes âgées ? H : Pas de théorie, nous réglons des problèmes concrets. Aujourd'hui, prendre un rendez-vous à l'hôpital ; demain, appeler une voiture. Le manuel est imprimé en gros caractères, avec une image à chaque étape. F : Les anciens apprennent lentement ; les bénévoles ne s'impatientent-ils pas ? H : C'est pourquoi nous avons une règle : à la dixième fois qu'on pose la même question, il faut répondre comme à la première. F : Que doivent-ils surtout apprendre ? H : À ne pas se faire escroquer. Beaucoup d'escrocs visent les personnes âgées. À la fin de chaque cours, nous gardons dix minutes pour raconter un cas réel. F : Des projets ? H : J'espère qu'il y aura un cours comme celui-ci dans chaque quartier. Un jour, nous aussi serons vieux et nous nous heurterons à des nouveautés que nous ne comprendrons pas.",
+   "items": [
+    {
+     "question": "男的为什么想到做这件事？",
+     "question_fr": "D'où vient l'idée de l'homme ?",
+     "options": [
+      "看到了一则新闻",
+      "奶奶不会用手机挂号",
+      "自己是医生",
+      "朋友的建议"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "他们的教学有什么特点？",
+     "question_fr": "Quelle est la particularité de leur enseignement ?",
+     "options": [
+      "每次上一整天",
+      "只用文字说明",
+      "解决具体问题",
+      "主要讲理论"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "对志愿者有什么规定？",
+     "question_fr": "Quelle est la règle pour les bénévoles ?",
+     "options": [
+      "不能回答重复的问题",
+      "多次被问也要耐心回答",
+      "每人只能教一位老人",
+      "必须是大学生"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "每节课最后十分钟讲什么？",
+     "question_fr": "De quoi parle-t-on pendant les dix dernières minutes ?",
+     "options": [
+      "怎样保持健康",
+      "怎样买手机",
+      "怎样叫车",
+      "怎样防止被骗"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "kind": "interview",
+   "id": "6-passage_group-015",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "passage_group",
+   "level": 6,
+   "audio": [
+    {
+     "s": "f",
+     "t": "您好，刘先生。您用五年时间走遍了全国的老菜市场，还写成了一本书。为什么是菜市场，而不是名胜古迹？"
+    },
+    {
+     "s": "m",
+     "t": "名胜古迹是给游客看的，菜市场才是给当地人过日子的地方。想了解一座城市，早上六点去菜市场转一圈，比读三本旅游指南都管用。"
+    },
+    {
+     "s": "f",
+     "t": "给您留下印象最深的是哪里？"
+    },
+    {
+     "s": "m",
+     "t": "是西南的一个小镇。有位卖豆腐的大妈，三十年来每天凌晨两点起床，豆腐只做五十块，卖完就收摊。我问她为什么不多做一些，她说，再多就做不好了。"
+    },
+    {
+     "s": "f",
+     "t": "现在很多人在手机上买菜，菜市场会不会消失？"
+    },
+    {
+     "s": "m",
+     "t": "数量肯定会减少，但我相信不会消失。手机上买得到菜，却买不到讨价还价的乐趣，也听不到卖菜的人告诉你这种菜该怎么做。"
+    },
+    {
+     "s": "f",
+     "t": "下一本书打算写什么？"
+    },
+    {
+     "s": "m",
+     "t": "写夜市。看过了一座城市的早晨，也该看看它的晚上。"
+    }
+   ],
+   "fr": "F : Bonjour, Monsieur Liu. En cinq ans, vous avez parcouru les vieux marchés de tout le pays et vous en avez fait un livre. Pourquoi les marchés, et non les sites célèbres ? H : Les sites célèbres sont faits pour les touristes ; le marché, c'est là que vivent les gens du lieu. Pour connaître une ville, faire un tour au marché à six heures du matin est plus utile que de lire trois guides de voyage. F : Lequel vous a le plus marqué ? H : Celui d'un petit bourg du Sud-Ouest. Une marchande de tofu s'y lève à deux heures du matin depuis trente ans ; elle n'en fait que cinquante morceaux et remballe quand tout est vendu. Je lui ai demandé pourquoi elle n'en faisait pas plus ; elle m'a dit : « Au-delà, je les ferais moins bien. » F : Beaucoup achètent maintenant leurs légumes sur téléphone ; les marchés vont-ils disparaître ? H : Il y en aura moins, c'est certain, mais je crois qu'ils ne disparaîtront pas. Sur le téléphone, on trouve des légumes, mais pas le plaisir de marchander, ni la marchande qui vous explique comment les cuisiner. F : Et votre prochain livre ? H : Sur les marchés de nuit. Après avoir vu le matin d'une ville, il faut bien voir sa nuit.",
+   "items": [
+    {
+     "question": "男的为什么选择写菜市场？",
+     "question_fr": "Pourquoi l'homme a-t-il choisi d'écrire sur les marchés ?",
+     "options": [
+      "能了解当地人的生活",
+      "不喜欢旅游",
+      "东西比较便宜",
+      "名胜古迹门票太贵"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "卖豆腐的大妈为什么每天只做五十块？",
+     "question_fr": "Pourquoi la marchande ne fait-elle que cinquante morceaux de tofu ?",
+     "options": [
+      "因为客人太少",
+      "为了保证质量",
+      "因为身体不好",
+      "因为黄豆太贵"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "男的怎么看菜市场的将来？",
+     "question_fr": "Comment l'homme voit-il l'avenir des marchés ?",
+     "options": [
+      "很快就会消失",
+      "会减少，但不会消失",
+      "会越来越多",
+      "会全部搬到网上"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "他下一本书写什么？",
+     "question_fr": "De quoi parlera son prochain livre ?",
+     "options": [
+      "夜市",
+      "手机购物",
+      "旅游指南",
+      "豆腐的做法"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "kind": "interview",
+   "id": "6-passage_group-016",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Tu partages un appartement de deux chambres et tu cherches un colocataire. Écris l'annonce : le logement, le quartier, ce que tu attends de la personne.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Tu as perdu ton sac dans le métro. Écris un avis de recherche : où et quand, ce qu'il contient, comment te joindre, la récompense.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Tu as commandé un appareil sur internet et il est arrivé en panne. Écris au service client : le problème, ce que tu as déjà essayé, ce que tu demandes.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Tu organises une sortie de fin de semestre pour ta classe. Écris l'invitation : le programme, le rendez-vous, le prix, ce qu'il faut apporter.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Tu poses ta candidature pour un stage dans une entreprise chinoise. Écris la lettre : tes études, tes points forts, pourquoi cette entreprise.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Un ami chinois va passer un mois dans ta ville. Écris-lui un message de conseils : logement, transports, repas, choses à voir.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-006",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Ton immeuble est bruyant la nuit. Écris un avis poli à afficher dans l'entrée : le problème, ses conséquences, ce que tu proposes.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-007",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "practical",
+   "prompt": "Tu ne pourras pas assister à l'examen de la semaine prochaine. Écris à ton professeur : la raison, tes excuses, la solution que tu proposes.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 150,
+   "id": "6-essay-008",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Le progrès technique favorise-t-il l'épanouissement des gens ou le limite-t-il ? Donne ton avis et défends-le avec des exemples.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-009",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Faut-il interdire le téléphone portable à l'école ? Donne ton avis et réponds aux arguments contraires.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-010",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Certains pensent que l'échec apprend plus que la réussite. Es-tu d'accord ? Explique avec des exemples.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-011",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Vaut-il mieux travailler pour l'argent ou pour ce qu'on aime ? Donne ton avis et défends-le.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-012",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Le télétravail doit-il devenir la règle ? Présente les avantages, les inconvénients, puis ta position.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-013",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Les intelligences artificielles remplaceront-elles un jour les professeurs ? Donne ton avis avec des raisons.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-014",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "Faut-il limiter le nombre de touristes dans les lieux célèbres ? Donne ton avis et propose des solutions.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-015",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "essay",
+   "level": 6,
+   "kind": "argument",
+   "prompt": "« Qui voyage loin apprend plus que qui lit beaucoup. » Qu'en penses-tu ? Défends ton avis avec des exemples.",
+   "words": [],
+   "scenes": [],
+   "min_chars": 300,
+   "id": "6-essay-016",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "在贵州的一个山村里，有一所只有十二名学生的小学。校长姓杨，今年五十八岁，他已经在这里{1}了三十六年。年轻时，他有好几次机会去县城工作，但每次走到村口，看见孩子们{2}的眼神，他又把行李放下了。\n学校的条件很{3}。教室漏雨，他就自己爬上屋顶修理；没有音乐老师，他就从头学起，用一台旧电子琴教孩子们唱歌。冬天，山路结冰，他每天早上走到河边，把学生一个一个地{4}过桥去。有人{5}他算过，这些年他走过的路，加起来足足可以绕地球一圈。\n三年前，一位记者把他的故事写成了{6}，引起了广泛的关注。很快，新的教学楼盖起来了，图书、电脑也从全国各地寄来。{7}这些变化，杨校长既高兴又有些不安。他说，自己不过是做了一个老师应该做的事，不值得大家这样{8}。\n如今，当年的学生有的当了医生，有的成了工程师，还有两个大学毕业以后{9}回到村里，接过了他手中的粉笔。每到教师节，杨校长的手机就响个不停。他常说，山再高，也{10}不住孩子们想看世界的心。",
+   "fr": "Dans un village de montagne du Guizhou, il y a une école primaire de douze élèves seulement. Le directeur, M. Yang, cinquante-huit ans, y enseigne depuis trente-six ans. Jeune, il a eu plusieurs fois l'occasion d'aller travailler au chef-lieu, mais chaque fois qu'il arrivait à la sortie du village et voyait le regard plein d'attente des enfants, il reposait ses bagages. Les conditions sont très rudes. Le toit fuit ? Il y monte pour le réparer. Pas de professeur de musique ? Il apprend de zéro et fait chanter les enfants sur un vieux clavier. L'hiver, quand le chemin est gelé, il va chaque matin à la rivière et fait traverser le pont aux élèves, un par un. Quelqu'un a calculé pour lui que le chemin parcouru toutes ces années ferait le tour de la Terre. Il y a trois ans, un journaliste a tiré de son histoire un reportage qui a suscité un large intérêt. Bientôt, un nouveau bâtiment est sorti de terre, des livres et des ordinateurs sont arrivés de tout le pays. Face à ces changements, M. Yang est heureux mais un peu gêné : il n'a fait, dit-il, que ce qu'un enseignant doit faire, et ne mérite pas qu'on le complimente ainsi. Aujourd'hui, parmi ses anciens élèves, il y a des médecins, des ingénieurs, et deux d'entre eux, une fois diplômés, sont revenus d'eux-mêmes au village prendre la craie de ses mains. À chaque fête des enseignants, son téléphone n'arrête pas de sonner. Il dit souvent : si haute que soit la montagne, elle n'arrêtera pas l'envie qu'ont les enfants de voir le monde.",
+   "kind": "words",
+   "items": [
+    {
+     "options": [
+      "坚持",
+      "维持",
+      "支持",
+      "保持"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "期待",
+      "等候",
+      "约会",
+      "打算"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "困惑",
+      "痛苦",
+      "艰难",
+      "艰苦"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "寄",
+      "送",
+      "推",
+      "搬"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "替",
+      "向",
+      "被",
+      "由"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "报道",
+      "报名",
+      "预报",
+      "报纸"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "对面",
+      "面对",
+      "面前",
+      "当面"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "称赞",
+      "赞成",
+      "称呼",
+      "夸张"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "被动",
+      "主动",
+      "活动",
+      "自动"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "挂",
+      "碰",
+      "抢",
+      "挡"
+     ],
+     "options_fr": [],
+     "answer": 3
+    }
+   ],
+   "id": "6-cloze-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "提起洗碗机，许多家庭的第一反应是\"没必要\"。他们认为，几个碗随手就洗了，何必花几千块钱买一台机器呢？然而，最近几年，洗碗机的销量却{1}上升，尤其受到双职工家庭的{2}。\n这种变化首先与生活{3}有关。下班回到家，做饭、辅导孩子已经让人筋疲力尽，饭后的一堆碗筷常常成为夫妻争吵的{4}。一位网友幽默地说，洗碗机洗掉的不是油污，而是家庭矛盾。其次，人们对健康更加{5}。洗碗机用七十度以上的热水冲洗，能够{6}杀死细菌，这一点手洗很难做到。\n那么，它会不会很费水呢？实际上，{7}相反。专家做过测试，用手洗六个人的餐具，平均要用掉四十多升水，而洗碗机只需要十升左右。当然，洗碗机也有自己的{8}：体积较大，有些老房子的厨房里根本{9}不下；另外，铁锅和木制的筷子也不适合放进去洗。\n因此，买不买洗碗机，还是要{10}自己家里的情况来决定，不必盲目跟风。",
+   "fr": "Quand on parle de lave-vaisselle, la première réaction de beaucoup de familles est : « inutile ». Quelques bols, cela se lave en un tour de main ; pourquoi dépenser plusieurs milliers de yuans ? Pourtant, ces dernières années, les ventes augmentent sans cesse, et l'appareil est surtout apprécié des couples où tous deux travaillent. Ce changement tient d'abord au rythme de vie. Rentré du travail, entre la cuisine et les devoirs des enfants, on est déjà épuisé, et la pile de vaisselle devient souvent la cause des disputes conjugales. Un internaute plaisante : ce que lave le lave-vaisselle, ce n'est pas la graisse, ce sont les conflits familiaux. Ensuite, on est plus attentif à la santé. La machine lave à plus de soixante-dix degrés et tue les bactéries de façon efficace, ce qui est difficile à la main. Mais consomme-t-elle beaucoup d'eau ? En fait, c'est justement le contraire. D'après des tests, laver à la main la vaisselle de six personnes demande en moyenne plus de quarante litres, contre une dizaine pour la machine. Bien sûr, elle a aussi ses défauts : elle est volumineuse et ne rentre pas dans certaines vieilles cuisines ; et les poêles en fer et les baguettes en bois n'y vont pas. Acheter ou non un lave-vaisselle doit donc se décider selon la situation de chaque foyer, sans suivre aveuglément la mode.",
+   "kind": "words",
+   "items": [
+    {
+     "options": [
+      "不料",
+      "不许",
+      "不断",
+      "不免"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "热情",
+      "喜悦",
+      "迎接",
+      "欢迎"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "季节",
+      "节奏",
+      "节省",
+      "节约"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "原因",
+      "结论",
+      "目标",
+      "成果"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "严重",
+      "重复",
+      "沉重",
+      "重视"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "有趣地",
+      "有效地",
+      "有名地",
+      "有限地"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "往往",
+      "恰恰",
+      "渐渐",
+      "刚刚"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "缺点",
+      "错误",
+      "缺少",
+      "困难"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "写",
+      "坐",
+      "盖",
+      "放"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "根据",
+      "依靠",
+      "关于",
+      "证据"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "6-cloze-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "很多人在公园里见过这样的场景：一群老人围着石桌下象棋，旁边站着的人比下棋的人还要{1}。象棋在中国有着悠久的历史，它的规则并不{2}，但真正下好却需要多年的练习。\n棋盘中间有一条\"河\"，把双方{3}开来。红黑两方各有十六个棋子，分别代表将军、士兵、战车和马。有意思的是，每一种棋子都有自己的走法：士兵只能向前，不能{4}；马走\"日\"字；而\"将\"虽然地位最高，却只能在小小的方格里{5}。有人说，这就像人生，每个人都有自己的能力，也有自己的{6}。\n下象棋最忌讳的是着急。高手往往在走一步之前，已经{7}到了后面的五六步。有时候，为了最后的胜利，他们甚至愿意{8}掉一个重要的棋子。\n近年来，随着网络的发展，越来越多的年轻人开始在手机上下棋。对手可能在千里之外，水平也有高有低。不过老人们还是{9}坐在树下，听棋子落在石桌上的声音。他们说，输赢并不重要，重要的是有人{10}着。",
+   "fr": "Beaucoup ont vu cette scène dans un parc : un groupe de personnes âgées joue aux échecs chinois autour d'une table de pierre, et les gens debout autour sont plus nombreux encore que les joueurs. Le jeu a une longue histoire en Chine ; ses règles ne sont pas compliquées, mais il faut des années pour bien jouer. Au milieu de l'échiquier coule un « fleuve » qui sépare les deux camps. Rouges et noirs ont chacun seize pièces : général, soldats, chars, chevaux… Détail amusant, chaque pièce a sa façon de se déplacer : les soldats ne peuvent qu'avancer, jamais reculer ; le cheval trace le caractère 日 ; et le général, bien que le plus haut placé, ne peut se déplacer que dans un petit carré. C'est comme la vie, dit-on : chacun a ses capacités, et aussi ses limites. Le pire défaut est la précipitation. Avant de jouer un coup, un maître a souvent déjà réfléchi aux cinq ou six suivants. Parfois, pour gagner à la fin, il accepte même de sacrifier une pièce importante. Ces dernières années, avec internet, de plus en plus de jeunes jouent sur leur téléphone. L'adversaire est peut-être à mille kilomètres, et son niveau varie. Mais les anciens préfèrent toujours s'asseoir sous les arbres et écouter le bruit des pièces sur la pierre. Gagner ou perdre importe peu, disent-ils ; l'important est d'avoir quelqu'un pour vous tenir compagnie.",
+   "kind": "words",
+   "items": [
+    {
+     "options": [
+      "多",
+      "远",
+      "早",
+      "少"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "奇怪",
+      "简单",
+      "普通",
+      "复杂"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "分",
+      "离",
+      "拆",
+      "关"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "转弯",
+      "停止",
+      "后退",
+      "前进"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "options": [
+      "激动",
+      "感动",
+      "主动",
+      "活动"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "控制",
+      "限制",
+      "制度",
+      "期限"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "后悔",
+      "怀疑",
+      "担心",
+      "考虑"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "options": [
+      "破坏",
+      "牺牲",
+      "伤害",
+      "忘记"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "options": [
+      "宁愿",
+      "何必",
+      "难怪",
+      "未必"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "options": [
+      "陪",
+      "赔",
+      "带领",
+      "跟随"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "6-cloze-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "故宫里有这样一群人，他们的工作是修理古代的钟表。这些钟表大多是几百年前从外国运来的，有的会唱歌，有的能写字，{1}。\n修理一座复杂的古钟，往往需要一年以上的时间。首先要把几千个零件一个一个地拆下来，编上号码，{2}。接着，再找出问题所在，进行修理。如果有的零件已经坏得无法使用，{3}，因为市场上根本买不到。\n这份工作看起来十分枯燥，每天面对的都是冰冷的金属。可是王师傅却说，{4}。当一座沉默了一百多年的古钟重新响起来的时候，他觉得自己好像在和从前的工匠对话。\n有一年，一部介绍他们工作的纪录片在网上走红，许多年轻人因此报名来故宫工作。王师傅很高兴，不过他总是先提醒他们：{5}，不如先问问自己，能不能在一张桌子前坐上十年。",
+   "fr": "Dans la Cité interdite, un groupe de personnes a pour métier de réparer les horloges anciennes. La plupart sont venues de l'étranger il y a des siècles ; certaines chantent, d'autres écrivent, chacune est unique. Réparer une horloge complexe demande souvent plus d'un an. Il faut d'abord démonter une à une plusieurs milliers de pièces, les numéroter, puis les nettoyer avec soin. Ensuite on cherche la panne et on répare. Si une pièce est trop abîmée pour servir, il ne reste qu'à en fabriquer une soi-même, car on n'en trouve pas dans le commerce. Ce travail paraît très monotone : on n'a chaque jour devant soi que du métal froid. Pourtant, dit maître Wang, il ne s'est jamais ennuyé. Quand une horloge muette depuis plus de cent ans se remet à sonner, il a l'impression de dialoguer avec les artisans d'autrefois. Une année, un documentaire sur leur travail a connu un grand succès en ligne, et beaucoup de jeunes ont postulé à la Cité interdite. Maître Wang en est ravi, mais il les prévient toujours : plutôt que d'envier la réussite des autres, demandez-vous plutôt si vous êtes capables de rester dix ans assis devant une table.",
+   "kind": "sentences",
+   "items": [
+    {
+     "options": [
+      "就只能自己动手做一个",
+      "他从来没有觉得无聊",
+      "每一座都是独一无二的",
+      "与其羡慕别人的成绩",
+      "再仔细地清洗干净",
+      "钟表的价格一年比一年便宜"
+     ],
+     "options_fr": [
+      "il ne reste qu'à en fabriquer une soi-même",
+      "il ne s'est jamais ennuyé",
+      "chacune est unique",
+      "plutôt que d'envier la réussite des autres",
+      "puis les nettoyer avec soin",
+      "le prix des horloges baisse d'année en année"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "就只能自己动手做一个",
+      "他从来没有觉得无聊",
+      "每一座都是独一无二的",
+      "与其羡慕别人的成绩",
+      "再仔细地清洗干净",
+      "钟表的价格一年比一年便宜"
+     ],
+     "options_fr": [
+      "il ne reste qu'à en fabriquer une soi-même",
+      "il ne s'est jamais ennuyé",
+      "chacune est unique",
+      "plutôt que d'envier la réussite des autres",
+      "puis les nettoyer avec soin",
+      "le prix des horloges baisse d'année en année"
+     ],
+     "answer": 4
+    },
+    {
+     "options": [
+      "就只能自己动手做一个",
+      "他从来没有觉得无聊",
+      "每一座都是独一无二的",
+      "与其羡慕别人的成绩",
+      "再仔细地清洗干净",
+      "钟表的价格一年比一年便宜"
+     ],
+     "options_fr": [
+      "il ne reste qu'à en fabriquer une soi-même",
+      "il ne s'est jamais ennuyé",
+      "chacune est unique",
+      "plutôt que d'envier la réussite des autres",
+      "puis les nettoyer avec soin",
+      "le prix des horloges baisse d'année en année"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "就只能自己动手做一个",
+      "他从来没有觉得无聊",
+      "每一座都是独一无二的",
+      "与其羡慕别人的成绩",
+      "再仔细地清洗干净",
+      "钟表的价格一年比一年便宜"
+     ],
+     "options_fr": [
+      "il ne reste qu'à en fabriquer une soi-même",
+      "il ne s'est jamais ennuyé",
+      "chacune est unique",
+      "plutôt que d'envier la réussite des autres",
+      "puis les nettoyer avec soin",
+      "le prix des horloges baisse d'année en année"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "就只能自己动手做一个",
+      "他从来没有觉得无聊",
+      "每一座都是独一无二的",
+      "与其羡慕别人的成绩",
+      "再仔细地清洗干净",
+      "钟表的价格一年比一年便宜"
+     ],
+     "options_fr": [
+      "il ne reste qu'à en fabriquer une soi-même",
+      "il ne s'est jamais ennuyé",
+      "chacune est unique",
+      "plutôt que d'envier la réussite des autres",
+      "puis les nettoyer avec soin",
+      "le prix des horloges baisse d'année en année"
+     ],
+     "answer": 3
+    }
+   ],
+   "id": "6-cloze-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "很多人觉得沙漠里什么也没有，其实不然。在西北的一片沙漠边上，有一家只有十间客房的旅馆，{1}。老板姓马，过去是一名司机，常年在沙漠公路上跑运输。\n有一次，他的车半夜坏在了路上，四周一片漆黑。他又冷又怕，抬头一看，{2}。那一刻他忽然明白，城里人花多少钱也买不到这样的夜晚。第二年，他就卖掉了卡车，在这里盖起了旅馆。\n旅馆没有电视，网络信号也很差，{3}。晚上十点以后，所有的灯都会关掉，客人们躺在沙地上，听老板讲星星的故事。很多人第一次发现，{4}。\n也有人劝马老板多盖一些房间，趁机多赚点儿钱。他却摇摇头说，人一多，灯就多了，{5}。对他来说，留住这片黑暗，比什么都重要。",
+   "fr": "Beaucoup pensent qu'il n'y a rien dans le désert ; c'est faux. En bordure d'un désert du Nord-Ouest se trouve un hôtel de dix chambres seulement, et pourtant il faut souvent réserver six mois à l'avance. Le patron, M. Ma, était autrefois chauffeur et transportait des marchandises toute l'année sur les routes du désert. Une nuit, son camion est tombé en panne, dans une obscurité totale. Il avait froid et peur ; il a levé la tête, et il a vu un ciel rempli d'étoiles. À cet instant, il a compris que les citadins ne pourraient à aucun prix s'offrir une nuit pareille. L'année suivante, il a vendu son camion et bâti son hôtel ici. Il n'y a pas de télévision, le réseau est très mauvais, mais aucun client ne s'est jamais plaint. Après dix heures du soir, toutes les lumières s'éteignent ; allongés sur le sable, les clients écoutent le patron raconter les étoiles. Beaucoup découvrent pour la première fois que le silence aussi est un plaisir. Certains lui conseillent de construire plus de chambres pour en profiter et gagner davantage. Il secoue la tête : plus de monde, c'est plus de lumières, et on ne verrait plus les étoiles. Pour lui, préserver cette obscurité compte plus que tout.",
+   "kind": "sentences",
+   "items": [
+    {
+     "options": [
+      "却常常需要提前半年预订",
+      "但是从来没有客人抱怨",
+      "看见了满天的星星",
+      "星星就看不见了",
+      "沙漠里的水比城里便宜",
+      "原来安静也是一种享受"
+     ],
+     "options_fr": [
+      "et pourtant il faut souvent réserver six mois à l'avance",
+      "mais aucun client ne s'est jamais plaint",
+      "il a vu un ciel rempli d'étoiles",
+      "on ne verrait plus les étoiles",
+      "l'eau coûte moins cher dans le désert qu'en ville",
+      "le silence aussi est un plaisir"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "却常常需要提前半年预订",
+      "但是从来没有客人抱怨",
+      "看见了满天的星星",
+      "星星就看不见了",
+      "沙漠里的水比城里便宜",
+      "原来安静也是一种享受"
+     ],
+     "options_fr": [
+      "et pourtant il faut souvent réserver six mois à l'avance",
+      "mais aucun client ne s'est jamais plaint",
+      "il a vu un ciel rempli d'étoiles",
+      "on ne verrait plus les étoiles",
+      "l'eau coûte moins cher dans le désert qu'en ville",
+      "le silence aussi est un plaisir"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "却常常需要提前半年预订",
+      "但是从来没有客人抱怨",
+      "看见了满天的星星",
+      "星星就看不见了",
+      "沙漠里的水比城里便宜",
+      "原来安静也是一种享受"
+     ],
+     "options_fr": [
+      "et pourtant il faut souvent réserver six mois à l'avance",
+      "mais aucun client ne s'est jamais plaint",
+      "il a vu un ciel rempli d'étoiles",
+      "on ne verrait plus les étoiles",
+      "l'eau coûte moins cher dans le désert qu'en ville",
+      "le silence aussi est un plaisir"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "却常常需要提前半年预订",
+      "但是从来没有客人抱怨",
+      "看见了满天的星星",
+      "星星就看不见了",
+      "沙漠里的水比城里便宜",
+      "原来安静也是一种享受"
+     ],
+     "options_fr": [
+      "et pourtant il faut souvent réserver six mois à l'avance",
+      "mais aucun client ne s'est jamais plaint",
+      "il a vu un ciel rempli d'étoiles",
+      "on ne verrait plus les étoiles",
+      "l'eau coûte moins cher dans le désert qu'en ville",
+      "le silence aussi est un plaisir"
+     ],
+     "answer": 5
+    },
+    {
+     "options": [
+      "却常常需要提前半年预订",
+      "但是从来没有客人抱怨",
+      "看见了满天的星星",
+      "星星就看不见了",
+      "沙漠里的水比城里便宜",
+      "原来安静也是一种享受"
+     ],
+     "options_fr": [
+      "et pourtant il faut souvent réserver six mois à l'avance",
+      "mais aucun client ne s'est jamais plaint",
+      "il a vu un ciel rempli d'étoiles",
+      "on ne verrait plus les étoiles",
+      "l'eau coûte moins cher dans le désert qu'en ville",
+      "le silence aussi est un plaisir"
+     ],
+     "answer": 3
+    }
+   ],
+   "id": "6-cloze-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "\"对不起\"三个字，说起来容易，说好却很难。心理学家研究了上千个道歉的例子，发现有效的道歉通常包含几个部分。第一，要说清楚自己错在哪里，{1}。如果只说\"如果让你不高兴了，我很抱歉\"，对方会觉得你其实并不认为自己有错。\n第二，不要急着解释。很多人一道歉就开始讲理由：\"我迟到是因为堵车。\"{2}，但在对方听来，却像是在推卸责任。\n第三，要提出补救的办法。打碎了别人的杯子，光说抱歉是不够的，{3}。行动往往比语言更能说明诚意。\n最后，也是最容易被忽略的一点：{4}。受到伤害的人需要时间，我们不能因为已经道了歉，就要求对方马上忘掉一切。\n道歉并不会让人显得软弱。恰恰相反，{5}。愿意承认错误，说明你把这段关系看得比面子更重要。",
+   "fr": "« Je suis désolé » : facile à dire, difficile à bien dire. Des psychologues ont étudié plus de mille excuses et constaté que celles qui fonctionnent comportent en général plusieurs éléments. Premièrement, dire clairement en quoi l'on a eu tort, au lieu de passer vite dessus en restant vague. Si l'on dit seulement « si je t'ai contrarié, je suis désolé », l'autre sent qu'au fond, on ne se croit pas en faute. Deuxièmement, ne pas se dépêcher de se justifier. Beaucoup, à peine excusés, donnent leurs raisons : « Je suis en retard à cause des embouteillages. » Ces raisons sont peut-être vraies, mais aux oreilles de l'autre, cela revient à fuir ses responsabilités. Troisièmement, proposer une réparation. Si l'on a cassé la tasse de quelqu'un, dire pardon ne suffit pas, il faut aussi en acheter une neuve pour la remplacer. Les actes montrent souvent mieux la sincérité que les mots. Enfin, le point le plus facilement oublié : ne pas forcer l'autre à pardonner tout de suite. Celui qui a été blessé a besoin de temps ; on ne peut exiger qu'il oublie tout sur-le-champ sous prétexte qu'on s'est excusé. S'excuser ne donne pas l'air faible. Bien au contraire, cela demande beaucoup de courage. Accepter de reconnaître son erreur montre qu'on tient plus à la relation qu'à sauver la face.",
+   "kind": "sentences",
+   "items": [
+    {
+     "options": [
+      "道歉的次数越多越好",
+      "这些理由也许是真的",
+      "它需要很大的勇气",
+      "而不是含糊地一句带过",
+      "不要强迫对方立刻原谅你",
+      "还应该买一个新的赔给人家"
+     ],
+     "options_fr": [
+      "plus on s'excuse souvent, mieux c'est",
+      "Ces raisons sont peut-être vraies",
+      "cela demande beaucoup de courage",
+      "au lieu de passer vite dessus en restant vague",
+      "ne pas forcer l'autre à pardonner tout de suite",
+      "il faut aussi en acheter une neuve pour la remplacer"
+     ],
+     "answer": 3
+    },
+    {
+     "options": [
+      "道歉的次数越多越好",
+      "这些理由也许是真的",
+      "它需要很大的勇气",
+      "而不是含糊地一句带过",
+      "不要强迫对方立刻原谅你",
+      "还应该买一个新的赔给人家"
+     ],
+     "options_fr": [
+      "plus on s'excuse souvent, mieux c'est",
+      "Ces raisons sont peut-être vraies",
+      "cela demande beaucoup de courage",
+      "au lieu de passer vite dessus en restant vague",
+      "ne pas forcer l'autre à pardonner tout de suite",
+      "il faut aussi en acheter une neuve pour la remplacer"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "道歉的次数越多越好",
+      "这些理由也许是真的",
+      "它需要很大的勇气",
+      "而不是含糊地一句带过",
+      "不要强迫对方立刻原谅你",
+      "还应该买一个新的赔给人家"
+     ],
+     "options_fr": [
+      "plus on s'excuse souvent, mieux c'est",
+      "Ces raisons sont peut-être vraies",
+      "cela demande beaucoup de courage",
+      "au lieu de passer vite dessus en restant vague",
+      "ne pas forcer l'autre à pardonner tout de suite",
+      "il faut aussi en acheter une neuve pour la remplacer"
+     ],
+     "answer": 5
+    },
+    {
+     "options": [
+      "道歉的次数越多越好",
+      "这些理由也许是真的",
+      "它需要很大的勇气",
+      "而不是含糊地一句带过",
+      "不要强迫对方立刻原谅你",
+      "还应该买一个新的赔给人家"
+     ],
+     "options_fr": [
+      "plus on s'excuse souvent, mieux c'est",
+      "Ces raisons sont peut-être vraies",
+      "cela demande beaucoup de courage",
+      "au lieu de passer vite dessus en restant vague",
+      "ne pas forcer l'autre à pardonner tout de suite",
+      "il faut aussi en acheter une neuve pour la remplacer"
+     ],
+     "answer": 4
+    },
+    {
+     "options": [
+      "道歉的次数越多越好",
+      "这些理由也许是真的",
+      "它需要很大的勇气",
+      "而不是含糊地一句带过",
+      "不要强迫对方立刻原谅你",
+      "还应该买一个新的赔给人家"
+     ],
+     "options_fr": [
+      "plus on s'excuse souvent, mieux c'est",
+      "Ces raisons sont peut-être vraies",
+      "cela demande beaucoup de courage",
+      "au lieu de passer vite dessus en restant vague",
+      "ne pas forcer l'autre à pardonner tout de suite",
+      "il faut aussi en acheter une neuve pour la remplacer"
+     ],
+     "answer": 2
+    }
+   ],
+   "id": "6-cloze-006",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "cloze",
+   "level": 6,
+   "text": "每年春天，成千上万只大雁从南方飞回北方，路程长达几千公里。它们飞行时总是排成\"人\"字形或者\"一\"字形，{1}？\n科学家用飞机模型做了试验，结果发现，前面的大雁扇动翅膀时，会在身后产生一股向上的气流，{2}。这样一来，整个队伍比单独飞行时能多飞百分之七十左右的距离。\n不过，领头的大雁得不到任何帮助，{3}。所以，它不会一直飞在最前面，累了就退到队伍后边，由另一只接替它的位置。\n如果有一只大雁生病或者受伤了，{4}，直到它恢复健康或者死去，然后再一起追赶前面的队伍。\n看着天上的大雁，我们不难明白一个道理：{5}。在漫长的旅途中，懂得互相帮助、轮流承担，才能到达最远的目的地。",
+   "fr": "Chaque printemps, des milliers d'oies sauvages reviennent du sud vers le nord, un voyage de plusieurs milliers de kilomètres. Elles volent toujours en V ou en ligne ; pourquoi donc ? Des scientifiques ont fait des essais avec des maquettes d'avion : en battant des ailes, l'oie de devant crée derrière elle un courant d'air ascendant, et celle de derrière économise beaucoup de forces. Ainsi, le groupe peut parcourir environ 70 % de distance de plus qu'une oie seule. Mais l'oie de tête ne reçoit aucune aide, c'est donc elle qui se fatigue le plus vite. Elle ne reste donc pas toujours devant : fatiguée, elle recule à l'arrière et une autre prend sa place. Si une oie est malade ou blessée, deux compagnes restent pour s'en occuper, jusqu'à ce qu'elle guérisse ou meure, puis elles repartent ensemble rattraper le groupe. En regardant les oies dans le ciel, on comprend aisément une chose : la force d'un seul est limitée. Dans un long voyage, c'est en s'entraidant et en se relayant qu'on atteint les buts les plus lointains.",
+   "kind": "sentences",
+   "items": [
+    {
+     "options": [
+      "因此也最容易疲劳",
+      "这究竟是为什么呢",
+      "就会有两只同伴留下来照顾它",
+      "大雁冬天喜欢吃鱼",
+      "一个人的力量是有限的",
+      "后面的大雁就能省不少力气"
+     ],
+     "options_fr": [
+      "c'est donc elle qui se fatigue le plus vite",
+      "pourquoi donc",
+      "deux compagnes restent pour s'en occuper",
+      "l'hiver, les oies aiment manger du poisson",
+      "la force d'un seul est limitée",
+      "et celle de derrière économise beaucoup de forces"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "因此也最容易疲劳",
+      "这究竟是为什么呢",
+      "就会有两只同伴留下来照顾它",
+      "大雁冬天喜欢吃鱼",
+      "一个人的力量是有限的",
+      "后面的大雁就能省不少力气"
+     ],
+     "options_fr": [
+      "c'est donc elle qui se fatigue le plus vite",
+      "pourquoi donc",
+      "deux compagnes restent pour s'en occuper",
+      "l'hiver, les oies aiment manger du poisson",
+      "la force d'un seul est limitée",
+      "et celle de derrière économise beaucoup de forces"
+     ],
+     "answer": 5
+    },
+    {
+     "options": [
+      "因此也最容易疲劳",
+      "这究竟是为什么呢",
+      "就会有两只同伴留下来照顾它",
+      "大雁冬天喜欢吃鱼",
+      "一个人的力量是有限的",
+      "后面的大雁就能省不少力气"
+     ],
+     "options_fr": [
+      "c'est donc elle qui se fatigue le plus vite",
+      "pourquoi donc",
+      "deux compagnes restent pour s'en occuper",
+      "l'hiver, les oies aiment manger du poisson",
+      "la force d'un seul est limitée",
+      "et celle de derrière économise beaucoup de forces"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "因此也最容易疲劳",
+      "这究竟是为什么呢",
+      "就会有两只同伴留下来照顾它",
+      "大雁冬天喜欢吃鱼",
+      "一个人的力量是有限的",
+      "后面的大雁就能省不少力气"
+     ],
+     "options_fr": [
+      "c'est donc elle qui se fatigue le plus vite",
+      "pourquoi donc",
+      "deux compagnes restent pour s'en occuper",
+      "l'hiver, les oies aiment manger du poisson",
+      "la force d'un seul est limitée",
+      "et celle de derrière économise beaucoup de forces"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "因此也最容易疲劳",
+      "这究竟是为什么呢",
+      "就会有两只同伴留下来照顾它",
+      "大雁冬天喜欢吃鱼",
+      "一个人的力量是有限的",
+      "后面的大雁就能省不少力气"
+     ],
+     "options_fr": [
+      "c'est donc elle qui se fatigue le plus vite",
+      "pourquoi donc",
+      "deux compagnes restent pour s'en occuper",
+      "l'hiver, les oies aiment manger du poisson",
+      "la force d'un seul est limitée",
+      "et celle de derrière économise beaucoup de forces"
+     ],
+     "answer": 4
+    }
+   ],
+   "id": "6-cloze-007",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "南方的一座城市里，有一条\"会说话\"的小街。街道两边的墙上，画的不是广告，而是老居民的故事：理发师傅用了四十年的剪刀，裁缝阿姨的第一台缝纫机，还有孩子们放学以后玩的跳房子。\n五年前，这条街差点儿被拆掉。房子太旧，年轻人都搬走了，只剩下二十几户老人。一位学建筑的大学生为了写论文来到这里，住了三个月，却舍不得走了。她发现，这里的每一扇门后面都藏着一段历史，于是她挨家挨户地聊天，把听来的故事画在了墙上。\n照片传到网上以后，参观的人一下子多了起来。有人建议把老房子改成酒吧和商店，她却没有答应。她组织居民开会，大家约定：一楼可以开小店，但是必须由本地居民自己经营；晚上九点以后不许大声说话；墙上的画，只能讲这条街上真实发生过的事。\n现在，理发师傅又重新开张了，裁缝阿姨收了两个徒弟。有的年轻人也搬了回来。大学生说，保护一条老街，不是把它变成博物馆，而是让人们愿意继续在这里生活下去。",
+   "fr": "Dans une ville du Sud, il y a une petite rue « qui parle ». Sur les murs, pas de publicités, mais les histoires des anciens habitants : les ciseaux que le coiffeur utilise depuis quarante ans, la première machine à coudre de la couturière, la marelle à laquelle jouaient les enfants après l'école. Il y a cinq ans, cette rue a failli être démolie. Les maisons étaient trop vieilles, les jeunes étaient partis, il ne restait qu'une vingtaine de foyers âgés. Une étudiante en architecture, venue pour son mémoire, y a vécu trois mois et n'a plus voulu repartir. Elle a découvert que chaque porte cachait un morceau d'histoire ; elle a bavardé de maison en maison et peint sur les murs les récits entendus. Une fois les photos sur internet, les visiteurs ont afflué. On a proposé de transformer les vieilles maisons en bars et en boutiques ; elle a refusé. Elle a réuni les habitants et tous se sont mis d'accord : on peut ouvrir un petit commerce au rez-de-chaussée, mais il doit être tenu par les gens du quartier ; pas de bruit après neuf heures du soir ; les peintures ne racontent que ce qui s'est vraiment passé dans la rue. Aujourd'hui, le coiffeur a rouvert, la couturière a deux apprentis, et des jeunes sont même revenus. Protéger une vieille rue, dit l'étudiante, ce n'est pas en faire un musée, c'est donner envie aux gens de continuer à y vivre.",
+   "items": [
+    {
+     "question": "小街墙上画的是什么？",
+     "question_fr": "Que représentent les peintures de la rue ?",
+     "options": [
+      "城市的地图",
+      "名人的照片",
+      "商店的广告",
+      "老居民的故事"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "大学生当初为什么来到这里？",
+     "question_fr": "Pourquoi l'étudiante est-elle d'abord venue ici ?",
+     "options": [
+      "来看望亲戚",
+      "为了写论文",
+      "因为房租便宜",
+      "为了开酒吧"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "居民们约定了什么？",
+     "question_fr": "Sur quoi les habitants se sont-ils mis d'accord ?",
+     "options": [
+      "游客不能拍照",
+      "小店由本地居民自己经营",
+      "晚上不许出门",
+      "老房子都改成商店"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "大学生认为应该怎样保护老街？",
+     "question_fr": "Comment faut-il protéger une vieille rue, selon l'étudiante ?",
+     "options": [
+      "不让游客进来",
+      "全部重新建造",
+      "让人们愿意继续在这里生活",
+      "把它变成博物馆"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "6-read_passage-001",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "你在超市里有没有注意过，牛奶总是放在最里面的角落？这并不是偶然。牛奶是许多家庭每天都要买的东西，放得越远，顾客经过的货架就越多，顺手买下其他商品的可能性也就越大。\n超市里类似的安排还有很多。比如，与成人视线一样高的位置，放的往往是利润最高的商品，而便宜的则放在最下面，要弯腰才能看到。孩子喜欢的糖果和玩具，则正好放在孩子伸手就能拿到的地方。收银台旁边总是摆着口香糖和小零食，因为人们排队时无事可做，最容易一时冲动。\n音乐也有讲究。研究表明，播放节奏较慢的音乐时，顾客走得慢，停留的时间更长，花的钱也比平时多出三成左右。相反，在用餐高峰时间，快餐店会播放节奏快的音乐，好让客人快点儿吃完离开。\n那么，怎样才能不多花钱呢？方法其实很简单：出门前列一张购物单，不要饿着肚子去，拿篮子而不推车。只要做到这三点，你就能省下不少钱。",
+   "fr": "As-tu remarqué qu'au supermarché, le lait est toujours dans le coin le plus reculé ? Ce n'est pas un hasard. Beaucoup de familles en achètent chaque jour : plus il est loin, plus les clients passent devant de rayons, et plus ils risquent de prendre autre chose au passage. Il y a bien d'autres dispositions du même genre. À hauteur des yeux d'un adulte se trouvent souvent les produits qui rapportent le plus, les moins chers étant tout en bas, visibles seulement en se penchant. Les bonbons et les jouets, eux, sont juste à portée de main des enfants. Près des caisses, il y a toujours des chewing-gums et des petits en-cas, car dans la file, on n'a rien à faire et on cède facilement à l'impulsion. La musique aussi est étudiée. Des recherches montrent qu'avec une musique lente, les clients marchent moins vite, restent plus longtemps et dépensent environ 30 % de plus. À l'inverse, aux heures de pointe, les fast-foods passent une musique rapide pour que les clients finissent vite et s'en aillent. Comment ne pas trop dépenser ? C'est simple : faire une liste avant de partir, ne pas y aller le ventre vide, prendre un panier plutôt qu'un chariot. Avec ces trois règles, on économise beaucoup.",
+   "items": [
+    {
+     "question": "牛奶为什么放在超市最里面？",
+     "question_fr": "Pourquoi le lait est-il au fond du magasin ?",
+     "options": [
+      "那里的温度最低",
+      "买牛奶的人很少",
+      "方便工作人员搬运",
+      "让顾客经过更多的货架"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "与成人视线一样高的位置放着什么商品？",
+     "question_fr": "Que trouve-t-on à hauteur des yeux d'un adulte ?",
+     "options": [
+      "孩子喜欢的",
+      "快要过期的",
+      "利润最高的",
+      "最便宜的"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "播放慢节奏的音乐会使顾客怎么样？",
+     "question_fr": "Quel est l'effet d'une musique lente sur les clients ?",
+     "options": [
+      "很快离开",
+      "停留更久，花钱更多",
+      "不愿意排队",
+      "心情不好"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "下列哪项是作者建议的省钱方法？",
+     "question_fr": "Quel conseil l'auteur donne-t-il pour économiser ?",
+     "options": [
+      "出门前写好购物单",
+      "饿的时候去",
+      "推一辆大车",
+      "跟孩子一起去"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "6-read_passage-002",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "明朝有一位医生叫李时珍，他出生在一个医生家庭。那时候，医生的社会地位不高，父亲希望他参加考试，将来做官。可是他一连考了三次都没有通过，于是下定决心学医。\n在给人看病的过程中，李时珍发现，古代的医书虽然内容丰富，却有不少错误，有的把两种不同的植物说成一种，有的把有毒的药说成可以长期服用。他想，医书上的一个错误，就可能害死一个病人。从三十五岁起，他开始重新编写一部完整的药书。\n为了弄清每一种药的真实情况，他带着学生走遍了大半个中国。他向农民、渔民、猎人请教，亲自爬上高山采药，有时还冒着危险亲口品尝。有一次，为了了解一种花能不能让人失去知觉，他喝下了用这种花泡的酒，结果真的昏了过去。\n二十七年以后，这部书终于完成了，全书近两百万字，记录了一千八百多种药物，还配有一千多幅图。这就是著名的《本草纲目》。遗憾的是，书正式出版的时候，李时珍已经去世了。后来，这部书被翻译成多种文字，直到今天仍然有很高的价值。",
+   "fr": "Sous les Ming vécut un médecin, Li Shizhen, né dans une famille de médecins. À l'époque, leur position sociale était modeste, et son père voulait qu'il passe les examens pour devenir fonctionnaire. Mais il échoua trois fois de suite et décida d'étudier la médecine. En soignant les gens, Li Shizhen s'aperçut que les livres anciens, bien que riches, contenaient beaucoup d'erreurs : certains confondaient deux plantes, d'autres disaient qu'on pouvait prendre longtemps des remèdes en fait toxiques. Une seule erreur, se dit-il, peut tuer un malade. À trente-cinq ans, il se mit à réécrire un traité complet des remèdes. Pour vérifier chaque remède, il parcourut avec ses élèves plus de la moitié de la Chine. Il interrogea paysans, pêcheurs et chasseurs, grimpa lui-même en montagne pour cueillir des plantes, et en goûta parfois au péril de sa vie. Un jour, pour savoir si une fleur pouvait faire perdre connaissance, il but un alcool où elle avait macéré, et s'évanouit pour de bon. Vingt-sept ans plus tard, le livre fut enfin achevé : près de deux millions de caractères, plus de mille huit cents remèdes, plus de mille illustrations. C'est le célèbre Compendium de matière médicale. Hélas, à sa parution officielle, Li Shizhen était déjà mort. Traduit depuis en de nombreuses langues, l'ouvrage garde encore aujourd'hui une grande valeur.",
+   "items": [
+    {
+     "question": "李时珍的父亲希望他做什么？",
+     "question_fr": "Que voulait le père de Li Shizhen ?",
+     "options": [
+      "当医生",
+      "种植药材",
+      "去旅行",
+      "考试做官"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "李时珍为什么要重新编写药书？",
+     "question_fr": "Pourquoi Li Shizhen réécrit-il un traité des remèdes ?",
+     "options": [
+      "皇帝要求他写",
+      "古代没有医书",
+      "古代医书有不少错误",
+      "为了赚更多的钱"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "他喝花泡的酒是为了什么？",
+     "question_fr": "Pourquoi boit-il l'alcool où a macéré la fleur ?",
+     "options": [
+      "了解这种花的作用",
+      "庆祝书写完了",
+      "治自己的病",
+      "让自己睡得更好"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "关于《本草纲目》，下列哪项正确？",
+     "question_fr": "Que peut-on dire du Compendium ?",
+     "options": [
+      "现在已经没有价值了",
+      "只用了三年就写完了",
+      "出版时作者已经去世",
+      "没有任何图画"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "6-read_passage-003",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "随着生活水平的提高，养宠物的人越来越多。可是，有一种\"宠物\"既不用喂，也不会生病，更不会把家里弄乱，那就是最近流行起来的\"人工智能宠物\"。它们外表像毛茸茸的小动物，能听懂主人的话，还会根据主人的语气做出不同的反应。\n购买这种宠物的，不仅有孩子，更多的是独自在大城市工作的年轻人。二十八岁的小周说，每天加班到深夜回到家，听见它发出高兴的叫声，一天的疲劳就减轻了一半。她也想过养一只真正的猫，但是工作太忙，经常出差，怕照顾不好它。\n对于这种现象，专家的看法并不一致。有人认为，它能够缓解孤独，尤其适合老人和病人；也有人担心，机器永远不会生气，也不会提出要求，习惯了这种\"完美\"的关系，人们可能会越来越不愿意面对真实的、有矛盾的人际关系。\n小周对此倒看得很开。她说，自己清楚地知道它是一台机器，就像知道电影里的故事是假的一样，但这并不妨碍她被感动。不过，她也给自己定了一个规矩：每个周末，至少要跟一个真正的朋友见面。",
+   "fr": "Avec l'amélioration du niveau de vie, de plus en plus de gens ont un animal de compagnie. Mais il existe un « animal » qu'on n'a pas besoin de nourrir, qui ne tombe pas malade et ne met pas la maison en désordre : l'« animal à intelligence artificielle », devenu récemment à la mode. Il ressemble à une petite bête toute duveteuse, comprend ce que dit son maître et réagit selon le ton de sa voix. Ceux qui en achètent ne sont pas seulement des enfants : ce sont surtout de jeunes gens qui travaillent seuls dans les grandes villes. Xiao Zhou, vingt-huit ans, raconte qu'en rentrant tard après des heures supplémentaires, il lui suffit d'entendre son petit cri joyeux pour que la moitié de sa fatigue s'envole. Elle a pensé à prendre un vrai chat, mais elle est trop occupée, voyage souvent pour le travail et craint de mal s'en occuper. Les avis des experts divergent. Pour les uns, il soulage la solitude, surtout celle des personnes âgées et des malades ; d'autres craignent qu'une machine qui ne se fâche jamais et ne demande rien n'habitue les gens à une relation « parfaite », et qu'ils aient de moins en moins envie d'affronter les relations réelles, avec leurs conflits. Xiao Zhou, elle, prend la chose avec philosophie. Elle sait très bien que c'est une machine, dit-elle, comme on sait que l'histoire d'un film est inventée, ce qui n'empêche pas d'être ému. Elle s'est tout de même fixé une règle : chaque week-end, voir au moins un véritable ami.",
+   "items": [
+    {
+     "question": "人工智能宠物有什么特点？",
+     "question_fr": "Quelle est la particularité de l'animal à intelligence artificielle ?",
+     "options": [
+      "容易生病",
+      "会把家里弄乱",
+      "需要每天喂",
+      "能对主人的语气做出反应"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "小周为什么没有养真正的猫？",
+     "question_fr": "Pourquoi Xiao Zhou n'a-t-elle pas de vrai chat ?",
+     "options": [
+      "不喜欢动物",
+      "房东不同意",
+      "怕没时间照顾好它",
+      "猫的价格太贵"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "有些专家担心什么？",
+     "question_fr": "Que craignent certains experts ?",
+     "options": [
+      "机器的价格会上涨",
+      "老人学不会使用",
+      "机器会伤害主人",
+      "人们不愿面对真实的人际关系"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "小周给自己定了什么规矩？",
+     "question_fr": "Quelle règle Xiao Zhou s'est-elle fixée ?",
+     "options": [
+      "周末至少见一个朋友",
+      "每天早点儿睡觉",
+      "每个月换一个新宠物",
+      "周末不看手机"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "6-read_passage-004",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "\"茶马古道\"并不是一条路，而是中国西南地区许多条山路的总称。一千多年以前，高原上的人们主要吃牛羊肉，喝奶，缺少蔬菜，茶叶便成了他们生活中不可缺少的东西，当地甚至有\"宁可三日无粮，不可一日无茶\"的说法。可是，高原不产茶。另一方面，内地需要大量的好马。于是，用茶换马的贸易就这样开始了。\n这些山路极其难走。有的地方一边是高山，一边是深谷，只能容一匹马通过。运茶的队伍叫\"马帮\"，走一趟往往要半年。领头的马脖子上挂着铃铛，一是为了提醒对面来的人让路，二是为了吓走野兽。\n也有不少人买不起马，只能自己背茶。一个成年人要背一百多斤，走几步就得停下来休息。他们不敢把茶放下，因为放下就很难再背起来，所以用一根木棍撑在背后，站着休息。时间长了，石头路上留下了一个个小洞，至今还能看到。\n二十世纪中期，公路修通以后，马帮渐渐消失了。如今，古道成了徒步爱好者喜欢的路线。走在上面，看着那些小洞，人们仿佛还能听见当年的铃声。",
+   "fr": "L'« ancienne route du thé et des chevaux » n'est pas une route, mais le nom donné à de nombreux chemins de montagne du sud-ouest de la Chine. Il y a plus de mille ans, les habitants des hauts plateaux se nourrissaient surtout de viande de bœuf et de mouton et de lait, et manquaient de légumes ; le thé leur était donc devenu indispensable. On disait même là-bas : « Plutôt trois jours sans grain qu'un jour sans thé. » Or le plateau ne produit pas de thé. De son côté, l'intérieur du pays avait besoin de beaucoup de bons chevaux. Ainsi naquit l'échange du thé contre les chevaux. Ces chemins étaient extrêmement difficiles. Par endroits, entre la montagne d'un côté et le ravin de l'autre, il n'y avait place que pour un cheval. Les convois de thé s'appelaient « caravanes de chevaux » ; un voyage durait souvent six mois. Le cheval de tête portait un grelot au cou, d'abord pour prévenir ceux qui venaient en face de céder le passage, ensuite pour faire fuir les bêtes sauvages. Beaucoup de gens, trop pauvres pour un cheval, portaient eux-mêmes le thé. Un adulte portait plus de cinquante kilos et devait s'arrêter tous les quelques pas. Ils n'osaient pas poser leur charge, trop difficile à remettre sur le dos : ils la calaient sur un bâton et se reposaient debout. À la longue, ces bâtons ont creusé dans les pierres du chemin de petits trous que l'on voit encore. Au milieu du XXe siècle, avec l'ouverture des routes, les caravanes ont peu à peu disparu. Aujourd'hui, l'ancienne route est appréciée des randonneurs. En y marchant, devant ces petits trous, on croit encore entendre les grelots d'autrefois.",
+   "items": [
+    {
+     "question": "高原上的人为什么离不开茶？",
+     "question_fr": "Pourquoi les habitants du plateau ne pouvaient-ils se passer de thé ?",
+     "options": [
+      "没有水喝",
+      "茶叶非常便宜",
+      "天气太热",
+      "吃的蔬菜很少"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "领头的马为什么挂着铃铛？",
+     "question_fr": "Pourquoi le cheval de tête porte-t-il un grelot ?",
+     "options": [
+      "提醒对面的人让路",
+      "为了好看",
+      "让马走得更快",
+      "方便计算时间"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "石头路上的小洞是怎么来的？",
+     "question_fr": "D'où viennent les petits trous dans les pierres ?",
+     "options": [
+      "下雨造成的",
+      "修路时挖的",
+      "马走路留下的",
+      "休息时用木棍撑出来的"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "马帮为什么消失了？",
+     "question_fr": "Pourquoi les caravanes ont-elles disparu ?",
+     "options": [
+      "公路修通了",
+      "人们不再喝茶",
+      "马越来越少",
+      "高原上开始种茶"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "6-read_passage-005",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "\"拖延\"几乎是每个人都有的毛病。明明知道报告明天要交，却先去整理书桌，再看几段视频，一直到晚上十一点才打开电脑。许多人把这归结为\"懒\"，心理学家却不这么看。他们认为，拖延的根源往往不是懒，而是害怕：怕做不好，怕被批评，怕结果证明自己能力不足。\n换句话说，人们逃避的不是任务本身，而是任务带来的坏情绪。看视频能让人暂时忘掉这种情绪，可是时间过去了，压力反而更大，于是就更想逃避，形成了恶性循环。\n那么，怎样打破这个循环呢？一个有效的办法是\"五分钟法\"：告诉自己只做五分钟，五分钟以后可以停下来。因为目标很小，大脑就不会感到害怕；而一旦开始了，大多数人都会继续做下去。另一个办法是把大任务分成小步骤。\"写论文\"听起来很可怕，\"找三篇资料\"就容易多了。\n最后，不要过分责备自己。一项对大学生的研究发现，那些因为拖延而原谅了自己的学生，下一次考试前反而更早开始复习。对自己宽容一点儿，才有力气重新出发。",
+   "fr": "« Remettre à plus tard » : presque tout le monde a ce défaut. On sait très bien que le rapport est à rendre demain, mais on range d'abord son bureau, on regarde quelques vidéos, et on n'ouvre l'ordinateur qu'à onze heures du soir. Beaucoup y voient de la paresse ; les psychologues ne sont pas de cet avis. Pour eux, l'origine est souvent non la paresse mais la peur : peur de mal faire, d'être critiqué, que le résultat prouve qu'on n'est pas à la hauteur. Autrement dit, ce que l'on fuit n'est pas la tâche elle-même, mais l'émotion désagréable qu'elle provoque. Regarder des vidéos fait oublier un moment cette émotion, mais le temps passe, la pression augmente, on a encore plus envie de fuir : c'est un cercle vicieux. Comment le briser ? Un moyen efficace est la « règle des cinq minutes » : se dire qu'on ne travaillera que cinq minutes et qu'on pourra ensuite s'arrêter. L'objectif étant petit, le cerveau n'a pas peur ; et une fois lancés, la plupart des gens continuent. Un autre moyen est de découper une grande tâche en petites étapes. « Écrire un mémoire » fait peur ; « trouver trois documents », beaucoup moins. Enfin, il ne faut pas trop se blâmer. Une étude menée auprès d'étudiants a montré que ceux qui s'étaient pardonné d'avoir traîné commençaient plus tôt leurs révisions pour l'examen suivant. Un peu d'indulgence envers soi-même donne la force de repartir.",
+   "items": [
+    {
+     "question": "心理学家认为拖延的主要原因是什么？",
+     "question_fr": "Quelle est, selon les psychologues, la cause principale ?",
+     "options": [
+      "身体太累",
+      "害怕做不好",
+      "没有时间",
+      "工作太简单"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "看视频会带来什么结果？",
+     "question_fr": "Quel est le résultat de regarder des vidéos ?",
+     "options": [
+      "学到很多知识",
+      "睡得更好",
+      "任务很快完成",
+      "压力变得更大"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "\"五分钟法\"为什么有效？",
+     "question_fr": "Pourquoi la « règle des cinq minutes » est-elle efficace ?",
+     "options": [
+      "别人会来帮忙",
+      "可以得到奖励",
+      "五分钟就能做完",
+      "目标小，不会让人害怕"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "对大学生的研究说明了什么？",
+     "question_fr": "Que montre l'étude sur les étudiants ?",
+     "options": [
+      "考试前不用复习",
+      "原谅自己有助于改变",
+      "拖延对成绩没有影响",
+      "批评越多进步越快"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "6-read_passage-006",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "在很多人的印象里，图书管理员的工作就是把书放回书架。可是，在丹麦的一座图书馆里，你能借到的不是书，而是\"人\"。这里的每一本\"真人书\"都有一个书名，比如\"失明的摄影师\"\"曾经的囚犯\"\"单身爸爸\"。读者可以选一本，面对面地聊三十分钟，问任何想问的问题。\n这个主意最早来自几个年轻人。二〇〇〇年，他们的一位朋友在街上被人打伤，他们因此开始思考：人与人之间的偏见，到底是从哪里来的？他们发现，人们往往害怕自己不了解的人。那么，如果给大家一个坐下来谈话的机会，情况会不会不同？\n活动的规则很简单：读者要尊重\"书\"，\"书\"也有权利不回答某些问题。\"书\"不拿任何报酬，他们愿意把自己的经历说出来，只是希望被理解。一位读者说，他原来很怕坐过牢的人，可是聊完以后才发现，对方和自己一样，最担心的是孩子的学习。\n如今，这种\"真人图书馆\"已经走进了几十个国家，中国的不少城市也举办过类似的活动。有人说得好：不要只看封面，就决定一本书值不值得读。",
+   "fr": "Pour beaucoup, le travail d'un bibliothécaire consiste à remettre les livres sur les étagères. Mais dans une bibliothèque du Danemark, ce qu'on emprunte, ce ne sont pas des livres, ce sont des « personnes ». Chaque « livre vivant » a un titre, par exemple « Le photographe aveugle », « Un ancien prisonnier », « Un père célibataire ». Le lecteur en choisit un, et peut discuter avec lui face à face pendant trente minutes en posant toutes les questions qu'il veut. L'idée vient de quelques jeunes. En 2000, un de leurs amis avait été agressé dans la rue ; ils se sont alors demandé d'où viennent les préjugés entre les gens. Ils ont constaté qu'on a souvent peur de ceux qu'on ne connaît pas. Et si l'on donnait à chacun l'occasion de s'asseoir pour parler, les choses changeraient-elles ? Les règles sont simples : le lecteur doit respecter le « livre », et celui-ci a le droit de ne pas répondre à certaines questions. Les « livres » ne sont pas payés ; s'ils acceptent de raconter leur vie, c'est seulement dans l'espoir d'être compris. Un lecteur raconte qu'il avait très peur des anciens détenus ; après la discussion, il a découvert que l'autre, comme lui, s'inquiétait surtout des études de ses enfants. Aujourd'hui, ces « bibliothèques vivantes » existent dans des dizaines de pays, et bien des villes chinoises ont organisé des activités semblables. Comme on dit justement : ne décidez pas qu'un livre mérite d'être lu d'après sa seule couverture.",
+   "items": [
+    {
+     "question": "在这座图书馆里，读者可以做什么？",
+     "question_fr": "Que peut-on faire dans cette bibliothèque ?",
+     "options": [
+      "帮忙整理书架",
+      "跟\"真人书\"聊天",
+      "学习摄影",
+      "免费拿走书"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "这个主意是怎么产生的？",
+     "question_fr": "Comment l'idée est-elle née ?",
+     "options": [
+      "政府提出了要求",
+      "一位作家的建议",
+      "图书馆的书太少",
+      "朋友被打伤引起了思考"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "关于活动的规则，下列哪项正确？",
+     "question_fr": "Que disent les règles ?",
+     "options": [
+      "\"书\"可以得到报酬",
+      "\"书\"可以拒绝回答问题",
+      "每次能聊三个小时",
+      "读者不能提问"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "最后一句话是什么意思？",
+     "question_fr": "Que veut dire la dernière phrase ?",
+     "options": [
+      "买书以前要先看封面",
+      "封面漂亮的书更好看",
+      "不要只凭外表判断别人",
+      "读书比聊天更有用"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "6-read_passage-007",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "二十四节气是中国古人根据太阳的位置总结出来的一套时间制度。它把一年分成二十四段，每段大约十五天，每个节气的名字都非常形象：\"惊蛰\"是说春雷响了，把藏在地下睡觉的虫子惊醒了；\"白露\"是说天气转凉，草叶上出现了白色的露水。\n对农民来说，节气就是一张工作表，什么时候播种，什么时候收获，都离不开它。有一句老话说：\"清明前后，种瓜种豆。\"直到今天，不少农民仍然按照节气来安排农活。\n节气也影响着人们的饮食。立春要吃春饼，冬至北方人吃饺子，南方人吃汤圆。中医认为，人的身体应该随着季节的变化而调整，春天宜早起，冬天宜早睡。\n二〇一六年，二十四节气被联合国列入人类非物质文化遗产名录。有趣的是，生活在城市里的年轻人虽然不种地，却重新对它产生了兴趣。有设计师为每个节气画了一张手机壁纸，发布以后，下载量超过了一千万次。一位网友留言说：\"以前觉得每天都一样，现在才发现，每隔十五天，风和阳光都不一样。\"",
+   "fr": "Les vingt-quatre périodes solaires sont un système du temps que les anciens Chinois ont établi d'après la position du soleil. Il divise l'année en vingt-quatre parties d'environ quinze jours, aux noms très imagés : « Réveil des insectes » dit que le tonnerre du printemps tire de leur sommeil les insectes cachés sous terre ; « Rosée blanche », que le temps fraîchit et qu'une rosée blanche apparaît sur l'herbe. Pour les paysans, c'est un calendrier de travail : quand semer, quand récolter, tout en dépend. Un vieux dicton dit : « Autour de Qingming, plante courges et haricots. » Aujourd'hui encore, beaucoup organisent ainsi les travaux des champs. Ces périodes influencent aussi l'alimentation. À Lichun, on mange des crêpes de printemps ; au solstice d'hiver, des raviolis dans le Nord et des boulettes de riz gluant dans le Sud. La médecine chinoise considère que le corps doit s'adapter aux saisons : se lever tôt au printemps, se coucher tôt en hiver. En 2016, l'ONU a inscrit les vingt-quatre périodes solaires au patrimoine culturel immatériel de l'humanité. Chose amusante, les jeunes citadins, qui ne cultivent pourtant rien, s'y intéressent de nouveau. Un designer a dessiné un fond d'écran pour chacune : ils ont été téléchargés plus de dix millions de fois. Un internaute a écrit : « Avant, tous les jours me semblaient pareils ; je découvre maintenant que tous les quinze jours, le vent et la lumière changent. »",
+   "items": [
+    {
+     "question": "二十四节气是根据什么总结出来的？",
+     "question_fr": "D'après quoi les périodes solaires ont-elles été établies ?",
+     "options": [
+      "太阳的位置",
+      "皇帝的命令",
+      "动物的活动",
+      "月亮的大小"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "\"惊蛰\"的名字跟什么有关？",
+     "question_fr": "À quoi se rapporte le nom 惊蛰 ?",
+     "options": [
+      "草叶上的露水",
+      "第一场雪",
+      "水果成熟",
+      "春雷惊醒虫子"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "根据这篇文章，冬至时南方人吃什么？",
+     "question_fr": "D'après le texte, que mangent les gens du Sud au solstice d'hiver ?",
+     "options": [
+      "饺子",
+      "春饼",
+      "汤圆",
+      "面条"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "那位网友的话说明了什么？",
+     "question_fr": "Que montre le message de l'internaute ?",
+     "options": [
+      "节气让他注意到生活的变化",
+      "他想回农村种地",
+      "他觉得每天都很无聊",
+      "他不相信节气"
+     ],
+     "options_fr": [],
+     "answer": 0
+    }
+   ],
+   "id": "6-read_passage-008",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "周末去哪儿玩儿？越来越多的城里人选择去郊区\"当农民\"。他们租下一小块地，自己种菜，这种农场被称为\"市民农园\"。一块三十平方米的地，一年的租金大约是一千五百元，农场提供工具、种子和技术指导，平时没空儿来的人，还可以请农场的工作人员代为浇水。\n李女士三年前租了一块地。刚开始她什么都不懂，把草当成菜，把菜苗全拔掉了，闹了不少笑话。第一年的收获算下来，每斤西红柿的成本高达四十块钱，比超市里贵了好几倍。可是她说，这笔账不能这么算。儿子以前从来不吃青菜，自从亲手种了以后，每顿都抢着吃；丈夫以前周末总是抱着手机，如今也愿意出来活动了。最让她高兴的是，她还认识了一群\"菜友\"，谁家的黄瓜熟了，就会给大家分一些。\n当然，也有人坚持不下去。农场负责人介绍，每年大约有三成的客户到了夏天就不再来了，因为天气太热，草又长得太快。他总是提醒新客户：种地不像网上的照片那么浪漫，请先想好了再签合同。",
+   "fr": "Où aller le week-end ? De plus en plus de citadins choisissent d'aller « faire le paysan » en banlieue. Ils louent un petit bout de terrain et y cultivent leurs légumes : ce sont les « jardins citoyens ». Une parcelle de trente mètres carrés coûte environ mille cinq cents yuans par an ; la ferme fournit outils, graines et conseils, et ceux qui n'ont pas le temps de venir peuvent demander au personnel d'arroser à leur place. Mme Li a loué une parcelle il y a trois ans. Au début, elle n'y connaissait rien : prenant les herbes pour des légumes, elle a arraché tous les plants, on en a bien ri. La première année, tous comptes faits, la livre de tomates lui revenait à quarante yuans, plusieurs fois plus cher qu'au supermarché. Mais selon elle, il ne faut pas compter ainsi. Son fils, qui ne mangeait jamais de légumes verts, se jette dessus à chaque repas depuis qu'il en cultive ; son mari, qui passait ses week-ends sur son téléphone, sort maintenant volontiers. Ce qui lui plaît le plus, c'est d'avoir rencontré des « amis de potager » : quand les concombres de l'un sont mûrs, tout le monde en a. Bien sûr, certains abandonnent. D'après le responsable, environ 30 % des clients ne viennent plus dès l'été, car il fait trop chaud et l'herbe pousse trop vite. Il prévient toujours les nouveaux : cultiver n'est pas aussi romantique que sur les photos d'internet, réfléchissez bien avant de signer.",
+   "items": [
+    {
+     "question": "没时间来的客户可以怎么办？",
+     "question_fr": "Que peuvent faire les clients qui n'ont pas le temps ?",
+     "options": [
+      "请工作人员帮忙浇水",
+      "在家里种菜",
+      "每年少交一半的钱",
+      "把地还给农场"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "第一年李女士种的西红柿怎么样？",
+     "question_fr": "Que sait-on des tomates de Mme Li la première année ?",
+     "options": [
+      "卖了很多钱",
+      "成本比超市的价格高",
+      "味道非常酸",
+      "全部送给了邻居"
+     ],
+     "options_fr": [],
+     "answer": 1
+    },
+    {
+     "question": "种菜给李女士的家人带来了什么变化？",
+     "question_fr": "Qu'est-ce que le potager a changé dans la famille ?",
+     "options": [
+      "儿子开始爱吃青菜",
+      "丈夫更爱看手机了",
+      "一家人搬到了郊区",
+      "儿子想当农民"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "农场负责人想提醒新客户什么？",
+     "question_fr": "De quoi le responsable prévient-il les nouveaux clients ?",
+     "options": [
+      "夏天是最好的季节",
+      "要多带孩子来",
+      "种地没有想象的那么轻松",
+      "合同可以随时取消"
+     ],
+     "options_fr": [],
+     "answer": 2
+    }
+   ],
+   "id": "6-read_passage-009",
+   "versions": [
+    "3.0"
+   ]
+  },
+  {
+   "type": "read_passage",
+   "level": 6,
+   "text": "世界上使用人数最多的符号，也许不是哪个国家的文字，而是手机里的表情符号。据统计，全球每天发送的表情超过一百亿个。一张小小的笑脸，真的能代替语言吗？\n语言学家认为，表情符号更像说话时的手势和语气。同样是\"好的\"两个字，后面加上一个笑脸，就显得热情；什么都不加，有时反而让人觉得冷淡。在看不见对方脸的网络上，它们弥补了文字的不足。\n然而，同一个表情，在不同的人眼里可能有完全不同的含义。一项调查发现，对于那个微笑的黄脸，五十岁以上的人大多认为它表示友好，而许多年轻人却觉得它表示\"我不想跟你说话了\"。有一位经理就因为常常给新员工发这个表情，被误会了好几个月。不同的文化之间，差别就更大了。竖起大拇指在很多地方表示称赞，在个别国家却是不礼貌的动作。\n所以，在给不熟悉的人发表情之前，最好先想一想：对方会怎么理解？重要的事情，还是用文字清清楚楚地写出来比较可靠。",
+   "fr": "Les signes les plus utilisés au monde ne sont peut-être pas ceux d'une écriture nationale, mais les émojis de nos téléphones. D'après les statistiques, plus de dix milliards sont envoyés chaque jour. Un petit visage souriant peut-il vraiment remplacer la langue ? Pour les linguistes, les émojis ressemblent plutôt aux gestes et au ton de la conversation. Un simple « d'accord » suivi d'un sourire paraît chaleureux ; sans rien, il semble parfois froid. En ligne, où l'on ne voit pas le visage de l'autre, ils comblent les lacunes de l'écrit. Mais un même émoji peut avoir des sens tout à fait différents selon les gens. Une enquête a montré que pour le petit visage jaune qui sourit, la plupart des plus de cinquante ans y voient de l'amitié, tandis que beaucoup de jeunes comprennent « je n'ai plus envie de te parler ». Un directeur, qui l'envoyait souvent à ses nouveaux employés, a ainsi été mal compris pendant des mois. D'une culture à l'autre, l'écart est encore plus grand : le pouce levé exprime l'approbation dans bien des endroits, mais c'est un geste impoli dans quelques pays. Avant d'envoyer un émoji à quelqu'un qu'on connaît peu, mieux vaut donc se demander comment il le comprendra. Pour les choses importantes, il est plus sûr de les écrire clairement avec des mots.",
+   "items": [
+    {
+     "question": "语言学家认为表情符号像什么？",
+     "question_fr": "À quoi les linguistes comparent-ils les émojis ?",
+     "options": [
+      "说话时的手势和语气",
+      "孩子的图画",
+      "古代的文字",
+      "一种外语"
+     ],
+     "options_fr": [],
+     "answer": 0
+    },
+    {
+     "question": "很多年轻人怎么理解那个微笑的黄脸？",
+     "question_fr": "Comment beaucoup de jeunes comprennent-ils le visage jaune souriant ?",
+     "options": [
+      "身体不舒服",
+      "表示感谢",
+      "非常友好",
+      "不想再聊了"
+     ],
+     "options_fr": [],
+     "answer": 3
+    },
+    {
+     "question": "那位经理遇到了什么问题？",
+     "question_fr": "Quel problème a eu le directeur ?",
+     "options": [
+      "不会发表情",
+      "手机坏了",
+      "被新员工误会了",
+      "找不到新员工"
+     ],
+     "options_fr": [],
+     "answer": 2
+    },
+    {
+     "question": "作者有什么建议？",
+     "question_fr": "Que conseille l'auteur ?",
+     "options": [
+      "不要跟年轻人聊天",
+      "重要的事情用文字写清楚",
+      "每天少看手机",
+      "多用表情代替文字"
+     ],
+     "options_fr": [],
+     "answer": 1
+    }
+   ],
+   "id": "6-read_passage-010",
+   "versions": [
     "3.0"
    ]
   }

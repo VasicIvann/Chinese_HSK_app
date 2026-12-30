@@ -69,7 +69,7 @@ GROUP_SIZES = {
 }
 # Written answers graded by Claude (no fixed answer).
 WRITTEN_TYPES = ("make_sentence", "pic_sentence", "essay")
-ESSAY_KINDS = ("topic", "words", "pictures")
+ESSAY_KINDS = ("topic", "words", "pictures", "practical", "argument")
 # A cloze blank in the sources: （1）, (2)… ; stored as {1}, {2}…
 _CLOZE_BLANK = re.compile(r"[（(]\s*(\d+)\s*[）)]")
 _FILL_BLANK = re.compile(r"[（(]\s*[）)]")
@@ -236,8 +236,18 @@ def _cloze(raw: dict[str, Any], level: int) -> dict[str, Any]:
     """A text with numbered blanks （1）（2）…, each with its own options (words or clauses)."""
     text = _chinese(raw, "text")
     numbers = [int(m) for m in _CLOZE_BLANK.findall(text)]
-    if not 2 <= len(numbers) <= 6 or numbers != list(range(1, len(numbers) + 1)):
-        raise InvalidItem("le texte doit contenir les trous （1）（2）… dans l'ordre (2 à 6)")
+    most = 10 if level >= 6 else 6
+    if not 2 <= len(numbers) <= most or numbers != list(range(1, len(numbers) + 1)):
+        raise InvalidItem(f"le texte doit contenir les trous （1）（2）… dans l'ordre (2 à {most})")
+    cloze = {"text": _CLOZE_BLANK.sub(lambda m: "{" + m.group(1) + "}", text), "fr": _text(raw, "fr")}
+    if level >= 6 and raw.get("options"):
+        # HSK 6: sentences to put back, chosen in one shared list (written in the order of the
+        # blanks) with one too many.
+        size = len(numbers) + 1
+        options = _options(raw, size)
+        options_fr = _options(raw, size, "ofr") if raw.get("ofr") else []
+        items = [{"options": options[:], "options_fr": options_fr[:], "answer": i} for i in range(len(numbers))]
+        return {**cloze, "kind": "sentences", "items": items}
     blanks = _group_range(raw, len(numbers), len(numbers))
     parsed = []
     for q in blanks:
@@ -252,7 +262,7 @@ def _cloze(raw: dict[str, Any], level: int) -> dict[str, Any]:
                 "answer": _letter(q.get("answer"), size),
             }
         )
-    return {"text": _CLOZE_BLANK.sub(lambda m: "{" + m.group(1) + "}", text), "fr": _text(raw, "fr"), "items": parsed}
+    return {**cloze, **({"kind": "words"} if level >= 6 else {}), "items": parsed}
 
 
 def _order(raw: dict[str, Any]) -> dict[str, Any]:
@@ -380,6 +390,8 @@ def normalize(raw: dict[str, Any], item_type: str, level: int) -> dict[str, Any]
             "fr": _text(raw, "fr"),
             "items": [_question(q, n) for q in _group_range(raw, 2, 4)],
         }
+        if level >= 6:  # two different parts of the paper
+            item["kind"] = "interview" if len({line["s"] for line in item["audio"]}) > 1 else "talk"
     elif item_type == "pic_sentence":
         word = _text(raw, "word")
         reference = _text(raw, "reference")
@@ -470,6 +482,14 @@ def shuffle_item(item: dict[str, Any], rng: random.Random) -> None:
         for q in item["items"]:
             q["answer"] = order.index(q["answer"])
         rng.shuffle(item["items"])
+    elif kind == "cloze" and item.get("kind") == "sentences":
+        # The same list for every blank, in the same order.
+        order = list(range(len(item["items"][0]["options"])))
+        rng.shuffle(order)
+        for q in item["items"]:
+            q["options"] = [q["options"][i] for i in order]
+            q["options_fr"] = [q["options_fr"][i] for i in order] if q.get("options_fr") else []
+            q["answer"] = order.index(q["answer"])
     elif kind in ("read_passage", "passage_group", "cloze"):
         for q in item["items"]:
             _shuffle_question(q, rng)

@@ -105,11 +105,13 @@ export type ReadMcqItem = Base & ReadQuestion & { type: "read_mcq"; text: string
 /** A longer text and two ★ questions. */
 export type ReadPassageItem = Base & { type: "read_passage"; text: string; fr: string; items: ReadQuestion[] };
 
-/** HSK 4-5: a text with numbered blanks written {1}, {2}…; options per blank (words or clauses). */
+/** HSK 4 to 6: a text with numbered blanks written {1}, {2}…; options per blank (words or clauses). */
 export type ClozeItem = Base & {
   type: "cloze";
   text: string;
   fr: string;
+  /** HSK 6: words to choose, or sentences to put back (one list of options for every blank). */
+  kind?: "words" | "sentences";
   items: { options: string[]; options_fr: string[]; answer: number }[];
 };
 /**
@@ -123,7 +125,7 @@ export type ReadingItem = ReadPicMatchItem | ReadMatchItem | WordFillItem | Read
 /** Five or more segments are scored one question per position. */
 export const orderQuestions = (item: OrderItem) => (item.segments.length >= 5 ? item.segments.length : 1);
 
-/** HSK 4-5 listening: one recording (a talk or a dialogue), two to four questions. */
+/** HSK 4 to 6, listening: one recording (a talk or a dialogue), two to four questions. */
 export type PassageGroupItem = Base & {
   type: "passage_group";
   audio: AudioLine[];
@@ -132,10 +134,10 @@ export type PassageGroupItem = Base & {
 };
 /** HSK 4-5 writing: a picture (described) and a word → write a sentence; Claude grades it. */
 export type PicSentenceItem = Base & { type: "pic_sentence"; picture: string; word: string; reference: string; fr: string };
-/** HSK 4-5 writing: a short essay, graded and corrected by Claude (free-writing correction). */
+/** HSK 4 to 6, writing: an essay, graded and corrected by Claude (free-writing correction). */
 export type EssayItem = Base & {
   type: "essay";
-  kind: "topic" | "words" | "pictures";
+  kind: "topic" | "words" | "pictures" | "practical" | "argument";
   prompt: string;
   words: string[];
   scenes: string[];

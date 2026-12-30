@@ -30,7 +30,7 @@ OUT = BACKEND / "data" / "exercises" / "structures.json"
 POINTS = BACKEND / "data" / "grammar" / "points.json"
 FIELDS = ("id", "code", "structure", "meaning", "pattern", "example")
 EN_FILE = BACKEND / "data" / "i18n" / "en" / "structures.json"
-LEVELS = (2, 3, 4, 5)
+LEVELS = (2, 3, 4, 5, 6)
 PROPER = {"北京", "上海", "中国", "烤鸭"}
 
 
@@ -67,7 +67,7 @@ def build(check_only: bool) -> int:
         seen.add(s["id"])
         point = points.get(s["code"])
         if point is None or point["level"] not in LEVELS:
-            print(f"✗ {where}: point de grammaire {s['code']} introuvable ou hors niveaux 2-5")
+            print(f"✗ {where}: point de grammaire {s['code']} introuvable ou hors niveaux 2-6")
             problems += 1
             continue
         zh, fr = s["example"]

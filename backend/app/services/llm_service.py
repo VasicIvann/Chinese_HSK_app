@@ -33,9 +33,10 @@ LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
     3: "4 à 7 phrases formant un petit paragraphe (70 à 150 caractères chinois).",
     4: "Un paragraphe structuré (80 à 200 caractères chinois), avec des mots de liaison.",
     5: "Un ou deux paragraphes (100 à 300 caractères chinois), bien organisés et argumentés.",
+    6: "Deux à quatre paragraphes (300 à 600 caractères chinois), une opinion ou un récit construit, dans un registre soigné.",
 }
 
-LEVEL_MAX_CHARS: dict[int, int] = {1: 200, 2: 400, 3: 700, 4: 900, 5: 1200}
+LEVEL_MAX_CHARS: dict[int, int] = {1: 200, 2: 400, 3: 700, 4: 900, 5: 1200, 6: 2000}
 
 
 SUBJECT_SYSTEM_PROMPT = """Tu es un professeur de chinois mandarin expérimenté qui crée des sujets de production écrite pour des apprenants francophones préparant les examens HSK officiels.
@@ -526,8 +527,28 @@ EXERCISE_FORMAT_GUIDE: dict[str, str] = {
     ),
 }
 
+# HSK 6 (new format): what each part asks for, by item type and kind.
+L6_NOTES: dict[str, dict[str, str]] = {
+    "passage_mcq": {"": "HSK 6 : une information de 80 à 120 caractères, comme à la radio ; la question est toujours "
+                        "« 下列哪项与原文内容相符？ » et une seule des quatre phrases dit la même chose que le texte."},
+    "passage_group": {
+        "talk": "HSK 6 : un texte de 200 à 300 caractères dit par une seule personne (science, histoire, société), sans 男： ni 女：, et QUATRE questions.",
+        "interview": "HSK 6 : une interview de 8 à 12 répliques entre une journaliste (女：) et son invité (男：), et QUATRE questions.",
+    },
+    "cloze": {
+        "words": "HSK 6 : un texte de 350 à 450 caractères avec DIX trous （1） à （10） ; quatre mots par trou.",
+        "sentences": 'HSK 6 : un texte de 300 à 400 caractères avec CINQ trous. Pas de "items" : donne "options", six phrases '
+                     'dans une seule liste (les cinq premières dans l\'ordre des trous, la sixième en trop), et "ofr", leurs traductions.',
+    },
+    "read_passage": {"": "HSK 6 : un texte de 350 à 450 caractères et QUATRE questions."},
+    "essay": {
+        "practical": 'kind = practical : un écrit utile (annonce, lettre, message, avis) avec ce qu\'il doit contenir ; "words" et "scenes" vides.',
+        "argument": 'kind = argument : une question de société sur laquelle donner et défendre son avis ; "words" et "scenes" vides.',
+    },
+}
+
 # Added to the request for levels 4-5 (and for parts whose shape depends on the paper).
-LEVEL45_NOTE = "Niveau 4–5 : quatre réponses A, B, C, D (au lieu de trois) ; textes plus longs et plus riches qu'au HSK 3."
+LEVEL45_NOTE = "À partir du HSK 4 : quatre réponses A, B, C, D (au lieu de trois) ; textes plus longs et plus riches qu'au HSK 3."
 
 
 def part_note(item_type: str, version: str, level: int, kind: str | None, english: bool) -> str:
@@ -545,14 +566,18 @@ def part_note(item_type: str, version: str, level: int, kind: str | None, englis
         )
     if item_type == "cloze" and level == 4:
         notes.append(EN.CLOZE_L4 if english else "HSK 4 : trois morceaux de phrase A, B, C par trou (pas de D).")
+    if level >= 6 and item_type in L6_NOTES:
+        notes.append((EN.L6_NOTES if english else L6_NOTES)[item_type].get(kind or "", ""))
     if item_type == "essay":
         target = {
             ("3.0", 4, "topic"): 80,
             ("3.0", 5, "pictures"): 100,
             ("3.0", 5, "topic"): 200,
+            ("3.0", 6, "practical"): 150,
+            ("3.0", 6, "argument"): 300,
         }.get((version, level, kind or "topic"), 80)
         notes.append(EN.essay_note(kind or "topic", target) if english else f"kind = {kind or 'topic'}, min_chars = {target}.")
-    return " ".join(notes)
+    return " ".join(n for n in notes if n)
 
 EXERCISE_SYSTEM_PROMPT = """Tu es un concepteur d'épreuves du HSK (汉语水平考试) qui écrit des questions d'entraînement pour des apprenants francophones.
 

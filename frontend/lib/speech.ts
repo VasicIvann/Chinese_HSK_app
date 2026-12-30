@@ -198,6 +198,27 @@ export function pickDialogueVoices<T extends VoiceLike>(voices: readonly T[]): {
   return { m: main, f: other ?? main };
 }
 
+/** Some voices of Chrome stop after about 15 seconds: a long text is spoken piece by piece,
+ * cut after its sentences, or after a comma when a sentence is very long. */
+export function spokenPieces(text: string, most = 48): string[] {
+  const pieces: string[] = [];
+  for (const sentence of text.match(/[^。！？；]+[。！？；]*["”」』]*/g) ?? [text]) {
+    const parts = sentence.length > most ? (sentence.match(/[^，：]+[，：]*/g) ?? [sentence]) : [sentence];
+    let piece = "";
+    for (const part of parts) {
+      if (piece && piece.length + part.length > most) {
+        pieces.push(piece);
+        piece = "";
+      }
+      piece += part;
+    }
+    const previous = pieces.length - 1;
+    if (previous >= 0 && pieces[previous].length + piece.length <= most) pieces[previous] += piece;
+    else pieces.push(piece);
+  }
+  return pieces;
+}
+
 /**
  * Plays an exercise recording: each turn with its speaker's voice, the whole
  * script `times` times (the HSK papers play everything twice), short pauses
@@ -238,7 +259,13 @@ export function useScriptPlayer() {
       const distinct = pair.m && pair.f && pair.m.voiceURI !== pair.f.voiceURI;
       const queue: { line: ScriptLine; pause: number }[] = [];
       for (let r = 0; r < times; r++) {
-        lines.forEach((line, i) => queue.push({ line, pause: i === lines.length - 1 ? 1800 : 450 }));
+        lines.forEach((line, i) => {
+          const pieces = spokenPieces(line.t);
+          pieces.forEach((t, k) => {
+            const last = k === pieces.length - 1;
+            queue.push({ line: { ...line, t }, pause: !last ? 120 : i === lines.length - 1 ? 1800 : 450 });
+          });
+        });
       }
       synth.cancel();
       const token = ++run.current;

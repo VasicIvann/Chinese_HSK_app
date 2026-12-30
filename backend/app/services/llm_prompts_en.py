@@ -13,6 +13,7 @@ LEVEL_LENGTH_GUIDANCE: dict[int, str] = {
     3: "4 to 7 sentences forming a short paragraph (70 to 150 Chinese characters).",
     4: "A structured paragraph (80 to 200 Chinese characters) with linking words.",
     5: "One or two paragraphs (100 to 300 Chinese characters), well organised and argued.",
+    6: "Two to four paragraphs (300 to 600 Chinese characters): a built-up opinion or story, in a careful register.",
 }
 
 SUBJECT_SYSTEM_PROMPT = """You are an experienced Mandarin Chinese teacher who writes free-writing topics for English-speaking learners preparing for the official HSK exams.
@@ -191,7 +192,26 @@ EXERCISE_FORMAT_GUIDE: dict[str, str] = {
     ),
 }
 
-LEVEL45_NOTE = "Levels 4–5: four answers A, B, C, D (instead of three); longer, richer texts than at HSK 3."
+L6_NOTES: dict[str, dict[str, str]] = {
+    "passage_mcq": {"": "HSK 6: a news item of 80 to 120 characters, as on the radio; the question is always "
+                        "“下列哪项与原文内容相符？” and only one of the four sentences says the same thing as the text."},
+    "passage_group": {
+        "talk": "HSK 6: a text of 200 to 300 characters spoken by one person (science, history, society), without 男： or 女：, and FOUR questions.",
+        "interview": "HSK 6: an interview of 8 to 12 lines between a journalist (女：) and a guest (男：), and FOUR questions.",
+    },
+    "cloze": {
+        "words": "HSK 6: a text of 350 to 450 characters with TEN blanks （1） to （10）; four words per blank.",
+        "sentences": 'HSK 6: a text of 300 to 400 characters with FIVE blanks. No "items": give "options", six sentences in '
+                     'one list (the first five in the order of the blanks, the sixth not needed), and "ofr", their translations.',
+    },
+    "read_passage": {"": "HSK 6: a text of 350 to 450 characters and FOUR questions."},
+    "essay": {
+        "practical": 'kind = practical: a useful text (notice, letter, message) with what it must contain; "words" and "scenes" empty.',
+        "argument": 'kind = argument: a question about society on which to give and defend an opinion; "words" and "scenes" empty.',
+    },
+}
+
+LEVEL45_NOTE = "From HSK 4: four answers A, B, C, D (instead of three); longer, richer texts than at HSK 3."
 ORDER_FIVE = "Five paragraphs of 2 to 3 sentences (a short story or an article)."
 ORDER_THREE = "Three sentences (or parts of sentences) that make a short text."
 CLOZE_L4 = "HSK 4: three clauses A, B, C per blank (no D)."

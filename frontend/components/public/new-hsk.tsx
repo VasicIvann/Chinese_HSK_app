@@ -15,6 +15,7 @@ export const NEW_PAPERS: [number, number, number][] = [
   [30, 30, 10],
   [32, 32, 6],
   [35, 35, 2],
+  [40, 40, 2],
 ];
 
 export const NEW_HSK = {

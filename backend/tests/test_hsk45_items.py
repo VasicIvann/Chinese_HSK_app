@@ -12,8 +12,9 @@ from app.services.exercise_schema import ITEM_TYPES, InvalidItem, chinese_texts,
 
 def test_every_part_of_every_paper_uses_known_types() -> None:
     for version, levels in exercise_service.formats().items():
-        assert set(levels) == {"1", "2", "3", "4", "5"}, version
-        for level in ("4", "5"):
+        # HSK 6 is offered in the new format only.
+        assert set(levels) == {"1", "2", "3", "4", "5"} | ({"6"} if version == "3.0" else set()), version
+        for level in sorted(set(levels) - {"1", "2", "3"}):
             for section in ("listening", "reading", "writing"):
                 parts = levels[level][section]
                 assert parts, (version, level, section)
@@ -28,6 +29,18 @@ def test_four_choices_from_level_4() -> None:
     assert len(normalize(raw, "short_mcq", 4)["options"]) == 4
     with pytest.raises(InvalidItem):
         normalize(raw, "short_mcq", 3)
+
+
+def test_hsk6_item_kinds() -> None:
+    talk = {"audio": "竹子长得很快。", "fr": "x", "items": [{"q": "谁？", "qfr": "y", "options": ["一", "二", "三", "四"], "answer": "A"}] * 4}
+    assert normalize(talk, "passage_group", 6)["kind"] == "talk" and "kind" not in normalize(talk, "passage_group", 5)
+    assert normalize({**talk, "audio": "女：您好。\n男：你好。"}, "passage_group", 6)["kind"] == "interview"
+    gaps = {"text": "他（1），所以（2）。", "fr": "x", "options": ["累了", "睡了", "走了"], "ofr": ["a", "b", "c"]}
+    item = normalize(gaps, "cloze", 6)
+    assert item["kind"] == "sentences" and [q["answer"] for q in item["items"]] == [0, 1]
+    shuffle_item(item, random.Random(4))
+    assert [q["options"][q["answer"]] for q in item["items"]] == ["累了", "睡了"]
+    assert [q["options_fr"][q["answer"]] for q in item["items"]] == ["a", "b"]
 
 
 def test_passage_group() -> None:
@@ -96,8 +109,8 @@ def test_every_level_4_5_paper_can_be_built_from_the_bank(client, seed_quizzes) 
     """A full paper of each section, both versions: the right number of questions per part."""
     res = client.post("/v1/auth/register", json={"email": "papers45@example.com", "password": "supersecret"})
     headers = {"Authorization": f"Bearer {res.json()['access_token']}"}
-    for version in ("3.0", "2.0"):
-        for level in (4, 5):
+    for version, levels in (("3.0", (4, 5, 6)), ("2.0", (4, 5))):
+        for level in levels:
             for section in ("listening", "reading", "writing"):
                 url = f"/v1/exercises/set?section={section}&level={level}&part=all&version={version}"
                 paper = client.get(url, headers=headers)
@@ -113,7 +126,11 @@ def test_every_level_4_5_paper_can_be_built_from_the_bank(client, seed_quizzes) 
 def test_bank_answers_are_shuffled_at_levels_4_5() -> None:
     items = [i for i in exercise_service.bank() if i["level"] >= 4]
     assert {i["answer"] for i in items if i["type"] in ("short_mcq", "long_mcq")} == {0, 1, 2, 3}
-    assert {q["answer"] for i in items if i["type"] in ("passage_group", "cloze") for q in i["items"]} == {0, 1, 2, 3}
+    assert {q["answer"] for i in items if i["type"] in ("passage_group", "cloze") and i.get("kind") != "sentences" for q in i["items"]} == {0, 1, 2, 3}
+    # HSK 6, sentences to put back: one shared list of six, in the same order for every blank.
+    shared = [i for i in items if i.get("kind") == "sentences"]
+    assert shared and all(q["options"] == i["items"][0]["options"] and len(q["options"]) == 6 for i in shared for q in i["items"])
+    assert all(len({q["answer"] for q in i["items"]}) == 5 for i in shared)
     orders = [i for i in items if i["type"] == "order"]
     assert orders and all(i["answer"] != list(range(len(i["segments"]))) for i in orders)
 

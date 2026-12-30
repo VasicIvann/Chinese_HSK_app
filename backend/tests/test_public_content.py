@@ -30,7 +30,7 @@ def test_question_counts_of_the_guide_match_the_exam_formats() -> None:
     formats = json.loads((OUT.parents[1] / "backend/data/exercises/formats.json").read_text(encoding="utf-8"))["3.0"]
     expected = [
         [sum(p["count"] for p in formats[str(level)][s] if not p.get("extra")) for s in ("listening", "reading", "writing")]
-        for level in range(1, 6)
+        for level in range(1, 7)
     ]
     source = (OUT.parent / "components/public/new-hsk.tsx").read_text(encoding="utf-8")
     block = source.split("NEW_PAPERS", 1)[1].split("];", 1)[0]

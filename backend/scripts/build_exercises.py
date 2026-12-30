@@ -32,7 +32,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from app.services.exercise_schema import InvalidItem, chinese_texts, normalize, shuffle_item  # noqa: E402
-from app.services.exercise_service import part_slots, questions_in  # noqa: E402
+from app.services.exercise_service import of_kind, part_slots, questions_in, slot_kinds  # noqa: E402
 
 DATA = BACKEND / "data"
 SRC = DATA / "exercises" / "src"
@@ -58,7 +58,10 @@ def allowed(version: str, level: int) -> frozenset[str]:
     folder = "hsk2" if version == "2.0" else "hsk3"
     words: set[str] = set()
     for lv in range(1, level + 1):
-        with open(DATA / folder / f"hsk{lv}.csv", encoding="utf-8-sig") as f:
+        path = DATA / folder / f"hsk{lv}.csv"
+        if not path.exists():  # HSK 6 is offered in the new format only
+            continue
+        with open(path, encoding="utf-8-sig") as f:
             for row in csv.DictReader(f):
                 for form in _clean(row["hanzi"]):
                     words.add(form)
@@ -177,7 +180,7 @@ def build(check_only: bool) -> int:
                     continue
                 extra = set(raw.get("extra") or [])
                 # `only: ["3.0"]`: an item written for one version's paper (an essay task, say).
-                only = set(raw.get("only") or ["2.0", "3.0"])
+                only = set(raw.get("only") or (["3.0"] if level >= 6 else ["2.0", "3.0"]))  # HSK 6: new format only
                 texts = chinese_texts(item)
                 versions = []
                 for version in ("2.0", "3.0"):
@@ -201,10 +204,10 @@ def build(check_only: bool) -> int:
         for level, sections in levels.items():
             for section, plist in sections.items():
                 for part in plist:
-                    for item_type, count in part_slots(part):
+                    for (item_type, count), kind in zip(part_slots(part), slot_kinds(part)):
                         have = sum(
                             questions_in(i)
-                            for i in items
+                            for i in of_kind(items, kind)
                             if i["type"] == item_type and i["level"] == int(level) and version in i["versions"]
                         )
                         flag = "  " if have >= 2 * count else "⚠ "
