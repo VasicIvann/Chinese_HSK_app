@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FBF8F3"
+        android:pathData="M24,2a22,22 0 1,0 0.01,0z" />
+    <path
+        android:fillColor="#C8362F"
+        android:pathData="M13.62 13.91C15.03 15.13 16.83 16.88 17.67 18.01L19.78 15.89C18.87 14.77 16.99 13.12 15.6 12ZM21.4 17.3V19.91H31.38V17.3ZM12.34 19.52V22.52H15.53V30.36C15.53 31.85 14.61 32.97 13.98 33.49C14.48 33.91 15.37 34.96 15.66 35.56C16.13 34.93 16.94 34.22 21.56 30.67C21.3 30.07 20.91 28.82 20.7 27.98L18.45 29.65V19.52ZM20.93 12.63V15.5H32.66V32.34C32.66 32.79 32.5 32.94 32.06 32.94C31.59 32.94 29.99 32.97 28.58 32.89C29.03 33.7 29.45 35.14 29.58 36C31.8 36 33.31 35.92 34.33 35.43C35.32 34.9 35.66 34.04 35.66 32.4V12.63ZM24.93 24.46H27.75V27.8H24.93ZM22.21 21.82V32H24.93V30.44H30.52V21.82Z" />
+</vector>

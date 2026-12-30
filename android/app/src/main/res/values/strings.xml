@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">HSK Trainer</string>
+    <string name="shortcut_words">Vocabulary</string>
+    <string name="shortcut_words_long">Review vocabulary</string>
+    <string name="shortcut_speaking">Speaking</string>
+    <string name="shortcut_speaking_long">Practise pronunciation</string>
+    <string name="shortcut_writing">Handwriting</string>
+    <string name="shortcut_writing_long">Write characters by hand</string>
+    <string name="shortcut_chests">Chests</string>
+    <string name="shortcut_chests_long">Chests and cards</string>
+    <string name="widget_name">Word of the day</string>
+    <string name="widget_about">A Chinese word a day, with its pinyin and its meaning.</string>
+    <string name="widget_next">Next word</string>
+    <string name="widget_word">%1$s, %2$s: %3$s</string>
+</resources>

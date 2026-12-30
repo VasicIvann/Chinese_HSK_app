@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long press on the icon. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="25">
+    <shortcut
+        android:shortcutId="words"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_words"
+        android:shortcutLongLabel="@string/shortcut_words_long"
+        android:shortcutShortLabel="@string/shortcut_words">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://hsktrainer.com/comprehension?utm_source=android-app"
+            android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
+            android:targetPackage="com.hsktrainer.app" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="speaking"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_speaking"
+        android:shortcutLongLabel="@string/shortcut_speaking_long"
+        android:shortcutShortLabel="@string/shortcut_speaking">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://hsktrainer.com/speaking?utm_source=android-app"
+            android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
+            android:targetPackage="com.hsktrainer.app" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="writing"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_writing"
+        android:shortcutLongLabel="@string/shortcut_writing_long"
+        android:shortcutShortLabel="@string/shortcut_writing">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://hsktrainer.com/handwriting?utm_source=android-app"
+            android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
+            android:targetPackage="com.hsktrainer.app" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="chests"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_chests"
+        android:shortcutLongLabel="@string/shortcut_chests_long"
+        android:shortcutShortLabel="@string/shortcut_chests">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://hsktrainer.com/cards?utm_source=android-app"
+            android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
+            android:targetPackage="com.hsktrainer.app" />
+    </shortcut>
+</shortcuts>

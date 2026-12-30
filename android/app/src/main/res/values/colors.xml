@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#C8362F</color>
+    <color name="brand_ink">#FBF8F3</color>
+    <!-- Same colours as `themeColor` in frontend/app/layout.tsx. -->
+    <color name="page_light">#FBF8F3</color>
+    <color name="page_dark">#1D1A18</color>
+
+    <color name="widget_card">#FBF8F3</color>
+    <color name="widget_ink">#1D1A18</color>
+    <color name="widget_soft">#6D645C</color>
+    <color name="widget_accent">#B72C20</color>
+</resources>
