@@ -1,0 +1,7 @@
+"shortcut_words" = "Vocabulary";
+"shortcut_speaking" = "Speaking";
+"shortcut_writing" = "Handwriting";
+"shortcut_chests" = "Chests and cards";
+"NSMicrophoneUsageDescription" = "Your voice is analysed on this device to show and grade your tones.";
+"NSSpeechRecognitionUsageDescription" = "Used only if you turn on “Also check the word” in Speaking.";
+"NSCameraUsageDescription" = "To take your profile picture, if you want one.";

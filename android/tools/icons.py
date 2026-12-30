@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "android/app/src/main/res"
 PUBLIC = ROOT / "frontend/public"
+IOS = ROOT / "ios/App/Assets.xcassets"
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 SC = 2  # Simplified Chinese, in the collection
 RED, CREAM = "#C8362F", "#FBF8F3"
@@ -100,6 +101,29 @@ def draw_png(size: int, char: str, scale: float, ink: str, paper: str | None, ra
     return image.resize((size, size), Image.LANCZOS)
 
 
+def ios() -> None:
+    """iPhone and iPad: the same icon, as a full square (iOS rounds it), in its three styles."""
+
+    def square(ink: str, paper: str | None, grid: str | None) -> Image.Image:
+        size = 1024
+        image = Image.new("RGBA", (size, size), paper or (0, 0, 0, 0))
+        if grid:
+            layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            draw = ImageDraw.Draw(layer)
+            for at in range(24, size, 46):
+                draw.rounded_rectangle((at, size / 2 - 5, at + 24, size / 2 + 5), 5, fill=grid)
+                draw.rounded_rectangle((size / 2 - 5, at, size / 2 + 5, at + 24), 5, fill=grid)
+            image = Image.alpha_composite(image, layer)
+        glyph = draw_png(size, "学", 0.62, ink, None)
+        return Image.alpha_composite(image, glyph)
+
+    icon = IOS / "AppIcon.appiconset"
+    square(CREAM, RED, "#FFF3E033").convert("RGB").save(icon / "light.png", optimize=True)
+    square("#E8584F", None, None).save(icon / "dark.png", optimize=True)
+    square("#FFFFFF", "#000000", None).convert("L").save(icon / "tinted.png", optimize=True)
+    draw_png(420, "学", 0.92, CREAM, None).save(IOS / "LaunchLogo.imageset/logo@3x.png", optimize=True)
+
+
 def main() -> None:
     # Launcher icon: 108 × 108, of which the phone shows about the 72 in the middle, in its own shape.
     vector("ic_launcher_foreground", 108, fill(path("学", 44, 54), CREAM))
@@ -134,6 +158,8 @@ def main() -> None:
     draw.text((220, 335), "jiāyóu", font=small, fill="#B72C20", anchor="mm")
     (RES / "drawable-nodpi").mkdir(exist_ok=True)
     preview.save(RES / "drawable-nodpi/widget_preview.png", optimize=True)
+
+    ios()
 
     # Site: an icon the phone may crop, and the white shape of the notifications.
     draw_png(512, "学", 0.5, CREAM, RED).convert("RGB").save(PUBLIC / "icon-maskable-512.png", optimize=True)

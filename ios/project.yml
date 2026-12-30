@@ -1,0 +1,111 @@
+# The Xcode project is made from this file (never by hand):  cd ios && xcodegen generate
+name: HSKTrainer
+options:
+  bundleIdPrefix: com.hsktrainer
+  deploymentTarget:
+    iOS: "16.4"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ${HSK_TEAM_ID}
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+targets:
+  HSKTrainer:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - target: HSKWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hsktrainer.app
+        PRODUCT_NAME: HSKTrainer
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: HSK Trainer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Only what iOS already contains (HTTPS): no export paperwork.
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Your voice is analysed on this device to show and grade your tones.
+        NSSpeechRecognitionUsageDescription: Used only if you turn on “Also check the word” in Speaking.
+        NSCameraUsageDescription: To take your profile picture, if you want one.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.hsktrainer.app
+            CFBundleURLSchemes: [hsktrainer]
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: comprehension
+            UIApplicationShortcutItemTitle: shortcut_words
+            UIApplicationShortcutItemIconSymbolName: character.book.closed
+          - UIApplicationShortcutItemType: speaking
+            UIApplicationShortcutItemTitle: shortcut_speaking
+            UIApplicationShortcutItemIconSymbolName: mic
+          - UIApplicationShortcutItemType: handwriting
+            UIApplicationShortcutItemTitle: shortcut_writing
+            UIApplicationShortcutItemIconSymbolName: pencil.line
+          - UIApplicationShortcutItemType: cards
+            UIApplicationShortcutItemTitle: shortcut_chests
+            UIApplicationShortcutItemIconSymbolName: shippingbox
+  HSKWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hsktrainer.app.widget
+        PRODUCT_NAME: HSKWidget
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: HSK Trainer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  HSKTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: HSKTrainer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hsktrainer.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  HSKTrainer:
+    build:
+      targets:
+        HSKTrainer: all
+    test:
+      targets: [HSKTests]

@@ -1,0 +1,102 @@
+# The iPhone and iPad app (ios/): tested, then opened on a simulated iPhone.
+# With the App Store Connect key in the secrets, "Run workflow" also sends a version to TestFlight.
+#
+# Secrets (docs/IOS.md):
+#   APPLE_TEAM_ID                  the ten characters of the developer team
+#   APP_STORE_CONNECT_KEY_ID       identifier of the key
+#   APP_STORE_CONNECT_ISSUER_ID    identifier of the account
+#   APP_STORE_CONNECT_KEY          content of the .p8 file
+
+name: iOS app
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+    inputs:
+      testflight:
+        description: Send this version to TestFlight
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: ios
+
+jobs:
+  test:
+    name: iPhone simulator
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Make the Xcode project
+        run: |
+          brew install --quiet xcodegen
+          xcodebuild -version
+          xcodegen generate
+
+      - name: Test and open the app
+        run: tools/simulator.sh ../shots
+
+      - name: Small copies in the log
+        if: always()
+        working-directory: .
+        run: |
+          python3 -m venv .venv && .venv/bin/pip install --quiet pillow
+          .venv/bin/python android/tools/pictures_to_log.py shots
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-pictures
+          path: shots
+
+  testflight:
+    name: TestFlight
+    if: github.event_name == 'workflow_dispatch' && inputs.testflight && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Make the Xcode project
+        env:
+          HSK_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          [ -n "$HSK_TEAM_ID" ] || { echo "::error::The secrets are missing: docs/IOS.md"; exit 1; }
+          brew install --quiet xcodegen
+          xcodegen generate
+
+      - name: Archive and send
+        env:
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s' "$KEY" > "$key"
+          sign=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          xcodebuild archive -project HSKTrainer.xcodeproj -scheme HSKTrainer -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/HSKTrainer.xcarchive" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${sign[@]}" -quiet
+          sed "s/TEAM_ID/$TEAM/" tools/export.plist > "$RUNNER_TEMP/export.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/HSKTrainer.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/export" "${sign[@]}"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

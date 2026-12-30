@@ -1,0 +1,9 @@
+"cancel" = "Cancel";
+"offline_title" = "No connection";
+"offline_intro" = "Review a few words while you wait.";
+"offline_turn" = "Tap to see the meaning";
+"offline_next" = "Next word";
+"offline_retry" = "Try again";
+"reminder_body" = "It means “%@”. Five minutes of Chinese today?";
+"trial_title" = "Reminders are on";
+"trial_body" = "This is what they will look like.";

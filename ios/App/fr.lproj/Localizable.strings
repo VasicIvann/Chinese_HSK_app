@@ -1,0 +1,9 @@
+"cancel" = "Annuler";
+"offline_title" = "Pas de connexion";
+"offline_intro" = "Révise quelques mots en attendant.";
+"offline_turn" = "Touche pour voir le sens";
+"offline_next" = "Mot suivant";
+"offline_retry" = "Réessayer";
+"reminder_body" = "Ça veut dire « %@ ». Cinq minutes de chinois aujourd'hui ?";
+"trial_title" = "Les rappels sont activés";
+"trial_body" = "Voilà à quoi ils ressembleront.";
