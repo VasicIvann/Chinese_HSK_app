@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.core.utc import utcnow
 from app.db.base import Base
-from app.models import Gift, User
+from app.models import Gift, Referral, User
 
 # Never exported: secrets, even hashed.
 _HIDDEN_USER_COLUMNS = {"password_hash"}
@@ -64,6 +64,7 @@ def export_user_data(db: Session, user: User) -> dict[str, Any]:
 def delete_user(db: Session, user: User) -> None:
     """Deletes the user's rows in every table, then the account (ON DELETE CASCADE is not
     relied on: SQLite ignores it without PRAGMA foreign_keys)."""
+    db.execute(update(Referral).where(Referral.referrer_id == user.id).values(referrer_id=None))
     db.execute(update(Gift).where(Gift.sender_id == user.id).values(sender_id=None))
     for table in reversed(user_tables()):
         db.execute(delete(table).where(table.c.user_id == user.id))

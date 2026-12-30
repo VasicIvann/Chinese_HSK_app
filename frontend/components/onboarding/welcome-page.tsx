@@ -19,12 +19,14 @@ import { ApiError } from "@/lib/api/client";
 import { getQuizzes } from "@/lib/api/endpoints";
 import { EXAM_KEY, isoDay, putExam } from "@/lib/api/exam";
 import { PROGRESS_KEY, putProfile } from "@/lib/api/progress";
+import { claimReferral, getReferral, REFERRAL_KEY } from "@/lib/api/referral";
 import { countSignup } from "@/lib/api/site";
 import type { DailyGoal, HskLevel } from "@/lib/api/types";
 import { markDesignOffered } from "@/lib/design";
 import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
 import { messages, useT } from "@/lib/i18n";
 import { cleanNickname, isValidNickname } from "@/lib/nickname";
+import { forgetCode, rememberedCode } from "@/lib/referral";
 import { useStudySettings } from "@/lib/study-settings";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +50,8 @@ const M = messages({
     goalIntro: "Each answer earns XP. A little every day beats a lot once a week.",
     exam: "Do you have an exam date?",
     examHow: (level: number) => `For HSK ${level}. We work out the words to learn each day. Leave it empty if you have none.`,
+    referral: "Referral code",
+    referralHow: "If a friend gave you one: you each get 1,000 coins. Leave it empty otherwise.",
     nickname: "Your nickname",
     nicknameHow: "Shown on the leaderboard instead of your e-mail. Leave it empty to keep the one we picked.",
     badNickname: "3 to 20 characters: letters, digits, spaces, . - _ or '",
@@ -80,6 +84,8 @@ const M = messages({
     goalIntro: "Chaque réponse rapporte des XP. Un peu tous les jours vaut mieux que beaucoup une fois par semaine.",
     exam: "Tu as une date d'examen ?",
     examHow: (level: number) => `Pour le HSK ${level}. On calcule les mots à apprendre chaque jour. Laisse vide si tu n'en as pas.`,
+    referral: "Code de parrainage",
+    referralHow: "Si un ami t'en a donné un : vous gagnez 1 000 pièces chacun. Sinon, laisse vide.",
     nickname: "Ton pseudo",
     nicknameHow: "Affiché dans le classement à la place de ton e-mail. Laisse vide pour garder celui qu'on t'a donné.",
     badNickname: "3 à 20 caractères : lettres, chiffres, espaces, . - _ ou '",
@@ -126,6 +132,9 @@ export function WelcomePage() {
   const [pickedGoal, setGoal] = useState<DailyGoal | null>(null);
   const [nickname, setNickname] = useState("");
   const [examDate, setExamDate] = useState("");
+  // Asked here to the accounts made with Google; the sign-up form asks the others.
+  const referral = useQuery({ queryKey: REFERRAL_KEY, queryFn: getReferral });
+  const [code, setCode] = useState(rememberedCode);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const level = pickedLevel ?? settings.level;
@@ -179,6 +188,10 @@ export function WelcomePage() {
       if (askNickname) {
         const fresh = await putProfile(name ? { nickname: name } : { nickname_prompt_off: true });
         queryClient.setQueryData(PROGRESS_KEY, fresh);
+      }
+      if (referral.data?.can_claim && code.trim()) {
+        queryClient.setQueryData(REFERRAL_KEY, await claimReferral(code));
+        forgetCode();
       }
       if (examDate && level) queryClient.setQueryData(EXAM_KEY, await putExam({ level, date: examDate, scope: "level" }));
       await settings.save({ daily_goal: goal });
@@ -278,6 +291,27 @@ export function WelcomePage() {
               {t.examHow(level ?? 1)}
             </p>
           </div>
+          {referral.data?.can_claim && (
+            <div className="space-y-1.5">
+              <Label htmlFor="welcome-referral">{t.referral}</Label>
+              <Input
+                id="welcome-referral"
+                value={code}
+                maxLength={40}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-describedby="welcome-referral-help"
+                onChange={(e) => {
+                  setCode(e.target.value);
+                  setError(null);
+                }}
+              />
+              <p id="welcome-referral-help" className="text-xs text-muted-foreground">
+                {t.referralHow}
+              </p>
+            </div>
+          )}
           {askNickname && (
             <div className="space-y-1.5">
               <Label htmlFor="welcome-nickname">{t.nickname}</Label>

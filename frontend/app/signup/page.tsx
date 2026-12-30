@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -21,6 +21,7 @@ import { postRegister } from "@/lib/api/endpoints";
 import { cleanNickname, isValidNickname } from "@/lib/nickname";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useLanguage, useT } from "@/lib/i18n";
+import { forgetCode, rememberedCode } from "@/lib/referral";
 import { AUTH_M } from "@/lib/i18n/auth-messages";
 import { EMAIL_M } from "@/lib/i18n/email-flow-messages";
 
@@ -61,6 +62,11 @@ export default function SignUpPage() {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
+  // Filled in by the link of an invitation, once the page is in the browser.
+  const [typedCode, setTypedCode] = useState<string | null>(null);
+  const linkCode = useSyncExternalStore(() => () => undefined, rememberedCode, () => "");
+  const code = typedCode ?? linkCode;
+
   const captcha = useTurnstile();
   const mutation = useMutation({
     mutationFn: (data: FormData) =>
@@ -69,9 +75,11 @@ export default function SignUpPage() {
         nickname: cleanNickname(data.nickname),
         password: data.password,
         locale: language,
+        referral_code: code.trim() || undefined,
         captcha_token: captcha.token,
       }),
     onSuccess: (payload) => {
+      forgetCode();
       setSession(payload);
       toast.success(t.created);
       router.replace("/welcome");
@@ -153,6 +161,22 @@ export default function SignUpPage() {
               {errors.confirm && (
                 <p className="text-sm text-destructive">{errors.confirm.message}</p>
               )}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="referral">{t.referral}</Label>
+              <Input
+                id="referral"
+                value={code}
+                maxLength={40}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-describedby="referral-help"
+                onChange={(e) => setTypedCode(e.target.value)}
+              />
+              <p id="referral-help" className="text-xs text-muted-foreground">
+                {t.referralHelp}
+              </p>
             </div>
             {captcha.element}
             <Button type="submit" disabled={mutation.isPending} size="lg">

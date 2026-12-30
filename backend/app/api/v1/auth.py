@@ -16,7 +16,8 @@ from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, TokenResponse, UserPublic
 from app.schemas.auth import ForgotPasswordRequest, GoogleSignInRequest, ResetPasswordRequest, TokenRequest
 from app.api.v1.progress import nickname_http_error
-from app.services import email_service, google_auth_service, progress_service
+from app.api.v1.referral import referral_http_error
+from app.services import email_service, google_auth_service, progress_service, referral_service
 from app.services.captcha_service import require_human
 from app.services.auth_service import (
     EmailAlreadyRegisteredError,
@@ -61,6 +62,12 @@ def register(
             nickname = progress_service.check_nickname(db, payload.nickname)
         except progress_service.NicknameError as exc:
             raise nickname_http_error(exc) from exc
+    code = (payload.referral_code or "").strip()
+    if code:
+        try:
+            referral_service.referrer_of(db, code)  # wrong: said before the account exists
+        except referral_service.ReferralError as exc:
+            raise referral_http_error(exc) from exc
     try:
         user = register_user(
             db,
@@ -77,6 +84,9 @@ def register(
             progress_service.set_profile(db, user.id, nickname=nickname, hidden=None, tz=None)
         except progress_service.NicknameError:
             pass  # taken in the meantime: the random nickname stays, the pop-up will ask again
+        db.commit()
+    if code:
+        referral_service.claim(db, user, code)
         db.commit()
 
     background.add_task(email_service.send, email_service.verification_email(user, payload.locale))

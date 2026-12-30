@@ -93,7 +93,12 @@ def send_from_site(db: Session, admin_id: int, user_id: int, coins: int, message
     return _add(db, user_id, admin_id, coins, clean_message(message), from_site=True)
 
 
-def _add(db: Session, user_id: int, sender_id: int, coins: int, message: str, *, from_site: bool) -> Gift:
+def give_from_site(db: Session, user_id: int, coins: int, message: str) -> Gift:
+    """An envelope the site sends by itself (referrals): nobody in the Admin page signed it."""
+    return _add(db, user_id, None, coins, clean_message(message), from_site=True)
+
+
+def _add(db: Session, user_id: int, sender_id: int | None, coins: int, message: str, *, from_site: bool) -> Gift:
     gift = Gift(user_id=user_id, sender_id=sender_id, coins=coins, message=message, from_site=from_site, created_at=utcnow())
     db.add(gift)
     db.flush()
@@ -171,6 +176,6 @@ def for_admin(db: Session) -> dict[str, Any]:
             "created_at": g.created_at, "opened_at": g.opened_at, "reported_at": g.reported_at,
         }
 
-    site = db.scalars(select(Gift).where(Gift.from_site.is_(True)).order_by(Gift.id.desc()).limit(20)).all()
+    site = db.scalars(select(Gift).where(Gift.from_site.is_(True), Gift.sender_id.is_not(None)).order_by(Gift.id.desc()).limit(20)).all()
     reported = db.scalars(select(Gift).where(Gift.reported_at.is_not(None)).order_by(Gift.reported_at.desc()).limit(50)).all()
     return {"site": [row(g) for g in site], "reported": [row(g) for g in reported]}

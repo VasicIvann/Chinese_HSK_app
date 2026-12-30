@@ -18,6 +18,7 @@ import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { MasterySections } from "@/components/mastery/mastery-sections";
 import { AchievementsSection } from "@/components/progress/achievements";
 import { ExamSection } from "@/components/exam/exam-section";
+import { ReferralCard } from "@/components/referral/referral-card";
 import { ProfileProgress } from "@/components/progress/profile-progress";
 import { SavedWordsSection } from "@/components/vocab/saved-words";
 import { Button } from "@/components/ui/button";
@@ -177,6 +178,8 @@ export default function AccountPage() {
       <ProfileProgress />
 
       <ExamSection />
+
+      <ReferralCard />
 
       <AchievementsSection />
 
