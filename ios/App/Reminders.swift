@@ -9,9 +9,9 @@ import UserNotifications
 @MainActor
 final class Reminders {
     static let shared = Reminders()
-    static let days = 14
+    nonisolated static let days = 14
     nonisolated static let trialID = "trial"
-    private static let prefix = "daily."
+    nonisolated private static let prefix = "daily."
 
     private let center = UNUserNotificationCenter.current()
     private let store: UserDefaults

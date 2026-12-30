@@ -1,6 +1,9 @@
 import Combine
+import os
 import SwiftUI
 import WebKit
+
+private let log = Logger(subsystem: "com.hsktrainer.app", category: "site")
 
 /// The web view that shows the site, and what the rest of the app asks of it.
 @MainActor
@@ -51,6 +54,8 @@ final class SiteModel: NSObject, ObservableObject {
             state = .offline
             return
         }
+        // "-page signup": another first page (the pictures of ios/tools/simulator.sh).
+        if let page = UserDefaults.standard.string(forKey: "page") { wanted = Links.page(page) }
         #endif
         web.load(URLRequest(url: wanted))
     }
@@ -99,6 +104,7 @@ final class SiteModel: NSObject, ObservableObject {
 extension SiteModel: WKNavigationDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = action.request.url else { return .cancel }
+        log.info("asked: \(url.absoluteString, privacy: .public)")
         if action.shouldPerformDownload { return .download }
         // Frames of a page (none today) and pages made by the site itself.
         if action.targetFrame?.isMainFrame == false || ["about", "blob", "data"].contains(url.scheme) { return .allow }
@@ -116,6 +122,7 @@ extension SiteModel: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        log.info("page received")
         // The page draws itself from here; a moment later there is something to see.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.show() }
     }
@@ -125,6 +132,7 @@ extension SiteModel: WKNavigationDelegate {
     private func show() {
         web.scrollView.refreshControl?.endRefreshing()
         guard state != .shown, web.url != nil else { return }
+        log.info("shown")
         state = .shown
         follow(web.themeColor ?? web.underPageBackgroundColor)
     }
@@ -132,6 +140,7 @@ extension SiteModel: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         web.scrollView.refreshControl?.endRefreshing()
         let code = (error as NSError).code
+        log.error("not loaded: \(error.localizedDescription, privacy: .public) (\(code))")
         // Cancelled for another page, or turned into a download.
         if code == NSURLErrorCancelled || code == 102 { return }
         state = .offline

@@ -44,8 +44,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
 /// Long press on the icon while the app is already running.
 final class SceneDelegate: NSObject, UIWindowSceneDelegate {
-    func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem) async -> Bool {
-        await MainActor.run { SiteModel.shared.open(item) }
-        return true
+    func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        SiteModel.shared.open(item)
+        completionHandler(true)
     }
 }
