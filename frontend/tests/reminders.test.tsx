@@ -290,7 +290,7 @@ describe("service worker", () => {
     const fetched: string[] = [];
     const shown: [string, NotificationOptions][] = [];
     const self = {
-      location: { origin: "https://hsktrainer.com" },
+      location: { origin: "https://www.hsktrainer.com" },
       addEventListener: (type: string, handler: Handler) => (handlers[type] = handler),
       registration: { showNotification: async (title: string, options: NotificationOptions) => void shown.push([title, options]) },
       clients: { matchAll: async () => [] as unknown[], openWindow: vi.fn() },
@@ -311,7 +311,7 @@ describe("service worker", () => {
     });
     const get = async (url: string, extra: Record<string, unknown> = {}) => {
       let answer: Promise<unknown> | undefined;
-      const request = { url: `https://hsktrainer.com${url}`, method: "GET", mode: "cors", headers: new Headers(), ...extra };
+      const request = { url: `https://www.hsktrainer.com${url}`, method: "GET", mode: "cors", headers: new Headers(), ...extra };
       handlers.fetch({ request, respondWith: (value: Promise<unknown>) => (answer = value) });
       return answer;
     };
@@ -349,6 +349,6 @@ describe("service worker", () => {
     let done: Promise<unknown> | undefined;
     handlers.notificationclick({ notification: { close: vi.fn(), data: shown[0][1].data }, waitUntil: (p: Promise<unknown>) => (done = p) });
     await done;
-    expect(self.clients.openWindow).toHaveBeenCalledWith("https://hsktrainer.com/comprehension");
+    expect(self.clients.openWindow).toHaveBeenCalledWith("https://www.hsktrainer.com/comprehension");
   });
 });

@@ -52,4 +52,4 @@ services:
         sync: false
       # Address of the site used in the links of those e-mails.
       - key: FRONTEND_URL
-        value: https://hsktrainer.com
+        value: https://www.hsktrainer.com

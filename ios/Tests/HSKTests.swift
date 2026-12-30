@@ -35,7 +35,7 @@ final class HSKTests: XCTestCase {
     // MARK: Links
 
     func testOnlyOurPagesOpen() {
-        XCTAssertEqual(Links.page(from: URL(string: "hsktrainer://speaking")!)?.absoluteString, "https://hsktrainer.com/speaking?utm_source=ios-app")
+        XCTAssertEqual(Links.page(from: URL(string: "hsktrainer://speaking")!)?.absoluteString, "https://www.hsktrainer.com/speaking?utm_source=ios-app")
         XCTAssertNotNil(Links.page(from: URL(string: "https://hsktrainer.com/fr")!))
         for bad in ["https://example.com/", "http://hsktrainer.com/", "https://hsktrainer.com.example.org/", "hsktrainer://", "javascript:alert(1)"] {
             XCTAssertNil(Links.page(from: URL(string: bad)!), bad)

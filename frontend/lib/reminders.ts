@@ -89,7 +89,7 @@ export function calendarReminder(time: string, title: string, now = new Date()):
     "DURATION:PT10M",
     "RRULE:FREQ=DAILY",
     `SUMMARY:${title}`,
-    "URL:https://hsktrainer.com/comprehension",
+    "URL:https://www.hsktrainer.com/comprehension",
     "TRANSP:TRANSPARENT",
     "BEGIN:VALARM",
     "ACTION:DISPLAY",

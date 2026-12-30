@@ -143,8 +143,8 @@ extension SiteModel: WKNavigationDelegate {
         web.scrollView.refreshControl?.endRefreshing()
         let code = (error as NSError).code
         log.error("not loaded: \(error.localizedDescription, privacy: .public) (\(code))")
-        // Cancelled for another page, or turned into a download.
-        if code == NSURLErrorCancelled || code == 102 { return }
+        // Cancelled for another page, or turned into a download. Never left behind the splash screen.
+        if code == NSURLErrorCancelled || (code == 102 && state == .shown) { return }
         state = .offline
     }
 

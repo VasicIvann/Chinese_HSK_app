@@ -35,7 +35,7 @@ def test_registration_sends_a_confirmation_link_in_the_account_language(client) 
     assert body["user"]["email_verified"] is False
     (sent,) = email_service.outbox
     assert sent.to == "mail@example.com" and sent.subject == "Confirme ton adresse e-mail"
-    assert "https://hsktrainer.com/verify-email?token=" in sent.text and "/verify-email?token=" in sent.html
+    assert "https://www.hsktrainer.com/verify-email?token=" in sent.text and "/verify-email?token=" in sent.html
 
 
 def test_link_confirms_the_address(client) -> None:

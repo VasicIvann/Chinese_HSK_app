@@ -1,6 +1,6 @@
 # iPhone and iPad app
 
-The app in `ios/` shows https://hsktrainer.com in a web view, so a change of the site is in the app at once. Apple refuses apps
+The app in `ios/` shows https://www.hsktrainer.com in a web view, so a change of the site is in the app at once. Apple refuses apps
 that are only a repackaged site (guideline 4.2): what makes this one an app is written in Swift around it.
 
 - **Daily reminder kept by the phone**: no server, works offline and in every country, China included. Each day's notification

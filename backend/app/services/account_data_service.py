@@ -49,7 +49,7 @@ def export_user_data(db: Session, user: User) -> dict[str, Any]:
     }
     data: dict[str, Any] = {
         "exported_at": utcnow().isoformat(),
-        "service": "HSK Trainer (https://hsktrainer.com)",
+        "service": "HSK Trainer (https://www.hsktrainer.com)",
         "account": account,
     }
     for table in user_tables():

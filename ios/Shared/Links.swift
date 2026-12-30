@@ -1,7 +1,9 @@
 import Foundation
 
 enum Links {
-    static let host = "hsktrainer.com"
+    /// With "www": hsktrainer.com only redirects there.
+    static let host = "www.hsktrainer.com"
+    private static let hosts: Set = [host, "hsktrainer.com"]
 
     static func page(_ path: String) -> URL {
         URL(string: "https://\(host)/\(path)?utm_source=ios-app")!
@@ -10,7 +12,7 @@ enum Links {
     static let home = page("comprehension")
 
     static func isOurs(_ url: URL?) -> Bool {
-        url?.scheme?.lowercased() == "https" && url?.host?.lowercased() == host
+        url?.scheme?.lowercased() == "https" && hosts.contains(url?.host?.lowercased() ?? "")
     }
 
     /// Page asked by a widget, a notification or a shortcut: hsktrainer://speaking → /speaking.

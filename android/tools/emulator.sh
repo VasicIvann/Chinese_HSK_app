@@ -21,7 +21,7 @@ adb wait-for-device
 sleep 25
 # Chrome: no welcome screens, and the link between the site and the app is taken for granted (the
 # test build is not signed with the key named by the site).
-adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://hsktrainer.com" > /data/local/tmp/chrome-command-line'
+adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://www.hsktrainer.com" > /data/local/tmp/chrome-command-line'
 # Read from either place, depending on the build of Chrome.
 adb shell 'cp /data/local/tmp/chrome-command-line /data/local/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line /data/local/chrome-command-line; setenforce 0' || true
 adb shell am set-debug-app --persistent com.android.chrome || true
@@ -42,10 +42,10 @@ if ! top | grep -q chrome; then
 fi
 
 # A link to the site, from another app.
-adb shell am start -W -a android.intent.action.VIEW -d "https://hsktrainer.com/fr" "$app"
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.hsktrainer.com/fr" "$app"
 shot 2-link 14
 # A shortcut of the icon.
-adb shell am start -n "$app/com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity" -a android.intent.action.VIEW -d "https://hsktrainer.com/signup"
+adb shell am start -n "$app/com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity" -a android.intent.action.VIEW -d "https://www.hsktrainer.com/signup"
 shot 3-shortcut 10
 # Another site is never opened in the app.
 adb shell am force-stop "$app"

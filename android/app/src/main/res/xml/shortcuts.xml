@@ -11,7 +11,7 @@
         android:shortcutShortLabel="@string/shortcut_words">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://hsktrainer.com/comprehension?utm_source=android-app"
+            android:data="https://www.hsktrainer.com/comprehension?utm_source=android-app"
             android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
             android:targetPackage="com.hsktrainer.app" />
     </shortcut>
@@ -23,7 +23,7 @@
         android:shortcutShortLabel="@string/shortcut_speaking">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://hsktrainer.com/speaking?utm_source=android-app"
+            android:data="https://www.hsktrainer.com/speaking?utm_source=android-app"
             android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
             android:targetPackage="com.hsktrainer.app" />
     </shortcut>
@@ -35,7 +35,7 @@
         android:shortcutShortLabel="@string/shortcut_writing">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://hsktrainer.com/handwriting?utm_source=android-app"
+            android:data="https://www.hsktrainer.com/handwriting?utm_source=android-app"
             android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
             android:targetPackage="com.hsktrainer.app" />
     </shortcut>
@@ -47,7 +47,7 @@
         android:shortcutShortLabel="@string/shortcut_chests">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://hsktrainer.com/cards?utm_source=android-app"
+            android:data="https://www.hsktrainer.com/cards?utm_source=android-app"
             android:targetClass="com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity"
             android:targetPackage="com.hsktrainer.app" />
     </shortcut>

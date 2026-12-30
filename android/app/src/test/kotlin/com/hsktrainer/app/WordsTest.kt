@@ -34,6 +34,7 @@ class WordsTest {
     @Test
     fun onlyOurSiteOpensInTheApp() {
         assertTrue(Links.isOurs("https", "hsktrainer.com"))
+        assertTrue(Links.isOurs("https", "www.hsktrainer.com"))
         assertTrue(Links.isOurs("HTTPS", "HSKTrainer.com"))
         assertFalse(Links.isOurs("http", "hsktrainer.com"))
         assertFalse(Links.isOurs("https", "hsktrainer.com.example.org"))

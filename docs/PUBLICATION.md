@@ -50,14 +50,14 @@ Réponses aux formulaires (**Contenu de l'application**) :
 
 | Question | Réponse |
 | --- | --- |
-| Règles de confidentialité | `https://hsktrainer.com/privacy` |
+| Règles de confidentialité | `https://www.hsktrainer.com/privacy` |
 | Accès à l'application | Restreint : donne l'adresse et le mot de passe d'un compte de test (crée-le sur le site, avec l'e-mail confirmé) |
 | Annonces | Non |
 | Classification du contenu | Catégorie « Référence, actualités ou éducation » ; non à toutes les questions (violence, jeux d'argent, achats…). Les utilisateurs n'échangent pas de messages entre eux ; un pseudo et une photo sont visibles au classement |
 | Public cible | 16-17 ans et 18 ans et plus (les conditions du site demandent 15 ans) |
 | Application d'actualités, santé, finance, administration | Non |
 | Contenu créé par IA | Oui, l'IA corrige des textes et crée des exemples ; les utilisateurs peuvent signaler un contenu avec « Signaler une erreur » ou « Donner mon avis » |
-| Suppression du compte | `https://hsktrainer.com/delete-account` |
+| Suppression du compte | `https://www.hsktrainer.com/delete-account` |
 | Identifiant publicitaire | Non utilisé |
 
 **Sécurité des données** :
@@ -133,7 +133,7 @@ Textes et images : `ios/store`. Dans la fiche :
 
 | Question | Réponse |
 | --- | --- |
-| Règles de confidentialité | `https://hsktrainer.com/privacy` |
+| Règles de confidentialité | `https://www.hsktrainer.com/privacy` |
 | Données collectées | Adresse e-mail, identifiant, photo (profil), autres contenus de l'utilisateur, interactions avec le produit, diagnostics. Toutes liées à ton compte sauf les diagnostics, but « Fonctionnalités de l'app », **aucun suivi** |
 | Classification par âge | Non partout. Coffres : ils se gagnent en s'entraînant, rien n'est vendu contre de l'argent |
 | Connexion requise | Donne l'e-mail et le mot de passe du compte de test |
