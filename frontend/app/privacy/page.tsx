@@ -11,7 +11,7 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
     title: "Privacy policy",
     intro: (
       <p>
-        This page explains what HSK Trainer stores about you, why, who else handles it, and how to get a copy or have it
+        This page explains what HSK Trainer (the site and the mobile app) stores about you, why, who else handles it, and how to get a copy or have it
         deleted. In short: only what the service needs to work, no advertising, no tracking, and nothing is sold.
       </p>
     ),
@@ -45,6 +45,11 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
               forgotten when you move on; it is neither sent nor saved. Only the average pitch of your voice is kept in
               your browser, to grade you better. If you turn on “Also check the word”, your browser’s own speech
               recognition sends the recording to its maker (Google for Chrome, Apple for Safari), under their terms.
+            </li>
+            <li>
+              <strong>The daily reminder, if you turn it on:</strong> its time, your time zone, and the address your
+              browser or phone gives us to deliver notifications. Turning it off or signing out on that device erases
+              them.
             </li>
             <li>
               <strong>Technical data:</strong> your IP address is used, in memory only, to limit the number of
@@ -103,6 +108,10 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
               <li>Resend (United States): sends the service e-mails.</li>
               <li>Cloudflare, Inc. (United States): network in front of the API, and the anti-bot check on sign-up and sign-in.</li>
               <li>Google LLC (United States): only if you choose “Sign in with Google”.</li>
+              <li>
+                The maker of your browser (Google, Apple, Mozilla or Microsoft): delivers the daily reminder, only if you
+                turn it on. The message is encrypted: they cannot read it.
+              </li>
               <li>Functional Software, Inc. “Sentry” (United States, data stored in Germany): error reports, without your e-mail or IP address.</li>
             </ul>
             <p>
@@ -174,7 +183,7 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
     title: "Politique de confidentialité",
     intro: (
       <p>
-        Cette page explique ce que HSK Trainer enregistre à ton sujet, pourquoi, qui d’autre y a accès, et comment en
+        Cette page explique ce que HSK Trainer (le site et l’application mobile) enregistre à ton sujet, pourquoi, qui d’autre y a accès, et comment en
         obtenir une copie ou le faire supprimer. En bref : seulement ce dont le service a besoin pour fonctionner, pas
         de publicité, pas de pistage, et rien n’est vendu.
       </p>
@@ -210,6 +219,11 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
               voix est gardée dans ton navigateur, pour mieux te noter. Si tu actives « Vérifier aussi le mot », la
               reconnaissance vocale de ton navigateur envoie l’enregistrement à son éditeur (Google pour Chrome, Apple
               pour Safari), selon ses propres conditions.
+            </li>
+            <li>
+              <strong>Le rappel quotidien, si tu l’actives :</strong> son heure, ton fuseau horaire, et l’adresse que ton
+              navigateur ou ton téléphone nous donne pour livrer les notifications. Désactiver le rappel ou te
+              déconnecter sur cet appareil les efface.
             </li>
             <li>
               <strong>Données techniques :</strong> ton adresse IP sert, en mémoire uniquement, à limiter le nombre de
@@ -268,6 +282,10 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
               <li>Resend (États-Unis) : envoie les e-mails du service.</li>
               <li>Cloudflare, Inc. (États-Unis) : réseau devant l’API, et vérification anti-robot à l’inscription et à la connexion.</li>
               <li>Google LLC (États-Unis) : seulement si tu choisis « Se connecter avec Google ».</li>
+              <li>
+                L’éditeur de ton navigateur (Google, Apple, Mozilla ou Microsoft) : livre le rappel quotidien, seulement
+                si tu l’actives. Le message est chiffré : il ne peut pas le lire.
+              </li>
               <li>Functional Software, Inc. « Sentry » (États-Unis, données stockées en Allemagne) : rapports d’erreurs, sans ton e-mail ni ton adresse IP.</li>
             </ul>
             <p>

@@ -153,7 +153,9 @@ def test_time_and_devices(client, sent) -> None:
     client.post("/v1/reminders/devices/remove", json={"endpoint": ENDPOINT}, headers=other)
     assert client.get("/v1/reminders", headers=other).json()["devices"] == 0
 
-    assert client.put("/v1/reminders", json={"time": None}, headers=headers).json()["time"] is None
+    _device(client, headers)
+    off = client.put("/v1/reminders", json={"time": None}, headers=headers).json()
+    assert off["time"] is None and off["devices"] == 0
     assert user_id not in reminders.clock._due
 
 

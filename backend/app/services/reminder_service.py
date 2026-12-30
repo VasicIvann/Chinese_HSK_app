@@ -139,6 +139,8 @@ def set_time(db: Session, user_id: int, minute: int | None, tz: ZoneInfo, langua
     if minute is None:
         if row is not None:
             db.delete(row)
+        # Nothing is kept once it is off (see /privacy): turning it on again registers the device again.
+        db.execute(delete(PushDevice).where(PushDevice.user_id == user_id))
         db.commit()
         clock.set(user_id, None)
         return

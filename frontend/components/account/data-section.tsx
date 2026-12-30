@@ -107,7 +107,7 @@ export function AccountDataSection() {
   }
 
   return (
-    <Card>
+    <Card id="data" className="scroll-mt-24">
       <CardHeader>
         <CardTitle>{t.title}</CardTitle>
         <CardDescription>{t.how}</CardDescription>
