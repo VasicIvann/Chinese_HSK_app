@@ -17,6 +17,7 @@ Built as a real study tool *and* an engineering portfolio piece — decoupled Fa
 | **API design** | Versioned REST API, auto-generated OpenAPI/Swagger, stateless JWT auth, per-user daily quota enforcement as a reusable dependency. |
 | **Data layer** | SQLAlchemy 2.x models, Alembic migrations (baseline-stamped against an existing production DB), Postgres in prod / SQLite in tests. |
 | **Frontend UX** | Optimistic UI on the quiz (next card renders in <50 ms, persistence happens in the background with retry), mobile-first responsive design, PWA-installable. |
+| **Mobile app** | Android app in Kotlin around a Trusted Web Activity ([docs/ANDROID.md](docs/ANDROID.md)): home-screen widget, shortcuts, notifications sent by the API itself (Web Push, encrypted and signed without any third-party service), tested on an emulator in CI. |
 | **Delivery** | GitHub Actions CI (pytest + vitest + build), `render.yaml` infra-as-code, zero-cost deployment topology. |
 
 ---
