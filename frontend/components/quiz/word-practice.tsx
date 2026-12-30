@@ -1,13 +1,14 @@
 "use client";
 
 import { BookOpen, Brain, Repeat2, Route, type LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import type { BoardMode } from "@/components/handwriting/hanzi-board";
 import { WriteCard } from "@/components/handwriting/handwriting-session";
+import { RatingButtons } from "@/components/quiz/rating-buttons";
 import { SpeakCard, type SpeakingMode } from "@/components/speaking/speaking-session";
 import { postWordPractice } from "@/lib/api/exercises";
-import type { DueEntry } from "@/lib/api/types";
+import type { DueEntry, RatingEnum } from "@/lib/api/types";
 import { messages, useT } from "@/lib/i18n";
 import { recognitionWanted } from "@/lib/pronunciation/recognition";
 import { micSupported } from "@/lib/pronunciation/recorder";
@@ -27,6 +28,7 @@ const M = messages({
       read: { title: "Read aloud", text: "You say the word without help." },
     },
     noMic: "This browser cannot use the microphone. Try a recent Chrome, Safari, Edge or Firefox.",
+    known: "Did you know this word?",
     notGraded: "The tones of this word cannot be checked.",
   },
   fr: {
@@ -38,6 +40,7 @@ const M = messages({
       read: { title: "Lis à voix haute", text: "Tu dis le mot sans aide." },
     },
     noMic: "Ce navigateur ne peut pas utiliser le micro. Essaie un Chrome, Safari, Edge ou Firefox récent.",
+    known: "Connaissais-tu ce mot\u00a0?",
     notGraded: "Les tons de ce mot ne peuvent pas être vérifiés.",
   },
 });
@@ -52,10 +55,12 @@ type Props = {
   /** Writing from memory: the card above must not show the word meanwhile. */
   onHideWord: (hidden: boolean) => void;
   onClose: () => void;
+  /** Rates the word of the card, from the foot of the exercise. */
+  onRate: (rating: RatingEnum) => void;
 };
 
 /** The exercises of Handwriting and Speaking, for the word of the quiz card only. */
-export function WordPractice({ kind, entry, pinyinShown, meaningShown, onHideWord, onClose }: Props) {
+export function WordPractice({ kind, entry, pinyinShown, meaningShown, onHideWord, onClose, onRate }: Props) {
   const t = useT(M);
   const word = useMemo(() => toToneWord(entry), [entry]);
   const [mode, setMode] = useState<Mode | null>(null);
@@ -87,6 +92,12 @@ export function WordPractice({ kind, entry, pinyinShown, meaningShown, onHideWor
 
   // Nothing to listen to when a voice would read the word in another way (see SpeakCard).
   const modes: Mode[] = kind === "write" ? ["guided", "memory"] : word?.audioSafe ? ["repeat", "read"] : ["read"];
+  const footer = (
+    <div className="flex w-full max-w-md flex-col gap-1.5 pt-1">
+      <p className="text-center text-xs text-muted-foreground">{t.known}</p>
+      <RatingButtons compact onRate={onRate} />
+    </div>
+  );
   const choose = (next: Mode) => {
     if (next === mode) return;
     onHideWord(next === "memory");
@@ -123,9 +134,9 @@ export function WordPractice({ kind, entry, pinyinShown, meaningShown, onHideWor
       {mode && (
         <div ref={exercise} tabIndex={-1} className="scroll-my-4 outline-none">
           {mode === "guided" || mode === "memory" ? (
-            <Writing key={mode} mode={mode} entry={entry} word={word} {...{ pinyinShown, meaningShown, onHideWord, onClose }} />
+            <Writing key={mode} mode={mode} entry={entry} word={word} {...{ pinyinShown, meaningShown, onHideWord, onClose, footer }} />
           ) : (
-            word && <Speaking key={mode} mode={mode} word={word} {...{ pinyinShown, meaningShown, onClose }} />
+            word && <Speaking key={mode} mode={mode} word={word} {...{ pinyinShown, meaningShown, onClose, footer }} />
           )}
         </div>
       )}
@@ -133,7 +144,7 @@ export function WordPractice({ kind, entry, pinyinShown, meaningShown, onHideWor
   );
 }
 
-type Shown = { pinyinShown: boolean; meaningShown: boolean; onClose: () => void };
+type Shown = { pinyinShown: boolean; meaningShown: boolean; onClose: () => void; footer: ReactNode };
 
 function Writing({
   mode,
@@ -143,6 +154,7 @@ function Writing({
   meaningShown,
   onHideWord,
   onClose,
+  footer,
 }: Shown & { mode: BoardMode; entry: DueEntry; word: ToneWord | null; onHideWord: (hidden: boolean) => void }) {
   const memory = mode === "memory";
   const { id } = entry;
@@ -158,10 +170,10 @@ function Writing({
     }),
     [memory, pinyinShown, meaningShown, id, mode, onHideWord]
   );
-  return <WriteCard mode={mode} word={word ?? { ...entry, syllables: [] }} last onNext={onClose} solo={solo} />;
+  return <WriteCard mode={mode} word={word ?? { ...entry, syllables: [] }} last onNext={onClose} solo={solo} footer={footer} />;
 }
 
-function Speaking({ mode, word, pinyinShown, meaningShown, onClose }: Shown & { mode: SpeakingMode; word: ToneWord }) {
+function Speaking({ mode, word, pinyinShown, meaningShown, onClose, footer }: Shown & { mode: SpeakingMode; word: ToneWord }) {
   const [recognise] = useState(recognitionWanted);
   // Saved at the first good try, or when the exercise is closed: a try that failed can still be made better.
   const tries = useRef<"none" | "missed" | "saved">("none");
@@ -191,5 +203,5 @@ function Speaking({ mode, word, pinyinShown, meaningShown, onClose }: Shown & { 
     }),
     [pinyinShown, meaningShown, save]
   );
-  return <SpeakCard mode={mode} word={word} recognise={recognise} last onNext={onClose} solo={solo} />;
+  return <SpeakCard mode={mode} word={word} recognise={recognise} last onNext={onClose} solo={solo} footer={footer} />;
 }

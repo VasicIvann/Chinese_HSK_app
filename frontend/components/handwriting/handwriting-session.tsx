@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Eye, Lightbulb, RotateCcw, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { HanziBoard, type BoardHandle, type BoardMode, type BoardResult } from "@/components/handwriting/hanzi-board";
 import { ListenButton } from "@/components/listen-button";
@@ -186,6 +186,7 @@ export function WriteCard({
   last,
   onNext,
   solo,
+  footer,
 }: {
   mode: BoardMode;
   word: Pick<ToneWord, "hanzi" | "pinyin" | "translation" | "syllables">;
@@ -193,6 +194,8 @@ export function WriteCard({
   /** Next word; on its own, closes the card. */
   onNext: (tally: BoardResult | null) => void;
   solo?: SoloWriting;
+  /** Foot of the card, under the exercise. */
+  footer?: ReactNode;
 }) {
   const t = useT(M);
   const chars = hanCharacters(word.hanzi);
@@ -338,6 +341,7 @@ export function WriteCard({
             </div>
           </div>
         )}
+        {footer}
       </CardContent>
     </Card>
   );

@@ -47,11 +47,12 @@ const base = { quiz_id: 1, alt_translations: null, tags: null };
 const study: DueEntry = { ...base, id: 9, hanzi: "学习", pinyin: "xuéxí", translation: "étudier" };
 const hello: DueEntry = { ...base, id: 10, hanzi: "你好", pinyin: "nǐhǎo", translation: "bonjour" };
 
+const onRate = vi.fn();
 function quiz(entry: DueEntry = study, mode: "auto-assess" | "pinyin-input" = "auto-assess") {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const ui = (e: DueEntry) => (
     <QueryClientProvider client={client}>
-      <QuizQuestion entry={e} mode={mode} onRate={() => undefined} />
+      <QuizQuestion entry={e} mode={mode} onRate={onRate} />
     </QueryClientProvider>
   );
   const { rerender } = render(ui(entry));
@@ -156,6 +157,23 @@ describe("writing the word of the quiz card", () => {
     await waitFor(() => expect(screen.getAllByRole("button", { name: "S'entraîner à écrire" })).toHaveLength(1));
     expect(screen.queryByText("？？")).toBeNull();
     expect(screen.queryByRole("button", { name: /De tête/ })).toBeNull();
+  });
+
+  it("rates the word from the foot of the exercise", async () => {
+    vi.stubGlobal("scrollTo", vi.fn());
+    onRate.mockClear();
+    quiz();
+    expect(screen.getAllByRole("button", { name: /^Juste/ })).toHaveLength(1);
+    click("S'entraîner à écrire");
+    click(/Avec le modèle/);
+    const ratings = screen.getAllByRole("button", { name: /^Juste/ });
+    expect(ratings).toHaveLength(2);
+    fireEvent.click(ratings[1]);
+    expect(onRate).toHaveBeenCalledTimes(1);
+    expect(onRate.mock.calls[0][0]).toBe("good");
+    // The keyboard still rates once.
+    fireEvent.keyDown(document.body, { key: "3" });
+    expect(onRate).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the drawings of the former pad", async () => {
