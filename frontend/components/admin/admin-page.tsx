@@ -5,6 +5,7 @@ import { ArrowLeft, Lock, Search, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { GiftsSection, GiveFromSite } from "@/components/admin/gifts-section";
 import { FeedbackSection } from "@/components/admin/feedback-section";
 import { ReportsSection } from "@/components/admin/reports-section";
 import { TrafficSection } from "@/components/admin/traffic-section";
@@ -144,7 +145,7 @@ export function AdminPage() {
 
   const users = useMemo(() => {
     const term = search.trim().toLowerCase();
-    const list = (query.data?.users ?? []).filter((u) => !term || u.email.toLowerCase().includes(term));
+    const list = (query.data?.users ?? []).filter((u) => !term || u.email.toLowerCase().includes(term) || (u.nickname ?? "").toLowerCase().includes(term));
     return [...list].sort((a, b) => {
       const va = a[sort] ?? "";
       const vb = b[sort] ?? "";
@@ -186,6 +187,7 @@ export function AdminPage() {
 
       <TrafficSection />
       <FeedbackSection />
+      <GiftsSection />
 
       <Card>
         <CardHeader>
@@ -272,6 +274,7 @@ export function AdminPage() {
                         {u.email}
                       </button>
                       <span className="block text-xs text-muted-foreground">
+                        {u.nickname && `${u.nickname}, `}
                         {t.joined(dateFr(u.created_at), u.hsk_version)}
                       </span>
                     </td>
@@ -336,6 +339,7 @@ function UserDetail({ user, onBack }: { user: AdminUser; onBack: () => void }) {
         <p className="text-sm text-muted-foreground">
           {t.joinedLong(dateFr(user.created_at), user.hsk_version, ago(user.last_active_at))}
         </p>
+        <GiveFromSite user={user} />
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile value={user.words_seen} label={t.wordsSeen} sub={t.mastered(nf(user.words_mastered))} />

@@ -52,8 +52,8 @@ export type ProgressSummary = {
   daily_cap: number;
   /** XP the user aims at each day (Settings). */
   daily_goal: number;
-  /** Coins, and chests won that are still closed. */
-  game?: { coins: number; chests: number };
+  /** Coins, chests won that are still closed, envelopes received and not opened. */
+  game?: { coins: number; chests: number; gifts?: number };
 };
 
 export type LeaderboardEntry = {

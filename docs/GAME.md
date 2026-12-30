@@ -32,3 +32,13 @@ saves it as a set of one word, with a part that starts with `quiz-`:
 - it earns the XP of one answer (5, or 2 when it is missed), without the 10 XP of a finished set;
 - 5 such words count as one set for the quests of the day and the badges;
 - a written word also counts for the "Calligraphie" badge, which counted the former free drawings.
+
+## Gifts of coins
+
+`gift_service.py`. On the leaderboard, a learner picks another one and sends 5 to 500 coins with up to 140
+characters. The coins leave the wallet at once and are paid when the red envelope is opened.
+
+- From 200 XP on; 10 gifts and 1,000 coins over 24 hours; no links in the message.
+- "Signaler" sends the message to the Admin page and blocks its sender for that learner.
+- Settings, Profile: gifts can be refused. Learners hidden from the leaderboard cannot receive any.
+- Admin page, on an account: coins from the site's bank, without limit, signed HSK Trainer.

@@ -10,6 +10,7 @@ from app.api.v1 import (
     exercises,
     expression,
     game,
+    gifts,
     mastery,
     progress,
     quizzes,
@@ -37,6 +38,7 @@ api_router.include_router(saved_words.router)
 api_router.include_router(reports.router)
 api_router.include_router(progress.router)
 api_router.include_router(game.router)
+api_router.include_router(gifts.router)
 api_router.include_router(site.router)
 api_router.include_router(reminders.router)
 api_router.include_router(weak.router)

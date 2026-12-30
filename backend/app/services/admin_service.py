@@ -21,6 +21,8 @@ from app.models import (
     User,
     UserDailyUsage,
     UserVocabMastery,
+    UserProgress,
+    UserWallet,
     WordDrawing,
 )
 from app.services.account_service import MASTERED_CONFIDENCE_THRESHOLD
@@ -102,6 +104,9 @@ def users_overview(db: Session, *, tz: ZoneInfo, now_utc: datetime | None = None
     ):
         claude[user_id] = {"calls": int(calls or 0), "tokens": int(tokens_in or 0) + int(tokens_out or 0)}
 
+    nicknames = dict(db.execute(select(UserProgress.user_id, UserProgress.nickname)).all())
+    coins = dict(db.execute(select(UserWallet.user_id, UserWallet.coins)).all())
+
     rows = []
     for user in users:
         days_30 = {local_date(t, tz) for t in recent.get(user.id, [])}
@@ -109,6 +114,8 @@ def users_overview(db: Session, *, tz: ZoneInfo, now_utc: datetime | None = None
             {
                 "id": user.id,
                 "email": user.email,
+                "nickname": nicknames.get(user.id),
+                "coins": coins.get(user.id, 0),
                 "created_at": user.created_at,
                 "hsk_version": get_user_version(db, user.id),
                 "last_active_at": last.get(user.id),

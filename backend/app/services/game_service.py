@@ -244,6 +244,17 @@ def badge(db: Session, progress: UserProgress) -> dict[str, int]:
     return {"coins": wallet.coins, "chests": wallet.waiting}
 
 
+def pay(db: Session, progress: UserProgress, coins: int) -> None:
+    """Takes coins from a learner (a gift). GameError("coins") when there are not enough."""
+    _wallet(db, progress)
+    _spend(db, progress.user_id, coins)
+
+
+def receive_coins(db: Session, progress: UserProgress, coins: int) -> None:
+    _wallet(db, progress)
+    _earn(db, progress.user_id, coins)
+
+
 def _spend(db: Session, user_id: int, coins: int) -> None:
     done = db.execute(
         update(UserWallet)

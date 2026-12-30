@@ -14,6 +14,8 @@ export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 export type AdminUser = {
   id: number;
   email: string;
+  nickname: string | null;
+  coins: number;
   created_at: string;
   hsk_version: HskVersion;
   last_active_at: string | null;

@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
+import { GiftInbox } from "@/components/gifts/gift-inbox";
 import { AppFooterLinks } from "@/components/legal/site-footer";
 import { AchievementsListener } from "@/components/progress/achievements";
 import { useProgress } from "@/components/progress/progress-chips";
@@ -68,6 +69,7 @@ function SignedIn({ children }: { children: React.ReactNode }) {
       <AppFooterLinks />
       <ProgressListener />
       <AchievementsListener />
+      <GiftInbox />
       {/* New accounts choose their design and nickname in the welcome steps. */}
       {onboarding === false && <ReturningPrompts />}
     </div>

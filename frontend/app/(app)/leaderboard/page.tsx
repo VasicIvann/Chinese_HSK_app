@@ -1,11 +1,12 @@
 "use client";
 
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Gift } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { useProgress } from "@/components/progress/progress-chips";
+import { GiftDialog } from "@/components/gifts/gift-dialog";
 import { CardChip } from "@/components/game/card-chip";
 import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,8 @@ const M = messages({
     hidden: "You are hidden from the leaderboard.",
     players: (n: number) => `${n} learner${n === 1 ? "" : "s"} ranked`,
     podium: "Podium",
+    give: (name: string) => `Give coins to ${name}`,
+    giveHow: "Pick a learner to send them a red envelope.",
     all: "See the whole leaderboard",
     more: (n: number) => `See ${n} more`,
     less: "Back to the top 10",
@@ -36,6 +39,8 @@ const M = messages({
     avatarOf: (name: string, rank: string) => `${name}, rank ${rank}`,
   },
   fr: {
+    give: (name: string) => `Offrir des pièces à ${name}`,
+    giveHow: "Choisis un joueur pour lui envoyer une enveloppe rouge.",
     all: "Voir tout le classement",
     more: (n: number) => `En voir ${n} de plus`,
     less: "Revenir au top 10",
@@ -71,6 +76,8 @@ export default function LeaderboardPage() {
   const { data, isPending, isError } = useQuery({ queryKey: LEADERBOARD_KEY, queryFn: getLeaderboard, staleTime: 30_000 });
   const { data: progress } = useProgress();
 
+  const [giftTo, setGiftTo] = useState<LeaderboardEntry | null>(null);
+
   // The rest, fifty at a time, once asked for.
   const [unfolded, setUnfolded] = useState(false);
   const shown = data?.top.length ?? 0;
@@ -103,6 +110,10 @@ export default function LeaderboardPage() {
             {t.settings}
           </Link>
         </p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Gift className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+          {t.giveHow}
+        </p>
       </header>
 
       {isPending && <Skeleton className="h-80 w-full rounded-3xl" />}
@@ -115,7 +126,8 @@ export default function LeaderboardPage() {
             {podium.map((entry) => {
               const p = PLINTH[entry.position];
               return (
-                <li key={entry.position} className={cn("flex min-w-0 flex-1 flex-col items-center gap-2", order[entry.position])}>
+                <li key={entry.position} className={cn("group relative flex min-w-0 flex-1 flex-col items-center gap-2", order[entry.position])}>
+                  <GiveButton entry={entry} onPick={setGiftTo} className="rounded-2xl" />
                   <ProfileAvatar
                     avatarUrl={entry.avatar_url}
                     rankIndex={entry.rank.index}
@@ -165,7 +177,7 @@ export default function LeaderboardPage() {
           </div>
           <ol>
             {[...rest, ...others].map((entry) => (
-              <Row key={entry.position} entry={entry} />
+              <Row key={entry.position} entry={entry} onPick={setGiftTo} />
             ))}
           </ol>
           {more.isError && unfolded && <p role="alert" className="border-t border-border px-4 py-3 text-center text-sm text-destructive">{t.moreFailed}</p>}
@@ -194,6 +206,7 @@ export default function LeaderboardPage() {
           <Row entry={data.me} highlight />
         </ol>
       )}
+      {giftTo && <GiftDialog to={giftTo} onClose={() => setGiftTo(null)} />}
       {progress?.hidden && <p className="text-center text-sm text-muted-foreground">{t.hidden}</p>}
       {data && data.players > 0 && (
         <p className="text-center text-xs text-muted-foreground">{t.players(data.players)}</p>
@@ -202,14 +215,30 @@ export default function LeaderboardPage() {
   );
 }
 
-function Row({ entry, highlight = false }: { entry: LeaderboardEntry; highlight?: boolean }) {
+/** The whole place of another learner is the button. */
+function GiveButton({ entry, onPick, className }: { entry: LeaderboardEntry; onPick: (entry: LeaderboardEntry) => void; className?: string }) {
+  const t = useT(M);
+  if (entry.is_me) return null;
+  return (
+    <button
+      type="button"
+      aria-label={t.give(entry.nickname)}
+      title={t.give(entry.nickname)}
+      onClick={() => onPick(entry)}
+      className={cn("absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", className)}
+    />
+  );
+}
+
+function Row({ entry, highlight = false, onPick }: { entry: LeaderboardEntry; highlight?: boolean; onPick?: (entry: LeaderboardEntry) => void }) {
   const t = useT(M);
   const { language } = useLanguage();
   const rankName = useRankName();
   return (
     <li
       className={cn(
-        "grid list-none grid-cols-[2rem_2.5rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:grid-cols-[2.5rem_3rem_minmax(0,1fr)_5rem_7rem]",
+        "relative grid list-none grid-cols-[2rem_2.5rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:grid-cols-[2.5rem_3rem_minmax(0,1fr)_5rem_7rem]",
+        onPick && !entry.is_me && "transition-colors hover:bg-accent/40",
         !highlight && "border-t border-border",
         entry.is_me && !highlight && "bg-accent/50"
       )}
@@ -241,7 +270,11 @@ function Row({ entry, highlight = false }: { entry: LeaderboardEntry; highlight?
         <Flame size={15} lit={entry.streak > 0} />
         {entry.streak}
       </span>
-      <span className="text-right text-sm font-bold tabular-nums">{formatXp(entry.xp, language)} XP</span>
+      <span className="flex items-center justify-end gap-2 text-right text-sm font-bold tabular-nums">
+        {formatXp(entry.xp, language)} XP
+        {onPick && <Gift className={cn("h-4 w-4 shrink-0 text-muted-foreground", entry.is_me && "invisible")} aria-hidden />}
+      </span>
+      {onPick && <GiveButton entry={entry} onPick={onPick} />}
     </li>
   );
 }

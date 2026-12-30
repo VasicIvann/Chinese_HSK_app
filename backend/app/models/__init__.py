@@ -11,7 +11,7 @@ from app.models.drawing import WordDrawing
 from app.models.example import WordExample
 from app.models.exercise import ExerciseResult, GeneratedExercise
 from app.models.expression import ExpressionAttempt, UserDailyUsage
-from app.models.game import UserCard, UserChest, UserClaim, UserWallet
+from app.models.game import Gift, UserCard, UserChest, UserClaim, UserWallet
 from app.models.mastery import UserVocabMastery
 from app.models.progress import UserAchievement, UserAvatar, UserDailyActivity, UserProgress
 from app.models.quiz import Entry, Quiz, QuizEntry
@@ -28,6 +28,7 @@ __all__ = [
     "ExpressionAttempt",
     "Feedback",
     "GeneratedExercise",
+    "Gift",
     "PushDevice",
     "Quiz",
     "QuizEntry",

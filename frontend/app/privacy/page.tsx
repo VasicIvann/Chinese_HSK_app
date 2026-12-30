@@ -38,7 +38,8 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
               <strong>Your learning activity:</strong> settings (HSK version and level), reviews and their results,
               exercise results, saved words, the texts you write in free writing and their corrections, the
               characters you draw, the example sentences and exercises generated for you, the problems you report, and
-              your coins, chests and cards.
+              your coins, chests and cards, and the gifts of coins with their messages (read only by the person who receives
+              them, and by us when they are reported).
             </li>
             <li>
               <strong>Your voice:</strong> nothing. In the Speaking section, the recording is analysed on your device and
@@ -211,7 +212,8 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
               <strong>Ton apprentissage :</strong> réglages (version et niveau HSK), révisions et leurs résultats,
               résultats d’exercices, mots sauvegardés, textes écrits en expression libre et leurs corrections,
               caractères dessinés, phrases d’exemple et exercices générés pour toi, les erreurs que tu signales, et tes
-              pièces, coffres et cartes.
+              pièces, coffres et cartes, et les cadeaux de pièces avec leurs messages (lus seulement par la personne qui les
+              reçoit, et par nous s’ils sont signalés).
             </li>
             <li>
               <strong>Ta voix :</strong> rien. Dans la partie Parler, l’enregistrement est analysé sur ton appareil et
