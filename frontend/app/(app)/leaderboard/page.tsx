@@ -1,13 +1,16 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 import { useProgress } from "@/components/progress/progress-chips";
 import { CardChip } from "@/components/game/card-chip";
 import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getLeaderboard, LEADERBOARD_KEY, type LeaderboardEntry } from "@/lib/api/progress";
+import { getLeaderboard, getMoreLeaderboard, LEADERBOARD_KEY, type LeaderboardEntry } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -26,9 +29,17 @@ const M = messages({
     hidden: "You are hidden from the leaderboard.",
     players: (n: number) => `${n} learner${n === 1 ? "" : "s"} ranked`,
     podium: "Podium",
+    all: "See the whole leaderboard",
+    more: (n: number) => `See ${n} more`,
+    less: "Back to the top 10",
+    moreFailed: "Could not load the rest. Please try again.",
     avatarOf: (name: string, rank: string) => `${name}, rank ${rank}`,
   },
   fr: {
+    all: "Voir tout le classement",
+    more: (n: number) => `En voir ${n} de plus`,
+    less: "Revenir au top 10",
+    moreFailed: "Impossible de charger la suite. Réessaie.",
     title: "Classement",
     intro: "Tous les HSK Learners, rangés par XP gagnés depuis leur inscription.",
     settings: "Changer de pseudo ou quitter le classement",
@@ -59,6 +70,23 @@ export default function LeaderboardPage() {
   const rankName = useRankName();
   const { data, isPending, isError } = useQuery({ queryKey: LEADERBOARD_KEY, queryFn: getLeaderboard, staleTime: 30_000 });
   const { data: progress } = useProgress();
+
+  // The rest, fifty at a time, once asked for.
+  const [unfolded, setUnfolded] = useState(false);
+  const shown = data?.top.length ?? 0;
+  const more = useInfiniteQuery({
+    queryKey: [...LEADERBOARD_KEY, "more", shown],
+    queryFn: ({ pageParam }) => getMoreLeaderboard(pageParam),
+    initialPageParam: shown,
+    getNextPageParam: (last, pages) => {
+      const next = shown + pages.reduce((n, p) => n + p.entries.length, 0);
+      return last.entries.length > 0 && next < last.players ? next : undefined;
+    },
+    enabled: unfolded && shown > 0,
+    staleTime: 30_000,
+  });
+  const others = unfolded ? (more.data?.pages.flatMap((p) => p.entries) ?? []) : [];
+  const left = (data?.players ?? 0) - shown - others.length;
 
   const podium = (data?.top ?? []).slice(0, 3);
   const rest = (data?.top ?? []).slice(3);
@@ -136,14 +164,32 @@ export default function LeaderboardPage() {
             <span className="text-right">XP</span>
           </div>
           <ol>
-            {rest.map((entry) => (
+            {[...rest, ...others].map((entry) => (
               <Row key={entry.position} entry={entry} />
             ))}
           </ol>
+          {more.isError && unfolded && <p role="alert" className="border-t border-border px-4 py-3 text-center text-sm text-destructive">{t.moreFailed}</p>}
+          {(left > 0 || others.length > 0) && (
+            <div className="flex flex-wrap justify-center gap-2 border-t border-border p-3">
+              {left > 0 && (
+                <Button variant="ghost" disabled={more.isFetching} onClick={() => (unfolded && !more.isError ? void more.fetchNextPage() : unfolded ? void more.refetch() : setUnfolded(true))}>
+                  <ChevronDown className={cn("h-4 w-4", more.isFetching && "animate-bounce")} aria-hidden />
+                  {unfolded ? t.more(Math.min(50, left)) : t.all}
+                </Button>
+              )}
+              {others.length > 0 && (
+                <Button variant="ghost" className="text-muted-foreground" onClick={() => setUnfolded(false)}>
+                  <ChevronUp className="h-4 w-4" aria-hidden />
+                  {t.less}
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       )}
 
-      {data?.me && (
+      {/* Already in the list above once it is unfolded that far. */}
+      {data?.me && !others.some((e) => e.is_me) && (
         <ol className="rounded-2xl bg-foreground text-background" aria-label={t.you}>
           <Row entry={data.me} highlight />
         </ol>

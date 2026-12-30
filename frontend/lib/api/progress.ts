@@ -68,6 +68,7 @@ export type LeaderboardEntry = {
   card?: Pick<GameCard, "key" | "hanzi" | "pinyin" | "rarity" | "meaning" | "level"> | null;
 };
 
+export type LeaderboardPageData = { entries: LeaderboardEntry[]; players: number };
 export type Leaderboard = { top: LeaderboardEntry[]; me: LeaderboardEntry | null; players: number };
 
 /** What a finished set earned (in the answer of POST /v1/exercises/results). */
@@ -143,6 +144,10 @@ export function getAchievements() {
 
 export function postAchievementsSeen() {
   return apiRequest<void>("/v1/achievements/seen", { method: "POST" });
+}
+
+export function getMoreLeaderboard(offset: number) {
+  return apiRequest<LeaderboardPageData>(`/v1/leaderboard/more?offset=${offset}`);
 }
 
 export function getLeaderboard() {
