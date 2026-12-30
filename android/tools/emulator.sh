@@ -25,7 +25,10 @@ adb shell am start -W -n "$main"
 shot 0-splash 1
 shot 1-first-screen 15
 top
-top | grep -q chrome || { echo "the site did not open in Chrome"; adb logcat -d | grep -iE "twa|hsktrainer|TrustedWeb" | tail -40; }
+if ! top | grep -q chrome; then
+  echo "the site did not open in Chrome"
+  adb logcat -d | grep -iE "twa|hsktrainer|TrustedWeb|AndroidRuntime|ActivityTaskManager|chromium|cr_" | tail -120 || true
+fi
 
 # A link to the site, from another app.
 adb shell am start -W -a android.intent.action.VIEW -d "https://hsktrainer.com/fr" "$app"
