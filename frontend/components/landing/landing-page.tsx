@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -89,7 +88,6 @@ export function LandingPage() {
   const router = useRouter();
   const { isAuthenticated, isHydrating } = useAuth();
   const t = useT(M);
-  const reduce = useReducedMotion();
   const { language } = useLanguage();
 
   useEffect(() => {
@@ -109,23 +107,14 @@ export function LandingPage() {
     { hanzi: "写作", pinyin: "xiězuò", title: t.essay, text: t.essayText },
   ];
 
-  // One orchestrated entrance: the text, then the review card.
-  const enter = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 10 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
-
   return (
     <div className="flex min-h-full flex-col">
       <TopNav />
       <main className="flex-1">
         {/* Hero */}
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
-          <motion.div {...enter(0)} className="max-w-xl">
+          {/* One orchestrated entrance, in CSS: visible at once on slow phones, before any script runs. */}
+          <div className="hero-in max-w-xl">
             <h1 className="text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.025em] text-balance sm:text-[3.25rem]">
               {t.title}
             </h1>
@@ -139,10 +128,10 @@ export function LandingPage() {
               </Button>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">{t.scope}</p>
-          </motion.div>
-          <motion.div {...enter(0.15)} className="lg:justify-self-end">
+          </div>
+          <div className="hero-in lg:justify-self-end" style={{ animationDelay: "150ms" }}>
             <ReviewDemo />
-          </motion.div>
+          </div>
         </section>
 
         {/* The exam sections */}
