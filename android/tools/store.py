@@ -98,7 +98,7 @@ def main(screens: Path) -> None:
                 )
                 shoot(
                     f'<div class="page" style="background:{color};color:{ink};width:2064px;height:2752px">{GRID}'
-                    f'<h1 style="top:130px;font-size:132px">{titles[language].replace("<br>", " ")}</h1>'
+                    f'<h1 style="top:140px;font-size:100px">{titles[language].replace("<br>", " ")}</h1>'
                     f'<div class="phone" style="left:182px;top:420px;width:1700px;height:2500px;border-radius:90px;padding:44px">'
                     f'<img style="width:1612px;border-radius:50px" src="{data(screens / f"{language}-ipad-{screen}.png")}"></div></div>',
                     ROOT / f"ios/store/{language}/ipad-{i}.jpg",
