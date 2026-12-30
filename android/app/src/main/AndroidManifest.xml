@@ -18,7 +18,7 @@
             android:name="asset_statements"
             android:resource="@string/asset_statements" />
 
-        <!-- The site, full screen. Links to hsktrainer.com open here too. -->
+        <!-- The site, full screen. Links to the site open here too. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

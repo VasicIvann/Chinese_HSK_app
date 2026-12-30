@@ -13,13 +13,15 @@ shot() { sleep "${2:-6}"; adb exec-out screencap -p > "$OLDPWD/$out/$1.png"; ech
 top() { adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1; }
 
 adb shell settings put system accelerometer_rotation 0
+# "… isn't responding", from the emulator's own home screen.
+adb shell settings put global hide_error_dialogs 1
 adb root || true
 adb wait-for-device
 # The emulator says it is ready a little early: its home screen is still starting.
 sleep 25
 # Chrome: no welcome screens, and the link between the site and the app is taken for granted (the
 # test build is not signed with the key named by the site).
-adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://hsktrainer.com" > /data/local/tmp/chrome-command-line'
+adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://www.hsktrainer.com" > /data/local/tmp/chrome-command-line'
 # Read from either place, depending on the build of Chrome.
 adb shell 'cp /data/local/tmp/chrome-command-line /data/local/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line /data/local/chrome-command-line; setenforce 0' || true
 adb shell am set-debug-app --persistent com.android.chrome || true
@@ -40,10 +42,10 @@ if ! top | grep -q chrome; then
 fi
 
 # A link to the site, from another app.
-adb shell am start -W -a android.intent.action.VIEW -d "https://hsktrainer.com/fr" "$app"
-shot 2-link 10
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.hsktrainer.com/fr" "$app"
+shot 2-link 14
 # A shortcut of the icon.
-adb shell am start -n "$app/com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity" -a android.intent.action.VIEW -d "https://hsktrainer.com/signup"
+adb shell am start -n "$app/com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity" -a android.intent.action.VIEW -d "https://www.hsktrainer.com/signup"
 shot 3-shortcut 10
 # Another site is never opened in the app.
 adb shell am force-stop "$app"
@@ -58,7 +60,7 @@ adb shell am force-stop "$app"
 adb shell am force-stop com.android.chrome
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n "$main"
-shot 6-offline 8
+shot 6-offline 20
 adb shell svc wifi enable; adb shell svc data enable
 
 # Widget, permissions.

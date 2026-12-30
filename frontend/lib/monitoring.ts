@@ -19,7 +19,7 @@ export function initMonitoring(): void {
   started = true;
   Sentry.init({
     dsn: SENTRY_DSN,
-    environment: window.location.hostname === "hsktrainer.com" ? "production" : "preview",
+    environment: /^(www\.)?hsktrainer\.com$/.test(window.location.hostname) ? "production" : "preview",
     tracesSampleRate: 0,
     // Collect nothing personal: no user info (IP), cookies, headers, bodies, query strings
     // (e-mailed links carry a token).

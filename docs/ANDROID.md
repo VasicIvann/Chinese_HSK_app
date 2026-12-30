@@ -1,6 +1,6 @@
 # Android app
 
-The app in `android/` opens https://hsktrainer.com full screen, in the browser engine of the phone (a
+The app in `android/` opens https://www.hsktrainer.com full screen, in the browser engine of the phone (a
 [Trusted Web Activity](https://developer.chrome.com/docs/android/trusted-web-activity)). So there is one product to maintain:
 a change of the site is in the app at once, without a new version. The microphone, "Sign in with Google", sounds and speech
 recognition work as in Chrome; they would not in a plain web view.

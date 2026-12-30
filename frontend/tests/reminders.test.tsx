@@ -212,6 +212,57 @@ describe("this device", () => {
   });
 });
 
+describe("inside the iPhone app", () => {
+  const asked: Record<string, unknown>[] = [];
+  let time: string | null;
+  let refused: boolean;
+  beforeEach(() => {
+    asked.length = 0;
+    time = null;
+    refused = false;
+    Reflect.deleteProperty(navigator, "serviceWorker");
+    const postMessage = async (message: Record<string, unknown>) => {
+      asked.push(message);
+      if (message.type === "reminder.set") time = refused ? null : (message.time as string | null);
+      if (message.type === "reminder.test") return { sent: 1 };
+      return { time, refused: refused || undefined };
+    };
+    Object.assign(window, { webkit: { messageHandlers: { hsk: { postMessage } } } });
+  });
+  afterEach(() => Reflect.deleteProperty(window, "webkit"));
+
+  it("lets the phone keep the reminder, without the server", async () => {
+    render(<ReminderSetting />);
+    const toggle = await screen.findByRole("switch", { name: "Rappel quotidien" });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    fireEvent.click(toggle);
+    await waitFor(() => expect(toggle).toBeChecked());
+    expect(asked).toContainEqual({ type: "reminder.set", time: "19:00" });
+    fireEvent.click(await screen.findByRole("button", { name: "Essayer maintenant" }));
+    await waitFor(() => expect(asked.at(-1)).toEqual({ type: "reminder.test" }));
+    fireEvent.click(toggle);
+    await waitFor(() => expect(toggle).not.toBeChecked());
+    expect(api).not.toHaveBeenCalled();
+  });
+
+  it("explains where to allow notifications when they are refused", async () => {
+    refused = true;
+    render(<ReminderSetting />);
+    const toggle = await screen.findByRole("switch", { name: "Rappel quotidien" });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    fireEvent.click(toggle);
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("réglages de l'iPhone")));
+    expect(toggle).not.toBeChecked();
+  });
+
+  it("does not offer to install the app, and forgets the reminder when signing out", async () => {
+    render(<InstallSetting />);
+    expect(screen.queryByText("Installer l'application")).toBeNull();
+    await forgetDevice("token");
+    expect(asked.at(-1)).toEqual({ type: "reminder.set", time: null });
+  });
+});
+
 describe("installation", () => {
   it("shows a button once the browser allows it, and nothing when installed", async () => {
     const stop = startPwa();
@@ -239,7 +290,7 @@ describe("service worker", () => {
     const fetched: string[] = [];
     const shown: [string, NotificationOptions][] = [];
     const self = {
-      location: { origin: "https://hsktrainer.com" },
+      location: { origin: "https://www.hsktrainer.com" },
       addEventListener: (type: string, handler: Handler) => (handlers[type] = handler),
       registration: { showNotification: async (title: string, options: NotificationOptions) => void shown.push([title, options]) },
       clients: { matchAll: async () => [] as unknown[], openWindow: vi.fn() },
@@ -260,7 +311,7 @@ describe("service worker", () => {
     });
     const get = async (url: string, extra: Record<string, unknown> = {}) => {
       let answer: Promise<unknown> | undefined;
-      const request = { url: `https://hsktrainer.com${url}`, method: "GET", mode: "cors", headers: new Headers(), ...extra };
+      const request = { url: `https://www.hsktrainer.com${url}`, method: "GET", mode: "cors", headers: new Headers(), ...extra };
       handlers.fetch({ request, respondWith: (value: Promise<unknown>) => (answer = value) });
       return answer;
     };
@@ -298,6 +349,6 @@ describe("service worker", () => {
     let done: Promise<unknown> | undefined;
     handlers.notificationclick({ notification: { close: vi.fn(), data: shown[0][1].data }, waitUntil: (p: Promise<unknown>) => (done = p) });
     await done;
-    expect(self.clients.openWindow).toHaveBeenCalledWith("https://hsktrainer.com/comprehension");
+    expect(self.clients.openWindow).toHaveBeenCalledWith("https://www.hsktrainer.com/comprehension");
   });
 });

@@ -1,0 +1,7 @@
+"shortcut_words" = "Vocabulaire";
+"shortcut_speaking" = "Oral";
+"shortcut_writing" = "Écriture";
+"shortcut_chests" = "Coffres et cartes";
+"NSMicrophoneUsageDescription" = "Ta voix est analysée sur cet appareil pour montrer et noter tes tons.";
+"NSSpeechRecognitionUsageDescription" = "Seulement si tu actives « Vérifier aussi le mot » dans Parler.";
+"NSCameraUsageDescription" = "Pour prendre ta photo de profil, si tu en veux une.";

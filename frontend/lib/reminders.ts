@@ -1,4 +1,5 @@
-import { getReminder, postDevice, putReminder, removeDevice, type Reminder } from "@/lib/api/reminders";
+import { getReminder, postDevice, postTestReminder, putReminder, removeDevice, type Reminder } from "@/lib/api/reminders";
+import { inIosApp, nativeReminder } from "@/lib/native";
 import { isApple, isStandalone } from "@/lib/pwa";
 
 /** Notifications of this browser or phone. The time of the reminder is on the account. */
@@ -13,6 +14,7 @@ export type PushSupport =
 
 export function pushSupport(): PushSupport {
   if (typeof window === "undefined") return "no";
+  if (inIosApp()) return "ok";
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
     return isApple() && !isStandalone() ? "install" : "no";
   }
@@ -87,7 +89,7 @@ export function calendarReminder(time: string, title: string, now = new Date()):
     "DURATION:PT10M",
     "RRULE:FREQ=DAILY",
     `SUMMARY:${title}`,
-    "URL:https://hsktrainer.com/comprehension",
+    "URL:https://www.hsktrainer.com/comprehension",
     "TRANSP:TRANSPARENT",
     "BEGIN:VALARM",
     "ACTION:DISPLAY",
@@ -100,8 +102,24 @@ export function calendarReminder(time: string, title: string, now = new Date()):
   ].join("\r\n");
 }
 
+/** The reminder: kept by the iPhone app when the site runs in it, by the account elsewhere. */
+export const loadReminder = (): Promise<Reminder> => (inIosApp() ? nativeReminder.get() : getReminder());
+export const saveReminder = (time: string | null): Promise<Reminder> => (inIosApp() ? nativeReminder.set(time) : putReminder(time));
+export const tryReminder = (): Promise<{ sent: number }> => (inIosApp() ? nativeReminder.test() : postTestReminder());
+
+/** Whether the browser was never asked about notifications yet. */
+export function neverAsked(): boolean {
+  if (inIosApp()) return true; // iOS asks once; `turnOn` says what was answered
+  return pushSupport() === "ok" && Notification.permission === "default";
+}
+
 /** Turns the reminder on: asks for the permission, registers this device, saves the time. */
 export async function turnOn(time: string, key?: string): Promise<Reminder> {
+  if (inIosApp()) {
+    const answer = await nativeReminder.set(time);
+    if (!answer.time || answer.refused) throw new PushRefused();
+    return answer;
+  }
   // First, while the click is recent: some browsers refuse the question later.
   if ((await Notification.requestPermission()) !== "granted") throw new PushRefused();
   await subscribe(key ?? (await getReminder()).key);
@@ -110,6 +128,7 @@ export async function turnOn(time: string, key?: string): Promise<Reminder> {
 
 /** Whether this very device receives notifications. */
 export async function deviceOn(): Promise<boolean> {
+  if (inIosApp()) return (await nativeReminder.get()).time !== null;
   if (pushSupport() !== "ok" || Notification.permission !== "granted") return false;
   const found = await navigator.serviceWorker.getRegistration();
   return !!(await found?.pushManager.getSubscription());
@@ -121,7 +140,7 @@ export async function deviceOn(): Promise<boolean> {
  */
 export async function syncReminder(): Promise<void> {
   try {
-    if (pushSupport() !== "ok" || Notification.permission !== "granted") return;
+    if (inIosApp() || pushSupport() !== "ok" || Notification.permission !== "granted") return;
     if (Date.now() - Number(localStorage.getItem(SYNC_KEY) ?? 0) < SYNC_EVERY) return;
     const reminder = await getReminder();
     remember();
@@ -136,6 +155,7 @@ export async function syncReminder(): Promise<void> {
 /** Signing out: this device must not show the reminders of that account any more. */
 export async function forgetDevice(token: string | null): Promise<void> {
   try {
+    if (inIosApp()) return void (await nativeReminder.set(null));
     localStorage.removeItem(SYNC_KEY);
     if (!("serviceWorker" in navigator)) return;
     const found = await navigator.serviceWorker.getRegistration();

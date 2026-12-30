@@ -140,6 +140,7 @@ describe("stories on the home page", () => {
 describe("Google button", () => {
   it("is not offered in the browsers of apps where Google refuses to sign in", () => {
     expect(inAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) AppleWebKit/605.1.15 Mobile/15E148 [LinkedInApp]/9.30")).toBe(true);
+    expect(inAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 26_0) AppleWebKit/605.1.15 HSKTrainerApp/1.0.0")).toBe(true);
     expect(inAppBrowser("Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 Chrome/140 Mobile")).toBe(true);
     expect(inAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Version/18.0 Mobile/15E148 Safari/604.1")).toBe(false);
   });

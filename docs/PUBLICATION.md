@@ -1,4 +1,9 @@
-# Publier l'application sur Google Play
+# Publier les applications Android et iPhone
+
+Android d'abord (partie A) : 25 $ une seule fois. iPhone ensuite (partie B) : 99 $ **par an**, à faire seulement si tu veux être sur l'App Store.
+Sans payer, le site s'installe déjà sur iPhone : Safari → Partager → « Sur l'écran d'accueil ».
+
+# A. Android
 
 Tout le code est prêt. Il reste ce que seul le propriétaire du compte peut faire : payer, prouver son identité, garder la clé.
 Compte environ deux heures de ton temps, puis deux à trois semaines d'attente (surtout les 14 jours de test imposés par Google).
@@ -45,14 +50,14 @@ Réponses aux formulaires (**Contenu de l'application**) :
 
 | Question | Réponse |
 | --- | --- |
-| Règles de confidentialité | `https://hsktrainer.com/privacy` |
+| Règles de confidentialité | `https://www.hsktrainer.com/privacy` |
 | Accès à l'application | Restreint : donne l'adresse et le mot de passe d'un compte de test (crée-le sur le site, avec l'e-mail confirmé) |
 | Annonces | Non |
 | Classification du contenu | Catégorie « Référence, actualités ou éducation » ; non à toutes les questions (violence, jeux d'argent, achats…). Les utilisateurs n'échangent pas de messages entre eux ; un pseudo et une photo sont visibles au classement |
 | Public cible | 16-17 ans et 18 ans et plus (les conditions du site demandent 15 ans) |
 | Application d'actualités, santé, finance, administration | Non |
 | Contenu créé par IA | Oui, l'IA corrige des textes et crée des exemples ; les utilisateurs peuvent signaler un contenu avec « Signaler une erreur » ou « Donner mon avis » |
-| Suppression du compte | `https://hsktrainer.com/delete-account` |
+| Suppression du compte | `https://www.hsktrainer.com/delete-account` |
 | Identifiant publicitaire | Non utilisé |
 
 **Sécurité des données** :
@@ -85,7 +90,60 @@ Après les 14 jours : **Tableau de bord → Demander l'accès à la production**
 puis crée la version de production avec le même fichier. Donne alors le lien de la fiche à Claude : le site proposera
 l'application aux visiteurs Android.
 
-## Bon à savoir
+# B. iPhone et iPad
+
+L'application est écrite et testée sur un iPhone simulé. **Tu n'as pas besoin d'un Mac** : les machines de GitHub la fabriquent et
+l'envoient à Apple.
+
+## 1. Le compte développeur (99 $ par an)
+
+https://developer.apple.com/programs/enroll → particulier. Apple vérifie ton identité (l'application « Apple Developer » sur un iPhone
+simplifie cette étape). Une fois accepté, note ton **Team ID** : https://developer.apple.com/account → *Membership details*.
+
+## 2. L'identifiant et la fiche (15 min)
+
+1. https://developer.apple.com/account/resources/identifiers → **+** → *App IDs* → *App* : `com.hsktrainer.app`. Recommence pour
+   `com.hsktrainer.app.widget`.
+2. https://appstoreconnect.apple.com → **Apps → +** → nouvelle app : iOS, nom `HSK Trainer: Learn Chinese`, langue anglais, identifiant
+   `com.hsktrainer.app`, SKU `hsktrainer`.
+
+## 3. La clé qui permet à GitHub d'envoyer l'application (5 min)
+
+1. App Store Connect → **Utilisateurs et accès → Intégrations → API App Store Connect** → **+**, rôle *Admin*. Télécharge le fichier
+   `.p8` (une seule fois possible).
+2. Dans https://github.com/VasicIvann/Chinese_HSK_app/settings/secrets/actions, crée quatre secrets :
+
+| Secret | Valeur |
+| --- | --- |
+| `APPLE_TEAM_ID` | le Team ID, dix caractères |
+| `APP_STORE_CONNECT_KEY_ID` | l'identifiant de la clé |
+| `APP_STORE_CONNECT_ISSUER_ID` | l'« Issuer ID », en haut de la page des clés |
+| `APP_STORE_CONNECT_KEY` | tout le contenu du fichier `.p8` |
+
+## 4. Essayer sur ton iPhone
+
+GitHub → **Actions → iOS app → Run workflow**, coche *Send this version to TestFlight*. Une demi-heure plus tard, la version est dans
+App Store Connect → **TestFlight**. Ajoute-toi comme testeur interne et installe-la avec l'application TestFlight.
+
+À vérifier sur le vrai téléphone : le micro dans Parler, le rappel quotidien (Réglages → Essayer maintenant), les widgets, un coffre.
+
+## 5. Publier
+
+Textes et images : `ios/store`. Dans la fiche :
+
+| Question | Réponse |
+| --- | --- |
+| Règles de confidentialité | `https://www.hsktrainer.com/privacy` |
+| Données collectées | Adresse e-mail, identifiant, photo (profil), autres contenus de l'utilisateur, interactions avec le produit, diagnostics. Toutes liées à ton compte sauf les diagnostics, but « Fonctionnalités de l'app », **aucun suivi** |
+| Classification par âge | Non partout. Coffres : ils se gagnent en s'entraînant, rien n'est vendu contre de l'argent |
+| Connexion requise | Donne l'e-mail et le mot de passe du compte de test |
+| Notes pour l'équipe d'examen | Le texte de `ios/store/review-notes.md` |
+| Chiffrement | Déjà déclaré dans l'application |
+
+Apple répond en un à trois jours. Le risque principal est un refus pour « simple site web » (règle 4.2) : les notes d'examen listent ce qui
+est propre à l'application. En cas de refus, donne-moi le message exact d'Apple.
+
+# Bon à savoir
 
 - **Mettre à jour le site met à jour l'application.** Une nouvelle version sur le Play Store n'est utile que pour changer l'icône, le
   widget, ou une fois par an quand Google augmente la version d'Android exigée.

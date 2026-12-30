@@ -9,6 +9,7 @@ import { ApiError } from "@/lib/api/client";
 import { postGoogleSignIn } from "@/lib/api/endpoints";
 import { useAuth } from "@/lib/auth/auth-context";
 import { messages, useLanguage, useT } from "@/lib/i18n";
+import { inIosApp } from "@/lib/native";
 
 /** OAuth client ID of "Sign in with Google" (public). Empty = no Google button. */
 export const GOOGLE_CLIENT_ID =
@@ -46,13 +47,13 @@ function loadGoogle(): Promise<GoogleId> {
 }
 
 const M = messages({
-  en: { or: "or", welcome: "Signed in with Google.", failed: "Google sign-in failed. Please try again." },
-  fr: { or: "ou", welcome: "Connecté avec Google.", failed: "La connexion avec Google a échoué. Réessaie." },
+  en: { or: "or", welcome: "Signed in with Google.", failed: "Google sign-in failed. Please try again.", ios: "Account made with Google? Touch “Forgot your password?” once to add a password, then sign in here with your e-mail." },
+  fr: { or: "ou", welcome: "Connecté avec Google.", failed: "La connexion avec Google a échoué. Réessaie.", ios: "Compte créé avec Google ? Touche une fois « Mot de passe oublié » pour ajouter un mot de passe, puis connecte-toi ici avec ton e-mail." },
 });
 
-/** Google refuses to sign in inside the browsers of these apps ("disallowed_useragent"). */
+/** Google refuses to sign in inside the browsers of these apps ("disallowed_useragent"), ours on iPhone included. */
 export function inAppBrowser(userAgent: string): boolean {
-  return /LinkedInApp|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(userAgent);
+  return /HSKTrainerApp|LinkedInApp|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(userAgent);
 }
 
 /** "Continue with Google", above the e-mail form of the sign-in and sign-up pages. */
@@ -104,6 +105,9 @@ export function GoogleSignIn() {
     };
   }, [language, signIn]);
 
+  if (GOOGLE_CLIENT_ID && unavailable && inIosApp()) {
+    return <p className="mb-6 rounded-xl bg-muted/60 px-4 py-3 text-sm text-muted-foreground">{t.ios}</p>;
+  }
   if (!GOOGLE_CLIENT_ID || unavailable) return null;
   return (
     <div className="mb-6 space-y-6">

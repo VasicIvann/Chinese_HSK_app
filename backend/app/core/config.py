@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     RESEND_API_KEY: str = ""
     EMAIL_FROM: str = "HSK Trainer <noreply@hsktrainer.com>"
     # Public address of the site, used in the links sent by e-mail.
-    FRONTEND_URL: str = "https://hsktrainer.com"
+    FRONTEND_URL: str = "https://www.hsktrainer.com"
     # OAuth client ID of "Sign in with Google" (public). Empty = Google sign-in off.
     GOOGLE_CLIENT_ID: str = "829708139855-sbiqnerk0ielcsh3r3a2lorrs6m1dchs.apps.googleusercontent.com"
     # Sentry error reports for the API (public DSN). Empty = off.

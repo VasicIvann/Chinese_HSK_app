@@ -64,9 +64,9 @@ describe("search engines", () => {
   it("sitemap lists both languages of every page and names the translation", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(allPaths().length * 2);
-    const hsk3 = entries.find((e) => e.url === "https://hsktrainer.com/fr/vocabulaire-hsk/hsk-3");
-    expect(hsk3?.alternates?.languages?.en).toBe("https://hsktrainer.com/hsk-vocabulary/hsk-3");
-    expect(robots().sitemap).toBe("https://hsktrainer.com/sitemap.xml");
+    const hsk3 = entries.find((e) => e.url === "https://www.hsktrainer.com/fr/vocabulaire-hsk/hsk-3");
+    expect(hsk3?.alternates?.languages?.en).toBe("https://www.hsktrainer.com/hsk-vocabulary/hsk-3");
+    expect(robots().sitemap).toBe("https://www.hsktrainer.com/sitemap.xml");
   });
 
   it("each page names its own address, its translation and an existing share image", () => {

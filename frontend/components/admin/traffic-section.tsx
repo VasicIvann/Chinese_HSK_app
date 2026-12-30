@@ -36,7 +36,7 @@ const M = messages({
     ai: (spent: string, budget: string) => `Claude today: $${spent} of a $${budget} daily limit.`,
     aiNoLimit: (spent: string) => `Claude today: $${spent}, no daily limit.`,
     names: {
-      direct: "Direct or unknown", mobile: "Phone", desktop: "Computer", en: "English", fr: "French", other: "Other",
+      direct: "Direct or unknown", "android-app": "Android app", "android-widget": "Android widget", "ios-app": "iPhone app", installed: "Installed from the browser", mobile: "Phone", desktop: "Computer", en: "English", fr: "French", other: "Other",
       vocabulary: "Vocabulary", listening: "Listening", reading: "Reading", writing: "Writing", grammar: "Grammar",
       classifiers: "Measure words", tones: "Tones", expression: "Free writing", speaking: "Speaking", handwriting: "Handwriting",
     },
@@ -66,7 +66,7 @@ const M = messages({
     ai: (spent: string, budget: string) => `Claude aujourd'hui : ${spent} $ sur une limite de ${budget} $ par jour.`,
     aiNoLimit: (spent: string) => `Claude aujourd'hui : ${spent} $, sans limite par jour.`,
     names: {
-      direct: "Direct ou inconnu", mobile: "Téléphone", desktop: "Ordinateur", en: "Anglais", fr: "Français", other: "Autre",
+      direct: "Direct ou inconnu", "android-app": "Application Android", "android-widget": "Widget Android", "ios-app": "Application iPhone", installed: "Installé depuis le navigateur", mobile: "Téléphone", desktop: "Ordinateur", en: "Anglais", fr: "Français", other: "Autre",
       vocabulary: "Vocabulaire", listening: "Écoute", reading: "Lecture", writing: "Écriture", grammar: "Grammaire",
       classifiers: "Classificateurs", tones: "Tons", expression: "Expression", speaking: "Parler", handwriting: "Écrire à la main",
     },

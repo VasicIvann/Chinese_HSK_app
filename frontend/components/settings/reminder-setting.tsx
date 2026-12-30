@@ -6,9 +6,21 @@ import { toast } from "sonner";
 
 import { SwitchTrack } from "@/components/quiz/quiz-setup";
 import { Button } from "@/components/ui/button";
-import { getReminder, postTestReminder, putReminder, REMINDER_KEY } from "@/lib/api/reminders";
+import { REMINDER_KEY } from "@/lib/api/reminders";
 import { messages, useT } from "@/lib/i18n";
-import { calendarReminder, deviceOn, PushRefused, pushSupport, PushUnreachable, turnOn, type PushSupport } from "@/lib/reminders";
+import { inIosApp } from "@/lib/native";
+import {
+  calendarReminder,
+  deviceOn,
+  loadReminder,
+  PushRefused,
+  pushSupport,
+  PushUnreachable,
+  saveReminder,
+  tryReminder,
+  turnOn,
+  type PushSupport,
+} from "@/lib/reminders";
 
 export const DEFAULT_TIME = "19:00";
 
@@ -22,6 +34,7 @@ export const REMINDER_TEXT = messages({
     notSent: "The notification could not be sent. Turn the reminder off and on again.",
     here: "Also on this device",
     refused: "Notifications were refused. Allow them for this site in the settings of your browser.",
+    refusedIos: "Notifications were refused. Allow them in the iPhone settings: Notifications, HSK Trainer.",
     failed: "It did not work. Check your connection.",
     unreachable: "The notification service of your browser does not answer (it is blocked in some countries, such as China).",
     calendar: "Add it to my calendar",
@@ -42,6 +55,7 @@ export const REMINDER_TEXT = messages({
     notSent: "La notification n'est pas partie. Désactive puis réactive le rappel.",
     here: "Aussi sur cet appareil",
     refused: "Les notifications ont été refusées. Autorise-les pour ce site dans les réglages de ton navigateur.",
+    refusedIos: "Les notifications ont été refusées. Autorise-les dans les réglages de l'iPhone : Notifications, HSK Trainer.",
     failed: "Ça n'a pas marché. Vérifie ta connexion.",
     unreachable: "Le service de notifications de ton navigateur ne répond pas (il est bloqué dans certains pays, comme la Chine).",
     calendar: "L'ajouter à mon agenda",
@@ -59,7 +73,7 @@ export const REMINDER_TEXT = messages({
 export function ReminderSetting() {
   const t = useT(REMINDER_TEXT);
   const queryClient = useQueryClient();
-  const { data } = useQuery({ queryKey: REMINDER_KEY, queryFn: getReminder });
+  const { data } = useQuery({ queryKey: REMINDER_KEY, queryFn: loadReminder });
   // Both depend on this browser: known after the first render.
   const [support, setSupport] = useState<PushSupport>("ok");
   const [here, setHere] = useState(true);
@@ -80,7 +94,7 @@ export function ReminderSetting() {
 
   const save = useMutation({
     mutationFn: (next: { time: string | null; device?: boolean }) =>
-      next.time && next.device ? turnOn(next.time, data?.key) : putReminder(next.time),
+      next.time && next.device ? turnOn(next.time, data?.key) : saveReminder(next.time),
     onSuccess: (fresh, { device }) => {
       queryClient.setQueryData(REMINDER_KEY, fresh);
       setUnreachable(false);
@@ -89,11 +103,11 @@ export function ReminderSetting() {
     onError: (error) => {
       setSupport(pushSupport());
       if (error instanceof PushUnreachable) return setUnreachable(true);
-      toast.error(error instanceof PushRefused ? t.refused : t.failed);
+      toast.error(!(error instanceof PushRefused) ? t.failed : inIosApp() ? t.refusedIos : t.refused);
     },
   });
   const test = useMutation({
-    mutationFn: postTestReminder,
+    mutationFn: tryReminder,
     onSuccess: ({ sent }) => (sent ? toast.success(t.sent) : toast.error(t.notSent)),
     onError: () => toast.error(t.failed),
   });

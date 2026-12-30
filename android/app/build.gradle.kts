@@ -3,7 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val site = "hsktrainer.com"
+// With "www": hsktrainer.com only redirects there, and Chrome checks the address that answers.
+val site = "www.hsktrainer.com"
 // Signing key of the releases: given by the build (.github/workflows/android.yml), never in the repository.
 val keystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull
 
