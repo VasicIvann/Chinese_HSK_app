@@ -282,7 +282,7 @@ describe("English: vocabulary quiz", () => {
   it("writing and speaking under a card", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ strokes: ["M0 0"], medians: [[[0, 0]]] }))));
     const { WordPractice } = await import("@/components/quiz/word-practice");
-    const props = { entry, pinyinShown: false, meaningShown: false, onHideWord: () => undefined, onClose: () => undefined };
+    const props = { entry, pinyinShown: false, meaningShown: false, onHideWord: () => undefined, onClose: () => undefined, onRate: () => undefined };
     const write = renderEn(<WordPractice kind="write" {...props} />);
     expectNoFrench(write.container);
     fireEvent.click(screen.getByRole("button", { name: /From memory/ }));

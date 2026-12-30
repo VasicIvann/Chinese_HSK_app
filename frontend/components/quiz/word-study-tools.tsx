@@ -9,7 +9,7 @@ import { WordPractice, type PracticeKind } from "@/components/quiz/word-practice
 import { Button } from "@/components/ui/button";
 import { DrawingThumbs, wordDrawingsKey } from "@/components/writing/drawing-thumbs";
 import { getWordDrawings } from "@/lib/api/endpoints";
-import type { DueEntry } from "@/lib/api/types";
+import type { DueEntry, RatingEnum } from "@/lib/api/types";
 import { messages, useT } from "@/lib/i18n";
 
 const M = messages({
@@ -34,13 +34,14 @@ type Props = {
   meaningShown: boolean;
   wordHidden: boolean;
   onHideWord: (hidden: boolean) => void;
+  onRate: (rating: RatingEnum) => void;
 };
 
 /**
  * Everything under a quiz card: example sentences, and the word to write by hand or to say, right
  * there. Mount with `key={entry.id}`: rating the word closes it all.
  */
-export function WordStudyTools({ entry, pinyinShown, meaningShown, wordHidden, onHideWord }: Props) {
+export function WordStudyTools({ entry, pinyinShown, meaningShown, wordHidden, onHideWord, onRate }: Props) {
   const t = useT(M);
   const [open, setOpen] = useState<PracticeKind | null>(null);
   const [showDrawings, setShowDrawings] = useState(false);
@@ -101,6 +102,7 @@ export function WordStudyTools({ entry, pinyinShown, meaningShown, wordHidden, o
           meaningShown={meaningShown}
           onHideWord={onHideWord}
           onClose={() => setOpen(null)}
+          onRate={onRate}
         />
       )}
       {showDrawings && !wordHidden && drawings.length > 0 && <DrawingThumbs drawings={drawings} hanzi={entry.hanzi} />}

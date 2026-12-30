@@ -296,6 +296,11 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
             meaningShown={hintVisible || hanziMode}
             wordHidden={wordHidden}
             onHideWord={setWordHidden}
+            onRate={(rating) => {
+              // The next card starts at its top.
+              window.scrollTo({ top: 0 });
+              handleAutoRate(rating);
+            }}
           />
         )}
       </motion.div>

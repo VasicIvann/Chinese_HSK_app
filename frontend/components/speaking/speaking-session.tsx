@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Check, Ear, Mic, Play, RotateCcw, Snail, Square, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
@@ -259,6 +259,7 @@ export function SpeakCard({
   last,
   onNext,
   solo,
+  footer,
 }: {
   mode: SpeakingMode;
   word: ToneWord;
@@ -267,6 +268,8 @@ export function SpeakCard({
   /** Next word; on its own, closes the card. */
   onNext: (result: Omit<Result, "word">) => void;
   solo?: SoloSpeaking;
+  /** Foot of the card, under the exercise. */
+  footer?: ReactNode;
 }) {
   const t = useT(M);
   const { language } = useLanguage();
@@ -573,6 +576,7 @@ export function SpeakCard({
                 {t.checkWord}
               </Button>
             )}
+            {footer}
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3 pt-2">
@@ -588,6 +592,7 @@ export function SpeakCard({
           </div>
         )}
         {!best && <p className="hidden text-xs text-muted-foreground md:block">{solo ? t.keyboardSolo : t.keyboard}</p>}
+        {!best && footer}
       </CardContent>
     </Card>
   );
