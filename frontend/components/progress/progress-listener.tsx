@@ -10,10 +10,10 @@ import { RANK_INK, RankBadge, useRankName } from "@/components/progress/rank";
 import { Button } from "@/components/ui/button";
 import { LEADERBOARD_KEY, onXp, PROGRESS_KEY, putProfile, type RankInfo } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
+import { whenQuietEnds } from "@/lib/quiet";
 
 const M = messages({
   en: {
-    gained: (n: number) => `+${n} XP`,
     newRank: "New rank",
     youAre: (name: string) => `You are now ${name}`,
     reached: (xp: string) => `${xp} XP reached. Your new badge now goes with your nickname everywhere.`,
@@ -25,7 +25,6 @@ const M = messages({
     leaderboard: "See the leaderboard",
   },
   fr: {
-    gained: (n: number) => `+${n} XP`,
     newRank: "Nouveau rang",
     youAre: (name: string) => `Tu es maintenant ${name}`,
     reached: (xp: string) => `${xp} XP atteints. Ton nouveau badge accompagne maintenant ton pseudo partout.`,
@@ -39,13 +38,14 @@ const M = messages({
 });
 
 /**
- * Mounted once in the app layout: shows "+N XP" after each finished set and the new-rank
- * dialog, refreshes the progress queries, and keeps the account's time zone in sync (the
+ * Mounted once in the app layout: shows the goal of the day and the new-rank dialog, refreshes the progress queries, and keeps the account's time zone in sync (the
  * streak's days follow it).
  */
 export function ProgressListener() {
   const t = useT(M);
   const queryClient = useQueryClient();
+  // A rank just reached, then its dialog once nothing is in progress.
+  const [news, setNews] = useState<{ rank: RankInfo; total: number } | null>(null);
   const [rankUp, setRankUp] = useState<{ rank: RankInfo; total: number } | null>(null);
   const { data } = useProgress();
   const synced = useRef(false);
@@ -54,8 +54,11 @@ export function ProgressListener() {
   const [knownRank, setKnownRank] = useState<number | null>(null);
   if (data && (knownRank === null || data.rank.index > knownRank)) {
     setKnownRank(data.rank.index);
-    if (knownRank !== null) setRankUp({ rank: data.rank, total: data.xp });
+    if (knownRank !== null) setNews({ rank: data.rank, total: data.xp });
   }
+  useEffect(() => {
+    if (news) whenQuietEnds(() => setRankUp(news));
+  }, [news]);
 
   // The goal is crossed between two readings of the same day's XP.
   const before = useRef<{ xp: number; goal: number } | null>(null);
@@ -64,7 +67,7 @@ export function ProgressListener() {
     const previous = before.current;
     before.current = { xp: data.today_xp, goal: data.daily_goal };
     if (previous && previous.goal === data.daily_goal && previous.xp < data.daily_goal && data.today_xp >= data.daily_goal) {
-      toast.success(t.goalReached, { description: t.goalReachedHow(String(data.today_xp)), duration: 5000 });
+      whenQuietEnds(() => toast.success(t.goalReached, { description: t.goalReachedHow(String(data.today_xp)), duration: 5000 }));
     }
   }, [data, t]);
 
@@ -73,13 +76,12 @@ export function ProgressListener() {
       onXp((award) => {
         queryClient.invalidateQueries({ queryKey: PROGRESS_KEY });
         queryClient.invalidateQueries({ queryKey: LEADERBOARD_KEY });
-        if (award.gained > 0) toast.success(t.gained(award.gained), { duration: 2500 });
         if (award.ranked_up) {
           setKnownRank((known) => Math.max(known ?? 0, award.rank.index));
-          setRankUp({ rank: award.rank, total: award.total });
+          setNews({ rank: award.rank, total: award.total });
         }
       }),
-    [queryClient, t]
+    [queryClient]
   );
 
   useEffect(() => {

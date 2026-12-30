@@ -9,6 +9,7 @@ import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { messages, useT } from "@/lib/i18n";
+import { useQuietNotices } from "@/lib/quiet";
 import { useChineseSpeech } from "@/lib/speech";
 import { hanCharacters } from "@/lib/strokes";
 import type { ToneWord } from "@/lib/tones";
@@ -88,6 +89,7 @@ export function HandwritingSession({ mode, words, title, onExit, onRestart, onFi
   const xpBaseline = useXpBaseline(true);
   const reported = useRef(false);
   const done = index >= words.length;
+  useQuietNotices(!done);
   const written = results.filter((r) => r.tally !== null);
 
   useEffect(() => {

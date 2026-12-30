@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
+import { useQuietNotices } from "@/lib/quiet";
 import { useChineseSpeech } from "@/lib/speech";
 import {
   markTone,
@@ -50,6 +51,7 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
   const [results, setResults] = useState<Result[]>([]);
   const done = index >= queue.length;
   const xpBaseline = useXpBaseline(true);
+  useQuietNotices(!done);
   const turn = queue[index];
   const reported = useRef(false);
 
