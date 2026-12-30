@@ -52,6 +52,12 @@ class ResultRequest(BaseModel):
     answers: list[Answer] = Field(min_length=1, max_length=200)
 
 
+class WordPracticeRequest(BaseModel):
+    entry_id: int
+    mode: Literal["guided", "memory", "repeat", "read"]
+    correct: bool
+
+
 class GenerateRequest(BaseModel):
     section: Section
     version: Version | None = None
@@ -156,6 +162,19 @@ def post_result(
     )
     xp = progress_service.award(db, user.id, progress_service.set_xp(row.score, row.total))
     return {"id": row.id, "score": row.score, "total": row.total, "xp": progress_service.award_summary(xp)}
+
+
+@router.post("/exercises/word", summary="Save a word written by hand or said during a vocabulary quiz.")
+def post_word_practice(
+    payload: WordPracticeRequest,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    row = exercise_service.save_word_practice(db, user_id=user.id, **payload.model_dump())
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, tr("Word not found.", "Mot introuvable."))
+    xp = progress_service.award(db, user.id, progress_service.answer_xp(payload.correct))
+    return {"xp": progress_service.award_summary(xp)}
 
 
 @router.post("/exercises/generate", summary="Ask Claude for a brand-new set for one part.")

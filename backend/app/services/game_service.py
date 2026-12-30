@@ -43,6 +43,7 @@ from app.models import (
 )
 from app.models.progress import UserProgress
 from app.services import progress_service
+from app.services.exercise_service import WORDS_PER_SET, is_word_practice
 from app.services.version_service import get_daily_goal
 
 CARDS_FILE = Path(__file__).resolve().parents[2] / "data" / "cards" / "cards.json"
@@ -412,14 +413,21 @@ def _quest_values(db: Session, progress: UserProgress, day: date) -> dict[str, i
     user_id = progress.user_id
     since = _day_start_utc(day, progress.timezone)
     sets: Counter[str] = Counter()
+    singles: Counter[str] = Counter()  # words practised from the vocabulary quiz
     perfect = 0
-    for section, score, total in db.execute(
-        select(ExerciseResult.section, ExerciseResult.score, ExerciseResult.total).where(
+    for section, part, score, total in db.execute(
+        select(ExerciseResult.section, ExerciseResult.part_key, ExerciseResult.score, ExerciseResult.total).where(
             ExerciseResult.user_id == user_id, ExerciseResult.created_at >= since
         )
     ):
+        if is_word_practice(part):
+            singles[section] += 1
+            continue
         sets[section] += 1
         perfect += total >= 5 and score >= total
+    for section, count in singles.items():
+        if count >= WORDS_PER_SET:
+            sets[section] += count // WORDS_PER_SET
     # The other counts in one round trip.
     words, texts, xp = db.execute(
         select(

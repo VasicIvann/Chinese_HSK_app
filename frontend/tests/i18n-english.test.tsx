@@ -279,11 +279,19 @@ describe("English: vocabulary quiz", () => {
     expectNoFrench(container);
   });
 
-  it("drawing pad", async () => {
-    const { DrawingPad } = await import("@/components/writing/drawing-pad");
-    const { container } = renderEn(<DrawingPad hanzi="你好" onSave={async () => undefined} onClose={() => undefined} />);
-    expect(screen.getByText("Eraser")).toBeInTheDocument();
-    expectNoFrench(container);
+  it("writing and speaking under a card", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ strokes: ["M0 0"], medians: [[[0, 0]]] }))));
+    const { WordPractice } = await import("@/components/quiz/word-practice");
+    const props = { entry, pinyinShown: false, meaningShown: false, onHideWord: () => undefined, onClose: () => undefined };
+    const write = renderEn(<WordPractice kind="write" {...props} />);
+    expectNoFrench(write.container);
+    fireEvent.click(screen.getByRole("button", { name: /From memory/ }));
+    expect(screen.getByText("hello")).toBeInTheDocument();
+    expectNoFrench(write.container);
+    write.unmount();
+    const speak = renderEn(<WordPractice kind="speak" {...props} />);
+    expectNoFrench(speak.container);
+    vi.unstubAllGlobals();
   });
 });
 

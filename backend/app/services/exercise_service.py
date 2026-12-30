@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session
 
 from app.core.language import current_language
 from app.core.utc import utcnow
-from app.models import Entry, ExerciseResult, GeneratedExercise, UserVocabMastery
+from app.models import Entry, ExerciseResult, GeneratedExercise, Quiz, UserVocabMastery
 from app.services.exercise_schema import GROUP_SIZES, chinese_texts, order_questions
 from app.services.version_service import version_entries
 
@@ -406,6 +406,35 @@ def build_set(
             continue
         out.append({**part, **extra, "items": items})
     return {"version": version, "level": level, "section": section, "part": part_key, "parts": out}
+
+
+# A word written or said from the vocabulary quiz (frontend/components/quiz/word-practice.tsx) is saved
+# like a set of one, under this prefix. It earns the XP of a question, without the bonus of a finished
+# set, and that many of them count as one set for the quests and the badges.
+WORD_PART = "quiz-"
+WORDS_PER_SET = 5
+_WORD_SECTIONS = {"guided": "handwriting", "memory": "handwriting", "repeat": "speaking", "read": "speaking"}
+
+
+def is_word_practice(part_key: str) -> bool:
+    return part_key.startswith(WORD_PART)
+
+
+def save_word_practice(db: Session, *, user_id: int, entry_id: int, mode: str, correct: bool) -> ExerciseResult | None:
+    """None: no such word."""
+    entry = db.get(Entry, entry_id)
+    if entry is None:
+        return None
+    quiz = db.get(Quiz, entry.quiz_id)
+    return save_result(
+        db,
+        user_id=user_id,
+        version=quiz.version if quiz else "3.0",
+        level=(quiz.level if quiz else None) or 1,
+        section=_WORD_SECTIONS[mode],
+        part_key=WORD_PART + mode,
+        answers=[{"id": str(entry_id), "correct": correct}],
+    )
 
 
 def save_result(

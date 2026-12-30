@@ -15,6 +15,7 @@ from app.models import ExerciseResult, ExpressionAttempt, UserCard, UserVocabMas
 from app.models.progress import UserAchievement
 from app.services import progress_service
 from app.services.account_service import MASTERED_CONFIDENCE_THRESHOLD
+from app.services.exercise_service import WORD_PART, WORDS_PER_SET
 
 # (key, value needed for tiers 1, 2, 3). The names, seals and texts live in the frontend
 # (components/progress/achievements.tsx).
@@ -30,7 +31,7 @@ ACHIEVEMENTS: list[tuple[str, tuple[int, int, int]]] = [
     ("grammar", (5, 25, 100)),
     ("tones", (5, 25, 100)),
     ("expression", (1, 10, 50)),  # texts corrected by Claude
-    ("drawings", (10, 50, 200)),  # characters drawn
+    ("drawings", (10, 50, 200)),  # words written by hand during a quiz (and the former free drawings)
     ("speaking", (5, 25, 100)),
     ("handwriting", (5, 25, 100)),
     ("cards", (12, 48, 96)),  # different cards found in the chests
@@ -51,13 +52,17 @@ def values(db: Session, user_id: int) -> dict[str, int]:
     )
     sets: dict[str, int] = {}
     perfect_sets = 0
-    for section, count, flawless in db.execute(
-        select(ExerciseResult.section, func.count(), func.sum(perfect))
+    written_in_quiz = 0
+    single = case((ExerciseResult.part_key.startswith(WORD_PART, autoescape=True), 1), else_=0)
+    for section, count, singles, flawless in db.execute(
+        select(ExerciseResult.section, func.count(), func.sum(single), func.sum(perfect))
         .where(ExerciseResult.user_id == user_id, ExerciseResult.total > 0)
         .group_by(ExerciseResult.section)
     ):
-        sets[section] = int(count)
+        sets[section] = int(count) - int(singles or 0) + int(singles or 0) // WORDS_PER_SET
         perfect_sets += int(flawless or 0)
+        if section == "handwriting":
+            written_in_quiz = int(singles or 0)
 
     words, mastered = db.execute(
         select(
@@ -81,7 +86,7 @@ def values(db: Session, user_id: int) -> dict[str, int]:
         "grammar": sets.get("grammar", 0),
         "tones": sets.get("tones", 0),
         "expression": int(texts or 0),
-        "drawings": int(drawings or 0),
+        "drawings": int(drawings or 0) + written_in_quiz,
         "speaking": sets.get("speaking", 0),
         "handwriting": sets.get("handwriting", 0),
         "cards": int(cards or 0),

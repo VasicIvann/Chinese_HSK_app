@@ -100,6 +100,7 @@ export function WordExamples({
   entry,
   actions,
   secondaryActions,
+  hideWord = false,
   children,
 }: {
   entry: DueEntry;
@@ -107,6 +108,8 @@ export function WordExamples({
   actions?: ReactNode;
   /** Extra buttons shown after "Voir les exemples précédents". */
   secondaryActions?: ReactNode;
+  /** The word is being written from memory: the examples, which show it, wait. */
+  hideWord?: boolean;
   /** Extra panels shown under the buttons (e.g. the writing pad). */
   children?: ReactNode;
 }) {
@@ -186,9 +189,9 @@ export function WordExamples({
 
       {children}
 
-      {latest && <ExampleCard example={latest} word={entry.hanzi} />}
+      {latest && !hideWord && <ExampleCard example={latest} word={entry.hanzi} />}
 
-      {showHistory && previous.length > 0 && (
+      {showHistory && !hideWord && previous.length > 0 && (
         <div className="flex flex-col gap-2">
           {previous.map((example) => (
             <ExampleCard key={example.id} example={example} word={entry.hanzi} />
