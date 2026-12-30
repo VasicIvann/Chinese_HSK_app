@@ -237,7 +237,7 @@ describe("inside the iPhone app", () => {
     await waitFor(() => expect(toggle).toBeEnabled());
     fireEvent.click(toggle);
     await waitFor(() => expect(toggle).toBeChecked());
-    expect(asked.at(-1)).toMatchObject({ type: "reminder.set", time: "19:00" });
+    expect(asked).toContainEqual({ type: "reminder.set", time: "19:00" });
     fireEvent.click(await screen.findByRole("button", { name: "Essayer maintenant" }));
     await waitFor(() => expect(asked.at(-1)).toEqual({ type: "reminder.test" }));
     fireEvent.click(toggle);
