@@ -78,6 +78,8 @@ const M = messages({
     restart: "New set",
     back: "Back",
     skipped: "skipped",
+    close: "Close",
+    keyboardSolo: "Keyboard: Space to speak, L to listen",
   },
   fr: {
     quit: "Quitter",
@@ -125,6 +127,8 @@ const M = messages({
     restart: "Nouvelle série",
     back: "Retour",
     skipped: "passé",
+    close: "Fermer",
+    keyboardSolo: "Clavier : Espace pour parler, L pour écouter",
   },
 });
 
@@ -237,18 +241,30 @@ export function SpeakingSession({ mode, words, title, recognise, onExit, onResta
 
 type Phase = "idle" | "starting" | "recording" | "checking";
 
-function SpeakCard({
+/** The card alone, for one word, inside another page (the vocabulary quiz). */
+export type SoloSpeaking = {
+  /** The quiz has not given the answer yet: left out until the word is said (pinyin), or until the solution (meaning). */
+  hidePinyin: boolean;
+  hideMeaning: boolean;
+  /** Each time the word is said and graded: whether one of the tries was good. */
+  onTry: (wellSaid: boolean) => void;
+};
+
+export function SpeakCard({
   mode,
   word,
   recognise,
   last,
   onNext,
+  solo,
 }: {
   mode: SpeakingMode;
   word: ToneWord;
   recognise: boolean;
   last: boolean;
+  /** Next word; on its own, closes the card. */
   onNext: (result: Omit<Result, "word">) => void;
+  solo?: SoloSpeaking;
 }) {
   const t = useT(M);
   const { language } = useLanguage();
@@ -268,7 +284,11 @@ function SpeakCard({
   const take = useRef<Take | null>(null);
   const alive = useRef(true);
   const stopReplay = useRef<(() => void) | null>(null);
+  // The model can be heard. A voice reads some characters alone in another way (长 zhǎng, read cháng):
+  // these have no model to listen to.
   const revealed = mode === "repeat" || score !== null;
+  const audible = revealed && word.audioSafe;
+  const pinyinShown = revealed && !(solo?.hidePinyin && score === null);
 
   useEffect(() => {
     alive.current = true;
@@ -280,7 +300,7 @@ function SpeakCard({
   }, []);
 
   const model = useMemo(() => {
-    const native = nativeContours(voices.data, word.hanzi);
+    const native = word.audioSafe ? nativeContours(voices.data, word.hanzi) : null;
     if (native) return native;
     return expected.map((tone) => (tone === 5 ? null : TONE_SHAPES[tone as SpokenTone]));
   }, [voices.data, word, expected]);
@@ -357,13 +377,14 @@ function SpeakCard({
       setCenter(updated.median);
       setScore(result);
       const ok = passed(result);
+      solo?.onTry(ok);
       setBest((b) => (b && b.score >= result.score ? { score: b.score, ok: b.ok || ok } : { score: result.score, ok: ok || Boolean(b?.ok) }));
     } catch (error) {
       if (!alive.current) return;
       setPhase("idle");
       setProblem(typeof error === "string" && error in t.errors ? t.errors[error as MicError] : t.errors.busy);
     }
-  }, [phase, stop, word, expected, recognise, recogniseWith, t]);
+  }, [phase, stop, word, expected, recognise, recogniseWith, t, solo]);
 
   const checkApart = async () => {
     setPhase("checking");
@@ -379,16 +400,18 @@ function SpeakCard({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      // On a page with other fields and buttons, these keep their own keys.
+      if (solo && e.target instanceof HTMLElement && e.target.closest("input, textarea, select, button, a, [role=dialog]")) return;
       if (e.key === " ") {
         e.preventDefault();
         if (phase === "recording") take.current?.stop();
         else void start();
-      } else if (e.key.toLowerCase() === "l" && revealed && phase === "idle") play(0.85);
-      else if (e.key === "Enter" && best && phase === "idle" && !(e.target instanceof HTMLButtonElement)) advance();
+      } else if (e.key.toLowerCase() === "l" && audible && phase === "idle") play(0.85);
+      else if (e.key === "Enter" && !solo && best && phase === "idle" && !(e.target instanceof HTMLButtonElement)) advance();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, start, play, advance, best, revealed]);
+  }, [phase, start, play, advance, best, audible, solo]);
 
   const replay = () => {
     if (!recording) return;
@@ -430,23 +453,27 @@ function SpeakCard({
                 )}
               >
                 <span className="hanzi text-6xl leading-none sm:text-7xl">{s.hanzi}</span>
-                <span className="h-7 text-xl font-medium">{revealed ? s.pinyin : ""}</span>
+                <span className="h-7 text-xl font-medium">{pinyinShown ? s.pinyin : ""}</span>
               </div>
             );
           })}
         </div>
-        <p className="-mt-2 text-center text-muted-foreground">{word.translation}</p>
+        {!solo?.hideMeaning && <p className="-mt-2 text-center text-muted-foreground">{word.translation}</p>}
 
         {revealed && (
           <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="outline" onClick={() => play(0.85)} disabled={phase !== "idle"}>
-              <Volume2 className={cn("h-4 w-4", speakingKey === "say-0.85" && "animate-pulse text-primary")} />
-              {t.listen}
-            </Button>
-            <Button variant="outline" onClick={() => play(0.55)} disabled={phase !== "idle"}>
-              <Snail className={cn("h-4 w-4", speakingKey === "say-0.55" && "animate-pulse text-primary")} />
-              {t.slowly}
-            </Button>
+            {audible && (
+              <>
+                <Button variant="outline" onClick={() => play(0.85)} disabled={phase !== "idle"}>
+                  <Volume2 className={cn("h-4 w-4", speakingKey === "say-0.85" && "animate-pulse text-primary")} />
+                  {t.listen}
+                </Button>
+                <Button variant="outline" onClick={() => play(0.55)} disabled={phase !== "idle"}>
+                  <Snail className={cn("h-4 w-4", speakingKey === "say-0.55" && "animate-pulse text-primary")} />
+                  {t.slowly}
+                </Button>
+              </>
+            )}
             {recording && (
               <Button variant="outline" onClick={replay} disabled={phase !== "idle"}>
                 <Play className="h-4 w-4" />
@@ -535,7 +562,7 @@ function SpeakCard({
                 {score && best.score > score.score && <span className="block text-xs font-normal text-muted-foreground">{t.best(best.score)}</span>}
               </p>
               <Button size="lg" onClick={advance} disabled={phase !== "idle"}>
-                {last ? t.finish : t.next}
+                {solo ? t.close : last ? t.finish : t.next}
               </Button>
             </div>
             {recognise && !canListenTwice() && (
@@ -551,12 +578,14 @@ function SpeakCard({
             <p aria-live="polite" className="mt-2 h-5 text-sm font-medium">
               {status}
             </p>
-            <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={advance} disabled={phase !== "idle"}>
-              {t.skip}
-            </Button>
+            {!solo && (
+              <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={advance} disabled={phase !== "idle"}>
+                {t.skip}
+              </Button>
+            )}
           </div>
         )}
-        {!best && <p className="hidden text-xs text-muted-foreground md:block">{t.keyboard}</p>}
+        {!best && <p className="hidden text-xs text-muted-foreground md:block">{solo ? t.keyboardSolo : t.keyboard}</p>}
       </CardContent>
     </Card>
   );

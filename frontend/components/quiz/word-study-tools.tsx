@@ -1,80 +1,81 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Images, PenLine } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Images, Mic, PenLine } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 
 import { WordExamples } from "@/components/quiz/word-examples";
+import { WordPractice, type PracticeKind } from "@/components/quiz/word-practice";
 import { Button } from "@/components/ui/button";
-import { DrawingPad } from "@/components/writing/drawing-pad";
-import { DrawingThumbs, drawingGalleryKey, wordDrawingsKey } from "@/components/writing/drawing-thumbs";
-import { ApiError } from "@/lib/api/client";
-import { getWordDrawings, postWordDrawing } from "@/lib/api/endpoints";
-import type { DrawingItem, DueEntry } from "@/lib/api/types";
+import { DrawingThumbs, wordDrawingsKey } from "@/components/writing/drawing-thumbs";
+import { getWordDrawings } from "@/lib/api/endpoints";
+import type { DueEntry } from "@/lib/api/types";
 import { messages, useT } from "@/lib/i18n";
 
 const M = messages({
   en: {
-    saved: "Drawing saved",
-    failed: "Could not save. Check your connection.",
-    practise: "Practise writing",
+    write: "Practise writing",
+    speak: "Practise speaking",
     hide: "Hide my drawings",
     show: (n: number) => `See my drawings (${n})`,
   },
   fr: {
-    saved: "Dessin enregistré",
-    failed: "Enregistrement impossible. Vérifie ta connexion.",
-    practise: "S'entraîner à écrire",
+    write: "S'entraîner à écrire",
+    speak: "S'entraîner à parler",
     hide: "Masquer mes dessins",
     show: (n: number) => `Voir mes dessins (${n})`,
   },
 });
 
+type Props = {
+  entry: DueEntry;
+  /** What the card has already shown: the exercises give away nothing more. */
+  pinyinShown: boolean;
+  meaningShown: boolean;
+  wordHidden: boolean;
+  onHideWord: (hidden: boolean) => void;
+};
+
 /**
- * Everything under a quiz card: example sentences plus handwriting practice
- * ("S'entraîner à écrire" / "Voir mes dessins"). Mount with `key={entry.id}`.
+ * Everything under a quiz card: example sentences, and the word to write by hand or to say, right
+ * there. Mount with `key={entry.id}`: rating the word closes it all.
  */
-export function WordStudyTools({ entry }: { entry: DueEntry }) {
-  const queryClient = useQueryClient();
+export function WordStudyTools({ entry, pinyinShown, meaningShown, wordHidden, onHideWord }: Props) {
   const t = useT(M);
-  const [padOpen, setPadOpen] = useState(false);
+  const [open, setOpen] = useState<PracticeKind | null>(null);
   const [showDrawings, setShowDrawings] = useState(false);
 
+  // Drawings saved with the former drawing pad.
   const drawingsQuery = useQuery({
     queryKey: wordDrawingsKey(entry.id),
     queryFn: () => getWordDrawings(entry.id),
   });
   const drawings = drawingsQuery.data ?? [];
 
-  const save = useMutation({
-    mutationFn: (image: string) => postWordDrawing(entry.id, image),
-    retry: 1,
-    onSuccess: (drawing) => {
-      queryClient.setQueryData<DrawingItem[]>(wordDrawingsKey(entry.id), (old) => [drawing, ...(old ?? [])]);
-      queryClient.invalidateQueries({ queryKey: drawingGalleryKey });
-      toast.success(t.saved);
-    },
-    onError: (error) => {
-      toast.error(
-        error instanceof ApiError && error.detail ? error.detail : t.failed
-      );
-    },
-  });
-
   return (
     <WordExamples
       entry={entry}
+      hideWord={wordHidden}
       actions={
-        <Button
-          type="button"
-          variant={padOpen ? "secondary" : "outline"}
-          onClick={() => setPadOpen((v) => !v)}
-          aria-expanded={padOpen}
-        >
-          <PenLine className="h-4 w-4" />
-          {t.practise}
-        </Button>
+        // Side by side, even on a small phone.
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+          {(["write", "speak"] as const).map((kind) => {
+            const Icon = kind === "write" ? PenLine : Mic;
+            return (
+              <Button
+                key={kind}
+                type="button"
+                variant={open === kind ? "secondary" : "outline"}
+                className="gap-1.5 px-1 text-[13px] sm:gap-2 sm:px-4 sm:text-sm"
+                onClick={() => setOpen((o) => (o === kind ? null : kind))}
+                aria-expanded={open === kind}
+              >
+                <Icon className="h-4 w-4" />
+                {t[kind]}
+              </Button>
+            );
+          })}
+        </div>
       }
       secondaryActions={
         drawings.length > 0 && (
@@ -91,15 +92,18 @@ export function WordStudyTools({ entry }: { entry: DueEntry }) {
         )
       }
     >
-      {padOpen && (
-        <DrawingPad
-          hanzi={entry.hanzi}
-          saving={save.isPending}
-          onSave={(image) => save.mutateAsync(image)}
-          onClose={() => setPadOpen(false)}
+      {open && (
+        <WordPractice
+          key={open}
+          kind={open}
+          entry={entry}
+          pinyinShown={pinyinShown}
+          meaningShown={meaningShown}
+          onHideWord={onHideWord}
+          onClose={() => setOpen(null)}
         />
       )}
-      {showDrawings && drawings.length > 0 && <DrawingThumbs drawings={drawings} hanzi={entry.hanzi} />}
+      {showDrawings && !wordHidden && drawings.length > 0 && <DrawingThumbs drawings={drawings} hanzi={entry.hanzi} />}
     </WordExamples>
   );
 }

@@ -22,3 +22,13 @@ Rules: `backend/app/services/game_service.py` (tests: `backend/tests/test_game.p
 - Adding a card: add it to `cards.json`, then its strokes to `frontend/public/strokes/<code point>.json` and
   `frontend/public/strokes/cards/<family>.json` (from hanzi-writer-data). `tests/pronunciation.test.ts` checks the files. Draw its
   picture too: a function named after the card in the file of its family, then `docs/card-art/README.md`.
+
+## Words practised during a quiz
+
+Under each card of the vocabulary quiz, the word can be written by hand or said, with the exercises of
+"Écrire à la main" and "Parler" (`frontend/components/quiz/word-practice.tsx`). `POST /v1/exercises/word`
+saves it as a set of one word, with a part that starts with `quiz-`:
+
+- it earns the XP of one answer (5, or 2 when it is missed), without the 10 XP of a finished set;
+- 5 such words count as one set for the quests of the day and the badges;
+- a written word also counts for the "Calligraphie" badge, which counted the former free drawings.

@@ -3,7 +3,7 @@
 How XP is earned (computed here, from what the server records — never sent by the browser):
 - each answered question: +2, and +3 more when it is right;
 - each finished set of exercises (listening, reading, writing, grammar, tones, measure
-  words…): +10;
+  words…): +10, except a single word written or said from the vocabulary quiz;
 - a free-writing text corrected by Claude: 20, up to 40 with a good score;
 - a character drawing saved: +5.
 A day counts at most DAILY_CAP XP of activity (stops XP farming by replaying a set in a loop).

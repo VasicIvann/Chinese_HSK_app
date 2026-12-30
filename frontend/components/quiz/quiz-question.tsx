@@ -15,6 +15,7 @@ import type { QuizMode } from "@/lib/hooks/use-quiz-session";
 import { messages, useT } from "@/lib/i18n";
 import { COMMON } from "@/lib/i18n/common";
 import { hanziMatches, pinyinMatches } from "@/lib/pinyin";
+import { cn } from "@/lib/utils";
 
 type Props = {
   entry: DueEntry;
@@ -70,6 +71,8 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
   const [hintVisible, setHintVisible] = useState(false);
   const [input, setInput] = useState("");
   const [checked, setChecked] = useState<null | { correct: boolean; value: string; synonym?: string }>(null);
+  // The word is being written from memory, under the card: it must not be readable above.
+  const [wordHidden, setWordHidden] = useState(false);
   const pinyinLock = usePinyinLock();
   const t = useT(M);
   const c = useT(COMMON);
@@ -90,6 +93,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
     setHintVisible(false);
     setInput("");
     setChecked(null);
+    setWordHidden(false);
   }
 
   const handleCheck = () => {
@@ -155,6 +159,8 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
     </>
   );
 
+  const shownWord = wordHidden ? "？".repeat([...entry.hanzi].length) : entry.hanzi;
+
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -176,7 +182,9 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
               )}
             </>
           ) : (
-            <p className="hanzi text-6xl font-normal tracking-wide sm:text-7xl">{entry.hanzi}</p>
+            <p className={cn("hanzi text-6xl font-normal tracking-wide sm:text-7xl", wordHidden && "text-muted-foreground/40")}>
+              {shownWord}
+            </p>
           )}
           {pinyinLocked && (
             <p className="text-xl font-medium" data-testid="locked-pinyin">
@@ -257,7 +265,7 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
             >
               {hanziMode && hintVisible && (
                 <p className="hanzi text-5xl font-normal tracking-wide" data-testid="solution-hanzi">
-                  {entry.hanzi}
+                  {shownWord}
                 </p>
               )}
               {showPinyin && <p className="text-lg font-medium">{entry.pinyin}</p>}
@@ -280,7 +288,16 @@ export function QuizQuestion({ entry, mode, onRate }: Props) {
           <RatingButtons onRate={handleAutoRate} />
         </div>
 
-        {hanziRevealed && <WordStudyTools key={entry.id} entry={entry} />}
+        {hanziRevealed && (
+          <WordStudyTools
+            key={entry.id}
+            entry={entry}
+            pinyinShown={showPinyin || pinyinLocked}
+            meaningShown={hintVisible || hanziMode}
+            wordHidden={wordHidden}
+            onHideWord={setWordHidden}
+          />
+        )}
       </motion.div>
     </AnimatePresence>
   );

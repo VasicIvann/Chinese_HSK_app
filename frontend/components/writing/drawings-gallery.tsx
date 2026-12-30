@@ -6,7 +6,6 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { DrawingThumbs, drawingGalleryKey, wordDrawingsKey } from "@/components/writing/drawing-thumbs";
 import { getDrawingGallery, getWordDrawings } from "@/lib/api/endpoints";
 import type { DrawingWordGroup } from "@/lib/api/types";
@@ -74,6 +73,9 @@ export function DrawingsGallery() {
   const first = query.data?.pages[0];
   const words = query.data?.pages.flatMap((p) => p.words) ?? [];
 
+  // Drawings come from the former drawing pad of the quiz: nothing to show to who never used it.
+  if (!query.isError && words.length === 0) return null;
+
   return (
     <Card>
       <CardHeader>
@@ -91,17 +93,8 @@ export function DrawingsGallery() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        {query.isLoading ? (
-          <Skeleton className="h-28 w-full" />
-        ) : query.isError ? (
+        {query.isError ? (
           <p className="text-sm text-muted-foreground">{t("Could not load your drawings.", "Impossible de charger tes dessins.")}</p>
-        ) : words.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {t(
-              "No drawings yet. During a quiz, click “Practise writing”, write the word, then “Save”.",
-              "Aucun dessin pour l'instant. Pendant un quiz, clique sur « S'entraîner à écrire », écris le mot puis « Enregistrer »."
-            )}
-          </p>
         ) : (
           <div className="flex flex-col gap-4">
             <ul className="flex flex-col gap-4">

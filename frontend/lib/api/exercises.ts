@@ -300,6 +300,18 @@ export function postExerciseResult(body: {
   });
 }
 
+/** One word written by hand or said during a vocabulary quiz. */
+export function postWordPractice(body: {
+  entry_id: number;
+  mode: "guided" | "memory" | "repeat" | "read";
+  correct: boolean;
+}) {
+  return apiRequest<{ xp?: XpAward }>("/v1/exercises/word", { method: "POST", body }).then((result) => {
+    announceXp(result.xp);
+    return result;
+  });
+}
+
 export function checkSentence(level: ExerciseLevel, word: string, sentence: string, meaning?: string) {
   return apiRequest<SentenceCheck>("/v1/exercises/check-sentence", {
     method: "POST",

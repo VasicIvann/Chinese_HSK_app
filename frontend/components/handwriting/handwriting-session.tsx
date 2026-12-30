@@ -37,6 +37,7 @@ const M = messages({
     back: "Back",
     skipped: "skipped",
     noMistake: "no mistake",
+    close: "Close",
   },
   fr: {
     quit: "Quitter",
@@ -60,6 +61,7 @@ const M = messages({
     back: "Retour",
     skipped: "passé",
     noMistake: "sans erreur",
+    close: "Fermer",
   },
 });
 
@@ -165,16 +167,30 @@ export function HandwritingSession({ mode, words, title, onExit, onRestart, onFi
 
 const EMPTY: BoardResult = { strokes: 0, mistakes: 0, hints: 0 };
 
-function WriteCard({
+/** The card alone, for one word, inside another page (the vocabulary quiz). */
+export type SoloWriting = {
+  /** The quiz has not given the answer yet: left out. */
+  hidePinyin: boolean;
+  hideMeaning: boolean;
+  /** The first time the word is written to the end. */
+  onFirst: (wellWritten: boolean) => void;
+  /** False once the word is written, true again when it is started over. */
+  onWriting: (writing: boolean) => void;
+};
+
+export function WriteCard({
   mode,
   word,
   last,
   onNext,
+  solo,
 }: {
   mode: BoardMode;
-  word: ToneWord;
+  word: Pick<ToneWord, "hanzi" | "pinyin" | "translation" | "syllables">;
   last: boolean;
+  /** Next word; on its own, closes the card. */
   onNext: (tally: BoardResult | null) => void;
+  solo?: SoloWriting;
 }) {
   const t = useT(M);
   const chars = hanCharacters(word.hanzi);
@@ -207,24 +223,29 @@ function WriteCard({
           return;
         }
         setComplete(true);
-        setFirst((f) => f ?? total);
+        if (first === null) {
+          setFirst(total);
+          solo?.onFirst(wellWritten(total, mode));
+        }
+        solo?.onWriting(false);
         speak(word.hanzi);
       }, 750);
     },
-    [tally, at, chars.length, speak, word]
+    [tally, at, chars.length, speak, word, first, solo, mode]
   );
 
   useEffect(() => {
-    if (!complete) return;
+    if (!complete || solo) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) onNext(first);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [complete, first, onNext]);
+  }, [complete, first, onNext, solo]);
 
   const again = () => {
     setComplete(false);
+    solo?.onWriting(true);
     setAt(0);
     setTally(EMPTY);
     setProgress([0, 0]);
@@ -237,10 +258,14 @@ function WriteCard({
   return (
     <Card>
       <CardContent className="flex flex-col items-center gap-5 pt-6">
-        <div className="text-center">
-          <p className="text-2xl font-semibold">{word.syllables.map((s) => s.pinyin).join(" ")}</p>
-          <p className="text-muted-foreground">{word.translation}</p>
-        </div>
+        {!(solo?.hidePinyin && solo.hideMeaning) && (
+          <div className="text-center">
+            {!solo?.hidePinyin && (
+              <p className="text-2xl font-semibold">{word.syllables.map((s) => s.pinyin).join(" ") || word.pinyin}</p>
+            )}
+            {!solo?.hideMeaning && <p className="text-muted-foreground">{word.translation}</p>}
+          </div>
+        )}
 
         {/* The characters of the word: those already written, the one in progress, those to come. */}
         {complete ? (
@@ -286,7 +311,7 @@ function WriteCard({
               </Button>
               <ListenButton text={word.hanzi} />
             </div>
-            {first === null && (
+            {first === null && !solo && (
               <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => onNext(null)}>
                 {t.skip}
               </Button>
@@ -302,7 +327,7 @@ function WriteCard({
             </div>
             <div className="flex w-full flex-col gap-2 sm:flex-row-reverse">
               <Button size="lg" className="sm:flex-1" onClick={() => onNext(first)}>
-                {last ? t.finish : t.next}
+                {solo ? t.close : last ? t.finish : t.next}
               </Button>
               <Button size="lg" variant="outline" className="sm:flex-1" onClick={again}>
                 <RotateCcw className="h-4 w-4" />

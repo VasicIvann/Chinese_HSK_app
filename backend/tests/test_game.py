@@ -9,7 +9,8 @@ from datetime import date, datetime, timedelta
 import pytest
 
 from app.db.session import SessionLocal
-from app.models import User, UserCard, UserChest, UserDailyActivity, UserWallet
+from app.models import Entry, ExerciseResult, Quiz, User, UserCard, UserChest, UserDailyActivity, UserWallet
+from app.services import achievement_service
 from app.services import game_service as game
 from app.services import progress_service as ps
 
@@ -347,3 +348,61 @@ def test_languages_export_and_deletion(client) -> None:
 def test_the_game_needs_an_account(client) -> None:
     assert client.get("/v1/game").status_code == 401
     assert client.post("/v1/game/chests/open", json={"kind": "bamboo", "buy": True}).status_code == 401
+
+
+# --- one word written or said during a quiz ---------------------------------------------
+
+
+def _word(client, headers, entry_id: int, mode: str = "guided", correct: bool = True):
+    return client.post(
+        "/v1/exercises/word",
+        json={"entry_id": entry_id, "mode": mode, "correct": correct},
+        headers=headers,
+    )
+
+
+def _entry_ids(count: int) -> list[int]:
+    with SessionLocal() as db:
+        return [e.id for e in db.query(Entry).order_by(Entry.id).limit(count)]
+
+
+def test_a_word_of_the_quiz_is_worth_one_answer(client, seed_quizzes) -> None:
+    headers = _signup(client)
+    entry_id = _entry_ids(1)[0]
+    assert _word(client, headers, entry_id).json()["xp"]["gained"] == 5  # no bonus of a finished set
+    assert _word(client, headers, entry_id, "read", correct=False).json()["xp"]["gained"] == 2
+    with SessionLocal() as db:
+        rows = db.query(ExerciseResult).order_by(ExerciseResult.id).all()
+        quiz = db.get(Quiz, db.get(Entry, entry_id).quiz_id)
+        assert [(r.section, r.part_key, r.score, r.total) for r in rows] == [
+            ("handwriting", "quiz-guided", 1, 1),
+            ("speaking", "quiz-read", 0, 1),
+        ]
+        assert {(r.version, r.level) for r in rows} == {(quiz.version, quiz.level)}
+
+
+def test_a_word_must_exist_and_the_exercise_match(client, seed_quizzes) -> None:
+    headers = _signup(client)
+    entry_id = _entry_ids(1)[0]
+    assert _word(client, headers, 999_999).status_code == 404
+    assert _word(client, headers, entry_id, "listening").status_code == 422
+    assert client.post("/v1/exercises/word", json={}).status_code in (401, 403)
+
+
+def test_five_words_of_the_quiz_make_a_set(client, seed_quizzes) -> None:
+    headers = _signup(client)
+    user_id = _user_id()
+    ids = _entry_ids(2)
+
+    def counted() -> tuple[int, int, int, int, int]:
+        with SessionLocal() as db:
+            badges = achievement_service.values(db, user_id)
+            progress = ps.get_progress(db, user_id)
+            today = game._quest_values(db, progress, ps.local_today(progress.timezone))
+            return badges["handwriting"], badges["perfect"], badges["drawings"], today.get("handwriting", 0), today["perfect"]
+
+    for i in range(4):
+        assert _word(client, headers, ids[i % 2]).status_code == 200
+    assert counted() == (0, 0, 4, 0, 0)
+    _word(client, headers, ids[0])
+    assert counted() == (1, 0, 5, 1, 0)
