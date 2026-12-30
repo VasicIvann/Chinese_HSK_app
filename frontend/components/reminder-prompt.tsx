@@ -10,7 +10,7 @@ import { DEFAULT_TIME, REMINDER_TEXT } from "@/components/settings/reminder-sett
 import { Button } from "@/components/ui/button";
 import { getReminder, REMINDER_KEY } from "@/lib/api/reminders";
 import { messages, useT } from "@/lib/i18n";
-import { PushRefused, pushSupport, turnOn } from "@/lib/reminders";
+import { PushRefused, pushSupport, PushUnreachable, turnOn } from "@/lib/reminders";
 
 const M = messages({
   en: {
@@ -92,8 +92,9 @@ function ReminderDialog({ days, serverKey, onClose }: { days: number; serverKey:
       onClose();
     },
     onError: (error) => {
-      toast.error(error instanceof PushRefused ? texts.refused : texts.failed);
-      if (error instanceof PushRefused) onClose();
+      const unreachable = error instanceof PushUnreachable;
+      toast.error(error instanceof PushRefused ? texts.refused : unreachable ? texts.unreachable : texts.failed);
+      if (unreachable || error instanceof PushRefused) onClose();
     },
   });
 

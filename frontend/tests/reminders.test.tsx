@@ -124,6 +124,21 @@ describe("daily reminder in Settings", () => {
     expect(calls).toEqual([]);
   });
 
+  it("offers the calendar where the push service is blocked", async () => {
+    subscribe.mockRejectedValue(new DOMException("push service error", "AbortError"));
+    render(<ReminderSetting />);
+    const toggle = await screen.findByRole("switch", { name: "Rappel quotidien" });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    fireEvent.click(toggle);
+    expect(await screen.findByText(/bloqué dans certains pays/)).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "L'ajouter à mon agenda" });
+    const file = decodeURIComponent(link.getAttribute("href")!.split(",").slice(1).join(","));
+    expect(file).toMatch(/DTSTART:\d{8}T190000\r\n/);
+    expect(file).toContain("RRULE:FREQ=DAILY\r\n");
+    expect(toggle).not.toBeChecked();
+    expect(calls).toEqual([]);
+  });
+
   it("offers this device when the reminder is only on another one", async () => {
     reminder.time = "19:00";
     render(<ReminderSetting />);

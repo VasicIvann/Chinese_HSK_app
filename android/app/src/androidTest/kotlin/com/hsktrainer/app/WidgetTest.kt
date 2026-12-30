@@ -60,7 +60,7 @@ class WidgetTest {
             Case("light", false, short, 160 to 160),
             Case("dark", true, short, 160 to 160),
             Case("wide", false, long, 300 to 110),
-            Case("small", true, long, 112 to 100),
+            Case("small", true, long, 130 to 100),
         )) {
             val view = draw(name, night, word, size.first, size.second)
             val hanzi = view.findViewById<TextView>(R.id.hanzi)
@@ -68,6 +68,10 @@ class WidgetTest {
             assertEquals("cut in $name", 0, hanzi.layout.getEllipsisCount(0))
             assertEquals(1, hanzi.lineCount)
             assertTrue("too small in $name", hanzi.textSize >= 20 * context.resources.displayMetrics.scaledDensity)
+            // The arrow never covers the word.
+            val arrow = view.findViewById<View>(R.id.next)
+            val wordEnd = hanzi.left + (hanzi.width + hanzi.layout.getLineWidth(0)) / 2
+            assertTrue("arrow over the word in $name", wordEnd <= arrow.left + arrow.paddingStart)
             val meaning = view.findViewById<TextView>(R.id.meaning).text.toString()
             assertEquals(word.meaning(Locale.getDefault().language), meaning)
         }

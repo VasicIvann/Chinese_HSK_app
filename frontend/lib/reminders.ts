@@ -47,7 +47,13 @@ async function subscribe(key: string): Promise<void> {
     await subscription.unsubscribe();
     subscription = null;
   }
-  subscription ??= await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+  if (!subscription) {
+    try {
+      subscription = await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+    } catch {
+      throw new PushUnreachable();
+    }
+  }
   await postDevice({ endpoint: subscription.endpoint, p256dh: text(subscription.getKey("p256dh")), auth: text(subscription.getKey("auth")) });
   remember();
 }
@@ -61,6 +67,38 @@ function remember() {
 }
 
 export class PushRefused extends Error {}
+/** The push service of the browser does not answer: blocked in China for Chrome, or private browsing. */
+export class PushUnreachable extends Error {}
+
+/** The same reminder as an event of the calendar, every day: works without any push service. */
+export function calendarReminder(time: string, title: string, now = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  const day = `${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}`;
+  // No time zone: the clock of the phone, wherever it is.
+  const start = `${day}T${time.replace(":", "")}00`;
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//HSK Trainer//EN",
+    "BEGIN:VEVENT",
+    "UID:daily-reminder@hsktrainer.com",
+    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, "")}`,
+    `DTSTART:${start}`,
+    "DURATION:PT10M",
+    "RRULE:FREQ=DAILY",
+    `SUMMARY:${title}`,
+    "URL:https://hsktrainer.com/comprehension",
+    "TRANSP:TRANSPARENT",
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${title}`,
+    "TRIGGER:PT0M",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}
 
 /** Turns the reminder on: asks for the permission, registers this device, saves the time. */
 export async function turnOn(time: string, key?: string): Promise<Reminder> {

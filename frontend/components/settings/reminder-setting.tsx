@@ -8,7 +8,7 @@ import { SwitchTrack } from "@/components/quiz/quiz-setup";
 import { Button } from "@/components/ui/button";
 import { getReminder, postTestReminder, putReminder, REMINDER_KEY } from "@/lib/api/reminders";
 import { messages, useT } from "@/lib/i18n";
-import { deviceOn, PushRefused, pushSupport, turnOn, type PushSupport } from "@/lib/reminders";
+import { calendarReminder, deviceOn, PushRefused, pushSupport, PushUnreachable, turnOn, type PushSupport } from "@/lib/reminders";
 
 export const DEFAULT_TIME = "19:00";
 
@@ -23,6 +23,9 @@ export const REMINDER_TEXT = messages({
     here: "Also on this device",
     refused: "Notifications were refused. Allow them for this site in the settings of your browser.",
     failed: "It did not work. Check your connection.",
+    unreachable: "The notification service of your browser does not answer (it is blocked in some countries, such as China).",
+    calendar: "Add it to my calendar",
+    calendarTitle: "Chinese: 5 minutes on HSK Trainer",
     why: {
       install: "On iPhone and iPad, first add the site to your home screen: Share, then “Add to Home Screen”.",
       blocked: "Notifications are blocked for this site. Allow them in the settings of your browser, then come back here.",
@@ -40,6 +43,9 @@ export const REMINDER_TEXT = messages({
     here: "Aussi sur cet appareil",
     refused: "Les notifications ont été refusées. Autorise-les pour ce site dans les réglages de ton navigateur.",
     failed: "Ça n'a pas marché. Vérifie ta connexion.",
+    unreachable: "Le service de notifications de ton navigateur ne répond pas (il est bloqué dans certains pays, comme la Chine).",
+    calendar: "L'ajouter à mon agenda",
+    calendarTitle: "Chinois : 5 minutes sur HSK Trainer",
     why: {
       install: "Sur iPhone et iPad, ajoute d'abord le site à ton écran d'accueil : Partager, puis « Sur l'écran d'accueil ».",
       blocked: "Les notifications sont bloquées pour ce site. Autorise-les dans les réglages de ton navigateur, puis reviens ici.",
@@ -57,6 +63,7 @@ export function ReminderSetting() {
   // Both depend on this browser: known after the first render.
   const [support, setSupport] = useState<PushSupport>("ok");
   const [here, setHere] = useState(true);
+  const [unreachable, setUnreachable] = useState(false);
   useEffect(() => {
     let stale = false;
     deviceOn()
@@ -76,10 +83,12 @@ export function ReminderSetting() {
       next.time && next.device ? turnOn(next.time, data?.key) : putReminder(next.time),
     onSuccess: (fresh, { device }) => {
       queryClient.setQueryData(REMINDER_KEY, fresh);
+      setUnreachable(false);
       if (device) setHere(true);
     },
     onError: (error) => {
       setSupport(pushSupport());
+      if (error instanceof PushUnreachable) return setUnreachable(true);
       toast.error(error instanceof PushRefused ? t.refused : t.failed);
     },
   });
@@ -111,6 +120,19 @@ export function ReminderSetting() {
         </button>
       </div>
       {support !== "ok" && <p className="text-sm text-muted-foreground">{t.why[support]}</p>}
+      {(unreachable || support !== "ok") && !here && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {unreachable && <p className="text-sm text-muted-foreground">{t.unreachable}</p>}
+          <Button asChild variant="outline" size="sm">
+            <a
+              download="hsk-trainer.ics"
+              href={`data:text/calendar;charset=utf-8,${encodeURIComponent(calendarReminder(data?.time ?? DEFAULT_TIME, t.calendarTitle))}`}
+            >
+              {t.calendar}
+            </a>
+          </Button>
+        </div>
+      )}
       {data?.time && (
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm font-medium">

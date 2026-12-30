@@ -5,7 +5,7 @@
     android:initialLayout="@layout/word_widget"
     android:minWidth="130dp"
     android:minHeight="102dp"
-    android:minResizeWidth="110dp"
+    android:minResizeWidth="130dp"
     android:minResizeHeight="90dp"
     android:previewLayout="@layout/word_widget"
     android:previewImage="@drawable/widget_preview"

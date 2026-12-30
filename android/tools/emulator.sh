@@ -19,8 +19,9 @@ adb wait-for-device
 sleep 25
 # Chrome: no welcome screens, and the link between the site and the app is taken for granted (the
 # test build is not signed with the key named by the site).
-adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://hsktrainer.com" > /data/local/tmp/chrome-command-line'
-adb shell chmod 644 /data/local/tmp/chrome-command-line
+adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://hsktrainer.com" > /data/local/tmp/chrome-command-line'
+# Read from either place, depending on the build of Chrome.
+adb shell 'cp /data/local/tmp/chrome-command-line /data/local/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line /data/local/chrome-command-line; setenforce 0' || true
 adb shell am set-debug-app --persistent com.android.chrome || true
 adb shell am force-stop com.android.chrome
 adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true
