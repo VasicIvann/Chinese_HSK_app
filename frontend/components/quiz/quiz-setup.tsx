@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Check, History, Layers, Lock, Play, Sparkles } from "lucide-react";
 import { useState } from "react";
 
+import { ExamCard } from "@/components/exam/exam-card";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -198,6 +199,8 @@ export function QuizSetup({ onStart, isLoading }: Props) {
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
         <p className="mt-1 text-muted-foreground">{t.intro}</p>
       </div>
+
+      <ExamCard onStart={onStart} disabled={isLoading} />
 
       {statsQuery.data && (
         <div className="grid grid-cols-3 gap-3 sm:max-w-md">

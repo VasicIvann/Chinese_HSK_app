@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/client";
 import { getQuizzes } from "@/lib/api/endpoints";
+import { EXAM_KEY, isoDay, putExam } from "@/lib/api/exam";
 import { PROGRESS_KEY, putProfile } from "@/lib/api/progress";
 import { countSignup } from "@/lib/api/site";
 import type { DailyGoal, HskLevel } from "@/lib/api/types";
@@ -45,6 +46,8 @@ const M = messages({
     test: "HSK test",
     goalTitle: "How much each day?",
     goalIntro: "Each answer earns XP. A little every day beats a lot once a week.",
+    exam: "Do you have an exam date?",
+    examHow: (level: number) => `For HSK ${level}. We work out the words to learn each day. Leave it empty if you have none.`,
     nickname: "Your nickname",
     nicknameHow: "Shown on the leaderboard instead of your e-mail. Leave it empty to keep the one we picked.",
     badNickname: "3 to 20 characters: letters, digits, spaces, . - _ or '",
@@ -75,6 +78,8 @@ const M = messages({
     test: "Test HSK",
     goalTitle: "Combien chaque jour ?",
     goalIntro: "Chaque réponse rapporte des XP. Un peu tous les jours vaut mieux que beaucoup une fois par semaine.",
+    exam: "Tu as une date d'examen ?",
+    examHow: (level: number) => `Pour le HSK ${level}. On calcule les mots à apprendre chaque jour. Laisse vide si tu n'en as pas.`,
     nickname: "Ton pseudo",
     nicknameHow: "Affiché dans le classement à la place de ton e-mail. Laisse vide pour garder celui qu'on t'a donné.",
     badNickname: "3 à 20 caractères : lettres, chiffres, espaces, . - _ ou '",
@@ -120,6 +125,7 @@ export function WelcomePage() {
   const [pickedLevel, setLevel] = useState<HskLevel | null>(null);
   const [pickedGoal, setGoal] = useState<DailyGoal | null>(null);
   const [nickname, setNickname] = useState("");
+  const [examDate, setExamDate] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const level = pickedLevel ?? settings.level;
@@ -174,6 +180,7 @@ export function WelcomePage() {
         const fresh = await putProfile(name ? { nickname: name } : { nickname_prompt_off: true });
         queryClient.setQueryData(PROGRESS_KEY, fresh);
       }
+      if (examDate && level) queryClient.setQueryData(EXAM_KEY, await putExam({ level, date: examDate, scope: "level" }));
       await settings.save({ daily_goal: goal });
     });
     if (saved) setStep(3);
@@ -255,6 +262,22 @@ export function WelcomePage() {
         >
           <Title ref={heading} title={t.goalTitle} intro={t.goalIntro} />
           <GoalPicker value={goal} onChange={setGoal} />
+          <div className="space-y-1.5">
+            <Label htmlFor="welcome-exam">{t.exam}</Label>
+            <Input
+              id="welcome-exam"
+              type="date"
+              min={isoDay(1)}
+              max={isoDay(730)}
+              value={examDate}
+              aria-describedby="welcome-exam-help"
+              onChange={(e) => setExamDate(e.target.value)}
+              className="max-w-56"
+            />
+            <p id="welcome-exam-help" className="text-xs text-muted-foreground">
+              {t.examHow(level ?? 1)}
+            </p>
+          </div>
           {askNickname && (
             <div className="space-y-1.5">
               <Label htmlFor="welcome-nickname">{t.nickname}</Label>

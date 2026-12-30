@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { SaveWordButton } from "@/components/vocab/save-word-button";
 import { ApiError } from "@/lib/api/client";
 import { getDueEntries, postRate } from "@/lib/api/endpoints";
+import { EXAM_KEY } from "@/lib/api/exam";
 import { getSavedWordEntries } from "@/lib/api/saved-words";
 import type { DueEntry, MasterySnapshotResponse, RatingEnum } from "@/lib/api/types";
 import { useQuizSession } from "@/lib/hooks/use-quiz-session";
@@ -131,6 +132,7 @@ export default function ComprehensionPage() {
       queryClient.invalidateQueries({ queryKey: ["srs-stats"] });
       queryClient.invalidateQueries({ queryKey: ["mastery"] });
       queryClient.invalidateQueries({ queryKey: ["account-overview"] });
+      queryClient.invalidateQueries({ queryKey: EXAM_KEY });
     },
     onError: (error: unknown) => {
       const detail = error instanceof ApiError ? error.detail : t.network;

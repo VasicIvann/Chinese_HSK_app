@@ -21,8 +21,11 @@ from app.schemas.account import (
     AccountOverview,
     AccountSettings,
     AccountSettingsUpdate,
+    ExamPlan,
+    ExamUpdate,
     StudyStats,
 )
+from app.services import exam_service
 from app.services.account_data_service import delete_user, export_user_data
 from app.services.account_service import get_overview
 from app.services.stats_service import PERIODS, study_stats
@@ -134,6 +137,37 @@ def put_settings(
     if payload.onboarding is False:
         finish_onboarding(db, user.id)
     return _settings(db, user.id)
+
+
+@router.get("/exam", response_model=ExamPlan | None, summary="The exam being prepared and the words to learn each day (null: none chosen).")
+def get_exam(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+    tz: ZoneInfo = Depends(get_user_timezone),
+) -> dict | None:
+    return exam_service.plan(db, user.id, tz)
+
+
+@router.put("/exam", response_model=ExamPlan, summary="Choose the exam: level, date, and whether the levels below count.")
+def put_exam(
+    payload: ExamUpdate,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+    tz: ZoneInfo = Depends(get_user_timezone),
+) -> dict | None:
+    try:
+        exam_service.set_exam(db, user.id, level=payload.level, day=payload.date, scope=payload.scope, tz=tz)
+    except exam_service.ExamError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, {
+            "past": tr("Choose a date after today.", "Choisis une date après aujourd'hui."),
+            "far": tr("Choose a date within two years.", "Choisis une date dans les deux ans."),
+        }.get(str(exc), tr("This level does not exist in this HSK version.", "Ce niveau n'existe pas dans cette version du HSK."))) from exc
+    return exam_service.plan(db, user.id, tz)
+
+
+@router.delete("/exam", status_code=status.HTTP_204_NO_CONTENT, summary="No exam any more.")
+def delete_exam(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> None:
+    exam_service.clear_exam(db, user.id)
 
 
 @router.get(

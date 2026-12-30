@@ -69,6 +69,7 @@ vi.mock("@/lib/api/client", async (importOriginal) => ({
   apiRequest: async (path: string, options: { method?: string; body?: Record<string, unknown> } = {}) => {
     const method = options.method ?? "GET";
     calls.push({ method, path, body: options.body });
+    if (path === "/v1/account/exam") return null;
     if (path === "/v1/account/settings") {
       if (method === "PUT") settings = { ...settings, ...options.body };
       return settings;
