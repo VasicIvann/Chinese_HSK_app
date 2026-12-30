@@ -6,6 +6,7 @@ import { Check, History, Layers, Lock, Play, Sparkles } from "lucide-react";
 import { useState } from "react";
 
 import { ExamCard } from "@/components/exam/exam-card";
+import { WheelCard } from "@/components/game/wheel-card";
 import { HskVersionToggle } from "@/components/hsk-version-toggle";
 import { Button } from "@/components/ui/button";
 import { WeakCard } from "@/components/weak/weak-card";
@@ -201,6 +202,7 @@ export function QuizSetup({ onStart, isLoading }: Props) {
         <p className="mt-1 text-muted-foreground">{t.intro}</p>
       </div>
 
+      <WheelCard />
       <ExamCard onStart={onStart} disabled={isLoading} />
       <WeakCard />
 

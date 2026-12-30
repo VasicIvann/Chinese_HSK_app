@@ -19,6 +19,7 @@ import "./globals.css";
 import "./designs.css";
 import "./session.css";
 import "./game.css";
+import "./wheel.css";
 
 const inter = Inter({
   variable: "--font-inter",

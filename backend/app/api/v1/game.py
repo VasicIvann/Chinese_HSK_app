@@ -13,7 +13,7 @@ from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
-from app.services import game_service
+from app.services import game_service, wheel_service
 
 router = APIRouter(prefix="/game", tags=["game"])
 
@@ -22,6 +22,11 @@ class OpenRequest(BaseModel):
     kind: Literal["bamboo", "lacquer", "jade", "dragon"]
     # true: pay with coins; false: open one that was won.
     buy: bool = False
+
+
+class SpinRequest(BaseModel):
+    # again: another spin, paid. double: another one with everything doubled.
+    mode: Literal["free", "again", "double"] = "free"
 
 
 class CardRequest(BaseModel):
@@ -108,3 +113,22 @@ def post_swap_quest(key: str, db: Session = Depends(get_db), user: User = Depend
 @router.post("/families/{key}/claim", summary="Collect the reward of a complete family of cards.")
 def post_claim_family(key: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
     return _do(db, lambda: game_service.claim_family(db, user.id, key))
+
+
+@router.get("/wheel", summary="The wheel of the day: spins left, prices and odds.")
+def get_wheel(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
+    data = wheel_service.state(db, user.id)
+    db.commit()
+    return data
+
+
+@router.post("/wheel", summary="Spin the wheel: free once a day, then paid.")
+def post_wheel(payload: SpinRequest, db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
+    try:
+        return _do(db, lambda: wheel_service.spin(db, user.id, payload.mode))
+    except wheel_service.WheelError as exc:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, {
+            "used": tr("You have already had your free spin today.", "Tu as déjà utilisé ton tour gratuit aujourd'hui."),
+            "limit": tr("No more spins today. The wheel comes back tomorrow.", "Plus de tour aujourd'hui. La roue revient demain."),
+        }[exc.code]) from exc

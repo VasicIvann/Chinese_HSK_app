@@ -149,3 +149,10 @@ est propre à l'application. En cas de refus, donne-moi le message exact d'Apple
   widget, ou une fois par an quand Google augmente la version d'Android exigée.
 - **En Chine continentale**, Google Play et les notifications de Google sont bloqués. Le site reste installable depuis le navigateur
   (Réglages → Installer l'application), et le rappel peut s'ajouter à l'agenda du téléphone.
+
+## Classification par âge : la roue du jour et les coffres
+
+Les questionnaires de Google Play et de l'App Store demandent si l'application contient des jeux de hasard, même
+simulés, ou des objets aléatoires. Réponds **oui aux éléments aléatoires** (coffres, roue du jour) et précise qu'ils
+sont **gratuits, sans argent réel ni achat** : les pièces se gagnent seulement en apprenant. La note d'âge peut monter
+à cause de la roue. Si elle est trop haute à ton goût, retirer les tours payants suffit en général.
