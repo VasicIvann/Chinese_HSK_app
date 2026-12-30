@@ -104,7 +104,7 @@ final class SiteModel: NSObject, ObservableObject {
 extension SiteModel: WKNavigationDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = action.request.url else { return .cancel }
-        log.info("asked: \(url.absoluteString, privacy: .public)")
+        log.notice("asked: \(url.absoluteString, privacy: .public)")
         if action.shouldPerformDownload { return .download }
         // Frames of a page (none today) and pages made by the site itself.
         if action.targetFrame?.isMainFrame == false || ["about", "blob", "data"].contains(url.scheme) { return .allow }
@@ -118,11 +118,13 @@ extension SiteModel: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
-        response.canShowMIMEType ? .allow : .download
+        let code = (response.response as? HTTPURLResponse)?.statusCode ?? 0
+        log.notice("answered: \(code) \(response.response.mimeType ?? "?", privacy: .public) \(response.response.url?.absoluteString ?? "", privacy: .public)")
+        return response.canShowMIMEType ? .allow : .download
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
-        log.info("page received")
+        log.notice("page received")
         // The page draws itself from here; a moment later there is something to see.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.show() }
     }
@@ -132,7 +134,7 @@ extension SiteModel: WKNavigationDelegate {
     private func show() {
         web.scrollView.refreshControl?.endRefreshing()
         guard state != .shown, web.url != nil else { return }
-        log.info("shown")
+        log.notice("shown")
         state = .shown
         follow(web.themeColor ?? web.underPageBackgroundColor)
     }

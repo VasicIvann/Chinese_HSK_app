@@ -13,6 +13,8 @@ shot() { sleep "${2:-6}"; adb exec-out screencap -p > "$OLDPWD/$out/$1.png"; ech
 top() { adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1; }
 
 adb shell settings put system accelerometer_rotation 0
+# "… isn't responding", from the emulator's own home screen.
+adb shell settings put global hide_error_dialogs 1
 adb root || true
 adb wait-for-device
 # The emulator says it is ready a little early: its home screen is still starting.
@@ -41,7 +43,7 @@ fi
 
 # A link to the site, from another app.
 adb shell am start -W -a android.intent.action.VIEW -d "https://hsktrainer.com/fr" "$app"
-shot 2-link 10
+shot 2-link 14
 # A shortcut of the icon.
 adb shell am start -n "$app/com.google.androidbrowserhelper.trusted.ShortcutTrampolineActivity" -a android.intent.action.VIEW -d "https://hsktrainer.com/signup"
 shot 3-shortcut 10
@@ -58,7 +60,7 @@ adb shell am force-stop "$app"
 adb shell am force-stop com.android.chrome
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n "$main"
-shot 6-offline 8
+shot 6-offline 20
 adb shell svc wifi enable; adb shell svc data enable
 
 # Widget, permissions.

@@ -22,7 +22,7 @@ shot() { sleep "${2:-6}"; xcrun simctl io "$phone" screenshot "$out/$1.png" > /d
 xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/HSKTrainer.app
 xcrun simctl status_bar "$phone" override --time 9:41 --batteryState charged --batteryLevel 100
 start() { xcrun simctl terminate "$phone" $app 2> /dev/null || true; xcrun simctl launch "$phone" $app -AppleLanguages "(fr)" -AppleLocale fr_FR "$@"; }
-said() { xcrun simctl spawn "$phone" log show --last 5m --info --predicate 'subsystem == "com.hsktrainer.app"' --style compact 2> /dev/null | grep -v "^Timestamp" || true; }
+said() { xcrun simctl spawn "$phone" log show --last 8m --info --debug --predicate 'subsystem == "com.hsktrainer.app"' --style compact 2> /dev/null | grep -v "^Timestamp" || true; }
 
 start
 shot 0-splash 1

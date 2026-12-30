@@ -1,8 +1,9 @@
-"""Pictures of the Google Play page, from screens of the site.
+"""Pictures of the store pages, from screens of the site.
 
-    python android/tools/store.py <folder of the screens>     fr-quiz2.png, en-quiz2.png, …
+    python android/tools/store.py <folder of the screens> [path of Chromium]     fr-quiz2.png, en-quiz2.png, …
 
-Writes android/store/<language>/1.jpg … (1080 × 1920) and feature.jpg (1024 × 500), and android/store/icon-512.png.
+Google Play: android/store/<language>/1.jpg … (1080 × 1920), feature.jpg (1024 × 500), android/store/icon-512.png.
+App Store: ios/store/<language>/iphone-1.jpg … (1320 × 2868) and ipad-1.jpg … (2064 × 2752), from fr-ipad-quiz2.png, …
 """
 
 from __future__ import annotations
@@ -82,6 +83,27 @@ def main(screens: Path) -> None:
                     OUT / language / f"{i}.jpg",
                     1080,
                     1920,
+                )
+                # App Store: the same page, stretched to the shape of the device.
+                shoot(
+                    f'<div class="page" style="background:{color};color:{ink};width:1320px;height:2868px">{GRID}'
+                    f'<h1 style="top:150px;font-size:104px">{titles[language]}</h1>'
+                    + art(left, "left:-50px;top:900px;width:320px;rotate:-9deg")
+                    + art(right, "right:-50px;top:2150px;width:320px;rotate:8deg")
+                    + f'<div class="phone" style="left:160px;top:520px;width:1000px;height:2500px;border-radius:120px;padding:26px">'
+                    f'<img style="width:948px;border-radius:96px" src="{data(screens / f"{language}-tall-{screen}.png")}"></div></div>',
+                    ROOT / f"ios/store/{language}/iphone-{i}.jpg",
+                    1320,
+                    2868,
+                )
+                shoot(
+                    f'<div class="page" style="background:{color};color:{ink};width:2064px;height:2752px">{GRID}'
+                    f'<h1 style="top:130px;font-size:132px">{titles[language].replace("<br>", " ")}</h1>'
+                    f'<div class="phone" style="left:182px;top:420px;width:1700px;height:2500px;border-radius:90px;padding:44px">'
+                    f'<img style="width:1612px;border-radius:50px" src="{data(screens / f"{language}-ipad-{screen}.png")}"></div></div>',
+                    ROOT / f"ios/store/{language}/ipad-{i}.jpg",
+                    2064,
+                    2752,
                 )
             title, words = WIDGET[language]
             boxes = [(230, 430, 620, 230), (96, 1130, 420, 128), (564, 1130, 420, 128)]
