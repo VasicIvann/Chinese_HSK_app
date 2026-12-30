@@ -71,6 +71,24 @@
     "en": "Idioms",
     "fr": "Proverbes"
    }
+  },
+  {
+   "key": "cities",
+   "hanzi": "城市",
+   "pinyin": "chéngshì",
+   "name": {
+    "en": "Cities",
+    "fr": "Villes"
+   }
+  },
+  {
+   "key": "fun",
+   "hanzi": "趣味",
+   "pinyin": "qùwèi",
+   "name": {
+    "en": "Fun",
+    "fr": "Fun"
+   }
   }
  ],
  "cards": [
@@ -435,6 +453,96 @@
    }
   },
   {
+   "key": "food.springroll",
+   "family": "food",
+   "hanzi": "春卷",
+   "pinyin": "chūnjuǎn",
+   "rarity": "common",
+   "meaning": {
+    "en": "spring roll",
+    "fr": "rouleau de printemps"
+   },
+   "note": {
+    "en": "Eaten at the arrival of spring, hence the name. Fried until golden, it looks like a small gold bar.",
+    "fr": "On le mange à l'arrivée du printemps, d'où son nom. Bien doré, il ressemble à un petit lingot d'or."
+   }
+  },
+  {
+   "key": "food.xiaolongbao",
+   "family": "food",
+   "hanzi": "小笼包",
+   "pinyin": "xiǎolóngbāo",
+   "rarity": "common",
+   "meaning": {
+    "en": "soup dumplings",
+    "fr": "raviolis à la soupe"
+   },
+   "note": {
+    "en": "笼 is the bamboo steamer. Bite a small hole and sip the soup first: it is very hot!",
+    "fr": "笼, c'est le panier de bambou. Perce un petit trou et bois d'abord le bouillon : c'est brûlant !"
+   }
+  },
+  {
+   "key": "food.mapo",
+   "family": "food",
+   "hanzi": "麻婆豆腐",
+   "pinyin": "mápó dòufu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "mapo tofu",
+    "fr": "tofu mapo"
+   },
+   "note": {
+    "en": "Named after an old lady of Chengdu with a pockmarked face (麻), who ran a small restaurant there.",
+    "fr": "Du nom d'une vieille dame de Chengdu au visage grêlé (麻), qui y tenait un petit restaurant."
+   }
+  },
+  {
+   "key": "food.gongbao",
+   "family": "food",
+   "hanzi": "宫保鸡丁",
+   "pinyin": "gōngbǎo jīdīng",
+   "rarity": "rare",
+   "meaning": {
+    "en": "kung pao chicken",
+    "fr": "poulet kung pao"
+   },
+   "note": {
+    "en": "宫保 was the title of Ding Baozhen, a governor of Sichuan who loved this dish of chicken and peanuts.",
+    "fr": "宫保 était le titre de Ding Baozhen, gouverneur du Sichuan, qui adorait ce poulet aux cacahuètes."
+   }
+  },
+  {
+   "key": "food.hongshaorou",
+   "family": "food",
+   "hanzi": "红烧肉",
+   "pinyin": "hóngshāo ròu",
+   "rarity": "epic",
+   "meaning": {
+    "en": "red-braised pork",
+    "fr": "porc braisé au soja"
+   },
+   "note": {
+    "en": "红烧, \"red-cooked\": soy sauce and sugar give the meat its colour. A favourite of Mao Zedong.",
+    "fr": "红烧, « cuit en rouge » : la sauce soja et le sucre donnent sa couleur à la viande. Mao Zedong en raffolait."
+   }
+  },
+  {
+   "key": "food.buddhajumps",
+   "family": "food",
+   "hanzi": "佛跳墙",
+   "pinyin": "fó tiào qiáng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Buddha jumps over the wall",
+    "fr": "Bouddha saute le mur"
+   },
+   "note": {
+    "en": "A soup from Fujian that smells so good that even a monk, who eats no meat, would jump over the wall to taste it.",
+    "fr": "Une soupe du Fujian qui sent si bon que même un moine, végétarien, sauterait le mur pour y goûter."
+   }
+  },
+  {
    "key": "nature.mountain",
    "family": "nature",
    "hanzi": "山",
@@ -612,6 +720,96 @@
    "note": {
     "en": "The \"silver river\" that parts the two lovers of the Qixi legend.",
     "fr": "La « rivière d'argent » qui sépare les deux amoureux de la légende de Qixi."
+   }
+  },
+  {
+   "key": "nature.cloud",
+   "family": "nature",
+   "hanzi": "云",
+   "pinyin": "yún",
+   "rarity": "common",
+   "meaning": {
+    "en": "cloud",
+    "fr": "nuage"
+   },
+   "note": {
+    "en": "A cloud brings luck: 云 sounds almost like 运, \"good fortune\".",
+    "fr": "Le nuage porte bonheur : 云 sonne presque comme 运, « la chance »."
+   }
+  },
+  {
+   "key": "nature.sea",
+   "family": "nature",
+   "hanzi": "海",
+   "pinyin": "hǎi",
+   "rarity": "common",
+   "meaning": {
+    "en": "sea",
+    "fr": "mer"
+   },
+   "note": {
+    "en": "The water on the left (氵) and 每, \"every\", on the right: every river ends in the sea.",
+    "fr": "L'eau à gauche (氵) et 每, « chaque », à droite : chaque fleuve finit dans la mer."
+   }
+  },
+  {
+   "key": "nature.fire",
+   "family": "nature",
+   "hanzi": "火",
+   "pinyin": "huǒ",
+   "rarity": "common",
+   "meaning": {
+    "en": "fire",
+    "fr": "feu"
+   },
+   "note": {
+    "en": "A flame and its sparks. Today 火 also means \"very popular\": 很火!",
+    "fr": "Une flamme et ses étincelles. Aujourd'hui, 火 veut aussi dire « très à la mode » : 很火 !"
+   }
+  },
+  {
+   "key": "nature.peony",
+   "family": "nature",
+   "hanzi": "牡丹",
+   "pinyin": "mǔdān",
+   "rarity": "rare",
+   "meaning": {
+    "en": "peony",
+    "fr": "pivoine"
+   },
+   "note": {
+    "en": "The \"king of flowers\", a sign of wealth. The most famous ones bloom in Luoyang in April.",
+    "fr": "La « reine des fleurs », signe de richesse. Les plus célèbres fleurissent à Luoyang en avril."
+   }
+  },
+  {
+   "key": "nature.crane",
+   "family": "nature",
+   "hanzi": "丹顶鹤",
+   "pinyin": "dāndǐnghè",
+   "rarity": "epic",
+   "meaning": {
+    "en": "red-crowned crane",
+    "fr": "grue du Japon"
+   },
+   "note": {
+    "en": "丹顶 means \"red crown\". It is said to live a thousand years, so it stands for a long life.",
+    "fr": "丹顶 veut dire « couronne rouge ». On dit qu'elle vit mille ans : elle symbolise la longue vie."
+   }
+  },
+  {
+   "key": "nature.sun",
+   "family": "nature",
+   "hanzi": "太阳",
+   "pinyin": "tàiyáng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "sun",
+    "fr": "soleil"
+   },
+   "note": {
+    "en": "In the legend, a golden crow with three legs lives in the sun and carries it across the sky.",
+    "fr": "Dans la légende, un corbeau d'or à trois pattes vit dans le soleil et le porte à travers le ciel."
    }
   },
   {
@@ -795,6 +993,96 @@
    }
   },
   {
+   "key": "arts.kite",
+   "family": "arts",
+   "hanzi": "风筝",
+   "pinyin": "fēngzheng",
+   "rarity": "common",
+   "meaning": {
+    "en": "kite",
+    "fr": "cerf-volant"
+   },
+   "note": {
+    "en": "Invented in China more than 2,000 years ago. The city of Weifang holds a great kite festival every year.",
+    "fr": "Inventé en Chine il y a plus de 2 000 ans. La ville de Weifang lui consacre un grand festival chaque année."
+   }
+  },
+  {
+   "key": "arts.weiqi",
+   "family": "arts",
+   "hanzi": "围棋",
+   "pinyin": "wéiqí",
+   "rarity": "common",
+   "meaning": {
+    "en": "Go (game)",
+    "fr": "jeu de go"
+   },
+   "note": {
+    "en": "围 means \"to surround\": you win by surrounding the most space on the board.",
+    "fr": "围 veut dire « entourer » : on gagne en entourant le plus d'espace sur le plateau."
+   }
+  },
+  {
+   "key": "arts.qipao",
+   "family": "arts",
+   "hanzi": "旗袍",
+   "pinyin": "qípáo",
+   "rarity": "rare",
+   "meaning": {
+    "en": "qipao dress",
+    "fr": "robe qipao"
+   },
+   "note": {
+    "en": "The elegant dress of Shanghai in the 1920s, still worn at weddings.",
+    "fr": "La robe élégante du Shanghai des années 1920, encore portée aux mariages."
+   }
+  },
+  {
+   "key": "arts.pipa",
+   "family": "arts",
+   "hanzi": "琵琶",
+   "pinyin": "pípá",
+   "rarity": "rare",
+   "meaning": {
+    "en": "pipa (Chinese lute)",
+    "fr": "pipa (luth chinois)"
+   },
+   "note": {
+    "en": "A lute with four strings. Its name copies two movements of the fingers: forward 琵, back 琶.",
+    "fr": "Un luth à quatre cordes. Son nom imite deux gestes des doigts : vers l'avant 琵, vers l'arrière 琶."
+   }
+  },
+  {
+   "key": "arts.shadow",
+   "family": "arts",
+   "hanzi": "皮影戏",
+   "pinyin": "píyǐngxì",
+   "rarity": "epic",
+   "meaning": {
+    "en": "shadow puppets",
+    "fr": "théâtre d'ombres"
+   },
+   "note": {
+    "en": "Puppets cut out of leather (皮) dance behind a lit screen: the ancestor of the cinema.",
+    "fr": "Des marionnettes de cuir (皮) dansent derrière un écran éclairé : l'ancêtre du cinéma."
+   }
+  },
+  {
+   "key": "arts.jadeseal",
+   "family": "arts",
+   "hanzi": "玉玺",
+   "pinyin": "yùxǐ",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "imperial jade seal",
+    "fr": "sceau impérial de jade"
+   },
+   "note": {
+    "en": "The seal of the first emperor passed from dynasty to dynasty, then vanished about a thousand years ago.",
+    "fr": "Le sceau du premier empereur est passé de dynastie en dynastie, puis a disparu il y a environ mille ans."
+   }
+  },
+  {
    "key": "festivals.redenvelope",
    "family": "festivals",
    "hanzi": "红包",
@@ -972,6 +1260,96 @@
    "note": {
     "en": "It came out every New Year's Eve. Red, light and noise drove it off, and the habits stayed.",
     "fr": "Il sortait chaque veille de Nouvel An. Le rouge, la lumière et le bruit l'ont chassé : les coutumes sont restées."
+   }
+  },
+  {
+   "key": "festivals.birthday",
+   "family": "festivals",
+   "hanzi": "生日",
+   "pinyin": "shēngrì",
+   "rarity": "common",
+   "meaning": {
+    "en": "birthday",
+    "fr": "anniversaire"
+   },
+   "note": {
+    "en": "\"Day of birth\". To wish a happy one: 生日快乐!",
+    "fr": "« Jour de naissance ». Pour le souhaiter : 生日快乐 !"
+   }
+  },
+  {
+   "key": "festivals.reunion",
+   "family": "festivals",
+   "hanzi": "年夜饭",
+   "pinyin": "niányèfàn",
+   "rarity": "common",
+   "meaning": {
+    "en": "New Year's Eve dinner",
+    "fr": "réveillon du Nouvel An"
+   },
+   "note": {
+    "en": "The most important meal of the year: the whole family comes home for it.",
+    "fr": "Le repas le plus important de l'année : toute la famille rentre à la maison pour le partager."
+   }
+  },
+  {
+   "key": "festivals.qingming",
+   "family": "festivals",
+   "hanzi": "清明节",
+   "pinyin": "Qīngmíng Jié",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Tomb-Sweeping Day",
+    "fr": "fête des tombes"
+   },
+   "note": {
+    "en": "In early April, families tidy the graves of their ancestors, then walk in the spring air.",
+    "fr": "Début avril, on nettoie les tombes des ancêtres, puis on se promène dans l'air du printemps."
+   }
+  },
+  {
+   "key": "festivals.chongyang",
+   "family": "festivals",
+   "hanzi": "重阳节",
+   "pinyin": "Chóngyáng Jié",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Double Ninth Festival",
+    "fr": "fête du double neuf"
+   },
+   "note": {
+    "en": "The 9th day of the 9th lunar month: people climb a hill, admire chrysanthemums and honour their elders.",
+    "fr": "Le 9e jour du 9e mois lunaire : on grimpe sur une colline, on admire les chrysanthèmes et on honore les anciens."
+   }
+  },
+  {
+   "key": "festivals.skylantern",
+   "family": "festivals",
+   "hanzi": "孔明灯",
+   "pinyin": "Kǒngmíng dēng",
+   "rarity": "epic",
+   "meaning": {
+    "en": "sky lantern",
+    "fr": "lanterne volante"
+   },
+   "note": {
+    "en": "Named after the strategist Kongming, said to have sent one up to call for help. People write a wish on it.",
+    "fr": "Du nom du stratège Kongming, qui en aurait lancé une pour appeler à l'aide. On y écrit un vœu."
+   }
+  },
+  {
+   "key": "festivals.dragondance",
+   "family": "festivals",
+   "hanzi": "舞龙",
+   "pinyin": "wǔlóng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "dragon dance",
+    "fr": "danse du dragon"
+   },
+   "note": {
+    "en": "The longer the dragon, the more luck it brings. The dancers carry it on poles and chase a pearl.",
+    "fr": "Plus le dragon est long, plus il porte chance. Les danseurs le portent sur des perches et poursuivent une perle."
    }
   },
   {
@@ -1155,6 +1533,96 @@
    }
   },
   {
+   "key": "places.garden",
+   "family": "places",
+   "hanzi": "园林",
+   "pinyin": "yuánlín",
+   "rarity": "common",
+   "meaning": {
+    "en": "classical garden",
+    "fr": "jardin classique"
+   },
+   "note": {
+    "en": "A garden is a whole landscape in small: rocks for mountains, a pond for the sea.",
+    "fr": "Un jardin, c'est tout un paysage en petit : des rochers pour les montagnes, un étang pour la mer."
+   }
+  },
+  {
+   "key": "places.terraces",
+   "family": "places",
+   "hanzi": "梯田",
+   "pinyin": "tītián",
+   "rarity": "common",
+   "meaning": {
+    "en": "rice terraces",
+    "fr": "rizières en terrasses"
+   },
+   "note": {
+    "en": "梯 is a ladder: ladders of fields. Those of Yuanyang, in Yunnan, are over a thousand years old.",
+    "fr": "梯, c'est l'échelle : des champs en escalier. Ceux de Yuanyang, au Yunnan, ont plus de mille ans."
+   }
+  },
+  {
+   "key": "places.heaventemple",
+   "family": "places",
+   "hanzi": "天坛",
+   "pinyin": "Tiāntán",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Temple of Heaven",
+    "fr": "temple du Ciel"
+   },
+   "note": {
+    "en": "In Beijing. The emperor came here to pray for a good harvest. Its great hall was built without a single nail.",
+    "fr": "À Pékin. L'empereur y priait pour une bonne récolte. Sa grande salle a été bâtie sans un seul clou."
+   }
+  },
+  {
+   "key": "places.huangshan",
+   "family": "places",
+   "hanzi": "黄山",
+   "pinyin": "Huángshān",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Yellow Mountain",
+    "fr": "mont Huangshan"
+   },
+   "note": {
+    "en": "Granite peaks, twisted pines and a sea of clouds: it has inspired painters for centuries.",
+    "fr": "Des pics de granit, des pins tordus et une mer de nuages : il inspire les peintres depuis des siècles."
+   }
+  },
+  {
+   "key": "places.leshan",
+   "family": "places",
+   "hanzi": "乐山大佛",
+   "pinyin": "Lèshān Dàfó",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Leshan Giant Buddha",
+    "fr": "grand bouddha de Leshan"
+   },
+   "note": {
+    "en": "71 metres high, carved into the cliff in the 8th century to calm the river. About ninety years of work.",
+    "fr": "71 mètres de haut, taillé dans la falaise au VIIIe siècle pour calmer le fleuve. Environ quatre-vingt-dix ans de travail."
+   }
+  },
+  {
+   "key": "places.potala",
+   "family": "places",
+   "hanzi": "布达拉宫",
+   "pinyin": "Bùdálā Gōng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Potala Palace",
+    "fr": "palais du Potala"
+   },
+   "note": {
+    "en": "In Lhasa, at 3,700 metres: thirteen floors and about a thousand rooms.",
+    "fr": "À Lhassa, à 3 700 mètres d'altitude : treize étages et environ mille pièces."
+   }
+  },
+  {
    "key": "myths.ghost",
    "family": "myths",
    "hanzi": "鬼",
@@ -1335,6 +1803,96 @@
    }
   },
   {
+   "key": "myths.gourd",
+   "family": "myths",
+   "hanzi": "葫芦",
+   "pinyin": "húlu",
+   "rarity": "common",
+   "meaning": {
+    "en": "calabash gourd",
+    "fr": "calebasse"
+   },
+   "note": {
+    "en": "The immortals keep their elixirs in it. 葫芦 sounds a little like 福禄, \"happiness and wealth\".",
+    "fr": "Les immortels y gardent leurs élixirs. 葫芦 sonne un peu comme 福禄, « bonheur et richesse »."
+   }
+  },
+  {
+   "key": "myths.bajie",
+   "family": "myths",
+   "hanzi": "猪八戒",
+   "pinyin": "Zhū Bājiè",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Zhu Bajie, the pig",
+    "fr": "Zhu Bajie, le cochon"
+   },
+   "note": {
+    "en": "The greedy pig of Journey to the West. His weapon: a rake with nine teeth.",
+    "fr": "Le cochon gourmand du Voyage en Occident. Son arme : un râteau à neuf dents."
+   }
+  },
+  {
+   "key": "myths.ninetails",
+   "family": "myths",
+   "hanzi": "九尾狐",
+   "pinyin": "jiǔwěihú",
+   "rarity": "rare",
+   "meaning": {
+    "en": "nine-tailed fox",
+    "fr": "renard à neuf queues"
+   },
+   "note": {
+    "en": "A fox that lives very long grows nine tails, and can turn into a beautiful woman.",
+    "fr": "Un renard qui vit très longtemps gagne neuf queues et peut se changer en belle femme."
+   }
+  },
+  {
+   "key": "myths.zhuque",
+   "family": "myths",
+   "hanzi": "朱雀",
+   "pinyin": "Zhūquè",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Vermilion Bird",
+    "fr": "oiseau vermillon"
+   },
+   "note": {
+    "en": "Guardian of the south, of summer and of fire, one of the four animals of the sky.",
+    "fr": "Gardien du sud, de l'été et du feu, l'un des quatre animaux du ciel."
+   }
+  },
+  {
+   "key": "myths.qinglong",
+   "family": "myths",
+   "hanzi": "青龙",
+   "pinyin": "Qīnglóng",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Azure Dragon",
+    "fr": "dragon d'azur"
+   },
+   "note": {
+    "en": "Guardian of the east and of spring. 青 is the colour of nature, between blue and green.",
+    "fr": "Gardien de l'est et du printemps. 青 est la couleur de la nature, entre le bleu et le vert."
+   }
+  },
+  {
+   "key": "myths.nezha",
+   "family": "myths",
+   "hanzi": "哪吒",
+   "pinyin": "Nézhā",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Nezha",
+    "fr": "Nezha"
+   },
+   "note": {
+    "en": "The boy god born from a ball of flesh, on wheels of wind and fire. In 2025, his film became the biggest hit ever in Chinese cinemas.",
+    "fr": "L'enfant dieu né d'une boule de chair, sur ses roues de vent et de feu. En 2025, son film est devenu le plus gros succès du cinéma chinois."
+   }
+  },
+  {
    "key": "idioms.mamahuhu",
    "family": "idioms",
    "hanzi": "马马虎虎",
@@ -1512,6 +2070,636 @@
    "note": {
     "en": "A painter dotted the eyes of his dragons, and they flew off the wall.",
     "fr": "Un peintre a ajouté les pupilles de ses dragons, et ils se sont envolés du mur."
+   }
+  },
+  {
+   "key": "idioms.chickendog",
+   "family": "idioms",
+   "hanzi": "鸡飞狗跳",
+   "pinyin": "jī fēi gǒu tiào",
+   "rarity": "common",
+   "meaning": {
+    "en": "total chaos",
+    "fr": "pagaille totale"
+   },
+   "note": {
+    "en": "\"Chickens fly and dogs jump\": everything is upside down.",
+    "fr": "« Les poules volent et les chiens sautent » : tout est sens dessus dessous."
+   }
+  },
+  {
+   "key": "idioms.drawncake",
+   "family": "idioms",
+   "hanzi": "画饼充饥",
+   "pinyin": "huà bǐng chōng jī",
+   "rarity": "common",
+   "meaning": {
+    "en": "to feed on illusions",
+    "fr": "se nourrir d'illusions"
+   },
+   "note": {
+    "en": "\"To draw a cake to calm your hunger\". At work, 画饼 is what a boss does when making empty promises.",
+    "fr": "« Dessiner une galette pour calmer sa faim ». Au travail, 画饼, c'est le patron qui fait des promesses en l'air."
+   }
+  },
+  {
+   "key": "idioms.stolenbell",
+   "family": "idioms",
+   "hanzi": "掩耳盗铃",
+   "pinyin": "yǎn ěr dào líng",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to fool only yourself",
+    "fr": "se mentir à soi-même"
+   },
+   "note": {
+    "en": "A thief covers his own ears to steal a bell, sure that nobody else can hear it.",
+    "fr": "Un voleur se bouche les oreilles pour voler une cloche, persuadé que personne ne l'entend."
+   }
+  },
+  {
+   "key": "idioms.movemountain",
+   "family": "idioms",
+   "hanzi": "愚公移山",
+   "pinyin": "Yúgōng yí shān",
+   "rarity": "rare",
+   "meaning": {
+    "en": "perseverance moves mountains",
+    "fr": "la persévérance déplace les montagnes"
+   },
+   "note": {
+    "en": "An old man digs away the mountain in front of his house: his children and their children will go on.",
+    "fr": "Un vieil homme creuse la montagne devant sa maison : ses enfants, puis leurs enfants, continueront."
+   }
+  },
+  {
+   "key": "idioms.ridetiger",
+   "family": "idioms",
+   "hanzi": "骑虎难下",
+   "pinyin": "qí hǔ nán xià",
+   "rarity": "epic",
+   "meaning": {
+    "en": "no way back",
+    "fr": "impossible de reculer"
+   },
+   "note": {
+    "en": "\"Riding a tiger, it is hard to get off\": it is too late to stop now.",
+    "fr": "« Quand on chevauche un tigre, difficile d'en descendre » : trop tard pour s'arrêter."
+   }
+  },
+  {
+   "key": "idioms.dragongate",
+   "family": "idioms",
+   "hanzi": "鱼跃龙门",
+   "pinyin": "yú yuè lóng mén",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "a great leap to success",
+    "fr": "franchir la porte du succès"
+   },
+   "note": {
+    "en": "The carp that leaps over the Dragon Gate becomes a dragon. Said of those who pass a great exam.",
+    "fr": "La carpe qui saute par-dessus la porte du Dragon devient dragon. On le dit de ceux qui réussissent un grand examen."
+   }
+  },
+  {
+   "key": "cities.wuhan",
+   "family": "cities",
+   "hanzi": "武汉",
+   "pinyin": "Wǔhàn",
+   "rarity": "common",
+   "meaning": {
+    "en": "Wuhan",
+    "fr": "Wuhan"
+   },
+   "note": {
+    "en": "On the Yangtze, home of the Yellow Crane Tower. For breakfast: 热干面, noodles with sesame.",
+    "fr": "Au bord du Yangtsé, avec la tour de la Grue jaune. Au petit-déjeuner : 热干面, des nouilles au sésame."
+   }
+  },
+  {
+   "key": "cities.tianjin",
+   "family": "cities",
+   "hanzi": "天津",
+   "pinyin": "Tiānjīn",
+   "rarity": "common",
+   "meaning": {
+    "en": "Tianjin",
+    "fr": "Tianjin"
+   },
+   "note": {
+    "en": "The port of Beijing. A giant Ferris wheel turns over a bridge on its river.",
+    "fr": "Le port de Pékin. Une grande roue géante y tourne au-dessus d'un pont, sur le fleuve."
+   }
+  },
+  {
+   "key": "cities.qingdao",
+   "family": "cities",
+   "hanzi": "青岛",
+   "pinyin": "Qīngdǎo",
+   "rarity": "common",
+   "meaning": {
+    "en": "Qingdao",
+    "fr": "Qingdao"
+   },
+   "note": {
+    "en": "Beaches, red roofs and the famous Tsingtao beer: the city was German for a few years.",
+    "fr": "Des plages, des toits rouges et la célèbre bière Tsingtao : la ville a été allemande quelques années."
+   }
+  },
+  {
+   "key": "cities.xiamen",
+   "family": "cities",
+   "hanzi": "厦门",
+   "pinyin": "Xiàmén",
+   "rarity": "common",
+   "meaning": {
+    "en": "Xiamen",
+    "fr": "Xiamen"
+   },
+   "note": {
+    "en": "Facing it, the island of Gulangyu has no cars, but so many pianos that it is called the \"piano island\".",
+    "fr": "En face, l'île de Gulangyu n'a pas de voitures, mais tant de pianos qu'on l'appelle « l'île aux pianos »."
+   }
+  },
+  {
+   "key": "cities.sanya",
+   "family": "cities",
+   "hanzi": "三亚",
+   "pinyin": "Sānyà",
+   "rarity": "common",
+   "meaning": {
+    "en": "Sanya",
+    "fr": "Sanya"
+   },
+   "note": {
+    "en": "Coconut palms and warm sea all year round, at the southern tip of the island of Hainan.",
+    "fr": "Des cocotiers et une mer chaude toute l'année, à la pointe sud de l'île de Hainan."
+   }
+  },
+  {
+   "key": "cities.nanjing",
+   "family": "cities",
+   "hanzi": "南京",
+   "pinyin": "Nánjīng",
+   "rarity": "common",
+   "meaning": {
+    "en": "Nanjing",
+    "fr": "Nankin"
+   },
+   "note": {
+    "en": "\"Capital of the south\". Its city wall, built under the Ming, is one of the longest in the world.",
+    "fr": "« Capitale du sud ». Sa muraille, bâtie sous les Ming, est l'une des plus longues du monde."
+   }
+  },
+  {
+   "key": "cities.guangzhou",
+   "family": "cities",
+   "hanzi": "广州",
+   "pinyin": "Guǎngzhōu",
+   "rarity": "common",
+   "meaning": {
+    "en": "Guangzhou (Canton)",
+    "fr": "Canton"
+   },
+   "note": {
+    "en": "People there drink tea with dim sum in the morning: 早茶. Its tower is nicknamed \"slim waist\", 小蛮腰.",
+    "fr": "On y prend le thé avec des dim sum le matin : 早茶. Sa tour est surnommée « taille fine », 小蛮腰."
+   }
+  },
+  {
+   "key": "cities.shenzhen",
+   "family": "cities",
+   "hanzi": "深圳",
+   "pinyin": "Shēnzhèn",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Shenzhen",
+    "fr": "Shenzhen"
+   },
+   "note": {
+    "en": "A small border town around 1980, now a city of about 18 million people and the capital of electronics.",
+    "fr": "Une petite ville frontière vers 1980, aujourd'hui environ 18 millions d'habitants et la capitale de l'électronique."
+   }
+  },
+  {
+   "key": "cities.hangzhou",
+   "family": "cities",
+   "hanzi": "杭州",
+   "pinyin": "Hángzhōu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Hangzhou",
+    "fr": "Hangzhou"
+   },
+   "note": {
+    "en": "\"In heaven there is paradise, on earth Suzhou and Hangzhou.\" Its Longjing tea is one of the best known.",
+    "fr": "« Au ciel il y a le paradis, sur terre Suzhou et Hangzhou. » Son thé Longjing est l'un des plus réputés."
+   }
+  },
+  {
+   "key": "cities.suzhou",
+   "family": "cities",
+   "hanzi": "苏州",
+   "pinyin": "Sūzhōu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Suzhou",
+    "fr": "Suzhou"
+   },
+   "note": {
+    "en": "Canals, white houses, silk and gardens: it is often called the Venice of the East.",
+    "fr": "Des canaux, des maisons blanches, de la soie et des jardins : on l'appelle souvent la Venise de l'Orient."
+   }
+  },
+  {
+   "key": "cities.lhasa",
+   "family": "cities",
+   "hanzi": "拉萨",
+   "pinyin": "Lāsà",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Lhasa",
+    "fr": "Lhassa"
+   },
+   "note": {
+    "en": "The \"city of sunlight\", 日光城: it gets about 3,000 hours of sun a year, at 3,650 metres.",
+    "fr": "La « ville du soleil », 日光城 : environ 3 000 heures de soleil par an, à 3 650 mètres d'altitude."
+   }
+  },
+  {
+   "key": "cities.hongkong",
+   "family": "cities",
+   "hanzi": "香港",
+   "pinyin": "Xiānggǎng",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Hong Kong",
+    "fr": "Hong Kong"
+   },
+   "note": {
+    "en": "\"Fragrant harbour\". People there speak Cantonese and write with traditional characters.",
+    "fr": "« Port parfumé ». On y parle cantonais et on y écrit en caractères traditionnels."
+   }
+  },
+  {
+   "key": "cities.chengdu",
+   "family": "cities",
+   "hanzi": "成都",
+   "pinyin": "Chéngdū",
+   "rarity": "rare",
+   "meaning": {
+    "en": "Chengdu",
+    "fr": "Chengdu"
+   },
+   "note": {
+    "en": "Pandas, hotpot and tea houses: the city is known for taking its time.",
+    "fr": "Des pandas, de la fondue et des maisons de thé : la ville est connue pour prendre son temps."
+   }
+  },
+  {
+   "key": "cities.chongqing",
+   "family": "cities",
+   "hanzi": "重庆",
+   "pinyin": "Chóngqìng",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Chongqing",
+    "fr": "Chongqing"
+   },
+   "note": {
+    "en": "A city built on hills, where a metro train goes right through a block of flats.",
+    "fr": "Une ville bâtie sur des collines, où un métro traverse carrément un immeuble."
+   }
+  },
+  {
+   "key": "cities.harbin",
+   "family": "cities",
+   "hanzi": "哈尔滨",
+   "pinyin": "Hā'ěrbīn",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Harbin",
+    "fr": "Harbin"
+   },
+   "note": {
+    "en": "The \"ice city\", 冰城: every winter, whole castles of ice are built there, by −20 °C.",
+    "fr": "La « ville de glace », 冰城 : chaque hiver, on y construit des châteaux entiers en glace, par −20 °C."
+   }
+  },
+  {
+   "key": "cities.xian",
+   "family": "cities",
+   "hanzi": "西安",
+   "pinyin": "Xī'ān",
+   "rarity": "epic",
+   "meaning": {
+    "en": "Xi'an",
+    "fr": "Xi'an"
+   },
+   "note": {
+    "en": "Called Chang'an when it was the capital of the Tang: the Silk Road started here.",
+    "fr": "Elle s'appelait Chang'an quand elle était la capitale des Tang : la route de la soie partait d'ici."
+   }
+  },
+  {
+   "key": "cities.beijing",
+   "family": "cities",
+   "hanzi": "北京",
+   "pinyin": "Běijīng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Beijing",
+    "fr": "Pékin"
+   },
+   "note": {
+    "en": "\"Capital of the north\". At its heart, the Forbidden City, home of 24 emperors.",
+    "fr": "« Capitale du nord ». En son cœur, la Cité interdite, où ont vécu 24 empereurs."
+   }
+  },
+  {
+   "key": "cities.shanghai",
+   "family": "cities",
+   "hanzi": "上海",
+   "pinyin": "Shànghǎi",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "Shanghai",
+    "fr": "Shanghai"
+   },
+   "note": {
+    "en": "\"On the sea\". The largest city of China; its Shanghai Tower rises to 632 metres.",
+    "fr": "« Sur la mer ». La plus grande ville de Chine ; sa tour Shanghai monte à 632 mètres."
+   }
+  },
+  {
+   "key": "fun.foodie",
+   "family": "fun",
+   "hanzi": "吃货",
+   "pinyin": "chīhuò",
+   "rarity": "common",
+   "meaning": {
+    "en": "foodie",
+    "fr": "gourmand"
+   },
+   "note": {
+    "en": "\"Eating goods\": said with affection of someone who only thinks about food.",
+    "fr": "« Marchandise à manger » : se dit avec affection de quelqu'un qui ne pense qu'à manger."
+   }
+  },
+  {
+   "key": "fun.vinegar",
+   "family": "fun",
+   "hanzi": "吃醋",
+   "pinyin": "chīcù",
+   "rarity": "common",
+   "meaning": {
+    "en": "to be jealous (in love)",
+    "fr": "être jaloux (en amour)"
+   },
+   "note": {
+    "en": "\"To eat vinegar\". In the legend, a wife chose to drink it rather than share her husband.",
+    "fr": "« Manger du vinaigre ». Dans la légende, une épouse a préféré en boire que de partager son mari."
+   }
+  },
+  {
+   "key": "fun.drenched",
+   "family": "fun",
+   "hanzi": "落汤鸡",
+   "pinyin": "luòtāngjī",
+   "rarity": "common",
+   "meaning": {
+    "en": "soaked to the skin",
+    "fr": "trempé jusqu'aux os"
+   },
+   "note": {
+    "en": "\"A chicken fallen into the soup\": that is you, caught in the rain without an umbrella.",
+    "fr": "« Une poule tombée dans la soupe » : c'est toi, sous la pluie sans parapluie."
+   }
+  },
+  {
+   "key": "fun.nightowl",
+   "family": "fun",
+   "hanzi": "夜猫子",
+   "pinyin": "yèmāozi",
+   "rarity": "common",
+   "meaning": {
+    "en": "night owl",
+    "fr": "couche-tard"
+   },
+   "note": {
+    "en": "\"Night cat\" is a popular name for the owl, and for all those who go to bed too late.",
+    "fr": "« Chat de nuit » est le nom populaire du hibou, et de tous ceux qui se couchent trop tard."
+   }
+  },
+  {
+   "key": "fun.bubbletea",
+   "family": "fun",
+   "hanzi": "奶茶",
+   "pinyin": "nǎichá",
+   "rarity": "common",
+   "meaning": {
+    "en": "milk tea, bubble tea",
+    "fr": "thé au lait, bubble tea"
+   },
+   "note": {
+    "en": "The black pearls are 珍珠, \"pearls\". You can choose the sugar: 半糖, \"half sugar\".",
+    "fr": "Les billes noires s'appellent 珍珠, « perles ». Tu peux choisir le sucre : 半糖, « moitié sucre »."
+   }
+  },
+  {
+   "key": "fun.delivery",
+   "family": "fun",
+   "hanzi": "外卖",
+   "pinyin": "wàimài",
+   "rarity": "common",
+   "meaning": {
+    "en": "food delivery",
+    "fr": "repas livré"
+   },
+   "note": {
+    "en": "\"Sold outside\". In a big city, a meal arrives in about half an hour, day or night.",
+    "fr": "« Vendu dehors ». Dans une grande ville, un repas arrive en une demi-heure environ, de jour comme de nuit."
+   }
+  },
+  {
+   "key": "fun.flattery",
+   "family": "fun",
+   "hanzi": "拍马屁",
+   "pinyin": "pāi mǎpì",
+   "rarity": "common",
+   "meaning": {
+    "en": "to suck up, to flatter",
+    "fr": "passer de la pommade"
+   },
+   "note": {
+    "en": "\"To pat the horse's bottom\": praising a man's horse was a good way to please him.",
+    "fr": "« Tapoter la croupe du cheval » : complimenter le cheval de quelqu'un, c'était le moyen de lui plaire."
+   }
+  },
+  {
+   "key": "fun.boast",
+   "family": "fun",
+   "hanzi": "吹牛",
+   "pinyin": "chuīniú",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to boast",
+    "fr": "se vanter"
+   },
+   "note": {
+    "en": "\"To blow up a cow\", as others would blow up a balloon.",
+    "fr": "« Gonfler une vache », comme d'autres gonflent un ballon."
+   }
+  },
+  {
+   "key": "fun.firedsquid",
+   "family": "fun",
+   "hanzi": "炒鱿鱼",
+   "pinyin": "chǎo yóuyú",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to be fired",
+    "fr": "se faire virer"
+   },
+   "note": {
+    "en": "\"To fry a squid\": it curls up in the pan, like the bedding a worker rolled up before leaving.",
+    "fr": "« Faire sauter un calamar » : il s'enroule dans la poêle, comme la literie que l'employé roulait avant de partir."
+   }
+  },
+  {
+   "key": "fun.standup",
+   "family": "fun",
+   "hanzi": "放鸽子",
+   "pinyin": "fàng gēzi",
+   "rarity": "rare",
+   "meaning": {
+    "en": "to stand someone up",
+    "fr": "poser un lapin"
+   },
+   "note": {
+    "en": "The French \"put down a rabbit\"; the Chinese \"release pigeons\".",
+    "fr": "En français on pose un lapin ; en chinois on lâche des pigeons."
+   }
+  },
+  {
+   "key": "fun.ironrooster",
+   "family": "fun",
+   "hanzi": "铁公鸡",
+   "pinyin": "tiě gōngjī",
+   "rarity": "rare",
+   "meaning": {
+    "en": "miser, cheapskate",
+    "fr": "radin"
+   },
+   "note": {
+    "en": "\"An iron rooster\": you cannot pluck a single feather from it (一毛不拔).",
+    "fr": "« Un coq en fer » : impossible de lui arracher une seule plume (一毛不拔)."
+   }
+  },
+  {
+   "key": "fun.singledog",
+   "family": "fun",
+   "hanzi": "单身狗",
+   "pinyin": "dānshēn gǒu",
+   "rarity": "rare",
+   "meaning": {
+    "en": "single person",
+    "fr": "célibataire"
+   },
+   "note": {
+    "en": "\"Single dog\": how single people laugh at themselves, especially on 11/11, the day of the four ones.",
+    "fr": "« Chien célibataire » : les célibataires se moquent d'eux-mêmes, surtout le 11/11, le jour des quatre 1."
+   }
+  },
+  {
+   "key": "fun.papertiger",
+   "family": "fun",
+   "hanzi": "纸老虎",
+   "pinyin": "zhǐlǎohǔ",
+   "rarity": "rare",
+   "meaning": {
+    "en": "paper tiger",
+    "fr": "tigre de papier"
+   },
+   "note": {
+    "en": "It looks frightening, but the first shower will beat it.",
+    "fr": "Il fait peur, mais la première averse en viendra à bout."
+   }
+  },
+  {
+   "key": "fun.nightdrive",
+   "family": "fun",
+   "hanzi": "开夜车",
+   "pinyin": "kāi yèchē",
+   "rarity": "epic",
+   "meaning": {
+    "en": "to pull an all-nighter",
+    "fr": "passer une nuit blanche"
+   },
+   "note": {
+    "en": "\"To drive at night\": to work or study very late, usually the day before the exam.",
+    "fr": "« Conduire de nuit » : travailler ou réviser très tard, en général la veille de l'examen."
+   }
+  },
+  {
+   "key": "fun.squaredance",
+   "family": "fun",
+   "hanzi": "广场舞",
+   "pinyin": "guǎngchǎng wǔ",
+   "rarity": "epic",
+   "meaning": {
+    "en": "square dancing",
+    "fr": "danse sur la place"
+   },
+   "note": {
+    "en": "Every evening, millions of retired people dance on the squares, with a very loud speaker.",
+    "fr": "Chaque soir, des millions de retraités dansent sur les places, avec une enceinte très forte."
+   }
+  },
+  {
+   "key": "fun.nightmarket",
+   "family": "fun",
+   "hanzi": "夜市",
+   "pinyin": "yèshì",
+   "rarity": "epic",
+   "meaning": {
+    "en": "night market",
+    "fr": "marché de nuit"
+   },
+   "note": {
+    "en": "Skewers, sweets and noodles until late: the best place to practise 多少钱?",
+    "fr": "Brochettes, douceurs et nouilles jusque tard : le meilleur endroit pour s'entraîner à dire 多少钱 ?"
+   }
+  },
+  {
+   "key": "fun.lieflat",
+   "family": "fun",
+   "hanzi": "躺平",
+   "pinyin": "tǎngpíng",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "to lie flat, to take it easy",
+    "fr": "ne plus se prendre la tête"
+   },
+   "note": {
+    "en": "A word of 2021: rather than running all the time, some young people choose to do the bare minimum.",
+    "fr": "Un mot de 2021 : plutôt que de courir sans arrêt, certains jeunes choisissent d'en faire le minimum."
+   }
+  },
+  {
+   "key": "fun.luckykoi",
+   "family": "fun",
+   "hanzi": "锦鲤",
+   "pinyin": "jǐnlǐ",
+   "rarity": "legendary",
+   "meaning": {
+    "en": "lucky koi carp",
+    "fr": "carpe koï porte-bonheur"
+   },
+   "note": {
+    "en": "Online, people share a picture of one before an exam. Now you have yours: good luck!",
+    "fr": "Sur internet, on partage son image avant un examen. Maintenant tu as la tienne : bonne chance !"
    }
   }
  ]

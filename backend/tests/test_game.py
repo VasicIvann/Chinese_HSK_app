@@ -52,8 +52,8 @@ def _give(user_id: int, **values) -> None:
 
 def test_catalogue_is_complete() -> None:
     data = game.catalogue()
-    assert len(data["cards"]) == len(data["by_key"]) == 96 and len(data["families"]) == 8
-    assert Counter(c["family"] for c in data["cards"]) == {f["key"]: 12 for f in data["families"]}
+    assert len(data["cards"]) == len(data["by_key"]) == 174 and len(data["families"]) == 10
+    assert Counter(c["family"] for c in data["cards"]) == {f["key"]: 12 if f["key"] == "zodiac" else 18 for f in data["families"]}
     for card in data["cards"]:
         assert card["rarity"] in game.RARITIES and len(card["key"]) <= 40
         for text in (card["meaning"], card["note"]):
@@ -175,7 +175,7 @@ def test_upgrade_costs_copies_and_coins(client) -> None:
     _state(client, headers)
     user_id = _user_id()
     with SessionLocal() as db:
-        db.add(UserCard(user_id=user_id, card_key="nature.mountain", level=1, copies=1))
+        db.add(UserCard(user_id=user_id, card_key="nature.mountain", level=1, copies=0))
         db.commit()
 
     def upgrade():
@@ -186,7 +186,7 @@ def test_upgrade_costs_copies_and_coins(client) -> None:
         db.get(UserCard, (user_id, "nature.mountain")).copies = 7
         db.commit()
     body = upgrade().json()
-    assert (body["level"], body["copies"], body["need"], body["cost"]) == (2, 5, 4, 100)
+    assert (body["level"], body["copies"], body["need"], body["cost"]) == (2, 6, 2, 100)
     assert upgrade().json()["level"] == 3
     assert _state(client, headers)["coins"] == game.WELCOME_COINS - 150
     _give(user_id, coins=10_000)

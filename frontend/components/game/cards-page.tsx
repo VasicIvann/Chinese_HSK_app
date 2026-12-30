@@ -75,7 +75,7 @@ const M = messages({
     oddsTitle: "What are the odds?",
     oddsHow: "Chance of each rarity, for one card:",
     guarantee: (epic: number, legendary: number) =>
-      `Whatever happens: an epic card within your next ${epic} cards, a legendary one within the next ${legendary}. Cards you don't have yet are twice as likely.`,
+      `Whatever happens: an epic card within your next ${epic} cards, a legendary one within the next ${legendary}. Cards you don't have yet are three times as likely.`,
     chest: "Chest",
     shop: "Cards of the day",
     shopHow: "Three cards to buy directly, new ones every day.",
@@ -131,7 +131,7 @@ const M = messages({
     oddsTitle: "Quelles sont les chances ?",
     oddsHow: "Chance de chaque rareté, pour une carte :",
     guarantee: (epic: number, legendary: number) =>
-      `Quoi qu'il arrive : une carte épique dans tes ${epic} prochaines cartes, une légendaire dans les ${legendary} prochaines. Les cartes que tu n'as pas encore ont deux fois plus de chances de sortir.`,
+      `Quoi qu'il arrive : une carte épique dans tes ${epic} prochaines cartes, une légendaire dans les ${legendary} prochaines. Les cartes que tu n'as pas encore ont trois fois plus de chances de sortir.`,
     chest: "Coffre",
     shop: "Cartes du jour",
     shopHow: "Trois cartes à acheter directement, nouvelles chaque jour.",
@@ -577,7 +577,7 @@ function Collection({
         </h2>
         <p className="text-sm tabular-nums text-muted-foreground">{t.found(found, game.cards.length)}</p>
       </div>
-      <div role="tablist" aria-label={t.collection} className="grid grid-cols-4 gap-2 lg:grid-cols-8">
+      <div role="tablist" aria-label={t.collection} className="grid grid-cols-5 gap-1.5 sm:gap-2 lg:grid-cols-10">
         {game.families.map((f) => (
           <button
             key={f.key}
@@ -596,7 +596,7 @@ function Collection({
             <span className="hanzi text-lg leading-tight" aria-hidden>
               {f.hanzi}
             </span>
-            <span className="w-full truncate text-xs font-medium">{f.name}</span>
+            <span className="w-full truncate text-[11px] font-medium sm:text-xs">{f.name}</span>
             <span className="text-xs tabular-nums text-muted-foreground">
               {f.found}/{f.total}
             </span>
@@ -619,8 +619,8 @@ function Collection({
           )}
         </div>
       )}
-      {family.claimed && <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">{t.familyDone}</p>}
-      <ul role="tabpanel" className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
+      {family.claimed && family.found === family.total && <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">{t.familyDone}</p>}
+      <ul role="tabpanel" className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-6">
         {cards.map((card) => {
           const ready = card.need !== null && card.copies >= card.need;
           return (

@@ -71,15 +71,15 @@ CHESTS: dict[str, Chest] = {
 EPIC_WITHIN = 25
 LEGENDARY_WITHIN = 120
 # A card the learner does not have yet is this much likelier than one already found.
-NEW_CARD_WEIGHT = 2
+NEW_CARD_WEIGHT = 3
 
 MAX_LEVEL = 5
 # (copies, coins) to go from level n to n + 1.
 UPGRADES: dict[str, tuple[tuple[int, int], ...]] = {
-    "common": ((2, 50), (4, 100), (8, 200), (12, 400)),
-    "rare": ((2, 100), (3, 200), (5, 400), (8, 800)),
-    "epic": ((1, 200), (2, 400), (3, 800), (5, 1_500)),
-    "legendary": ((1, 400), (1, 800), (2, 1_500), (3, 3_000)),
+    "common": ((1, 50), (2, 100), (3, 200), (5, 400)),
+    "rare": ((1, 100), (2, 200), (3, 400), (4, 800)),
+    "epic": ((1, 200), (1, 400), (2, 800), (3, 1_500)),
+    "legendary": ((1, 400), (1, 800), (1, 1_500), (2, 3_000)),
 }
 SPARE_COINS = {"common": 10, "rare": 30, "epic": 100, "legendary": 300}
 SHOP_PRICES = {"common": 60, "rare": 250, "epic": 900, "legendary": 3_000}

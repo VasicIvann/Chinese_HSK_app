@@ -119,15 +119,62 @@
   border-radius: 3.2cqw;
   opacity: 0.55;
 }
-.game-card-body[data-max] .game-card-frame {
-  box-shadow:
-    0 0 0 0.9cqw var(--seal),
-    inset 0 0 6cqw var(--edge);
+/* The frames won with the levels (public/card-art/frame-*.webp): 7 % of the card's width stands out around it. */
+.game-card-border {
+  position: absolute;
+  inset: -7cqw;
+  pointer-events: none;
+}
+.game-card-border img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: drop-shadow(0 0.6cqw 0.8cqw rgb(30 15 5 / 0.4));
+}
+/* The seal, the level and the text make room for the frame. */
+.game-card-body[data-level="2"] {
+  --room: 0.8cqw;
+}
+.game-card-body[data-level="3"] {
+  --room: 2cqw;
+}
+.game-card-body:is([data-level="4"], [data-level="5"]) {
+  --room: 3cqw;
+}
+/* A gleam runs along the gold of the last two frames. */
+.game-card-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 0.85) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat;
+  mask-size: 100% 100%;
+  animation: card-shine 4.5s ease-in-out infinite;
+}
+@keyframes card-shine {
+  0%,
+  35% {
+    background-position: 130% 0;
+  }
+  85%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+.game-card-border[data-fresh] {
+  animation: card-framed 900ms cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
+}
+@keyframes card-framed {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+  60% {
+    opacity: 1;
+  }
 }
 .game-card-seal {
   position: absolute;
-  top: 7.5cqw;
-  left: 7.5cqw;
+  top: calc(7.5cqw + var(--room, 0cqw));
+  left: calc(7.5cqw + var(--room, 0cqw));
   display: grid;
   place-items: center;
   width: 13cqw;
@@ -141,8 +188,8 @@
 }
 .game-card-level {
   position: absolute;
-  top: 8.5cqw;
-  right: 8.5cqw;
+  top: calc(8.5cqw + var(--room, 0cqw));
+  right: calc(8.5cqw + var(--room, 0cqw));
   display: flex;
   gap: 1.4cqw;
 }
@@ -187,7 +234,7 @@
 }
 .game-card-text {
   position: absolute;
-  inset: auto 7cqw 7.5cqw;
+  inset: auto calc(7cqw + var(--room, 0cqw)) calc(7.5cqw + var(--room, 0cqw) / 2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -223,11 +270,11 @@
   perspective: 900px;
   touch-action: pan-y;
 }
-.game-card-lively .game-card-body {
+.game-card-lively > :is(.game-card-body, .game-card-border) {
   transform: rotateY(calc((var(--x, 0.5) - 0.5) * 26deg)) rotateX(calc((0.5 - var(--y, 0.5)) * 20deg));
   transition: transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
-.game-card-lively[data-lean] .game-card-body {
+.game-card-lively[data-lean] > :is(.game-card-body, .game-card-border) {
   transition-duration: 60ms;
 }
 .game-card-lively .game-card-foil {
@@ -415,10 +462,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .game-rays,
-  .game-card-lively:not([data-lean]) .game-card-foil {
+  .game-card-lively:not([data-lean]) .game-card-foil,
+  .game-card-border[data-fresh],
+  .game-card-shine {
     animation: none;
   }
-  .game-card-lively .game-card-body {
+  .game-card-lively > :is(.game-card-body, .game-card-border) {
     transform: none;
   }
   .glyph-stroke {

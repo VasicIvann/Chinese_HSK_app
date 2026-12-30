@@ -34,7 +34,7 @@ ACHIEVEMENTS: list[tuple[str, tuple[int, int, int]]] = [
     ("drawings", (10, 50, 200)),  # words written by hand during a quiz (and the former free drawings)
     ("speaking", (5, 25, 100)),
     ("handwriting", (5, 25, 100)),
-    ("cards", (12, 48, 96)),  # different cards found in the chests
+    ("cards", (12, 90, 174)),  # different cards found in the chests
 ]
 TIERS = 3
 PERFECT_MIN_QUESTIONS = 5
