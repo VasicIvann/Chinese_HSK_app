@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import type { ClassifierQuestion, FillQuestion, UsageQuestion } from "@/lib/api/classifiers";
 import { useTr } from "@/lib/i18n";
+import { useQuietNotices } from "@/lib/quiet";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -40,6 +41,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
   const [written, setWritten] = useState<Record<number, string>>({});
   const [hinted, setHinted] = useState<Record<number, boolean>>({});
   const done = index >= questions.length;
+  useQuietNotices(!done);
   const current = questions[index];
   const picked = given[index];
   const score = questions.filter((q, i) => given[i] === q.answer).length;

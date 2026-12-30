@@ -23,6 +23,7 @@ import {
   type PartInfo,
 } from "@/lib/api/exercises";
 import { messages, useT } from "@/lib/i18n";
+import { useQuietNotices } from "@/lib/quiet";
 import { cn } from "@/lib/utils";
 
 const M = messages({
@@ -133,6 +134,7 @@ export function ExerciseRunner({
   const [pinyinOverride, setPinyinOverride] = useState<boolean | null>(null);
   const [finished, setFinished] = useState(false);
   const xpBaseline = useXpBaseline(true);
+  useQuietNotices(!finished);
 
   const save = useMutation({
     mutationFn: async () => {

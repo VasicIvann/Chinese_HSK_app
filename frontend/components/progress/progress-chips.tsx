@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { Coin } from "@/components/game/chest";
 import { Flame, formatXp, ProfileAvatar, useRankName } from "@/components/progress/rank";
-import { getProgress, PROGRESS_KEY, rankProgress, type ProgressSummary } from "@/lib/api/progress";
+import { getProgress, onXp, PROGRESS_KEY, rankProgress, type ProgressSummary } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -99,7 +99,7 @@ export function ProgressChips() {
       <Link
         href="/account#progress"
         aria-label={t.xpLabel(formatXp(data.xp, language), rankName(data.rank.key))}
-        className="flex h-10 shrink-0 items-center gap-2.5 rounded-full border border-border bg-card pl-3 pr-1 text-xs font-semibold transition-colors hover:border-foreground/20"
+        className="relative flex h-10 shrink-0 items-center gap-2.5 rounded-full border border-border bg-card pl-3 pr-1 text-xs font-semibold transition-colors hover:border-foreground/20"
       >
         {/* With the full menu shown (xl) the links need the room: the badge alone stays. */}
         <span className="hidden flex-col items-end gap-1 md:flex xl:hidden" aria-hidden>
@@ -115,8 +115,36 @@ export function ProgressChips() {
           size={32}
           className="-ml-1 md:ml-0 xl:-ml-1"
         />
+        <XpGained />
       </Link>
     </div>
+  );
+}
+
+/** "+15 XP" under the picture for a moment; gains close together add up. */
+function XpGained() {
+  const [gain, setGain] = useState({ xp: 0, shown: 0 });
+  useEffect(() => {
+    let hide: ReturnType<typeof setTimeout> | undefined;
+    const off = onXp(({ gained }) => {
+      if (gained <= 0) return;
+      clearTimeout(hide);
+      setGain((g) => ({ xp: g.xp + gained, shown: g.shown + 1 }));
+      hide = setTimeout(() => setGain((g) => ({ ...g, xp: 0 })), 2400);
+    });
+    return () => {
+      off();
+      clearTimeout(hide);
+    };
+  }, []);
+  return (
+    <span role="status" className="pointer-events-none absolute -bottom-2.5 right-0">
+      {gain.xp > 0 && (
+        <span key={gain.shown} className="xp-gained block whitespace-nowrap rounded-full bg-[#1f7a5c] px-2 py-0.5 text-xs font-bold leading-4 text-white">
+          +{gain.xp} XP
+        </span>
+      )}
+    </span>
   );
 }
 

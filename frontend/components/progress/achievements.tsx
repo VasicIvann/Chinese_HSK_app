@@ -16,6 +16,7 @@ import {
   postAchievementsSeen,
 } from "@/lib/api/progress";
 import { messages, useLanguage, useT } from "@/lib/i18n";
+import { whenQuietEnds } from "@/lib/quiet";
 import { cn } from "@/lib/utils";
 
 const M = messages({
@@ -189,22 +190,24 @@ export function AchievementsListener() {
     const fresh = data?.fresh.filter((f) => !announced.current.has(`${f.key}-${f.tier}`)) ?? [];
     if (fresh.length === 0) return;
     for (const f of fresh) announced.current.add(`${f.key}-${f.tier}`);
-    if (fresh.length <= 2) {
-      for (const { key, tier } of fresh) {
-        toast.success(t.unlockedOne(t.names[key]), {
-          description: t.unlockedHow([t.tier1, t.tier2, t.tier3][tier - 1]),
-          icon: <Seal achievement={key} tier={tier} size={24} />,
-          duration: 6000,
-        });
+    whenQuietEnds(() => {
+      if (fresh.length <= 2) {
+        for (const { key, tier } of fresh) {
+          toast.success(t.unlockedOne(t.names[key]), {
+            description: t.unlockedHow([t.tier1, t.tier2, t.tier3][tier - 1]),
+            icon: <Seal achievement={key} tier={tier} size={24} />,
+            duration: 6000,
+          });
+        }
+      } else {
+        toast.success(t.unlockedMany(fresh.length), { description: t.unlockedManyHow, duration: 6000 });
       }
-    } else {
-      toast.success(t.unlockedMany(fresh.length), { description: t.unlockedManyHow, duration: 6000 });
-    }
-    postAchievementsSeen()
-      .then(() =>
-        queryClient.setQueriesData<Achievements>({ queryKey: ACHIEVEMENTS_KEY }, (old) => old && { ...old, fresh: [] })
-      )
-      .catch(() => undefined); // announced again at the next visit
+      postAchievementsSeen()
+        .then(() =>
+          queryClient.setQueriesData<Achievements>({ queryKey: ACHIEVEMENTS_KEY }, (old) => old && { ...old, fresh: [] })
+        )
+        .catch(() => undefined); // announced again at the next visit
+    });
   }, [data, queryClient, t]);
 
   return null;

@@ -25,6 +25,7 @@ import {
   type WordScore,
 } from "@/lib/pronunciation/score";
 import { loadVoices, nativeContours } from "@/lib/pronunciation/voices";
+import { useQuietNotices } from "@/lib/quiet";
 import { useChineseSpeech } from "@/lib/speech";
 import { markTone, stripTone, toneLabel, type ToneWord } from "@/lib/tones";
 import { cn } from "@/lib/utils";
@@ -156,6 +157,7 @@ export function SpeakingSession({ mode, words, title, recognise, onExit, onResta
   const xpBaseline = useXpBaseline(true);
   const reported = useRef(false);
   const done = index >= words.length;
+  useQuietNotices(!done);
 
   useEffect(() => {
     // Skipped words don't count; a set where everything was skipped is not saved.

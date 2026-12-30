@@ -19,6 +19,7 @@ import type { DueEntry, MasterySnapshotResponse, RatingEnum } from "@/lib/api/ty
 import { useQuizSession } from "@/lib/hooks/use-quiz-session";
 import { quizLabel } from "@/lib/hsk-version";
 import { messages, useT } from "@/lib/i18n";
+import { useQuietNotices } from "@/lib/quiet";
 
 type Phase = "setup" | "loading" | "running" | "summary";
 
@@ -88,6 +89,7 @@ export default function ComprehensionPage() {
   );
   // XP when the session started: the summary shows what it earned.
   const xpBaseline = useXpBaseline(phase === "running" || phase === "summary");
+  useQuietNotices(phase === "running");
   const [config, setConfig] = useState<SessionConfig | null>(null);
   const [questions, setQuestions] = useState<DueEntry[]>([]);
   // Session limited to the saved words (Account → "Review these words").

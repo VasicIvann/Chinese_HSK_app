@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LeaderboardPage from "@/app/(app)/leaderboard/page";
@@ -10,6 +10,7 @@ import { ProgressChips } from "@/components/progress/progress-chips";
 import { ProgressListener } from "@/components/progress/progress-listener";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { announceXp, rankProgress, type Leaderboard, type ProgressSummary, type RankInfo } from "@/lib/api/progress";
+import { useQuietNotices } from "@/lib/quiet";
 
 const { toastSuccess, toastError } = vi.hoisted(() => ({ toastSuccess: vi.fn(), toastError: vi.fn() }));
 vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: toastError } }));
@@ -358,18 +359,47 @@ describe("leaderboard page", () => {
 });
 
 describe("XP events", () => {
-  it("toasts the XP and opens the new-rank dialog", async () => {
-    wrap(<ProgressListener />);
-    await waitFor(() => expect(calls.some((c) => c.path === "/v1/progress/me")).toBe(true));
+  it("adds up the XP in the top bar and opens the new-rank dialog", async () => {
+    wrap(
+      <>
+        <ProgressChips />
+        <ProgressListener />
+      </>
+    );
+    expect(await screen.findByRole("link", { name: /XP/ })).toBeInTheDocument();
 
     act(() => announceXp({ gained: 34, total: 610, rank: ROOSTER, ranked_up: true }));
-    expect(toastSuccess).toHaveBeenCalledWith("+34 XP", expect.anything());
+    expect(screen.getByText("+34 XP")).toBeInTheDocument();
+    act(() => announceXp({ gained: 5, total: 615, rank: ROOSTER, ranked_up: false }));
+    expect(screen.getByText("+39 XP")).toBeInTheDocument();
+    expect(toastSuccess).not.toHaveBeenCalled(); // nothing over the page
     const dialog = await screen.findByRole("dialog", { name: /Tu es maintenant Coq/ });
     expect(within(dialog).getByText(/Prochain rang : Lapin, à 2\s000 XP/)).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: "Continuer" })).toHaveFocus();
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("keeps the good news for the end of a session", async () => {
+    function Session() {
+      const [running, setRunning] = useState(true);
+      useQuietNotices(running);
+      return <button onClick={() => setRunning(false)}>end</button>;
+    }
+    wrap(
+      <>
+        <ProgressChips />
+        <ProgressListener />
+        <Session />
+      </>
+    );
+    expect(await screen.findByRole("link", { name: /XP/ })).toBeInTheDocument();
+    act(() => announceXp({ gained: 34, total: 610, rank: ROOSTER, ranked_up: true }));
+    await act(() => new Promise((r) => setTimeout(r, 1100)));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("end"));
+    expect(await screen.findByRole("dialog", { name: /Tu es maintenant Coq/ })).toBeInTheDocument();
   });
 
   it("syncs the browser's time zone once", async () => {

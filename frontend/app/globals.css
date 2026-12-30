@@ -382,3 +382,16 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
+
+/* XP just earned, on the profile picture of the top bar. */
+@media (prefers-reduced-motion: no-preference) {
+  .xp-gained {
+    animation: xp-gained 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+}
+@keyframes xp-gained {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.7);
+  }
+}
