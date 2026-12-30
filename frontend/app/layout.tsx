@@ -83,7 +83,8 @@ export default function RootLayout({
         {/* Before anything is painted, so the chosen design never appears late. */}
         <script dangerouslySetInnerHTML={{ __html: DESIGN_SCRIPT }} />
         <Providers>{children}</Providers>
-        <Toaster richColors position="top-center" />
+        {/* Colours of the theme and the design in use: see "Notices" in designs.css. */}
+        <Toaster position="top-center" />
       </body>
     </html>
   );

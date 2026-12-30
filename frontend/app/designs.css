@@ -457,6 +457,28 @@ html[data-design="lanterns"] [data-slot="button"][data-variant="default"]:focus-
 
 /* ------------------------------------------------------------------ Shared */
 
+/* Notices: the rest is in globals.css. */
+html[data-design="porcelain"] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  outline: 1px solid var(--design-line);
+  outline-offset: -5px;
+  --notice-size: 16px;
+}
+html[data-design="pixel"] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  border-color: transparent;
+  box-shadow: -4px 0 0 0 var(--design-ink), 4px 0 0 0 var(--design-ink), 0 -4px 0 0 var(--design-ink), 0 4px 0 0 var(--design-ink), 0 10px 0 0 var(--design-shade);
+}
+html[data-design="pixel"] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] {
+  font-family: var(--font-heading);
+  font-size-adjust: 0.56;
+  font-weight: 400;
+}
+html[data-design="lanterns"] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  background: radial-gradient(130% 160% at 50% 130%, color-mix(in oklch, var(--primary) 26%, transparent), transparent 70%), var(--popover);
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  box-shadow: 0 0 26px -6px color-mix(in oklch, var(--primary) 55%, transparent), 0 14px 34px -16px rgb(0 0 0 / 0.5);
+}
+
 /* Answers to choose from, set straight on the page: on paper, never on the scenery. The coloured
    ones (chosen, right, wrong) keep their colour over a blurred scenery. */
 html:is([data-design="pixel"], [data-design="lanterns"]) main .border-2:is(.rounded-lg, .rounded-xl, .rounded-2xl):not(.bg-card *, .bg-card) {
