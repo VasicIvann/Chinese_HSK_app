@@ -33,3 +33,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Drafts of the card pictures (docs/card-art)
+docs/card-art/out/

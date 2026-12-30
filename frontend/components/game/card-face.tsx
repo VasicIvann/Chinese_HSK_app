@@ -54,7 +54,10 @@ export function CardMotif({ family, className }: { family: string; className?: s
   );
 }
 
-type CardLike = Pick<GameCard, "family" | "hanzi" | "pinyin" | "rarity" | "meaning" | "level">;
+/** The picture of a card's word (public/card-art, drawn for this site: docs/GAME.md). */
+export const cardArt = (key: string) => `/card-art/${key.replace(".", "-")}.webp`;
+
+type CardLike = Pick<GameCard, "key" | "family" | "hanzi" | "pinyin" | "rarity" | "meaning" | "level">;
 
 type Props = {
   card: CardLike;
@@ -64,12 +67,14 @@ type Props = {
   written?: boolean;
   /** Leans towards the pointer, with light running over the epic and legendary cards. */
   lively?: boolean;
+  /** Only the picture, without the word over it. */
+  bare?: boolean;
   className?: string;
   style?: CSSProperties;
 };
 
 /** The front of a card. Everything is sized from its width, so one drawing serves every size. */
-export function CardFace({ card, seal, written, lively, className, style }: Props) {
+export function CardFace({ card, seal, written, lively, bare, className, style }: Props) {
   const t = useT(CARD_TEXT);
   const lean = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -87,8 +92,24 @@ export function CardFace({ card, seal, written, lively, className, style }: Prop
   const long = card.meaning.length > 22;
   return (
     <div className={cn("game-card", lively && "game-card-lively", className)} style={style} onPointerMove={lively ? lean : undefined} onPointerLeave={lively ? rest : undefined}>
-      <div className="game-card-body" data-rarity={card.rarity} data-max={card.level >= 5 ? "" : undefined}>
+      <div className="game-card-body" data-rarity={card.rarity} data-max={card.level >= 5 ? "" : undefined} data-bare={bare ? "" : undefined}>
         <CardMotif family={card.family} className="game-card-motif" />
+        {/* Hidden if it cannot be loaded: the motif of the family then shows, as a background. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+        <img
+          src={cardArt(card.key)}
+          alt=""
+          width={552}
+          height={773}
+          loading={lively ? "eager" : "lazy"}
+          decoding="async"
+          draggable={false}
+          className="game-card-art"
+          onError={(event) => {
+            event.currentTarget.hidden = true;
+          }}
+        />
+        <div className="game-card-veil" aria-hidden />
         <div className="game-card-frame" aria-hidden />
         {seal && (
           <span className="game-card-seal hanzi" aria-hidden>

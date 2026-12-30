@@ -14,5 +14,11 @@ Rules: `backend/app/services/game_service.py` (tests: `backend/tests/test_game.p
 - **Quests**: the daily goal and two others that change every day; one can be swapped a day (no microphone at hand).
 - Chests are also given at sign-up, for each rank, for the three quests of a day and for a complete family (`user_claims`
   makes sure of once only).
+- **Pictures**: each card has its own picture behind the word, `frontend/public/card-art/<family>-<name>.webp` (552 × 773).
+  They are 3D scenes made for this site with Blender, from the scripts of `docs/card-art/`, so nothing is borrowed from
+  another work. The word keeps the shape and colour of its rarity; a thin edge of paper and a veil keep it readable. For
+  that to hold: light scenes for common and rare cards, night scenes for epic ones, gold for legendary ones, and nothing
+  important under the text (bottom quarter). Without the picture, the motif of the family shows.
 - Adding a card: add it to `cards.json`, then its strokes to `frontend/public/strokes/<code point>.json` and
-  `frontend/public/strokes/cards/<family>.json` (from hanzi-writer-data). `tests/pronunciation.test.ts` checks the files.
+  `frontend/public/strokes/cards/<family>.json` (from hanzi-writer-data). `tests/pronunciation.test.ts` checks the files. Draw its
+  picture too: a function named after the card in the file of its family, then `docs/card-art/README.md`.
