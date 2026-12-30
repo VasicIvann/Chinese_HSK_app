@@ -4,11 +4,12 @@ import {
   grammarById,
   grammarPoints,
   type Lang,
-  LEVELS,
+  GRAMMAR_LEVELS,
   type Level,
   type MeasureWord,
   measureWords,
   type Version,
+  VERSION_LEVELS,
 } from "@/lib/public/content";
 import { LEGAL } from "@/lib/legal";
 
@@ -45,10 +46,10 @@ export const measureWordPaths = (slug: string) => both((lang) => `${BASE.measure
 
 export function findList(slug: string, lang: Lang): { version: Version; level: Level } | undefined {
   for (const version of ["3.0", "2.0"] as const)
-    for (const level of LEVELS) if (listSlug(version, level, lang) === slug) return { version, level };
+    for (const level of VERSION_LEVELS[version]) if (listSlug(version, level, lang) === slug) return { version, level };
 }
 export function findLevel(slug: string): Level | undefined {
-  return LEVELS.find((level) => slug === `hsk-${level}`);
+  return GRAMMAR_LEVELS.find((level) => slug === `hsk-${level}`);
 }
 export function findPoint(slug: string, lang: Lang): GrammarPoint | undefined {
   return grammarPoints(lang).find((p) => p.slug === slug);
@@ -61,9 +62,9 @@ export function findMeasureWord(slug: string, lang: Lang): MeasureWord | undefin
 export function allPaths(): Paths[] {
   return [
     ...(["home", "newHsk", "vocabulary", "grammar", "measureWords"] as Hub[]).map(hubPaths),
-    ...LEVELS.map((level) => vocabularyPaths("3.0", level)),
-    ...LEVELS.map((level) => vocabularyPaths("2.0", level)),
-    ...LEVELS.map(grammarLevelPaths),
+    ...VERSION_LEVELS["3.0"].map((level) => vocabularyPaths("3.0", level)),
+    ...VERSION_LEVELS["2.0"].map((level) => vocabularyPaths("2.0", level)),
+    ...GRAMMAR_LEVELS.map(grammarLevelPaths),
     ...grammarPoints("en").map((p) => grammarPointPaths(p.id)),
     ...measureWords("en").map((m) => measureWordPaths(m.slug)),
   ];

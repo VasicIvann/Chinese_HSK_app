@@ -208,7 +208,7 @@ def test_fresh_database_gets_the_full_lists(tmp_path, monkeypatch) -> None:
                 ).all()
             )
             assert listed == {
-                "HSK1": 300, "HSK2": 200, "HSK3": 500, "HSK4": 1000, "HSK5": 1600,
+                "HSK1": 300, "HSK2": 200, "HSK3": 500, "HSK4": 1000, "HSK5": 1600, "HSK6": 1800,
                 "HSK1-2.0": 150, "HSK2-2.0": 151, "HSK3-2.0": 297, "HSK4-2.0": 598, "HSK5-2.0": 1300,
             }
             assert conn.execute(sa.text("SELECT COUNT(*) FROM entries WHERE translation = ''")).scalar() == 0

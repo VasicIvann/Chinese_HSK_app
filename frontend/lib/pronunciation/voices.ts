@@ -1,5 +1,5 @@
 /**
- * Native recordings of 3,264 HSK words (audio-cmn, Yue Tan, CC BY-SA 4.0) and the melody of each
+ * Native recordings of 4,362 HSK words (audio-cmn, Yue Tan, CC BY-SA 4.0) and the melody of each
  * of their syllables, measured once with the same code as the learner's voice.
  */
 
@@ -26,7 +26,7 @@ export function nativeContours(voices: Index | undefined, hanzi: string): number
 export const voiceUrl = (hanzi: string) =>
   `/voice/${[...hanzi].map((c) => c.codePointAt(0)!.toString(16)).join("-")}.mp3`;
 
-// --- the list alone (12 KB), for every "listen" button of the site -------------------------
+// --- the list alone (28 KB), for every "listen" button of the site -------------------------
 
 let recorded: Set<string> | null = null;
 let loading: Promise<void> | null = null;

@@ -63,7 +63,7 @@ const ICONS = { repeat: Repeat2, read: BookOpen } as const;
 export function SpeakingPage() {
   const t = useT(M);
   const { version } = useHskVersion();
-  const [level, setLevel] = useExerciseLevel();
+  const [level, setLevel] = useExerciseLevel("words");
   const [size, setSize] = useState<(typeof SIZES)[number]>(10);
   const [recognise, setRecognise] = useState(recognitionWanted);
   const [session, setSession] = useState<{ mode: SpeakingMode; words: ToneWord[]; n: number } | null>(null);

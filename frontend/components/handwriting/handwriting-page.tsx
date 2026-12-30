@@ -52,7 +52,7 @@ const ICONS = { guided: Route, memory: Brain } as const;
 export function HandwritingPage() {
   const t = useT(M);
   const { version } = useHskVersion();
-  const [level, setLevel] = useExerciseLevel();
+  const [level, setLevel] = useExerciseLevel("words");
   const [size, setSize] = useState<(typeof SIZES)[number]>(5);
   const [session, setSession] = useState<{ mode: BoardMode; words: ToneWord[]; n: number } | null>(null);
   const query = useQuery({

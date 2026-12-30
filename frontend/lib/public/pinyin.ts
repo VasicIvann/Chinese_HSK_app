@@ -1,6 +1,6 @@
 import { pinyin } from "pinyin-pro";
 
-import { LEVELS, words } from "@/lib/public/content";
+import { VERSION_LEVELS, words } from "@/lib/public/content";
 
 /**
  * Pinyin of an example sentence, written by words: "Yīnwèi xià yǔ, suǒyǐ wǒ méi qù."
@@ -99,7 +99,7 @@ function dictionary(): Map<string, string> {
   if (known) return known;
   known = new Map(Object.entries(EXTRA));
   for (const version of ["3.0", "2.0"] as const)
-    for (const level of LEVELS)
+    for (const level of VERSION_LEVELS[version])
       for (const word of words(version, level, "en"))
         if (word.hanzi.length > 1 && /^\p{Script=Han}+$/u.test(word.hanzi) && !known.has(word.hanzi))
           known.set(word.hanzi, word.pinyin.split("/")[0]);

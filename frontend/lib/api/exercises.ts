@@ -5,7 +5,7 @@ import { announceXp, type XpAward } from "@/lib/api/progress";
 import type { HskVersion } from "@/lib/api/types";
 
 export type Section = "listening" | "reading" | "writing";
-export type ExerciseLevel = 1 | 2 | 3 | 4 | 5;
+export type ExerciseLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 /** One spoken turn: m = man, f = woman, n = narrator / single speaker. */
 export type AudioLine = { s: "m" | "f" | "n"; t: string };

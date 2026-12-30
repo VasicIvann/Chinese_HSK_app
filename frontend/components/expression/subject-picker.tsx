@@ -14,12 +14,13 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { getSubjects, postGenerateSubject } from "@/lib/api/endpoints";
+import type { ExerciseLevel } from "@/lib/api/exercises";
 import type { SubjectItem } from "@/lib/api/types";
 import { useTr } from "@/lib/i18n";
 
 type Props = {
-  level: 1 | 2 | 3 | 4 | 5;
-  onLevelChange: (level: 1 | 2 | 3 | 4 | 5) => void;
+  level: ExerciseLevel;
+  onLevelChange: (level: ExerciseLevel) => void;
   selectedSubject: { subject: string; keywords: string[] } | null;
   onSelectSubject: (subject: { subject: string; keywords: string[] }) => void;
 };
@@ -67,7 +68,7 @@ export function SubjectPicker({ level, onLevelChange, selectedSubject, onSelectS
       <CardContent className="space-y-5">
         <div>
           <Label className="mb-2 block">{t("HSK level", "Niveau HSK")}</Label>
-          <LevelPicker level={level} onChange={onLevelChange} />
+          <LevelPicker level={level} topic="expression" onChange={onLevelChange} />
         </div>
 
         <div>

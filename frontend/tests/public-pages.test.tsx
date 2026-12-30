@@ -88,7 +88,7 @@ describe("search engines", () => {
 
 describe("content", () => {
   it("counts the words and follows them from the old lists", () => {
-    expect(LEVELS.map((l) => wordCount("3.0", l).total)).toEqual([300, 500, 1000, 2000, 3600]);
+    expect(LEVELS.map((l) => wordCount("3.0", l).total)).toEqual([300, 500, 1000, 2000, 3600, 5400]);
     const c = comparedWithOld(1);
     expect(c.earlier).toBe(0);
     expect(c.same + c.later + c.absent).toBeGreaterThan(280);
@@ -141,6 +141,7 @@ describe("pages", () => {
     wrap(<NewHskPage lang="en" />);
     const table = screen.getByRole("table", { name: "Words to know at each level" });
     expect(within(table).getByText("3,600")).toBeInTheDocument();
+    expect(within(table).getByText("5,400")).toBeInTheDocument();
     expect(within(table).getByText("2,500")).toBeInTheDocument();
   });
 });

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ListenButton } from "@/components/listen-button";
 import { Examples, Paragraphs } from "@/components/public/examples";
 import { Heading, PageTitle, Practise, PublicPage } from "@/components/public/shell";
-import { type Lang, LEVELS, type MeasureWord, measureWords } from "@/lib/public/content";
+import { type Lang, MEASURE_WORD_LEVELS, type MeasureWord, measureWords } from "@/lib/public/content";
 import { hubPaths, measureWordPaths } from "@/lib/public/routes";
 
 export const MEASURE_WORDS = {
@@ -59,7 +59,7 @@ export function MeasureWordsHub({ lang }: { lang: Lang }) {
         <p>{t.hubIntro}</p>
       </PageTitle>
       <div className="mb-16 mt-14 space-y-14">
-        {LEVELS.map((level) => (
+        {MEASURE_WORD_LEVELS.map((level) => (
           <section key={level}>
             <Heading>{t.level(level)}</Heading>
             <ul className="mt-4 divide-y divide-border border-y border-border">

@@ -141,7 +141,7 @@ const errorText = (error: unknown, fallback: string) =>
 
 export function ClassifiersPage() {
   const { version } = useHskVersion();
-  const [level, setLevel] = useExerciseLevel();
+  const [level, setLevel] = useExerciseLevel("classifiers");
   const [tab, setTab] = useState<Tab>("fiches");
   const t = useT(M);
   const [running, setRunning] = useState<Running | null>(null);
@@ -225,7 +225,7 @@ export function ClassifiersPage() {
         </div>
         <HskVersionToggle />
       </div>
-      <LevelPicker level={level} onChange={setLevel} />
+      <LevelPicker level={level} topic="classifiers" onChange={setLevel} />
 
       <div role="tablist" aria-label={t.section} className="flex gap-1 rounded-lg bg-muted p-1">
         {(

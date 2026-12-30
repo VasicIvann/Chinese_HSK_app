@@ -18,7 +18,7 @@ from typing import Any
 BACKEND = Path(__file__).resolve().parents[1]
 DATA = BACKEND / "data"
 OUT = BACKEND.parent / "frontend" / "content"
-LEVELS = range(1, 6)
+LEVELS = {"3.0": range(1, 7), "2.0": range(1, 6)}
 
 POS = {
     "名": "noun", "动": "verb", "形": "adjective", "副": "adverb", "代": "pronoun", "数": "number",
@@ -51,7 +51,7 @@ def vocabulary() -> dict[str, dict[str, list[list[str]]]]:
     out: dict[str, dict[str, list[list[str]]]] = {}
     for version, folder in (("3.0", "hsk3"), ("2.0", "hsk2")):
         out[version] = {}
-        for level in LEVELS:
+        for level in LEVELS[version]:
             with (DATA / folder / f"hsk{level}.csv").open(encoding="utf-8", newline="") as fh:
                 rows = list(csv.DictReader(fh))
             words = []

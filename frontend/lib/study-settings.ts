@@ -8,6 +8,7 @@ import { PROGRESS_KEY } from "@/lib/api/progress";
 import type { AccountSettings, DailyGoal, HskLevel } from "@/lib/api/types";
 import { accountSettingsKey, DEFAULT_HSK_VERSION } from "@/lib/hsk-version";
 import { tr } from "@/lib/i18n/language";
+import { withinLevels } from "@/lib/levels";
 
 /** XP a day; 10 vocabulary cards known = 50 XP. Same values as DAILY_GOALS on the server. */
 export const DAILY_GOALS: DailyGoal[] = [50, 100, 200, 400];
@@ -43,8 +44,9 @@ export function useStudySettings() {
     },
   });
 
+  const saved = query.data?.hsk_level;
   return {
-    level: query.data?.hsk_level ?? null,
+    level: saved ? withinLevels(saved, query.data?.hsk_version ?? DEFAULT_HSK_VERSION) : null,
     goal: query.data?.daily_goal ?? DEFAULT_GOAL,
     /** Undefined while the settings load. */
     onboarding: query.data ? (query.data.onboarding ?? false) : undefined,

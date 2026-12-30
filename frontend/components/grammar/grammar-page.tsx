@@ -100,7 +100,7 @@ const isDone = (p: GrammarPoint) => !!p.last && p.last.score === p.last.total;
 
 export function GrammarPage() {
   const { version } = useHskVersion();
-  const [level, setLevel] = useExerciseLevel();
+  const [level, setLevel] = useExerciseLevel("grammar");
   const t = useT(M);
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
@@ -150,7 +150,7 @@ export function GrammarPage() {
         </div>
         <HskVersionToggle />
       </div>
-      <LevelPicker level={level} onChange={setLevel} />
+      <LevelPicker level={level} topic="grammar" onChange={setLevel} />
       {version === "2.0" && (
         <p className="-mt-3 text-sm text-muted-foreground">
           {t.old}

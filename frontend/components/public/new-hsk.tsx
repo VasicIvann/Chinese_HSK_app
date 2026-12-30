@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Heading, PageTitle, Practise, PublicPage } from "@/components/public/shell";
-import { comparedWithOld, droppedWords, type Lang, LEVELS, wordCount } from "@/lib/public/content";
+import { comparedWithOld, droppedWords, type Lang, LEVELS, VERSION_LEVELS, wordCount } from "@/lib/public/content";
 import { hubPaths, vocabularyPaths } from "@/lib/public/routes";
 
 /** Words asked in total at each level by the old (2012) syllabus, as officially announced. */
-const OLD_TOTALS = [150, 300, 600, 1200, 2500];
+const OLD_TOTALS = [150, 300, 600, 1200, 2500, 5000];
 /** Questions of the new papers: listening, reading, writing (published exam structure, December 2025).
  * tests/test_public_content.py checks them against backend/data/exercises/formats.json. */
 export const NEW_PAPERS: [number, number, number][] = [
@@ -39,7 +39,7 @@ export const NEW_HSK = {
     thNew: "New HSK 3.0",
     changeTitle: "Your old list is not lost, but the levels moved",
     changeText: (absent: string, dropped: string) =>
-      `We compared the two official lists word by word, for levels 1 to 5. ${absent} words of the new lists were not in the old ones, and ${dropped} words of the old lists are no longer there.`,
+      `We compared levels 1 to 5 of the two official lists word by word. ${absent} words of the new lists were not in the old ones, and ${dropped} words of the old lists are no longer there, even at HSK 6.`,
     thSame: "Same level",
     thEarlier: "From a lower level",
     thLater: "From a higher level",
@@ -84,7 +84,7 @@ export const NEW_HSK = {
     thNew: "Nouveau HSK 3.0",
     changeTitle: "Ton ancienne liste n'est pas perdue, mais les niveaux ont bougé",
     changeText: (absent: string, dropped: string) =>
-      `Nous avons comparé les deux listes officielles mot par mot, pour les niveaux 1 à 5. ${absent} mots des nouvelles listes n'étaient pas dans les anciennes, et ${dropped} mots des anciennes listes n'y sont plus.`,
+      `Nous avons comparé mot par mot les niveaux 1 à 5 des deux listes officielles. ${absent} mots des nouvelles listes n'étaient pas dans les anciennes, et ${dropped} mots des anciennes listes n'y sont plus, même au HSK 6.`,
     thSame: "Même niveau",
     thEarlier: "Venus d'un niveau inférieur",
     thLater: "Venus d'un niveau supérieur",
@@ -114,7 +114,7 @@ export function NewHskPage({ lang }: { lang: Lang }) {
   const t = NEW_HSK[lang];
   const paths = hubPaths("newHsk");
   const fmt = (n: number) => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US").format(n);
-  const moves = LEVELS.map((level) => ({ level, ...comparedWithOld(level) }));
+  const moves = VERSION_LEVELS["2.0"].map((level) => ({ level, ...comparedWithOld(level) }));
   const absent = moves.reduce((sum, m) => sum + m.absent, 0);
   return (
     <PublicPage lang={lang} paths={paths} crumbs={[{ name: t.crumb, path: paths[lang] }]}>
@@ -173,7 +173,7 @@ export function NewHskPage({ lang }: { lang: Lang }) {
           <Table
             caption={t.paperTitle}
             head={[t.thLevel, t.listening, t.reading, t.writing]}
-            rows={LEVELS.map((level) => [`HSK ${level}`, ...NEW_PAPERS[level - 1].map((n) => (n ? fmt(n) : t.none))])}
+            rows={NEW_PAPERS.map((parts, i) => [`HSK ${i + 1}`, ...parts.map((n) => (n ? fmt(n) : t.none))])}
           />
         </section>
 

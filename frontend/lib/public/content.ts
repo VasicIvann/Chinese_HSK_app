@@ -9,8 +9,13 @@ import path from "node:path";
 export type Lang = "en" | "fr";
 export type Version = "3.0" | "2.0";
 export const LANGS: Lang[] = ["en", "fr"];
-export const LEVELS = [1, 2, 3, 4, 5] as const;
+export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
 export type Level = (typeof LEVELS)[number];
+/** Levels of the word lists: HSK 6 only exists here in the new version. */
+export const VERSION_LEVELS: Record<Version, Level[]> = { "3.0": [1, 2, 3, 4, 5, 6], "2.0": [1, 2, 3, 4, 5] };
+/** Levels whose grammar and measure words are written. */
+export const GRAMMAR_LEVELS: Level[] = [1, 2, 3, 4, 5];
+export const MEASURE_WORD_LEVELS: Level[] = [1, 2, 3, 4, 5];
 
 export type Word = { hanzi: string; pinyin: string; meaning: string; kinds: string[] };
 export type Example = { zh: string; text: string };
@@ -86,14 +91,14 @@ export function words(version: Version, level: Level, lang: Lang): Word[] {
 
 export function wordCount(version: Version, level: Level): { added: number; total: number } {
   const lists = rawVocabulary("all")[version];
-  const total = LEVELS.filter((l) => l <= level).reduce((sum, l) => sum + lists[String(l)].length, 0);
+  const total = VERSION_LEVELS[version].filter((l) => l <= level).reduce((sum, l) => sum + lists[String(l)].length, 0);
   return { added: lists[String(level)].length, total };
 }
 
 function firstLevels(version: Version): Map<string, Level> {
   const lists = rawVocabulary("all")[version];
   const map = new Map<string, Level>();
-  for (const level of LEVELS) for (const [hanzi] of lists[String(level)]) if (!map.has(hanzi)) map.set(hanzi, level);
+  for (const level of VERSION_LEVELS[version]) for (const [hanzi] of lists[String(level)]) if (!map.has(hanzi)) map.set(hanzi, level);
   return map;
 }
 const levelOf = once(firstLevels);
@@ -113,7 +118,7 @@ export function comparedWithOld(level: Level): { same: number; earlier: number; 
   return out;
 }
 
-/** Words of the old levels 1 to 5 that the new levels 1 to 5 no longer list. */
+/** Words of the old levels 1 to 5 that the new levels 1 to 6 do not list. */
 export function droppedWords(): number {
   const now = levelOf("3.0");
   return [...levelOf("2.0").keys()].filter((hanzi) => !now.has(hanzi)).length;

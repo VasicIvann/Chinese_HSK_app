@@ -22,7 +22,7 @@ LEVEL_KEY = "hsk_level"
 GOAL_KEY = "daily_goal"
 ONBOARDING_KEY = "onboarding_done"
 EXAM_KEY = "exam"  # JSON, see exam_service
-HSK_LEVELS = (1, 2, 3, 4, 5)
+HSK_LEVELS = (1, 2, 3, 4, 5, 6)  # 6: only in version 3.0
 # XP a day (10 vocabulary cards known = 50 XP).
 DAILY_GOALS = (50, 100, 200, 400)
 DEFAULT_GOAL = 100
@@ -77,7 +77,7 @@ def _choice(value: str | None, allowed: tuple[int, ...]) -> int | None:
 
 
 def get_hsk_level(db: Session, user_id: int) -> int | None:
-    """The level the user is preparing (1 to 5), None until chosen."""
+    """The level the user is preparing (1 to 6), None until chosen."""
     return _choice(_get_setting(db, user_id, LEVEL_KEY), HSK_LEVELS)
 
 

@@ -25,6 +25,7 @@ import type { DailyGoal, HskLevel } from "@/lib/api/types";
 import { markDesignOffered } from "@/lib/design";
 import { useHskVersion, VERSION_INFO } from "@/lib/hsk-version";
 import { messages, useT } from "@/lib/i18n";
+import { topLevel, withinLevels } from "@/lib/levels";
 import { cleanNickname, isValidNickname } from "@/lib/nickname";
 import { forgetCode, rememberedCode } from "@/lib/referral";
 import { useStudySettings } from "@/lib/study-settings";
@@ -44,6 +45,7 @@ const M = messages({
       "3": { name: "I get by", can: "Travel, tell a story, say what you think." },
       "4": { name: "I can hold a conversation", can: "Talk about varied topics without much effort." },
       "5": { name: "I read and argue", can: "Follow articles and films, give a talk." },
+      "6": { name: "I'm at ease", can: "Follow almost everything, write long texts, discuss any subject." },
     } as Record<string, { name: string; can: string }>,
     test: "HSK test",
     goalTitle: "How much each day?",
@@ -78,6 +80,7 @@ const M = messages({
       "3": { name: "Je me débrouille", can: "Voyager, raconter une histoire, dire ce que tu penses." },
       "4": { name: "Je tiens une conversation", can: "Parler de sujets variés sans trop d'effort." },
       "5": { name: "Je lis et j'argumente", can: "Suivre des articles et des films, faire un exposé." },
+      "6": { name: "Je suis à l'aise", can: "Comprendre presque tout, écrire de longs textes, débattre de tout." },
     } as Record<string, { name: string; can: string }>,
     test: "Test HSK",
     goalTitle: "Combien chaque jour ?",
@@ -107,6 +110,7 @@ const LEVELS: { level: HskLevel; hanzi: string }[] = [
   { level: 3, hanzi: "三" },
   { level: 4, hanzi: "四" },
   { level: 5, hanzi: "五" },
+  { level: 6, hanzi: "六" },
 ];
 const STEPS = 4;
 const FIRST_QUIZ_WORDS = 10;
@@ -137,7 +141,8 @@ export function WelcomePage() {
   const [code, setCode] = useState(rememberedCode);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const level = pickedLevel ?? settings.level;
+  const wanted = pickedLevel ?? settings.level;
+  const level = wanted && withinLevels(wanted, version);
   const goal = pickedGoal ?? settings.goal;
   const askNickname = progress?.nickname_prompt ?? false;
 
@@ -219,7 +224,7 @@ export function WelcomePage() {
         <div className="space-y-6">
           <Title ref={heading} title={t.levelTitle} intro={t.levelIntro} />
           <div role="radiogroup" aria-label={t.levelTitle} className="space-y-2">
-            {LEVELS.map(({ level: value, hanzi }) => {
+            {LEVELS.filter((l) => l.level <= topLevel(version)).map(({ level: value, hanzi }) => {
               const active = value === level;
               return (
                 <button

@@ -225,7 +225,9 @@ export function QuizSetup({ onStart, isLoading }: Props) {
           </div>
           <HskVersionToggle />
         </CardHeader>
-        <CardContent className="flex gap-1.5 sm:gap-2">
+        <CardContent
+          className={cn("gap-1.5 sm:flex sm:gap-2", (quizzesQuery.data?.length ?? 0) > 5 ? "grid grid-cols-3" : "flex")}
+        >
           {quizzesQuery.isLoading ? (
             <>
               <Skeleton className="h-11 w-24" />

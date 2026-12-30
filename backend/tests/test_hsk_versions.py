@@ -45,7 +45,7 @@ def test_upgrade_lists_both_versions_on_shared_entries(legacy_db) -> None:  # no
             ).all()
         )
         assert counts == {
-            "HSK1": 300, "HSK2": 200, "HSK3": 500, "HSK4": 1000, "HSK5": 1600,
+            "HSK1": 300, "HSK2": 200, "HSK3": 500, "HSK4": 1000, "HSK5": 1600, "HSK6": 1800,
             "HSK1-2.0": 150, "HSK2-2.0": 151, "HSK3-2.0": 297, "HSK4-2.0": 598, "HSK5-2.0": 1300,
         }
         versions = dict(conn.execute(sa.text("SELECT key, version FROM quizzes")).all())
@@ -75,11 +75,60 @@ def test_upgrade_lists_both_versions_on_shared_entries(legacy_db) -> None:  # no
         assert dupes == 0
 
 
+def test_hsk6_reuses_the_old_words_and_keeps_their_progress(legacy_db) -> None:  # noqa: F811
+    """Level 6 exists in 3.0 only; a 2.0 word that belongs to it keeps its entry, so its progress."""
+    import importlib.util
+    from pathlib import Path
+
+    config = _alembic(legacy_db["url"])
+    command.upgrade(config, "0024_referrals")
+    engine = legacy_db["engine"]
+    with engine.begin() as conn:
+        # 偷 was HSK 5 in 2.0, and in no 3.0 list before level 6.
+        old = conn.execute(sa.text("SELECT id FROM entries WHERE hanzi = '偷' AND is_active = 1")).scalar_one()
+        assert _levels_of(conn, old) == {"HSK5-2.0"}
+        user = conn.execute(sa.text("SELECT id FROM users")).scalar_one()
+        conn.execute(
+            sa.text(
+                "INSERT INTO user_vocab_mastery (user_id, entry_id, status, confidence_score, review_count, "
+                "last_seen_at, created_at, updated_at) VALUES (:u, :e, 'known', 0.9, 4, :n, :n, :n)"
+            ),
+            {"u": user, "e": old, "n": datetime.now(UTC).replace(tzinfo=None)},
+        )
+        lower = conn.execute(sa.text("SELECT id FROM entries WHERE hanzi = '结果'")).scalar_one()
+    command.upgrade(config, "head")
+
+    with engine.connect() as conn:
+        assert _levels_of(conn, old) == {"HSK5-2.0", "HSK6"}
+        assert conn.execute(sa.text("SELECT COUNT(*) FROM user_vocab_mastery WHERE entry_id = :e"), {"e": old}).scalar() == 1
+        # 结果 "result" stays where it was; 结果 "to bear fruit" is another word.
+        assert "HSK6" not in _levels_of(conn, lower)
+        assert conn.execute(sa.text("SELECT COUNT(*) FROM entries WHERE hanzi = '结果' AND is_active = 1")).scalar() == 2
+        six = conn.execute(
+            sa.text(
+                "SELECT e.translation, e.translation_en, e.is_active FROM entries e JOIN quiz_entries qe ON qe.entry_id = e.id "
+                "JOIN quizzes q ON q.id = qe.quiz_id WHERE q.key = 'HSK6'"
+            )
+        ).all()
+        assert len(six) == 1800 and all(fr and en and active for fr, en, active in six)
+        before = conn.execute(sa.text("SELECT id, quiz_id, translation, is_active FROM entries ORDER BY id")).all()
+
+    path = Path(__file__).resolve().parents[1] / "alembic" / "versions" / "0025_hsk6_vocabulary.py"
+    spec = importlib.util.spec_from_file_location("m0025", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    with engine.begin() as conn:
+        stats = m.sync(conn, m.load_words())
+    assert (stats["inserted"], stats["listed"]) == (0, 0)
+    with engine.connect() as conn:
+        assert conn.execute(sa.text("SELECT id, quiz_id, translation, is_active FROM entries ORDER BY id")).all() == before
+
+
 def test_running_the_2_0_sync_again_changes_nothing(legacy_db) -> None:  # noqa: F811
     import importlib.util
     from pathlib import Path
 
-    command.upgrade(_alembic(legacy_db["url"]), "head")
+    command.upgrade(_alembic(legacy_db["url"]), "0024_referrals")  # it never runs after a later migration
     path = Path(__file__).resolve().parents[1] / "alembic" / "versions" / "0007_hsk_versions.py"
     spec = importlib.util.spec_from_file_location("m0007", path)
     m = importlib.util.module_from_spec(spec)
