@@ -108,6 +108,9 @@
 .wheel-sector[data-tone="chest"] {
   fill: #2c8a5f;
 }
+.wheel-sector[data-tone="double"] {
+  fill: #6b3fd4;
+}
 .wheel-sector[data-off],
 .wheel-label[data-off] {
   opacity: 0.32;
@@ -132,7 +135,8 @@
   transition: opacity 0.4s;
 }
 .wheel-label[data-tone="empty"],
-.wheel-label[data-tone="loss"] {
+.wheel-label[data-tone="loss"],
+.wheel-label[data-tone="double"] {
   color: #fff;
 }
 .wheel-label[data-tone="gold"] {
@@ -163,6 +167,15 @@
   font-size: 4.4cqw;
   line-height: 1;
   color: #fff;
+}
+.wheel-label[data-tone="double"] .wheel-number {
+  font-size: 7.4cqw;
+}
+.wheel-double {
+  font-size: 3.4cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffe9ae;
 }
 .wheel-hub {
   position: absolute;
