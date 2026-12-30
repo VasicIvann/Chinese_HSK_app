@@ -17,6 +17,7 @@ import "@fontsource/philosopher/700.css";
 
 import "./globals.css";
 import "./designs.css";
+import "./session.css";
 import "./game.css";
 
 const inter = Inter({

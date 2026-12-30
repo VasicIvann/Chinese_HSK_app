@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, RotateCw, Sparkles } from "lucide-react";
+import { ArrowLeft, RotateCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { SessionStamp, ShareSession } from "@/components/progress/session-end";
 import { SessionXp } from "@/components/progress/session-xp";
 import type { RatingEnum } from "@/lib/api/types";
 import type { HistoryItem } from "@/lib/hooks/use-quiz-session";
@@ -115,11 +116,13 @@ export function QuizSummary({
       className="flex flex-col gap-6"
     >
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            {endedEarly ? t.stopped : t.done}
-          </CardTitle>
+        <CardHeader className="items-center text-center">
+          <SessionStamp
+            right={correct}
+            total={total}
+            words={history.filter((h) => h.rating === "good" || h.rating === "easy").map((h) => h.entry.hanzi)}
+          />
+          <CardTitle>{endedEarly ? t.stopped : t.done}</CardTitle>
           <CardDescription>
             {endedEarly && t.reviewedOf(total, plannedCount)}
             {t.mastered(correct, total, pct)}
@@ -132,10 +135,10 @@ export function QuizSummary({
         </CardHeader>
         {xpBaseline != null && (
           <CardContent className="pb-4">
-            <SessionXp baseline={xpBaseline} pending={saving} className="max-w-none" />
+            <SessionXp baseline={xpBaseline} pending={saving} className="mx-auto max-w-md" />
           </CardContent>
         )}
-        <CardContent className="flex flex-col gap-2 sm:flex-row">
+        <CardContent className="flex flex-col flex-wrap justify-center gap-2 sm:flex-row">
           {onBack && (
             <Button onClick={onBack} size="lg" variant="outline" className="w-full sm:w-auto">
               <ArrowLeft className="mr-1 h-4 w-4" />
@@ -146,6 +149,7 @@ export function QuizSummary({
             <RotateCw className="mr-1 h-4 w-4" />
             {t.newSession}
           </Button>
+          <ShareSession kind="vocab" right={correct} total={total} className="w-full sm:w-auto" />
         </CardContent>
       </Card>
 

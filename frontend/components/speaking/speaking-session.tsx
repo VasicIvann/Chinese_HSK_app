@@ -5,6 +5,7 @@ import { Check, Ear, Mic, Play, RotateCcw, Snail, Square, Volume2, X } from "luc
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import { SessionStamp, ShareSession } from "@/components/progress/session-end";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { MelodyChart } from "@/components/speaking/melody-chart";
 import { Button } from "@/components/ui/button";
@@ -196,6 +197,11 @@ export function SpeakingSession({ mode, words, title, recognise, onExit, onResta
       {done ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
+            <SessionStamp
+              right={results.filter((r) => r.ok).length}
+              total={results.some((r) => r.score !== null) ? results.length : 0}
+              words={results.filter((r) => r.ok).map((r) => r.word.hanzi)}
+            />
             <h2 className="text-sm text-muted-foreground">{t.doneTitle}</h2>
             <p className="text-balance text-2xl font-semibold sm:text-3xl">{t.right(results.filter((r) => r.ok).length, results.length)}</p>
             {results.some((r) => r.score !== null) && <SessionXp baseline={xpBaseline} />}
@@ -224,6 +230,7 @@ export function SpeakingSession({ mode, words, title, recognise, onExit, onResta
               <Button variant="outline" onClick={onExit}>
                 {t.back}
               </Button>
+              <ShareSession kind="speaking" right={results.filter((r) => r.ok).length} total={results.length} />
             </div>
           </CardContent>
         </Card>

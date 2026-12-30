@@ -25,3 +25,10 @@ Rules (checked by `tests/design.test.tsx`):
 (`lib/design-script.ts`). Add one: colours and rules in `designs.css`, its name in `DESIGNS`, in the
 script and in `design-picker.tsx`. Fonts come from the `@fontsource` packages; check that they have
 the pinyin letters (ǎ ǐ ǒ ǔ ǚ) if they are used for body text.
+
+## The end of a session
+
+Every results screen starts with a seal (满分, 很棒, 不错 or 加油: `lib/session-result.ts`, `app/session.css`).
+From 60 %, the words answered right take off in the manner of the design (`components/progress/celebration.tsx`):
+red papers, painted plates, blocks and coins, or lanterns. Nothing moves with "reduce motion" or the scenery switched off.
+"Partager" draws a 1080 × 1350 picture on the device (`lib/share-card.ts`): nickname and photo, rank, streak, score.

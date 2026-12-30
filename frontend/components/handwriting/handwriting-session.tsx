@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 
 import { HanziBoard, type BoardHandle, type BoardMode, type BoardResult } from "@/components/handwriting/hanzi-board";
 import { ListenButton } from "@/components/listen-button";
+import { SessionStamp, ShareSession } from "@/components/progress/session-end";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -128,6 +129,11 @@ export function HandwritingSession({ mode, words, title, onExit, onRestart, onFi
       {done ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
+            <SessionStamp
+              right={results.filter((r) => r.ok).length}
+              total={results.some((r) => r.tally !== null) ? results.length : 0}
+              words={results.filter((r) => r.ok).map((r) => r.word.hanzi)}
+            />
             <h2 className="text-sm text-muted-foreground">{t.doneTitle}</h2>
             <p className="text-balance text-2xl font-semibold sm:text-3xl">{t.right(results.filter((r) => r.ok).length, results.length)}</p>
             {written.length > 0 && <SessionXp baseline={xpBaseline} />}
@@ -157,6 +163,7 @@ export function HandwritingSession({ mode, words, title, onExit, onRestart, onFi
               <Button variant="outline" onClick={onExit}>
                 {t.back}
               </Button>
+              <ShareSession kind="handwriting" right={results.filter((r) => r.ok).length} total={results.length} />
             </div>
           </CardContent>
         </Card>

@@ -9,6 +9,7 @@ import { ListenButton } from "@/components/listen-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { SessionStamp, ShareSession } from "@/components/progress/session-end";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import type { ClassifierQuestion, FillQuestion, UsageQuestion } from "@/lib/api/classifiers";
 import { useTr } from "@/lib/i18n";
@@ -108,6 +109,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
       {done ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
+            <SessionStamp right={score} total={questions.length} words={questions.filter((q, i) => given[i] === q.answer).map((q) => q.classifier)} />
             <p className="text-sm text-muted-foreground">{t("Your score", "Ton score")}</p>
             <p className="text-5xl font-semibold">
               {score}
@@ -139,6 +141,7 @@ export function ClassifierQuiz({ title, questions, defaultPinyin, onExit, onRest
               <Button variant="outline" onClick={onExit}>
                 {t("Back", "Retour")}
               </Button>
+              <ShareSession kind="classifiers" right={score} total={questions.length} />
             </div>
           </CardContent>
         </Card>
