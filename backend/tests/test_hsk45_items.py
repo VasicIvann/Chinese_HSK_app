@@ -189,9 +189,9 @@ def test_level_4_generation_asks_for_four_answers(client, seed_quizzes, fake_cla
     assert any("four answers A, B, C, D" in str(c["messages"][0]["content"]) for c in fake_claude.messages.create_calls)
 
 
-def test_grammar_levels_4_and_5_in_both_languages(client, seed_quizzes) -> None:
+def test_grammar_levels_4_to_6_in_both_languages(client, seed_quizzes) -> None:
     headers = _token(client, "grammar45@example.com")
-    for level, count, first in ((4, 76, "四01"), (5, 71, "五01")):
+    for level, count, first in ((4, 76, "四01"), (5, 71, "五01"), (6, 67, "六01")):
         en = client.get(f"/v1/grammar?level={level}", headers={**headers, "X-Language": "en"}).json()["points"]
         fr = client.get(f"/v1/grammar?level={level}", headers={**headers, "X-Language": "fr"}).json()["points"]
         assert len(en) == len(fr) == count and en[0]["code"] == first

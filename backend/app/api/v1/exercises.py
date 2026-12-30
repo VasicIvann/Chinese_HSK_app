@@ -30,7 +30,7 @@ log = logging.getLogger(__name__)
 router = APIRouter(tags=["exercises"])
 
 Section = Literal["listening", "reading", "writing"]
-Level = Literal[1, 2, 3, 4, 5]
+Level = Literal[1, 2, 3, 4, 5, 6]
 Version = Literal["2.0", "3.0"]
 
 
@@ -97,7 +97,7 @@ def _llm_ready() -> None:
 @router.get("/exercises/catalog", summary="Parts of the paper (user's HSK version) with availability and scores.")
 def get_catalog(
     section: Section = Query(...),
-    level: int = Query(..., ge=1, le=5),
+    level: int = Query(..., ge=1, le=6),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
@@ -116,7 +116,7 @@ def get_catalog(
 
 @router.get("/exercises/dictation", summary="A series of sentences to write down from the recording.")
 def get_dictation(
-    level: int = Query(..., ge=1, le=5),
+    level: int = Query(..., ge=1, le=6),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
@@ -127,7 +127,7 @@ def get_dictation(
 @router.get("/exercises/set", summary="A practice set for one part (or part=all for the whole section).")
 def get_set(
     section: Section = Query(...),
-    level: int = Query(..., ge=1, le=5),
+    level: int = Query(..., ge=1, le=6),
     part: str = Query(..., max_length=8),
     version: Version | None = Query(None),
     words: Literal["seen", "weak", "structures"] = Query(
@@ -348,7 +348,7 @@ def post_check_structure(
 
 @router.get("/grammar", summary="Official grammar points of a level, with explanations and the user's progress.")
 def get_grammar(
-    level: int = Query(..., ge=1, le=5),
+    level: int = Query(..., ge=1, le=6),
     version: Version | None = Query(None),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),

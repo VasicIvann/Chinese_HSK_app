@@ -1,0 +1,402 @@
+# HSK 6 grammar points (official numbers 381-402), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+381:
+  title: "Nombre + adjectif + classificateur : 一大碗"
+  title_en: "Number + adjective + measure word: 一大碗"
+  explanation: |-
+    Un adjectif court (大、小、长、厚、整、满) peut se glisser entre le nombre et le classificateur pour insister sur la quantité : 一大碗面、三大箱书、一整天.
+  explanation_en: |-
+    A short adjective (大、小、长、厚、整、满) can slip in between the number and the measure word to stress the amount: 一大碗面、三大箱书、一整天.
+  pattern: "nombre + 大 / 小 / 厚 / 整… + classificateur + nom"
+  pattern_en: "number + 大 / 小 / 厚 / 整… + measure word + noun"
+  examples:
+    - ["他一口气吃了两大碗米饭。", "Il a mangé d'une traite deux grands bols de riz.", "He ate two big bowls of rice in one go."]
+    - ["桌子上放着一厚本词典。", "Un gros dictionnaire est posé sur la table.", "There is a thick dictionary on the table."]
+  quiz:
+    - q: 奶奶给我寄来了（　）苹果。
+      options: ["一大箱", "大一箱", "一箱大"]
+      why: L'adjectif se place entre le nombre et le classificateur → 一大箱.
+      why_en: The adjective goes between the number and the measure word → 一大箱.
+
+382:
+  title: "或A或B : soit A soit B"
+  title_en: "或A或B: either A or B"
+  explanation: |-
+    Deux mots d'une syllabe, souvent contraires, forment une expression de quatre caractères : 或多或少 (plus ou moins), 或早或晚 (tôt ou tard), 或大或小.
+  explanation_en: |-
+    Two one-syllable words, often opposites, make a four-character phrase: 或多或少 (more or less), 或早或晚 (sooner or later), 或大或小.
+  pattern: "或 + A + 或 + B"
+  pattern_en: "或 + A + 或 + B"
+  examples:
+    - ["每个人或多或少都会有压力。", "Tout le monde a plus ou moins de stress.", "Everyone has more or less pressure."]
+    - ["周末人们或坐或站，在公园里听音乐。", "Le week-end, assis ou debout, les gens écoutent de la musique au parc.", "At weekends, sitting or standing, people listen to music in the park."]
+  quiz:
+    - q: 学过汉语的人，对中国文化（　）有些了解。
+      options: ["或多或少", "无多无少", "多来少去"]
+      why: Plus ou moins → 或多或少.
+      why_en: More or less → 或多或少.
+
+383:
+  title: "无A无B : sans A ni B"
+  title_en: "无A无B: without A or B"
+  explanation: |-
+    无 = 没有, à l'écrit. Deux mots proches renforcent la négation : 无边无际 (sans limites), 无忧无虑 (sans souci), 无影无踪 (sans laisser de trace), 无声无息 (sans bruit).
+  explanation_en: |-
+    无 = 没有, in writing. Two close words strengthen the negation: 无边无际 (boundless), 无忧无虑 (carefree), 无影无踪 (without a trace), 无声无息 (silently).
+  pattern: "无 + A + 无 + B"
+  pattern_en: "无 + A + 无 + B"
+  examples:
+    - ["孩子们过着无忧无虑的生活。", "Les enfants mènent une vie sans souci.", "The children lead a carefree life."]
+    - ["我们面前是无边无际的大海。", "Devant nous s'étend une mer sans limites.", "Before us lies the boundless sea."]
+  quiz:
+    - q: 小偷跑得（　），谁也找不到他。
+      options: ["无影无踪", "无边无际", "无忧无虑"]
+      why: Disparu sans laisser de trace → 无影无踪.
+      why_en: Gone without a trace → 无影无踪.
+
+384:
+  title: "A这A那 : ceci, cela, tout et n'importe quoi"
+  title_en: "A这A那: this and that"
+  explanation: |-
+    Un même verbe répété devant 这 et 那 : l'action touche toutes sortes de choses, souvent avec un ton de reproche : 问这问那、买这买那、怕这怕那.
+  explanation_en: |-
+    The same verb is repeated before 这 and 那: the action bears on all sorts of things, often with reproach: 问这问那、买这买那、怕这怕那.
+  pattern: "verbe + 这 + verbe + 那"
+  pattern_en: "verb + 这 + verb + 那"
+  examples:
+    - ["孩子对什么都好奇，总是问这问那。", "L'enfant est curieux de tout, il pose toujours mille questions.", "The child is curious about everything and is always asking about this and that."]
+    - ["别老是怕这怕那，试一试吧。", "Arrête d'avoir peur de tout, essaie.", "Stop being afraid of everything; give it a try."]
+  quiz:
+    - q: 她一进商店就（　），花了不少钱。
+      options: ["买这买那", "这买那买", "买来那买"]
+      why: Le verbe se répète devant 这 puis devant 那.
+      why_en: The verb is repeated before 这, then before 那.
+
+385:
+  title: "左A右B : encore et encore"
+  title_en: "左A右B: over and over"
+  explanation: |-
+    左 et 右 devant deux verbes proches (ou le même) : l'action se répète de tous côtés : 左思右想 (retourner la question dans tous les sens), 左等右等 (attendre encore et encore), 左看右看.
+  explanation_en: |-
+    左 and 右 before two similar verbs (or the same one): the action is repeated on all sides: 左思右想 (turn it over in one's mind), 左等右等 (wait and wait), 左看右看.
+  pattern: "左 + verbe + 右 + verbe"
+  pattern_en: "左 + verb + 右 + verb"
+  examples:
+    - ["我左等右等，他还是没来。", "J'ai attendu, attendu, il n'est toujours pas venu.", "I waited and waited, but he still didn't come."]
+    - ["他左思右想，最后决定留下来。", "Après mûre réflexion, il a finalement décidé de rester.", "After thinking it over and over, he finally decided to stay."]
+  quiz:
+    - q: 她在镜子前（　），还是不满意。
+      options: ["左看右看", "左右看看", "看左看右边"]
+      why: 左 + verbe + 右 + verbe → 左看右看.
+      why_en: 左 + verb + 右 + verb → 左看右看.
+
+386:
+  title: "不怎么 : pas tellement"
+  title_en: "不怎么: not very"
+  explanation: |-
+    不怎么 + adjectif ou verbe = pas tellement, pas vraiment : 不怎么好、不怎么喜欢. C'est une négation douce.
+  explanation_en: |-
+    不怎么 + adjective or verb = not very, not really: 不怎么好、不怎么喜欢. It is a soft negation.
+  pattern: "不怎么 + adjectif / verbe"
+  pattern_en: "不怎么 + adjective / verb"
+  examples:
+    - ["我不怎么喜欢吃甜的。", "Je n'aime pas tellement le sucré.", "I don't really like sweet food."]
+    - ["今天不怎么冷，不用穿大衣。", "Il ne fait pas si froid aujourd'hui, pas besoin de manteau.", "It isn't very cold today; you don't need a coat."]
+  quiz:
+    - q: 他平时（　）说话，但是很热心。
+      options: ["不怎么", "不怎么样", "怎么也"]
+      why: Devant un verbe, « pas tellement » → 不怎么.
+      why_en: Before a verb, "not much" → 不怎么.
+
+387:
+  title: "不怎么样 : pas terrible"
+  title_en: "不怎么样: not up to much"
+  explanation: |-
+    不怎么样 s'emploie seul, comme prédicat : « pas terrible, médiocre » : 这部电影不怎么样. Rien ne le suit, à la différence de 不怎么.
+  explanation_en: |-
+    不怎么样 stands alone as the predicate: "not up to much, mediocre": 这部电影不怎么样. Nothing follows it, unlike 不怎么.
+  pattern: "sujet + 不怎么样"
+  pattern_en: "subject + 不怎么样"
+  examples:
+    - ["这家饭馆的菜不怎么样。", "La cuisine de ce restaurant n'est pas terrible.", "The food at this restaurant isn't up to much."]
+    - ["他的字写得不怎么样，可是文章很好。", "Son écriture n'est pas terrible, mais son texte est bon.", "His handwriting isn't great, but the essay is good."]
+  quiz:
+    - q: 这件衣服的质量（　），别买了。
+      options: ["不怎么样", "不怎么", "没怎么"]
+      why: Seul en fin de phrase → 不怎么样.
+      why_en: Alone at the end of the clause → 不怎么样.
+
+388:
+  title: "好（不）容易 : avec beaucoup de mal"
+  title_en: "好（不）容易: with great difficulty"
+  explanation: |-
+    好容易 et 好不容易 ont le même sens : « à grand-peine, enfin ». Ils se placent devant le verbe, souvent suivis de 才.
+  explanation_en: |-
+    好容易 and 好不容易 mean the same thing: "with great difficulty, at last". They go before the verb, often followed by 才.
+  pattern: "好（不）容易 + (才) + verbe"
+  pattern_en: "好（不）容易 + (才) + verb"
+  examples:
+    - ["我好不容易才买到这两张票。", "J'ai eu un mal fou à obtenir ces deux billets.", "I had a hard time getting these two tickets."]
+    - ["孩子好容易睡着了，你小声点儿。", "Le petit s'est enfin endormi, parle moins fort.", "The child has finally fallen asleep; keep your voice down."]
+  quiz:
+    - q: 路上堵车，他（　）才赶到机场。
+      options: ["好不容易", "很容易", "不怎么"]
+      why: Avec beaucoup de mal, suivi de 才 → 好不容易.
+      why_en: With great difficulty, followed by 才 → 好不容易.
+
+389:
+  title: "那倒（也）是 : c'est vrai"
+  title_en: "那倒（也）是: that's true"
+  explanation: |-
+    Réponse orale : on reconnaît que l'autre a raison, parfois après avoir hésité : « c'est vrai, tu n'as pas tort ».
+  explanation_en: |-
+    A spoken reply: one admits the other person is right, sometimes after hesitating: "that's true, you have a point".
+  pattern: "A : …… — B : 那倒（也）是，……"
+  pattern_en: "A: …… — B: 那倒（也）是，……"
+  examples:
+    - ["——坐地铁比开车快多了。——那倒也是。", "— Le métro est bien plus rapide que la voiture. — C'est vrai.", "— The metro is much faster than driving. — That's true."]
+    - ["——他还小，不懂事。——那倒是，慢慢来吧。", "— Il est encore petit, il ne comprend pas. — C'est vrai, allons-y doucement.", "— He's still little and doesn't understand. — True, let's take it slowly."]
+  quiz:
+    - q: ——在家做饭又便宜又健康。——（　），那今晚就在家吃吧。
+      options: ["那倒是", "那可不行", "那怎么办"]
+      why: On donne raison à l'autre → 那倒是.
+      why_en: Admitting the other is right → 那倒是.
+
+390:
+  title: "（这）就是说 : c'est-à-dire"
+  title_en: "（这）就是说: that is to say"
+  explanation: |-
+    就是说 ou 这就是说 reprend ce qui précède pour l'expliquer ou en tirer la conclusion : « autrement dit ».
+  explanation_en: |-
+    就是说 or 这就是说 takes up what comes before to explain it or draw the conclusion: "in other words".
+  pattern: "……，（这）就是说，……"
+  pattern_en: "……，（这）就是说，……"
+  examples:
+    - ["票都卖完了，就是说，我们今天看不成了。", "Tous les billets sont vendus, autrement dit on ne verra pas le spectacle aujourd'hui.", "The tickets are all sold out; in other words, we won't be able to see it today."]
+    - ["他没有回答，这就是说他不同意。", "Il n'a pas répondu, ce qui veut dire qu'il n'est pas d'accord.", "He didn't answer, which means he doesn't agree."]
+  quiz:
+    - q: 他明天一早就走，（　），今晚是最后的机会。
+      options: ["就是说", "不料", "至于"]
+      why: On tire la conclusion de ce qui précède → 就是说.
+      why_en: Drawing the conclusion from what comes before → 就是说.
+
+391:
+  title: "算了 : laisse tomber"
+  title_en: "算了: forget it"
+  explanation: |-
+    算了 seul = « tant pis, laisse tomber ». En fin de phrase, il propose une solution sans enthousiasme : 我们走吧，不等他算了.
+  explanation_en: |-
+    算了 alone = "forget it, never mind". At the end of a sentence it suggests a solution without enthusiasm: 我们走吧，不等他算了.
+  pattern: "算了，…… · ……算了"
+  pattern_en: "算了，…… · ……算了"
+  examples:
+    - ["算了，别跟他生气了。", "Laisse tomber, ne te fâche pas contre lui.", "Forget it; don't be angry with him."]
+    - ["雨这么大，今天别去算了。", "Il pleut tellement, autant ne pas y aller aujourd'hui.", "It's raining so hard; we may as well not go today."]
+  quiz:
+    - q: （　），他不想说，你就别问了。
+      options: ["算了", "罢了", "得很"]
+      why: En tête de phrase, « laisse tomber » → 算了.
+      why_en: At the head of the sentence, "let it go" → 算了.
+
+392:
+  title: "A一 + clas., B一 + clas. : un peu partout, dans le désordre"
+  title_en: "A一 + MW, B一 + MW: here and there, bit by bit"
+  explanation: |-
+    Deux mots opposés ou voisins répètent 一 + le même classificateur : l'action se fait par petits bouts, sans ordre ou sans arrêt : 你一句，我一句 (chacun y va de son mot)、深一脚，浅一脚 (en trébuchant).
+  explanation_en: |-
+    Two opposite or matching words repeat 一 + the same measure word: things happen bit by bit, in no order or without a break: 你一句，我一句 (everyone chips in)、深一脚，浅一脚 (stumbling along).
+  pattern: "A 一 + clas.，B 一 + clas."
+  pattern_en: "A 一 + MW，B 一 + MW"
+  examples:
+    - ["大家你一句，我一句，讨论得很热闹。", "Chacun y allait de son mot, la discussion était animée.", "Everyone chipped in and the discussion was lively."]
+    - ["天很黑，我们深一脚，浅一脚地往前走。", "Dans la nuit noire, nous avancions en trébuchant.", "It was very dark and we stumbled forward."]
+  quiz:
+    - q: 孩子们（　），把水果都吃光了。
+      options: ["你一口，我一口", "你一口我", "一你口，一我口"]
+      why: 你 + 一口，我 + 一口 → chacun sa bouchée.
+      why_en: 你 + 一口，我 + 一口 → a bite each, in turn.
+
+393:
+  title: "东一A，西一A : par-ci, par-là"
+  title_en: "东一A，西一A: here, there and everywhere"
+  explanation: |-
+    东 et 西 avec 一 + classificateur : des choses ou des actions dispersées, sans ordre : 东一句，西一句 (parler à bâtons rompus)、东一件，西一件.
+  explanation_en: |-
+    东 and 西 with 一 + a measure word: things or actions scattered about in no order: 东一句，西一句 (talking at random)、东一件，西一件.
+  pattern: "东一 + clas.，西一 + clas."
+  pattern_en: "东一 + MW，西一 + MW"
+  examples:
+    - ["他东一句，西一句，不知道想说什么。", "Il parle à tort et à travers, on ne sait pas où il veut en venir.", "He talks at random; you can't tell what he's trying to say."]
+    - ["衣服东一件，西一件，房间乱极了。", "Des vêtements traînent partout, la chambre est dans un désordre complet.", "There are clothes here, there and everywhere; the room is a complete mess."]
+  quiz:
+    - q: 地上的书（　），你快收拾一下吧。
+      options: ["东一本，西一本", "东西一本", "一东本，一西本"]
+      why: Dispersés partout → 东一本，西一本.
+      why_en: Scattered everywhere → 东一本，西一本.
+
+394:
+  title: "为了……而…… : dans le but de"
+  title_en: "为了……而……: for the sake of"
+  explanation: |-
+    为了 introduit le but, 而 relie ce but à l'action : 为了健康而运动. 而 rend la phrase plus soutenue.
+  explanation_en: |-
+    为了 introduces the aim and 而 links it to the action: 为了健康而运动. 而 makes the sentence more formal.
+  pattern: "为了 + but + 而 + verbe"
+  pattern_en: "为了 + aim + 而 + verb"
+  examples:
+    - ["他为了实现梦想而努力学习。", "Il étudie dur pour réaliser son rêve.", "He studies hard to make his dream come true."]
+    - ["不要为了一点儿小事而生气。", "Ne te fâche pas pour si peu.", "Don't get angry over such a small thing."]
+  quiz:
+    - q: 人不能只为了赚钱（　）工作。
+      options: ["而", "所", "便"]
+      why: Relie le but à l'action → 为了……而…….
+      why_en: Links the aim to the action → 为了……而…….
+
+395:
+  title: "Objet de lieu, objet de résultat : 去上海、写信"
+  title_en: "Place object, result object: 去上海、写信"
+  explanation: |-
+    L'objet ne subit pas toujours l'action. Il peut être le lieu où elle se passe (去上海、住宾馆、吃食堂 = manger à la cantine) ou ce qu'elle produit (写信、盖房子、包饺子).
+  explanation_en: |-
+    The object doesn't always undergo the action. It can be the place where it happens (去上海、住宾馆、吃食堂 = eat at the canteen) or what it produces (写信、盖房子、包饺子).
+  pattern: "verbe + lieu · verbe + résultat"
+  pattern_en: "verb + place · verb + result"
+  examples:
+    - ["我中午一般吃食堂。", "Le midi, je mange en général à la cantine.", "I usually eat at the canteen at lunchtime."]
+    - ["爷爷在村里盖了一座新房子。", "Mon grand-père a construit une nouvelle maison au village.", "My grandfather built a new house in the village."]
+  quiz:
+    - q: 出差的时候，公司让我们（　）。
+      options: ["住宾馆", "宾馆住", "住了在宾馆"]
+      why: Le lieu suit directement le verbe → 住宾馆.
+      why_en: The place directly follows the verb → 住宾馆.
+
+396:
+  title: "下来、下去、起来、过来 : l'état (sens figuré)"
+  title_en: "下来、下去、起来、过来: state (figurative)"
+  explanation: |-
+    Après un verbe ou un adjectif : 下来 = un état s'installe, vers le calme (安静下来) · 下去 = il continue (坚持下去) · 起来 = il commence et grandit (热闹起来) · 过来 = retour à l'état normal (醒过来).
+  explanation_en: |-
+    After a verb or an adjective: 下来 = a state settles, towards calm (安静下来) · 下去 = it goes on (坚持下去) · 起来 = it begins and grows (热闹起来) · 过来 = back to the normal state (醒过来).
+  pattern: "verbe / adjectif + 下来 / 下去 / 起来 / 过来"
+  pattern_en: "verb / adjective + 下来 / 下去 / 起来 / 过来"
+  examples:
+    - ["老师一进来，教室里就安静下来了。", "Dès l'entrée du professeur, le calme s'est fait dans la classe.", "As soon as the teacher came in, the classroom went quiet."]
+    - ["虽然很难，我们也要坚持下去。", "Même si c'est difficile, nous devons tenir bon.", "Even though it's hard, we must keep going."]
+  quiz:
+    - q: 春天到了，天气慢慢暖和（　）了。
+      options: ["起来", "下去", "过来"]
+      why: Un état qui commence et grandit → 起来.
+      why_en: A state that begins and grows → 起来.
+    - q: 他昏了几分钟，终于醒（　）了。
+      options: ["过来", "下来", "下去"]
+      why: Retour à l'état normal → 醒过来.
+      why_en: Back to the normal state → 醒过来.
+
+397:
+  title: "把 qui exprime l'effet produit"
+  title_en: "把 for the effect produced"
+  explanation: |-
+    Le sujet peut être une chose ou un événement qui cause un état : 这件事把他急坏了 (cette affaire l'a rendu fou d'inquiétude). Le nom après 把 est celui qui ressent ou agit : 把孩子累得睡着了.
+  explanation_en: |-
+    The subject can be a thing or an event that causes a state: 这件事把他急坏了 (this business worried him sick). The noun after 把 is the one who feels or acts: 把孩子累得睡着了.
+  pattern: "cause + 把 + personne + verbe / adjectif + complément"
+  pattern_en: "cause + 把 + person + verb / adjective + complement"
+  examples:
+    - ["这个好消息把大家高兴坏了。", "Cette bonne nouvelle a comblé tout le monde de joie.", "This good news made everyone overjoyed."]
+    - ["一下午的会把我累得说不出话来。", "Un après-midi de réunion m'a épuisé au point de ne plus pouvoir parler.", "An afternoon of meetings left me too tired to speak."]
+  quiz:
+    - q: 他突然大叫一声，（　）。
+      options: ["把我吓了一跳", "我把吓了一跳", "吓了把我一跳"]
+      why: 把 + personne + verbe + complément.
+      why_en: 把 + person + verb + complement.
+
+398:
+  title: "被 / 叫 / 让……给 + verbe : passif renforcé"
+  title_en: "被 / 叫 / 让……给 + verb: reinforced passive"
+  explanation: |-
+    À l'oral, on ajoute 给 devant le verbe d'une phrase passive : 手机让他给弄丢了. 给 ne change pas le sens ; il renforce le résultat.
+  explanation_en: |-
+    In speech, 给 is added before the verb of a passive sentence: 手机让他给弄丢了. 给 does not change the meaning; it stresses the result.
+  pattern: "sujet + 被 / 叫 / 让 + agent + 给 + verbe + complément"
+  pattern_en: "subject + 被 / 叫 / 让 + agent + 给 + verb + complement"
+  examples:
+    - ["我的自行车让弟弟给骑走了。", "Mon petit frère est parti avec mon vélo.", "My little brother has ridden off on my bike."]
+    - ["杯子叫小猫给打碎了。", "Le chaton a cassé le verre.", "The kitten has broken the glass."]
+  quiz:
+    - q: 蛋糕被孩子们（　）吃光了。
+      options: ["给", "把", "让"]
+      why: Devant le verbe d'une phrase passive, à l'oral → 给.
+      why_en: Before the verb of a passive sentence, in speech → 给.
+
+399:
+  title: "时而……，时而…… : tantôt… tantôt…"
+  title_en: "时而……，时而……: now… now…"
+  explanation: |-
+    Deux états ou deux actions qui alternent sans règle, dans la langue écrite : 时而下雨，时而出太阳. À l'oral : 一会儿……一会儿…….
+  explanation_en: |-
+    Two states or actions that alternate irregularly, in written Chinese: 时而下雨，时而出太阳. In speech: 一会儿……一会儿…….
+  pattern: "时而 + A，时而 + B"
+  pattern_en: "时而 + A，时而 + B"
+  examples:
+    - ["音乐时而快，时而慢，非常动听。", "La musique, tantôt rapide, tantôt lente, est très belle.", "The music, now fast, now slow, is lovely to listen to."]
+    - ["他时而看看窗外，时而低头写字。", "Tantôt il regarde par la fenêtre, tantôt il baisse la tête pour écrire.", "Now he looks out of the window, now he lowers his head to write."]
+  quiz:
+    - q: 山里的天气时而晴，（　）阴。
+      options: ["时而", "一时", "要么"]
+      why: Alternance → 时而……，时而…….
+      why_en: Alternation → 时而……，时而…….
+
+400:
+  title: "一时……一时…… : un moment… un moment…"
+  title_en: "一时……一时……: one moment… the next…"
+  explanation: |-
+    Comme 时而……时而……, pour deux états contraires qui se succèdent vite, souvent instables : 一时冷一时热.
+  explanation_en: |-
+    Like 时而……时而……, for two opposite states that quickly follow each other, often unstable: 一时冷一时热.
+  pattern: "一时 + A，一时 + B"
+  pattern_en: "一时 + A，一时 + B"
+  examples:
+    - ["最近天气一时冷，一时热，很容易感冒。", "En ce moment, il fait froid puis chaud, on s'enrhume facilement.", "Lately it's cold one moment and hot the next, so it's easy to catch a cold."]
+    - ["他一时说去，一时说不去，真让人着急。", "Un moment il dit qu'il y va, l'autre non, c'est agaçant.", "One moment he says he's going, the next he isn't; it's maddening."]
+  quiz:
+    - q: 病人的情况一时好，（　）坏，医生很担心。
+      options: ["一时", "一同", "一齐"]
+      why: Le même mot se répète devant les deux états → 一时……一时…….
+      why_en: The same word is repeated before both states → 一时……一时…….
+
+401:
+  title: "……便…… : à peine… que (suite d'actions)"
+  title_en: "……便……: then, right after"
+  explanation: |-
+    Dans la seconde proposition, 便 marque que l'action suit aussitôt la première : 他放下电话，便跑了出去. C'est la forme écrite de 就 ; on trouve aussi 一……便…….
+  explanation_en: |-
+    In the second clause, 便 shows that the action follows the first at once: 他放下电话，便跑了出去. It is the written form of 就; 一……便…… is also found.
+  pattern: "proposition 1，(sujet) + 便 + verbe"
+  pattern_en: "clause 1，(subject) + 便 + verb"
+  examples:
+    - ["他吃完晚饭，便回房间看书去了。", "Le dîner fini, il est allé lire dans sa chambre.", "Having finished dinner, he went to his room to read."]
+    - ["火车一停，乘客们便纷纷下车。", "Le train arrêté, les voyageurs sont descendus les uns après les autres.", "As soon as the train stopped, the passengers got off one after another."]
+  quiz:
+    - q: 她一看完信，（　）哭了起来。
+      options: ["便", "却", "可"]
+      why: L'action suit aussitôt → 一……便…….
+      why_en: The action follows at once → 一……便…….
+
+402:
+  title: "不但不 / 不但没有……，反而…… : non seulement pas… mais au contraire"
+  title_en: "不但不 / 不但没有……，反而……: not only not… but on the contrary"
+  explanation: |-
+    Le résultat est l'inverse de ce qu'on attendait : 不但没有好，反而更坏了. La première partie nie ce qu'on attend, 反而 introduit le contraire.
+  explanation_en: |-
+    The result is the opposite of what was expected: 不但没有好，反而更坏了. The first part denies the expected result and 反而 introduces the opposite.
+  pattern: "不但不 / 不但没有 + A，反而 + B"
+  pattern_en: "不但不 / 不但没有 + A，反而 + B"
+  examples:
+    - ["吃了药，他的病不但没有好，反而更严重了。", "Avec le médicament, sa maladie n'a pas guéri, elle s'est même aggravée.", "After taking the medicine, he didn't get better; on the contrary, he got worse."]
+    - ["老师不但不批评他，反而表扬了他。", "Loin de le critiquer, le professeur l'a félicité.", "Far from criticizing him, the teacher praised him."]
+  quiz:
+    - q: 雨不但没有停，（　）越下越大。
+      options: ["反而", "而且", "因此"]
+      why: Le contraire de ce qu'on attendait → 反而.
+      why_en: The opposite of what was expected → 反而.

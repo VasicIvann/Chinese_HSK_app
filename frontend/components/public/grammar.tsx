@@ -12,7 +12,7 @@ export const GRAMMAR = {
     hub: "HSK grammar",
     hubTitle: "HSK grammar, point by point",
     hubDescription:
-      "Every grammar point of the new HSK 3.0 syllabus, levels 1 to 5: a clear explanation, the pattern, example sentences with pinyin and a question to check.",
+      "Every grammar point of the new HSK 3.0 syllabus, levels 1 to 6: a clear explanation, the pattern, example sentences with pinyin and a question to check.",
     hubIntro:
       "The official syllabus of the new HSK lists the grammar of each level. All of it is here, explained in plain English, with the pattern, examples and a question to check you have it.",
     level: (n: number) => `HSK ${n}`,
@@ -44,7 +44,7 @@ export const GRAMMAR = {
     hub: "Grammaire HSK",
     hubTitle: "La grammaire du HSK, point par point",
     hubDescription:
-      "Tous les points de grammaire du nouveau programme HSK 3.0, niveaux 1 à 5 : une explication claire, la structure, des phrases d'exemple avec pinyin et une question pour vérifier.",
+      "Tous les points de grammaire du nouveau programme HSK 3.0, niveaux 1 à 6 : une explication claire, la structure, des phrases d'exemple avec pinyin et une question pour vérifier.",
     hubIntro:
       "Le programme officiel du nouveau HSK liste la grammaire de chaque niveau. Elle est ici en entier, expliquée simplement en français, avec la structure, des exemples et une question pour vérifier.",
     level: (n: number) => `HSK ${n}`,

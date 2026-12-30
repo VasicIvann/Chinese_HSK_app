@@ -7,7 +7,7 @@ The levels offered by each section are set in one place: `frontend/lib/levels.ts
 - [x] A. Words. 1,800 official words, French and English written by hand: `backend/data/hsk3/src/hsk6_*.txt` →
   `scripts/build_vocabulary_6.py` → `hsk6.csv` → migration `0025_hsk6_vocabulary`. Used by the quiz, tones, speaking,
   handwriting (259 more stroke files), exam goal, settings, welcome steps, public lists. 1,098 more native recordings.
-- [ ] B. Grammar: the 67 official points of level 6 (GF 0025-2021, No. 358 and up).
+- [x] B. Grammar: the 67 official points of level 6 (GF 0025-2021, No. 358 to 424), in `backend/data/grammar/src/l6_*.yaml`.
 - [ ] C. Papers (listening, reading, writing), writing structures, measure words, free-writing topics.
 
 How levels 4 and 5 were written (sources, item types, build scripts): `docs/HSK45_PROGRESS.md`.

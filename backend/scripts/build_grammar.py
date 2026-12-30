@@ -2,8 +2,8 @@
 
     python scripts/build_grammar.py [--check]
 
-- data/grammar/official.csv: the official list (语法等级大纲, levels 1-5: 48 + 81 + 81
-  + 76 + 71 points), from 《国际中文教育中文水平等级标准》 as transcribed by
+- data/grammar/official.csv: the official list (语法等级大纲, levels 1-6: 48 + 81 + 81
+  + 76 + 71 + 67 points), from 《国际中文教育中文水平等级标准》 as transcribed by
   github.com/shawkynasr/HSK-official-Query-System (MIT).
 - data/grammar/src/l*.yaml: for each official number, the French title,
   explanation, pattern, examples and quiz written for this app.
@@ -22,7 +22,7 @@ import yaml
 
 BACKEND = Path(__file__).resolve().parents[1]
 GRAMMAR = BACKEND / "data" / "grammar"
-LEVEL_CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五"}
+LEVEL_CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六"}
 EN_FILE = GRAMMAR.parent / "i18n" / "en" / "grammar.json"
 
 
@@ -34,7 +34,7 @@ def build(check_only: bool) -> int:
     for path in sorted((GRAMMAR / "src").glob("l*.yaml")):
         content.update({int(k): v for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()})
 
-    # Levels 4-5 sources give the English next to the French: title + title_en, explanation +
+    # Levels 4-6 sources give the English next to the French: title + title_en, explanation +
     # explanation_en, pattern + pattern_en, examples [zh, fr, en], quiz q_en / why_en.
     english: dict[str, str] = {}
 

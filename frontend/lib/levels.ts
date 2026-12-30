@@ -6,7 +6,7 @@ import type { HskLevel, HskVersion } from "@/lib/api/types";
 
 export type LevelTopic = "words" | "grammar" | "papers" | "classifiers" | "expression";
 
-const NEW_FORMAT: Record<LevelTopic, HskLevel> = { words: 6, grammar: 5, papers: 5, classifiers: 5, expression: 5 };
+const NEW_FORMAT: Record<LevelTopic, HskLevel> = { words: 6, grammar: 6, papers: 5, classifiers: 5, expression: 5 };
 
 export function topLevel(version: HskVersion, topic: LevelTopic = "words"): HskLevel {
   return version === "2.0" ? 5 : NEW_FORMAT[topic];

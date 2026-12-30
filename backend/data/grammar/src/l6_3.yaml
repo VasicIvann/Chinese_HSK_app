@@ -1,0 +1,398 @@
+# HSK 6 grammar points (official numbers 403-424), explained in French and English.
+# In each quiz question the right answer is written FIRST: the build shuffles the options.
+
+403:
+  title: "不是……，还（是）…… : si ce n'est pas déjà…"
+  title_en: "不是……，还（是）……: isn't it so that… and moreover"
+  explanation: |-
+    不是 rappelle un fait connu (question rhétorique), 还 ajoute un élément plus fort : 你不是会英语吗？还会法语呢！ Le second fait renforce le premier.
+  explanation_en: |-
+    不是 recalls a known fact (a rhetorical question) and 还 adds something stronger: 你不是会英语吗？还会法语呢! The second fact reinforces the first.
+  pattern: "不是 + fait connu (+ 吗)，还 + fait plus fort"
+  pattern_en: "不是 + known fact (+ 吗)，还 + stronger fact"
+  examples:
+    - ["他不是答应过你吗，还写了保证书呢。", "Ne te l'avait-il pas promis ? Il s'y était même engagé par écrit.", "Didn't he promise you? He even put it in writing."]
+    - ["你不是去过那儿吗？还住了一个月呢。", "Tu y es déjà allé, non ? Tu y as même passé un mois.", "Haven't you been there? You even stayed a month."]
+  quiz:
+    - q: 你不是学过钢琴吗？（　）得过奖呢！
+      options: ["还", "才", "便"]
+      why: On ajoute un fait plus fort → 不是……，还…….
+      why_en: Adding a stronger fact → 不是……，还…….
+
+404:
+  title: "连……都 / 也……，……更…… : même… alors à plus forte raison"
+  title_en: "连……都 / 也……，……更……: even… let alone"
+  explanation: |-
+    On part du cas extrême avec 连……都 / 也, puis 更 en tire la conséquence évidente : 连老师都不会，我更不会了.
+  explanation_en: |-
+    It starts from the extreme case with 连……都 / 也, then 更 draws the obvious consequence: 连老师都不会，我更不会了.
+  pattern: "连 + cas extrême + 都 / 也 ……，X 更 ……"
+  pattern_en: "连 + extreme case + 都 / 也 ……，X 更 ……"
+  examples:
+    - ["连大人都搬不动，孩子更搬不动了。", "Même un adulte n'arrive pas à le porter, alors un enfant encore moins.", "Even an adult can't lift it, let alone a child."]
+    - ["他连短文都看不懂，长篇小说更看不懂。", "Il ne comprend même pas un texte court, un long roman encore moins.", "He can't even understand a short text, let alone a long novel."]
+  quiz:
+    - q: 连周末他都要加班，平时（　）没时间了。
+      options: ["更", "便", "却"]
+      why: À plus forte raison → 更.
+      why_en: All the more so → 更.
+
+405:
+  title: "要么……，要么…… : soit… soit…"
+  title_en: "要么……，要么……: either… or…"
+  explanation: |-
+    Il faut choisir entre deux solutions (ou plus) : 要么你去，要么我去. À l'oral, plus tranché que 或者.
+  explanation_en: |-
+    One must choose between two (or more) options: 要么你去，要么我去. Spoken, and more clear-cut than 或者.
+  pattern: "要么 + A，要么 + B"
+  pattern_en: "要么 + A，要么 + B"
+  examples:
+    - ["要么今天去，要么明天去，你决定吧。", "Soit aujourd'hui, soit demain, décide.", "Either today or tomorrow; you decide."]
+    - ["周末他要么睡觉，要么打游戏。", "Le week-end, soit il dort, soit il joue aux jeux vidéo.", "At weekends he either sleeps or plays video games."]
+  quiz:
+    - q: 你要么坐飞机，（　）坐高铁，开车太累了。
+      options: ["要么", "不然", "便"]
+      why: Deux choix possibles → 要么……，要么…….
+      why_en: Two possible choices → 要么……，要么…….
+
+406:
+  title: "虽……，但 / 可 / 却 / 也…… : bien que (écrit)"
+  title_en: "虽……，但 / 可 / 却 / 也……: although (formal)"
+  explanation: |-
+    虽 = 虽然, plus écrit. Il se place après le sujet, jamais avant : 他虽年轻，但很有经验.
+  explanation_en: |-
+    虽 = 虽然, more formal. It goes after the subject, never before: 他虽年轻，但很有经验.
+  pattern: "sujet + 虽 + A，但 / 可 / 却 / 也 + B"
+  pattern_en: "subject + 虽 + A，但 / 可 / 却 / 也 + B"
+  examples:
+    - ["房子虽小，却很温暖。", "La maison est petite, mais chaleureuse.", "The house is small, but it is warm and cosy."]
+    - ["他虽年轻，但工作经验很丰富。", "Il est jeune, mais il a beaucoup d'expérience.", "He is young, but he has a great deal of work experience."]
+  quiz:
+    - q: 这道菜（　）简单，但味道很好。
+      options: ["虽", "若", "凡"]
+      why: Bien que, avec 但 dans la suite → 虽……，但…….
+      why_en: Although, with 但 to follow → 虽……，但…….
+
+407:
+  title: "……，要不然 / 不然…… : sinon"
+  title_en: "……，要不然 / 不然……: otherwise"
+  explanation: |-
+    La première partie dit ce qu'il faut faire, 不然 ou 要不然 ce qui arrivera dans le cas contraire : 快走吧，不然就迟到了. Souvent suivi de 就.
+  explanation_en: |-
+    The first part says what must be done; 不然 or 要不然 says what will happen otherwise: 快走吧，不然就迟到了. Often followed by 就.
+  pattern: "conseil / fait，(要)不然 + conséquence"
+  pattern_en: "advice / fact，(要)不然 + consequence"
+  examples:
+    - ["多穿点儿衣服，不然会感冒的。", "Couvre-toi, sinon tu vas t'enrhumer.", "Put on more clothes, otherwise you'll catch a cold."]
+    - ["幸亏你提醒我，要不然我就忘了。", "Heureusement que tu me l'as rappelé, sinon j'oubliais.", "Luckily you reminded me, otherwise I would have forgotten."]
+  quiz:
+    - q: 你得早点儿出发，（　）就赶不上火车了。
+      options: ["不然", "反而", "便"]
+      why: Dans le cas contraire → 不然.
+      why_en: In the opposite case → 不然.
+
+408:
+  title: "凡是……，都…… : tous ceux qui"
+  title_en: "凡是……，都……: all those who"
+  explanation: |-
+    凡是 (ou 凡) + groupe nominal, repris par 都 : aucune exception : 凡是学生，都可以参加.
+  explanation_en: |-
+    凡是 (or 凡) + a noun phrase, taken up by 都: no exception: 凡是学生，都可以参加.
+  pattern: "凡是 + groupe nominal，都 + verbe"
+  pattern_en: "凡是 + noun phrase，都 + verb"
+  examples:
+    - ["凡是认识他的人，都说他很热情。", "Tous ceux qui le connaissent le disent chaleureux.", "Everyone who knows him says he is warm-hearted."]
+    - ["凡是他答应的事，都一定做到。", "Tout ce qu'il promet, il le tient.", "Whatever he promises, he always does."]
+  quiz:
+    - q: （　）买过这本书的人，都觉得很有用。
+      options: ["凡是", "要么", "就算"]
+      why: Tous sans exception, avec 都 → 凡是……，都…….
+      why_en: All without exception, with 都 → 凡是……，都…….
+
+409:
+  title: "就算 / 就是……也…… : même si"
+  title_en: "就算 / 就是……也……: even if"
+  explanation: |-
+    On suppose un cas extrême, le résultat ne change pas : 就算下雨，我也去. À l'oral ; à l'écrit : 即使……也…….
+  explanation_en: |-
+    One supposes an extreme case and the result stays the same: 就算下雨，我也去. Spoken; in writing: 即使……也…….
+  pattern: "就算 / 就是 + cas supposé，(sujet) + 也 ……"
+  pattern_en: "就算 / 就是 + supposed case，(subject) + 也 ……"
+  examples:
+    - ["就算你不说，我也知道。", "Même si tu ne le dis pas, je le sais.", "Even if you don't tell me, I know."]
+    - ["就是再忙，他也会给妈妈打电话。", "Même débordé, il appelle toujours sa mère.", "However busy he is, he still calls his mother."]
+  quiz:
+    - q: （　）失败了，也没关系，可以再来。
+      options: ["就算", "凡是", "既然"]
+      why: Même si, avec 也 → 就算……也…….
+      why_en: Even if, with 也 → 就算……也…….
+
+410:
+  title: "不……不…… : pas de B sans A"
+  title_en: "不……不……: no B without A"
+  explanation: |-
+    Phrase resserrée : « si on ne fait pas A, B n'arrive pas » : 不见不散 (on s'attend jusqu'à se voir), 不说不行 (il faut le dire), 不问不知道.
+  explanation_en: |-
+    A compressed sentence: "if A isn't done, B doesn't happen": 不见不散 (wait till we meet), 不说不行 (it has to be said), 不问不知道.
+  pattern: "不 + verbe 1 + 不 + verbe 2"
+  pattern_en: "不 + verb 1 + 不 + verb 2"
+  examples:
+    - ["明天早上八点，咱们不见不散！", "Demain à huit heures, on s'attend jusqu'à se voir !", "Tomorrow at eight; let's not leave till we've met!"]
+    - ["这次会议很重要，你不去不行。", "Cette réunion est importante, tu dois absolument y aller.", "This meeting is important; you have to go."]
+  quiz:
+    - q: 好，晚上七点电影院门口，（　）！
+      options: ["不见不散", "不去不行", "不打不相识"]
+      why: Formule de rendez-vous → 不见不散.
+      why_en: The set phrase for a meeting → 不见不散.
+
+411:
+  title: "Phrases à deux niveaux : phrase complexe + phrase complexe"
+  title_en: "Two-level sentences: complex sentence + complex sentence"
+  explanation: |-
+    Deux phrases complexes s'emboîtent : l'une est une partie de l'autre. 虽然他很忙，但是只要你有问题，他就会帮你 : la concession (虽然……但是) contient une condition (只要……就). Cherche d'abord le lien principal.
+  explanation_en: |-
+    Two complex sentences fit into each other: one is part of the other. 虽然他很忙，但是只要你有问题，他就会帮你: the concession (虽然……但是) contains a condition (只要……就). Look for the main link first.
+  pattern: "(connecteur 1) A，(connecteur 2) B，C"
+  pattern_en: "(connector 1) A，(connector 2) B，C"
+  examples:
+    - ["虽然他很忙，但是只要你有问题，他就会帮你。", "Il est très occupé, mais dès que tu as un problème, il t'aide.", "He is very busy, but whenever you have a problem he will help you."]
+    - ["因为下雨，路又滑，所以大家走得很慢。", "Comme il pleut et que la route glisse, tout le monde marche lentement.", "Because it's raining and the road is slippery, everyone is walking slowly."]
+  quiz:
+    - q: 虽然这个工作很累，（　）因为我喜欢，所以不觉得辛苦。
+      options: ["但是", "而且", "不然"]
+      why: Le lien principal est 虽然……但是…….
+      why_en: The main link is 虽然……但是…….
+
+412:
+  title: "非……不可 : il faut absolument"
+  title_en: "非……不可: simply must"
+  explanation: |-
+    « Il est impossible de ne pas… » : une nécessité ou une volonté très forte : 我非去不可. Entre 非 et 不可 : un verbe, ou la personne concernée (非你不可).
+  explanation_en: |-
+    "It is impossible not to…": a very strong need or will: 我非去不可. Between 非 and 不可 goes a verb, or the person concerned (非你不可).
+  pattern: "非 + verbe / personne + 不可"
+  pattern_en: "非 + verb / person + 不可"
+  examples:
+    - ["这件事非你办不可。", "Il n'y a que toi pour régler cette affaire.", "You are the only one who can handle this."]
+    - ["你再这样熬夜，非生病不可。", "Si tu continues à veiller ainsi, tu vas forcément tomber malade.", "If you keep staying up like this, you're bound to fall ill."]
+  quiz:
+    - q: 他非要自己去（　），谁劝也不听。
+      options: ["不可", "不必", "不然"]
+      why: 非……不可 encadre l'action.
+      why_en: 非……不可 frames the action.
+
+413:
+  title: "X到Y头上来了 : s'en prendre à"
+  title_en: "X到Y头上来了: to pick on someone"
+  explanation: |-
+    Tournure orale de colère : on ose s'en prendre à Y : 你骗到我头上来了！ X est un verbe (骗、欺负、骂), Y une personne.
+  explanation_en: |-
+    An angry spoken phrase: someone dares to pick on Y: 你骗到我头上来了! X is a verb (骗、欺负、骂) and Y a person.
+  pattern: "verbe + 到 + personne + 头上来了"
+  pattern_en: "verb + 到 + person + 头上来了"
+  examples:
+    - ["你竟然骗到我头上来了！", "Tu oses venir me rouler, moi !", "You actually dare to cheat me!"]
+    - ["他们欺负到咱们头上来了，不能不管。", "Ils s'en prennent à nous maintenant, on ne peut pas laisser faire.", "Now they're picking on us; we can't just let it go."]
+  quiz:
+    - q: 这个骗子，居然骗到警察（　）来了！
+      options: ["头上", "身边", "心里"]
+      why: Expression figée → ……到……头上来了.
+      why_en: Set phrase → ……到……头上来了.
+
+414:
+  title: "X就X吧 : eh bien soit"
+  title_en: "X就X吧: so be it"
+  explanation: |-
+    On accepte sans enthousiasme ce qu'on ne peut pas changer : 贵就贵吧 (tant pis si c'est cher), 去就去吧.
+  explanation_en: |-
+    One accepts without enthusiasm what can't be changed: 贵就贵吧 (it's expensive, so be it), 去就去吧.
+  pattern: "X + 就 + X + 吧"
+  pattern_en: "X + 就 + X + 吧"
+  examples:
+    - ["贵就贵吧，我真的很喜欢。", "Tant pis si c'est cher, il me plaît vraiment.", "It's expensive, but so be it; I really like it."]
+    - ["输就输吧，下次再努力。", "On a perdu, tant pis, on fera mieux la prochaine fois.", "We lost, so be it; we'll try harder next time."]
+  quiz:
+    - q: ——今天没有座位了。——（　），反正只有两站。
+      options: ["站就站吧", "站是站", "站来站去"]
+      why: On accepte la situation → X就X吧.
+      why_en: Accepting the situation → X就X吧.
+
+415:
+  title: "X是X : c'est vrai que… mais"
+  title_en: "X是X: it is…, but"
+  explanation: |-
+    On concède un point avant d'émettre une réserve : 好是好，就是太贵了. La suite commence par 就是、但是、可是、不过.
+  explanation_en: |-
+    One grants a point before making a reservation: 好是好，就是太贵了. What follows starts with 就是、但是、可是、不过.
+  pattern: "X + 是 + X，就是 / 但是 / 可是 ……"
+  pattern_en: "X + 是 + X，就是 / 但是 / 可是 ……"
+  examples:
+    - ["这双鞋好看是好看，就是有点儿小。", "Ces chaussures sont jolies, c'est vrai, mais un peu petites.", "These shoes are nice, it's true, but a bit small."]
+    - ["我去是去，可是不能待太久。", "J'irai, d'accord, mais je ne pourrai pas rester longtemps.", "I'll go, all right, but I can't stay long."]
+  quiz:
+    - q: 这个房子（　），就是离公司太远。
+      options: ["大是大", "大就大吧", "大什么大"]
+      why: On concède, puis réserve avec 就是 → X是X.
+      why_en: Granting a point, then a reservation with 就是 → X是X.
+
+416:
+  title: "不X不……，一X…… : on ne s'en rend compte qu'en essayant"
+  title_en: "不X不……，一X……: you only find out when you try"
+  explanation: |-
+    « Sans X, on ne sait pas ; dès qu'on X, surprise » : 不看不知道，一看吓一跳. La suite de 一X montre l'étonnement.
+  explanation_en: |-
+    "Without X you don't know; once you X, what a surprise": 不看不知道，一看吓一跳. What follows 一X shows astonishment.
+  pattern: "不 + X + 不 ……，一 + X ……"
+  pattern_en: "不 + X + 不 ……，一 + X ……"
+  examples:
+    - ["不看不知道，一看吓一跳。", "Tant qu'on ne regarde pas, on ne sait pas ; quel choc quand on regarde !", "You don't know until you look, and then you get a shock."]
+    - ["不算不知道，一算我这个月花了这么多钱！", "Je ne m'en rendais pas compte : en faisant le compte, que d'argent dépensé ce mois-ci !", "I had no idea until I added it up: I've spent so much this month!"]
+  quiz:
+    - q: 不问不知道，（　）才发现他是我的老乡。
+      options: ["一问", "问一", "不问"]
+      why: Le même verbe après 一 → 不问……，一问…….
+      why_en: The same verb after 一 → 不问……，一问…….
+
+417:
+  title: "好你个X : ah, toi alors !"
+  title_en: "好你个X: well, you…!"
+  explanation: |-
+    Exclamation orale adressée à quelqu'un, avec colère ou en plaisantant : 好你个小王，又迟到了！ X est le nom ou une qualification.
+  explanation_en: |-
+    A spoken exclamation aimed at someone, angry or joking: 好你个小王，又迟到了! X is the name or a description.
+  pattern: "好你个 + nom，……！"
+  pattern_en: "好你个 + name，……!"
+  examples:
+    - ["好你个小李，这么大的事也不告诉我！", "Ah, toi alors, Xiao Li, une nouvelle pareille et tu ne me dis rien !", "Well, Xiao Li, such big news and you didn't tell me!"]
+    - ["好你个骗子，还敢回来！", "Espèce d'escroc, tu oses revenir !", "You swindler, you dare come back!"]
+  quiz:
+    - q: （　）小王，偷偷把我的蛋糕吃了！
+      options: ["好你个", "好不容易", "好一个大"]
+      why: Reproche lancé à quelqu'un → 好你个 + nom.
+      why_en: A reproach thrown at someone → 好你个 + name.
+
+418:
+  title: "Verbe + 什么（就）是什么 : ce qu'on dit fait loi"
+  title_en: "Verb + 什么（就）是什么: whatever … goes"
+  explanation: |-
+    On accepte entièrement ce que quelqu'un dit ou décide : 你说什么就是什么 (c'est comme tu veux).
+  explanation_en: |-
+    One fully accepts what someone says or decides: 你说什么就是什么 (whatever you say goes).
+  pattern: "sujet + verbe + 什么 + (就) 是 + 什么"
+  pattern_en: "subject + verb + 什么 + (就) 是 + 什么"
+  examples:
+    - ["在我们家，奶奶说什么就是什么。", "Chez nous, c'est grand-mère qui décide.", "In our family, whatever Grandma says goes."]
+    - ["给什么是什么，我不挑。", "Je prends ce qu'on me donne, je ne suis pas difficile.", "Whatever I'm given is fine; I'm not fussy."]
+  quiz:
+    - q: 听你的，你（　）。
+      options: ["说什么就是什么", "什么说就什么", "说什么也不行"]
+      why: On s'en remet à l'autre → 说什么就是什么.
+      why_en: Leaving it to the other person → 说什么就是什么.
+
+419:
+  title: "早（也）不X，晚（也）不X : pile au mauvais moment"
+  title_en: "早（也）不X，晚（也）不X: of all times"
+  explanation: |-
+    Ni plus tôt, ni plus tard : l'événement tombe juste à ce moment-là, le plus souvent au mauvais : 早不来，晚不来，偏偏这时候来.
+  explanation_en: |-
+    Neither earlier nor later: it happens at that very moment, usually the wrong one: 早不来，晚不来，偏偏这时候来.
+  pattern: "早(也)不 + X，晚(也)不 + X，偏(偏) ……"
+  pattern_en: "早(也)不 + X，晚(也)不 + X，偏(偏) ……"
+  examples:
+    - ["雨早不下，晚不下，偏偏我们出门的时候下。", "Il fallait qu'il pleuve juste au moment où nous sortons.", "Of all times, it had to rain just as we were going out."]
+    - ["电脑早不坏，晚不坏，考试的时候坏了。", "L'ordinateur est tombé en panne pile pendant l'examen.", "Of all times, the computer broke down during the exam."]
+  quiz:
+    - q: 他早不来，（　），我刚要睡觉他就来了。
+      options: ["晚不来", "晚也来", "不早来"]
+      why: Les deux parties sont parallèles → 早不来，晚不来.
+      why_en: The two parts match → 早不来，晚不来.
+
+420:
+  title: "看 / 瞧 + 把 + personne + X得 : regarde dans quel état…"
+  title_en: "看 / 瞧 + 把 + person + X得: look how…"
+  explanation: |-
+    Exclamation orale qui montre l'état de quelqu'un ; la fin est souvent sous-entendue : 看把你高兴得！ (regarde comme tu es content !).
+  explanation_en: |-
+    A spoken exclamation pointing at someone's state; the end is often left out: 看把你高兴得! (look how happy you are!).
+  pattern: "看 / 瞧 + 把 + personne + adjectif / verbe + 得 (……)！"
+  pattern_en: "看 / 瞧 + 把 + person + adjective / verb + 得 (……)!"
+  examples:
+    - ["看把你累得，快坐下休息吧。", "Regarde comme tu es fatigué, assieds-toi vite.", "Look how tired you are; sit down and rest."]
+    - ["瞧把孩子吓得，脸都白了。", "Regarde comme il a eu peur, ce petit, il est tout pâle.", "Look how frightened the child is; his face has gone white."]
+  quiz:
+    - q: 得了一百分，看（　）！
+      options: ["把他高兴得", "他把高兴得", "把高兴他得"]
+      why: 看 + 把 + personne + état + 得.
+      why_en: 看 + 把 + person + state + 得.
+
+421:
+  title: "放着X不Y : avoir X et ne pas en profiter"
+  title_en: "放着X不Y: to have X and not use it"
+  explanation: |-
+    On s'étonne que quelqu'un néglige ce qu'il a sous la main : 放着好日子不过，偏要自找麻烦. X est un nom, Y le verbe qui lui convient.
+  explanation_en: |-
+    One is surprised that someone neglects what is at hand: 放着好日子不过，偏要自找麻烦. X is a noun and Y the verb that goes with it.
+  pattern: "放着 + nom + 不 + verbe，(偏)……"
+  pattern_en: "放着 + noun + 不 + verb，(偏)……"
+  examples:
+    - ["他放着好好的工作不做，非要去旅行。", "Il laisse un bon travail pour partir voyager.", "He gave up a perfectly good job because he insisted on travelling."]
+    - ["你怎么放着车不坐，要走路去？", "Tu as une voiture et tu veux y aller à pied ?", "You have a car and you want to walk there?"]
+  quiz:
+    - q: 你怎么（　）热饭不吃，吃面包呢？
+      options: ["放着", "沿着", "凭着"]
+      why: Il a un repas chaud et n'en profite pas → 放着……不…….
+      why_en: There is a hot meal and he ignores it → 放着……不…….
+
+422:
+  title: "X来X去，都是 / 就是…… : on a beau… c'est toujours"
+  title_en: "X来X去，都是 / 就是……: after all the …, it's still"
+  explanation: |-
+    L'action se répète, le résultat reste le même : 说来说去，都是钱的问题 (on a beau en parler, c'est toujours une question d'argent).
+  explanation_en: |-
+    The action is repeated but the result stays the same: 说来说去，都是钱的问题 (say what you like, it all comes down to money).
+  pattern: "verbe + 来 + verbe + 去，(还是) 都是 / 就是 ……"
+  pattern_en: "verb + 来 + verb + 去，(还是) 都是 / 就是 ……"
+  examples:
+    - ["说来说去，都是我的错。", "On a beau dire, c'est toujours ma faute.", "Whatever is said, it's all my fault."]
+    - ["食堂的菜吃来吃去就是那几样。", "À la cantine, ce sont toujours les mêmes plats.", "However often you eat at the canteen, it's always the same few dishes."]
+  quiz:
+    - q: 他们（　），都是在说同一件事。
+      options: ["聊来聊去", "聊是聊", "聊就聊吧"]
+      why: Une action répétée, toujours le même résultat → X来X去.
+      why_en: A repeated action, always the same result → X来X去.
+
+423:
+  title: "X了就X了，（没）有…… : c'est fait, et alors ?"
+  title_en: "X了就X了，（没）有……: what's done is done"
+  explanation: |-
+    On accepte un fait accompli et on en réduit l'importance : 丢了就丢了，没有什么大不了的 (perdu, c'est perdu, ce n'est pas si grave).
+  explanation_en: |-
+    One accepts what has happened and plays it down: 丢了就丢了，没有什么大不了的 (it's lost, that's that; it's no big deal).
+  pattern: "verbe + 了 + 就 + verbe + 了，(没)有什么 ……"
+  pattern_en: "verb + 了 + 就 + verb + 了，(没)有什么 ……"
+  examples:
+    - ["丢了就丢了，没有什么大不了的，再买一个吧。", "Perdu, c'est perdu, ce n'est pas si grave, rachètes-en un.", "It's lost, that's that; it's no big deal, just buy another one."]
+    - ["错了就错了，有什么不好意思的？", "Tu t'es trompé, et alors ? De quoi avoir honte ?", "So you made a mistake; what's there to be embarrassed about?"]
+  quiz:
+    - q: （　），没有什么可后悔的。
+      options: ["说了就说了", "说来说去", "说是说"]
+      why: Un fait accompli qu'on accepte → X了就X了.
+      why_en: Accepting what is done → X了就X了.
+
+424:
+  title: "这也不X，那也不Y : ni ceci ni cela"
+  title_en: "这也不X，那也不Y: neither this nor that"
+  explanation: |-
+    Rien ne convient ou rien n'est permis, avec un ton de plainte : 这也不吃，那也不吃，你到底想吃什么？ On dit aussi 那也不……，这也不…….
+  explanation_en: |-
+    Nothing suits or nothing is allowed, in a complaining tone: 这也不吃，那也不吃，你到底想吃什么? One also says 那也不……，这也不…….
+  pattern: "这也不 + X，那也不 + Y"
+  pattern_en: "这也不 + X，那也不 + Y"
+  examples:
+    - ["这也不行，那也不行，你说怎么办？", "Rien ne va jamais, alors que proposes-tu ?", "This won't do, that won't do; so what do you suggest?"]
+    - ["孩子这也不吃，那也不吃，妈妈很着急。", "L'enfant ne veut rien manger, sa mère s'inquiète.", "The child won't eat this and won't eat that, and his mother is worried."]
+  quiz:
+    - q: 他这也不满意，（　），真难伺候。
+      options: ["那也不喜欢", "那才喜欢", "这样喜欢"]
+      why: Les deux parties sont parallèles → 这也不……，那也不…….
+      why_en: The two parts match → 这也不……，那也不…….

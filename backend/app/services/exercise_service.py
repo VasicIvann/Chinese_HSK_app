@@ -32,7 +32,7 @@ from app.services.version_service import version_entries
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "exercises"
 SECTIONS = ("listening", "reading", "writing")
-LEVELS = (1, 2, 3, 4, 5)
+LEVELS = (1, 2, 3, 4, 5, 6)
 # One item = several questions sharing options (6 options, 5 questions) or a text (2 questions).
 GROUP_TYPES = set(GROUP_SIZES)
 GROUP_SIZE = 5
