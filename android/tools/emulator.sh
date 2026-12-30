@@ -6,12 +6,15 @@ out=${1:-shots}
 mkdir -p "$out"
 cd "$(dirname "$0")/.."
 app=com.hsktrainer.app.debug
+failed=
 main=$app/com.hsktrainer.app.MainActivity
 
 shot() { sleep "${2:-6}"; adb exec-out screencap -p > "$OLDPWD/$out/$1.png"; echo "picture: $1"; }
 top() { adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1; }
 
 adb shell settings put system accelerometer_rotation 0
+# The emulator says it is ready a little early: its home screen is still starting.
+sleep 25
 # Chrome: no welcome screens, and the link between the site and the app is taken for granted (the
 # test build is not signed with the key named by the site).
 adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://hsktrainer.com" > /data/local/tmp/chrome-command-line'
@@ -27,6 +30,7 @@ shot 1-first-screen 15
 top
 if ! top | grep -q chrome; then
   echo "the site did not open in Chrome"
+  failed=yes
   adb logcat -d | grep -iE "twa|hsktrainer|TrustedWeb|AndroidRuntime|ActivityTaskManager|chromium|cr_" | tail -120 || true
 fi
 
@@ -53,10 +57,11 @@ shot 6-offline 8
 adb shell svc wifi enable; adb shell svc data enable
 
 # Widget, permissions.
-./gradlew connectedDebugAndroidTest --console=plain
+./gradlew connectedDebugAndroidTest --console=plain | grep -v "^> Task.*UP-TO-DATE\|NO-SOURCE"
 adb pull "/sdcard/Android/data/$app/files/widget" "$OLDPWD/$out/" || true
 
 if adb logcat -d -b crash | grep -A20 "com.hsktrainer"; then
   echo "the app crashed"
   exit 1
 fi
+[ -z "$failed" ]

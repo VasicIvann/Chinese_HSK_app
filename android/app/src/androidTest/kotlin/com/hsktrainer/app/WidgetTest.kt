@@ -85,6 +85,6 @@ class WidgetTest {
     fun asksOnlyForNotifications() {
         val info = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
         val asked = info.requestedPermissions.orEmpty().filter { it.startsWith("android.permission.") }.sorted()
-        assertEquals(listOf("android.permission.INTERNET", "android.permission.POST_NOTIFICATIONS"), asked.minus("android.permission.REORDER_TASKS"))
+        assertEquals(listOf("android.permission.POST_NOTIFICATIONS"), asked)
     }
 }
