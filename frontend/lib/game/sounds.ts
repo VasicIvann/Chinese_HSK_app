@@ -129,6 +129,18 @@ export const sounds = {
     pluck(SCALE[8], 0, 0.4, 0.2);
     pluck(SCALE[10], 0.07, 0.6, 0.2);
   },
+  /** A place of the wheel going by; `speed` 0 (slow) to 1. */
+  tick(speed: number) {
+    tone(1500 - speed * 500, 700, 0.03, 0.1 + 0.08 * (1 - speed), "triangle");
+  },
+  /** The wheel stops: on something, on nothing, on a loss. */
+  lucky(big: boolean) {
+    if (big) gong();
+    (big ? [0, 3, 5, 7, 8, 10] : [3, 5, 8]).forEach((n, i) => pluck(SCALE[n], 0.05 + i * 0.09, 1.4, 0.26));
+  },
+  unlucky() {
+    [4, 2, 0].forEach((n, i) => pluck(SCALE[n] / 2, i * 0.16, 1, 0.24));
+  },
   upgrade() {
     [0, 3, 5, 8].forEach((n, i) => pluck(SCALE[n], i * 0.1, 1.5, 0.28));
     tone(220, 880, 0.5, 0.08, "triangle");

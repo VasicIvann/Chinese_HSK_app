@@ -1,0 +1,283 @@
+/* The wheel of the day (components/game/wheel*.tsx). The prizes keep their colours in every design; the rim,
+   the lights and the stage behind it wear the design in use. */
+
+.wheel,
+.wheel-stage {
+  /* Simple: red lacquer and brass. */
+  --rim: #a3211a;
+  --rim-light: #d5402f;
+  --rim-edge: #e9bb55;
+  --stud: #ffe9ae;
+  --stud-off: #c98d2c;
+  --hub: #fff6e3;
+  --hub-ink: #a3211a;
+  --stage: radial-gradient(80% 55% at 50% 40%, #6b1a16, #2a0d0d 75%);
+  --stage-ink: #fff2dc;
+}
+[data-design="porcelain"] :is(.wheel, .wheel-stage) {
+  --rim: #f7fbff;
+  --rim-light: #ffffff;
+  --rim-edge: #1f47a8;
+  --stud: #2f63d6;
+  --stud-off: #b4c8ef;
+  --hub: #f7fbff;
+  --hub-ink: #1f47a8;
+  --stage: radial-gradient(80% 55% at 50% 40%, #2b56bd, #0f2769 80%);
+  --stage-ink: #f4f8ff;
+}
+[data-design="pixel"] :is(.wheel, .wheel-stage) {
+  --rim: #3f35c9;
+  --rim-light: #6a60ee;
+  --rim-edge: #1b1838;
+  --stud: #ffd23f;
+  --stud-off: #8d85f2;
+  --hub: #ffd23f;
+  --hub-ink: #1b1838;
+  --stage: linear-gradient(#241f63, #14143a);
+  --stage-ink: #ffffff;
+}
+[data-design="lanterns"] :is(.wheel, .wheel-stage) {
+  --rim: #7a2450;
+  --rim-light: #c04a5c;
+  --rim-edge: #ffb35c;
+  --stud: #ffe2a0;
+  --stud-off: #b0603f;
+  --hub: #ffc65c;
+  --hub-ink: #6a1620;
+  --stage: radial-gradient(90% 60% at 50% 38%, #64285f, #1b1240 60%, #0d0a26);
+  --stage-ink: #fff3dc;
+}
+
+.wheel {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  user-select: none;
+}
+.wheel-rim,
+.wheel-disc,
+.wheel-disc > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wheel-rim {
+  filter: drop-shadow(0 12px 22px rgb(0 0 0 / 0.42));
+}
+[data-design="lanterns"] .wheel-rim {
+  filter: drop-shadow(0 0 26px rgb(255 160 70 / 0.5));
+}
+.wheel-rim-edge {
+  fill: none;
+  stroke: var(--rim-edge);
+  stroke-width: 4;
+}
+.wheel-rim-band {
+  fill: var(--rim);
+  stroke: var(--rim-light);
+  stroke-width: 3;
+}
+.wheel-stud {
+  fill: var(--stud);
+  stroke: var(--rim-edge);
+  stroke-width: 1.5;
+}
+.wheel-disc {
+  transform: rotate(calc(var(--turn, 0) * 1deg));
+  will-change: transform;
+}
+.wheel-sector {
+  stroke: rgb(255 240 205 / 0.75);
+  stroke-width: 2;
+  transition: opacity 0.4s;
+}
+.wheel-sector[data-tone="empty"] {
+  fill: #1d1a1a;
+}
+.wheel-sector[data-tone="coins"] {
+  fill: #ffd34a;
+}
+.wheel-sector[data-tone="gold"] {
+  fill: #d99412;
+}
+.wheel-sector[data-tone="loss"] {
+  fill: #cf2f25;
+}
+.wheel-sector[data-tone="chest"] {
+  fill: #2c8a5f;
+}
+.wheel-sector[data-off],
+.wheel-label[data-off] {
+  opacity: 0.32;
+}
+.wheel-shade {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.16);
+  stroke-width: 14;
+}
+.wheel-label {
+  position: absolute;
+  top: 9.6%;
+  bottom: 9.6%;
+  left: 41%;
+  display: flex;
+  width: 18%;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1cqw;
+  padding-top: 2.8cqw;
+  color: #3b2503;
+  transition: opacity 0.4s;
+}
+.wheel-label[data-tone="empty"],
+.wheel-label[data-tone="loss"] {
+  color: #fff;
+}
+.wheel-label[data-tone="gold"] {
+  color: #fffbe8;
+  text-shadow: 0 1px 2px rgb(80 40 0 / 0.7);
+}
+.wheel-number {
+  font-size: 5.5cqw;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+[data-design="pixel"] .wheel-number {
+  font-family: var(--font-heading);
+  font-size: 7.4cqw;
+  font-weight: 400;
+}
+.wheel-coin {
+  width: 5.4cqw;
+  height: 5.4cqw;
+}
+.wheel-chest {
+  width: 13.5cqw;
+}
+.wheel-times {
+  margin-top: -1cqw;
+  font-size: 4.4cqw;
+  line-height: 1;
+  color: #fff;
+}
+.wheel-hub {
+  position: absolute;
+  inset: 39%;
+  display: grid;
+  place-items: center;
+  border: 1.1cqw solid var(--rim-edge);
+  border-radius: 50%;
+  background: var(--hub);
+  box-shadow: 0 0 0 1.2cqw var(--rim), 0 1.6cqw 3cqw rgb(0 0 0 / 0.4);
+  color: var(--hub-ink);
+  font-size: 10cqw;
+  line-height: 1;
+}
+[data-design="pixel"] .wheel-hub {
+  border-radius: 0;
+  font-weight: 700;
+}
+/* Everything doubled: the rim turns to gold. */
+.wheel[data-double] {
+  --rim: #b97812;
+  --rim-light: #ffd968;
+  --rim-edge: #fff0b8;
+  --stud: #fff;
+  --stud-off: #d9982b;
+  --hub: #c22b1d;
+  --hub-ink: #ffe7a8;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -3.5%;
+  left: 50%;
+  z-index: 2;
+  width: 11%;
+  transform-origin: 50% 18%;
+  translate: -50% 0;
+  rotate: calc(var(--kick, 0) * -1deg);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.4));
+}
+
+/* --- stage --- */
+.wheel-stage {
+  background: var(--stage);
+  color: var(--stage-ink);
+}
+.wheel-stage :is(h2, p) {
+  text-shadow: none !important; /* no scenery behind this one */
+}
+.wheel-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-stud {
+    animation: wheel-stud 2.4s calc(var(--n) * 0.6s) ease-in-out infinite;
+  }
+  .wheel[data-running] .wheel-stud {
+    animation-duration: 0.48s;
+    animation-delay: calc(var(--n) * 0.12s);
+    animation-timing-function: steps(2, jump-none);
+  }
+  .wheel-sector[data-won] {
+    animation: wheel-won 0.42s 4 alternate ease-in-out;
+  }
+  .wheel[data-double] .wheel-number,
+  .wheel[data-double] .wheel-times {
+    animation: wheel-double 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .wheel-idle .wheel-disc {
+    animation: wheel-idle 26s linear infinite;
+  }
+  .wheel-result {
+    animation: wheel-result 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  }
+  .wheel-result[data-luck="bad"] {
+    animation: wheel-bad 0.45s;
+  }
+}
+@keyframes wheel-stud {
+  50% {
+    fill: var(--stud-off);
+  }
+}
+@keyframes wheel-won {
+  to {
+    filter: brightness(1.32);
+  }
+}
+@keyframes wheel-double {
+  from {
+    transform: scale(0.2);
+  }
+}
+@keyframes wheel-idle {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wheel-result {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+}
+@keyframes wheel-bad {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
