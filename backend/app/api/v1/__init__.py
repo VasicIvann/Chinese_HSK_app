@@ -18,6 +18,7 @@ from app.api.v1 import (
     saved_words,
     site,
     srs,
+    weak,
 )
 
 api_router = APIRouter(prefix="/v1")
@@ -38,5 +39,6 @@ api_router.include_router(progress.router)
 api_router.include_router(game.router)
 api_router.include_router(site.router)
 api_router.include_router(reminders.router)
+api_router.include_router(weak.router)
 
 __all__ = ["api_router"]

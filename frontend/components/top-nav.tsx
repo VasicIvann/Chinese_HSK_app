@@ -24,6 +24,7 @@ const M = messages({
     grammar: "Grammar",
     classifiers: "Measure words",
     tones: "Tones",
+    weak: "Weak points",
     expression: "Free writing",
     speaking: "Speaking",
     handwriting: "Handwriting",
@@ -49,6 +50,7 @@ const M = messages({
     grammar: "Grammaire",
     classifiers: "Classificateurs",
     tones: "Tons",
+    weak: "Points faibles",
     expression: "Expression",
     speaking: "Parler",
     handwriting: "Écrire à la main",
@@ -68,14 +70,14 @@ const M = messages({
   },
 });
 
-type NavKey = "comprehension" | "listening" | "reading" | "writing" | "grammar" | "classifiers" | "tones" | "speaking" | "handwriting" | "expression" | "cards" | "account" | "admin";
+type NavKey = "comprehension" | "listening" | "reading" | "writing" | "grammar" | "classifiers" | "tones" | "weak" | "speaking" | "handwriting" | "expression" | "cards" | "account" | "admin";
 type NavItem = { key: NavKey } | { group: "papers" | "basics" | "produce"; keys: NavKey[] };
 
 /** Every section lives at /<key>. Related ones share a menu: a flat list no longer fits the bar. */
 const NAV: NavItem[] = [
   { key: "comprehension" },
   { group: "papers", keys: ["listening", "reading", "writing"] },
-  { group: "basics", keys: ["grammar", "classifiers", "tones"] },
+  { group: "basics", keys: ["grammar", "classifiers", "tones", "weak"] },
   { group: "produce", keys: ["speaking", "handwriting", "expression"] },
   { key: "cards" },
   { key: "account" },

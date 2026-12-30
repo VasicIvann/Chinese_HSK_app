@@ -54,7 +54,7 @@ class ResultRequest(BaseModel):
 
 class WordPracticeRequest(BaseModel):
     entry_id: int
-    mode: Literal["guided", "memory", "repeat", "read"]
+    mode: Literal["guided", "memory", "repeat", "read", "tones"]
     correct: bool
 
 
