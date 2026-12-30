@@ -830,3 +830,185 @@
   pattern: moyen，从而 + résultat
   pattern_en: means，从而 + result
   example: [他改进了学习方法，从而提高了成绩。, "Il a amélioré sa méthode de travail et a ainsi amélioré ses notes.", "He improved his study method and thereby raised his marks."]
+
+# --- HSK 6 ---
+
+- id: zhiyu-6
+  code: 六16
+  structure: 至于……
+  meaning: "quant à, pour ce qui est de"
+  meaning_en: "as for"
+  pattern: "première phrase，至于 + autre sujet，…"
+  pattern_en: "first statement，至于 + other topic，…"
+  example: [我只负责翻译，至于价格，你得问经理。, "Je m'occupe seulement de la traduction ; quant au prix, il faut demander au directeur.", "I only handle the translation; as for the price, you'll have to ask the manager."]
+
+- id: yan-6
+  code: 六14
+  structure: 沿着……
+  meaning: "le long de, en suivant"
+  meaning_en: "along"
+  pattern: "沿着 + chemin + verbe"
+  pattern_en: "沿着 + route + verb"
+  example: [沿着这条河往前走，就能看到那座桥。, "En suivant cette rivière, tu verras le pont.", "Walk along this river and you'll see the bridge."]
+
+- id: ju-6
+  code: 六19
+  structure: 据……
+  meaning: "d'après, selon (source)"
+  meaning_en: "according to (a source)"
+  pattern: "据 + source / verbe，…"
+  pattern_en: "据 + source / verb，…"
+  example: [据报道，明年票价会上涨。, "D'après la presse, le prix des billets va augmenter l'an prochain.", "According to reports, ticket prices will go up next year."]
+
+- id: chu-6
+  code: 六18
+  structure: 除……外
+  meaning: "à part, excepté"
+  meaning_en: "apart from"
+  pattern: "除 + exception + 外，…"
+  pattern_en: "除 + exception + 外，…"
+  example: [除周一外，博物馆每天都开放。, "Le musée est ouvert tous les jours sauf le lundi.", "The museum is open every day except Monday."]
+
+- id: buliao-6
+  code: 六21
+  structure: ……，不料……
+  meaning: "mais, contre toute attente"
+  meaning_en: "but unexpectedly"
+  pattern: "plan，不料 + surprise"
+  pattern_en: "plan，不料 + surprise"
+  example: [我们本来想去爬山，不料下起了大雨。, "Nous voulions aller en montagne, mais contre toute attente il s'est mis à pleuvoir à verse.", "We were going to climb the mountain, but unexpectedly it started to pour."]
+
+- id: suo-6
+  code: 六22
+  structure: 所……的
+  meaning: "ce que (verbe) ; style écrit"
+  meaning_en: "what is (verb)ed; written style"
+  pattern: "(personne) + 所 + verbe + 的 + nom"
+  pattern_en: "(person) + 所 + verb + 的 + noun"
+  example: [这正是我们所需要的帮助。, "C'est exactement l'aide dont nous avons besoin.", "This is exactly the help we need."]
+
+- id: haoburongyi-6
+  code: 六31
+  structure: 好不容易才……
+  meaning: "réussir à grand-peine"
+  meaning_en: "only just manage to"
+  pattern: "好不容易才 + verbe + résultat"
+  pattern_en: "好不容易才 + verb + result"
+  example: [我好不容易才买到这两张票。, "J'ai eu bien du mal à acheter ces deux billets.", "I had a hard time getting these two tickets."]
+
+- id: weile-er-6
+  code: 六37
+  structure: 为了……而……
+  meaning: "(faire) pour, dans le but de"
+  meaning_en: "(do) for the sake of"
+  pattern: "为了 + but + 而 + verbe"
+  pattern_en: "为了 + goal + 而 + verb"
+  example: [他为了照顾父母而放弃了那份工作。, "Il a renoncé à ce travail pour s'occuper de ses parents.", "He gave up that job in order to look after his parents."]
+
+- id: shier-6
+  code: 六42
+  structure: 时而……，时而……
+  meaning: "tantôt…, tantôt…"
+  meaning_en: "now…, now…"
+  pattern: "时而 + A，时而 + B"
+  pattern_en: "时而 + A，时而 + B"
+  example: [这几天的天气时而晴，时而下雨。, "Ces jours-ci, il fait tantôt beau, tantôt il pleut.", "These days it's sunny one moment and raining the next."]
+
+- id: budan-faner-6
+  code: 六45
+  structure: 不但没有……，反而……
+  meaning: "non seulement ne… pas, mais au contraire"
+  meaning_en: "not only not…, but on the contrary"
+  pattern: "不但没有 + attendu，反而 + contraire"
+  pattern_en: "不但没有 + expected，反而 + opposite"
+  example: [吃了药，他的病不但没有好，反而更严重了。, "Après avoir pris le médicament, loin de guérir, son état s'est aggravé.", "After taking the medicine he not only didn't get better but actually got worse."]
+
+- id: lian-geng-6
+  code: 六47
+  structure: 连……都……，更……
+  meaning: "même… ; à plus forte raison…"
+  meaning_en: "even…, let alone…"
+  pattern: "连 + A + 都…，更 + 不用说 / 别说 + B"
+  pattern_en: "连 + A + 都…，更 + 不用说 / 别说 + B"
+  example: [这道题连老师都不会做，更别说学生了。, "Même le professeur ne sait pas résoudre cet exercice, alors les élèves…", "Even the teacher can't solve this problem, let alone the students."]
+
+- id: yaome-6
+  code: 六48
+  structure: 要么……，要么……
+  meaning: "soit…, soit… (à choisir)"
+  meaning_en: "either…, or…"
+  pattern: "要么 + A，要么 + B"
+  pattern_en: "要么 + A，要么 + B"
+  example: [周末要么去看电影，要么在家休息，你选吧。, "Ce week-end, soit on va au cinéma, soit on se repose à la maison, à toi de choisir.", "At the weekend we either go to the cinema or rest at home; you choose."]
+
+- id: sui-que-6
+  code: 六49
+  structure: 虽……，却……
+  meaning: "bien que…, pourtant… (écrit)"
+  meaning_en: "although…, yet… (written)"
+  pattern: "sujet + 虽 + A，却 + B"
+  pattern_en: "subject + 虽 + A，却 + B"
+  example: [房间虽小，却十分干净。, "La chambre est petite, mais très propre.", "The room is small, yet very clean."]
+
+- id: buran-6
+  code: 六50
+  structure: ……，要不然……
+  meaning: "sinon"
+  meaning_en: "otherwise"
+  pattern: "conseil，要不然 + conséquence"
+  pattern_en: "advice，要不然 + consequence"
+  example: [快点儿走吧，要不然就赶不上火车了。, "Dépêchons-nous, sinon nous raterons le train.", "Let's hurry, otherwise we'll miss the train."]
+
+- id: fanshi-6
+  code: 六51
+  structure: 凡是……，都……
+  meaning: "tous ceux qui…, sans exception"
+  meaning_en: "every… without exception"
+  pattern: "凡是 + catégorie，都 + …"
+  pattern_en: "凡是 + category，都 + …"
+  example: [凡是认识他的人，都说他很热情。, "Tous ceux qui le connaissent disent qu'il est chaleureux.", "Everyone who knows him says he is warm-hearted."]
+
+- id: jiusuan-6
+  code: 六52
+  structure: 就算……，也……
+  meaning: "même si…"
+  meaning_en: "even if…"
+  pattern: "就算 + supposition，也 + …"
+  pattern_en: "就算 + supposition，也 + …"
+  example: [就算再忙，你也应该按时吃饭。, "Même très occupé, tu devrais manger à l'heure.", "Even if you're very busy, you should eat on time."]
+
+- id: fei-buke-6
+  code: 六55
+  structure: 非……不可
+  meaning: "il faut absolument"
+  meaning_en: "simply must"
+  pattern: "sujet + 非 + verbe + 不可"
+  pattern_en: "subject + 非 + verb + 不可"
+  example: [这件事非你去不可。, "C'est absolument à toi d'y aller.", "You are the one who simply must go."]
+
+- id: yishi-6
+  code: 六43
+  structure: 一时……，一时……
+  meaning: "un moment…, un autre…"
+  meaning_en: "one moment…, the next…"
+  pattern: "一时 + A，一时 + B"
+  pattern_en: "一时 + A，一时 + B"
+  example: [他一时说去，一时说不去，真让人着急。, "Un coup il dit qu'il y va, un coup qu'il n'y va pas, c'est énervant.", "One moment he says he's going, the next he says he isn't; it's really annoying."]
+
+- id: bian-6
+  code: 六44
+  structure: ……便……
+  meaning: "alors, aussitôt (écrit)"
+  meaning_en: "then, at once (written)"
+  pattern: "action 1，便 + action 2"
+  pattern_en: "action 1，便 + action 2"
+  example: [他听完这个消息，便马上回家了。, "Dès qu'il eut entendu la nouvelle, il rentra chez lui.", "As soon as he heard the news, he went straight home."]
+
+- id: dongdong-6
+  code: 六61
+  structure: ……什么就……什么
+  meaning: "(faire) exactement ce que…"
+  meaning_en: "(do) whatever…"
+  pattern: "verbe + 什么 + 就 + verbe + 什么"
+  pattern_en: "verb + 什么 + 就 + verb + 什么"
+  example: [别客气，你想吃什么就点什么。, "Ne te gêne pas, commande ce que tu as envie de manger.", "Don't be shy; order whatever you want to eat."]

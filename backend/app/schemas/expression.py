@@ -8,7 +8,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
-HSKLevel = Literal[1, 2, 3, 4, 5]
+HSKLevel = Literal[1, 2, 3, 4, 5, 6]
 
 
 class SubjectItem(BaseModel):

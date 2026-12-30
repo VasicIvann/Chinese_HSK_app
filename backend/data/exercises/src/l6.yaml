@@ -1,0 +1,669 @@
+# HSK 6 — listening and writing, questions written for this app (new format 3.0 only).
+# The right answer is written first (A); the build script shuffles the options.
+
+passage_mcq:
+  - audio: "近日，某市图书馆推出了\"夜间书房\"服务，每天开放到凌晨一点。馆方表示，这项服务主要面向白天忙于工作的年轻人，座位须提前一天在手机上预约。开放首周，预约人数就超过了三千，周末更是一座难求。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "La bibliothèque d'une ville vient de lancer un service de « salle de lecture nocturne », ouverte chaque jour jusqu'à une heure du matin. Selon la bibliothèque, il s'adresse surtout aux jeunes pris par leur travail dans la journée, et les places doivent être réservées la veille sur téléphone. Dès la première semaine, les réservations ont dépassé trois mille, et le week-end il est presque impossible d'avoir une place."
+    fr_en: "A city library has just launched a \"night reading room\" that stays open until one in the morning every day. The library says it is mainly meant for young people who are busy working during the day, and seats must be booked on a phone a day ahead. In the first week more than three thousand people booked, and at weekends it is almost impossible to get a seat."
+    options: ["夜间书房的座位需要预约", "夜间书房只在周末开放", "这项服务主要面向老年人", "第一周来的人非常少"]
+    answer: A
+  - audio: "一项针对两千名上班族的调查显示，近六成受访者午饭时间不到二十分钟，其中不少人习惯一边看手机一边吃饭。医生提醒，吃得太快会加重胃的负担，长期如此还容易发胖，每顿饭最好吃够二十分钟以上。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Une enquête auprès de deux mille employés montre que près de 60 % des personnes interrogées consacrent moins de vingt minutes au déjeuner, et beaucoup ont l'habitude de manger en regardant leur téléphone. Les médecins rappellent que manger trop vite fatigue l'estomac et, à la longue, fait grossir ; mieux vaut consacrer plus de vingt minutes à chaque repas."
+    fr_en: "A survey of two thousand office workers shows that nearly 60% spend less than twenty minutes on lunch, and many of them usually eat while looking at their phones. Doctors warn that eating too fast puts a strain on the stomach and, over time, makes it easy to gain weight; it is best to spend over twenty minutes on each meal."
+    options: ["吃饭太快对身体不好", "多数人午饭吃一个小时", "边吃饭边看手机能减肥", "调查的对象是医生"]
+    answer: A
+  - audio: "为了减少浪费，不少餐厅开始提供\"小份菜\"。顾客可以用一半的价格买到一半的量，一个人也能多尝几种味道。有经营者说，推出小份菜之后，剩菜明显少了，客人反而来得更勤了，收入不但没有下降，还略有增加。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Pour réduire le gaspillage, de nombreux restaurants proposent des « petites portions ». Pour la moitié du prix, on a la moitié de la quantité, et même seul on peut goûter plusieurs plats. Selon un gérant, depuis qu'il propose ces petites portions, il y a nettement moins de restes, les clients viennent même plus souvent, et loin de baisser, les recettes ont légèrement augmenté."
+    fr_en: "To cut waste, many restaurants have started offering \"small dishes\". Customers pay half the price for half the amount, so even someone on their own can try several flavours. One owner says that since introducing small dishes there has been far less leftover food, customers actually come more often, and income has not fallen but risen slightly."
+    options: ["小份菜没有影响餐厅的收入", "小份菜的价格和原来一样", "推出小份菜后客人变少了", "小份菜只卖给老顾客"]
+    answer: A
+  - audio: "上周末，一场特别的马拉松在海边举行。参赛者一边跑步，一边把沿途看到的垃圾捡起来。比赛不看谁跑得快，而是看谁捡得多。组织者介绍，两个小时内，五百名选手一共清理了将近一吨垃圾，其中大部分是塑料瓶。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Le week-end dernier, un marathon un peu spécial a eu lieu au bord de la mer : les participants couraient tout en ramassant les déchets rencontrés en chemin. Ce n'est pas le plus rapide qui gagne, mais celui qui en ramasse le plus. Selon les organisateurs, en deux heures, les cinq cents coureurs ont ramassé près d'une tonne de déchets, surtout des bouteilles en plastique."
+    fr_en: "Last weekend an unusual marathon took place by the sea. As they ran, the participants picked up the rubbish they saw along the way. What counted was not who ran fastest but who picked up the most. According to the organisers, in two hours the five hundred runners cleared away nearly a tonne of rubbish, most of it plastic bottles."
+    options: ["比赛看谁捡的垃圾多", "跑得最快的人获得冠军", "比赛一共进行了五个小时", "垃圾大部分是旧衣服"]
+    answer: A
+  - audio: "某小学最近把教室搬到了菜地里。学生们每周有一节种植课，从播种、浇水到收获，全部由自己完成。老师发现，原来挑食的孩子对自己种出来的蔬菜格外珍惜，午餐时盘子里几乎不再剩菜了。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Une école primaire a récemment installé la classe dans un potager. Les élèves ont chaque semaine un cours de culture : semer, arroser, récolter, ils font tout eux-mêmes. Les enseignants ont constaté que les enfants difficiles à table tiennent beaucoup aux légumes qu'ils ont fait pousser : à midi, il ne reste presque plus rien dans les assiettes."
+    fr_en: "A primary school recently moved the classroom to a vegetable plot. Pupils have one planting lesson a week and do everything themselves, from sowing and watering to harvesting. Teachers have noticed that children who used to be fussy eaters really value the vegetables they have grown, and there is hardly anything left on their plates at lunch."
+    options: ["学生们自己种蔬菜", "学校取消了午餐", "种植课每天都有", "孩子们比以前更挑食了"]
+    answer: A
+  - audio: "从下个月起，本市地铁将试行\"安静车厢\"。每列车的第一节和最后一节车厢内，乘客须关闭手机外放声音，并尽量避免大声交谈。工作人员表示，如果有人违反规定，他们会以提醒为主，暂时不会罚款。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "À partir du mois prochain, le métro de la ville teste des « voitures silencieuses ». Dans la première et la dernière voiture de chaque rame, les passagers doivent couper le haut-parleur de leur téléphone et éviter autant que possible de parler fort. Selon le personnel, en cas d'infraction, on se contentera surtout d'un rappel ; il n'y aura pas d'amende pour l'instant."
+    fr_en: "From next month the city's metro will try out \"quiet carriages\". In the first and last carriages of every train, passengers must turn off their phone speakers and avoid talking loudly as far as possible. Staff say that if anyone breaks the rule they will mostly just remind them; there will be no fines for now."
+    options: ["违反规定的人暂时不会被罚款", "所有车厢都不能说话", "安静车厢已经实行一年了", "安静车厢里不能带手机"]
+    answer: A
+  - audio: "考古人员在一座古墓中发现了一盒保存完好的茶叶。经检测，这些茶叶距今约两千年，全部由嫩芽制成。专家认为，这一发现说明当时的贵族已经有了饮茶的习惯，也为研究茶叶的历史提供了重要证据。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Des archéologues ont découvert dans une tombe ancienne une boîte de thé parfaitement conservée. Les analyses montrent que ce thé, vieux d'environ deux mille ans, était entièrement fait de jeunes bourgeons. Selon les experts, cela prouve que les nobles de l'époque buvaient déjà du thé, et c'est un témoignage important pour l'histoire du thé."
+    fr_en: "Archaeologists have found a box of well-preserved tea in an ancient tomb. Tests show that the tea is about two thousand years old and was made entirely of tender buds. Experts believe the find shows that nobles of the time were already in the habit of drinking tea, and it provides important evidence for the history of tea."
+    options: ["这些茶叶大约有两千年的历史", "茶叶已经全部坏了", "当时的普通人都喝茶", "茶叶是在一条船上发现的"]
+    answer: A
+    extra: ["墓", "嫩芽"]
+  - audio: "一家快递公司近日在山区启用了无人机送货。过去，从镇上到最远的村子开车需要两个多小时，下雪天甚至无法通行。如今，无人机只用十五分钟就能把药品送到村民手中。公司计划明年把这项服务推广到更多地区。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Une entreprise de livraison utilise depuis peu des drones en montagne. Autrefois, il fallait plus de deux heures de voiture pour aller du bourg au village le plus éloigné, et par temps de neige la route était même impraticable. Aujourd'hui, un drone apporte des médicaments aux habitants en quinze minutes seulement. L'entreprise compte étendre ce service à d'autres régions l'an prochain."
+    fr_en: "A delivery company has recently started using drones in a mountain area. It used to take over two hours to drive from the town to the farthest village, and when it snowed the road could not be used at all. Now a drone can bring medicine to the villagers in just fifteen minutes. The company plans to extend the service to more areas next year."
+    options: ["无人机送货大大节省了时间", "无人机只能送食品", "山区的路已经修好了", "公司打算停止这项服务"]
+    answer: A
+  - audio: "研究人员发现，睡前一小时使用手机的人，入睡平均要多花二十多分钟，第二天的注意力也更差。他们建议，把手机放在卧室外面，睡前改看纸质书，或者听一些轻柔的音乐，坚持两周就能看到明显的效果。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Des chercheurs ont constaté que ceux qui utilisent leur téléphone dans l'heure précédant le coucher mettent en moyenne plus de vingt minutes de plus à s'endormir, et se concentrent moins bien le lendemain. Ils conseillent de laisser le téléphone hors de la chambre et de lire plutôt un livre papier ou d'écouter de la musique douce ; en deux semaines, l'effet est net."
+    fr_en: "Researchers have found that people who use their phones in the hour before bed take on average over twenty minutes longer to fall asleep, and concentrate less well the next day. They suggest leaving the phone outside the bedroom and reading a paper book or listening to soft music instead; after two weeks the results are clear."
+    options: ["睡前看手机会影响睡眠", "听音乐让人更难入睡", "研究只进行了一天", "最好把手机放在床边"]
+    answer: A
+  - audio: "今年的城市花展以\"阳台上的春天\"为主题，展出的不是名贵花卉，而是普通市民在自家阳台上种的花草。参观者除了欣赏，还可以用一本旧书换一盆小花。主办方说，希望借此让更多人把绿色带回家。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "La fête des fleurs de la ville a cette année pour thème « le printemps sur le balcon » : on n'y expose pas de fleurs rares et chères, mais les plantes que de simples habitants cultivent chez eux. En plus d'admirer, les visiteurs peuvent échanger un vieux livre contre un petit pot de fleurs. Les organisateurs espèrent ainsi que plus de gens ramèneront un peu de vert à la maison."
+    fr_en: "The theme of this year's city flower show is \"Spring on the balcony\". What is on show is not rare, expensive flowers but the plants that ordinary citizens grow on their own balconies. Besides looking, visitors can swap an old book for a small potted flower. The organisers hope this will lead more people to take some green home."
+    options: ["参观者可以用旧书换花", "展出的都是名贵花卉", "花展在郊区的农场举行", "参观者必须自己带花来"]
+    answer: A
+    extra: ["花卉"]
+  - audio: "有家公司最近试行每周工作四天的制度，工资保持不变。半年后的统计显示，员工的工作效率提高了，请病假的次数减少了三分之一。不过，也有客户抱怨周五找不到人，公司因此安排了轮流值班。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Une entreprise teste depuis peu la semaine de quatre jours, à salaire égal. Au bout de six mois, les chiffres montrent que les employés sont plus efficaces et que les arrêts maladie ont baissé d'un tiers. Certains clients se plaignent toutefois de ne trouver personne le vendredi ; l'entreprise a donc organisé une permanence à tour de rôle."
+    fr_en: "A company recently tried out a four-day week with no change in pay. After half a year, the figures showed that staff were working more efficiently and that sick leave had dropped by a third. However, some clients complained that they could not reach anyone on Fridays, so the company arranged for staff to take turns on duty."
+    options: ["员工请病假的次数减少了", "员工的工资降低了", "客户对新制度非常满意", "公司决定恢复五天工作制"]
+    answer: A
+  - audio: "受冷空气影响，今天夜间到明天，本省北部将有大到暴雪，部分高速公路可能封闭。气象部门提醒市民尽量减少外出，确需出行的，请提前了解路况。预计后天雪势减弱，气温逐渐回升。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Sous l'effet d'une masse d'air froid, de fortes chutes de neige sont attendues cette nuit et demain dans le nord de la province, et certaines autoroutes pourraient être fermées. Les services météo conseillent de limiter les sorties et, si le déplacement est indispensable, de se renseigner avant sur l'état des routes. La neige devrait faiblir après-demain et les températures remonter peu à peu."
+    fr_en: "Because of cold air, there will be heavy snow to blizzards in the north of the province from tonight through tomorrow, and some motorways may be closed. The weather service advises people to go out as little as possible and, if a trip is necessary, to check road conditions beforehand. The snow is expected to ease the day after tomorrow, with temperatures gradually rising."
+    options: ["后天的雪会变小", "全省都有大雨", "高速公路全部开放", "明天气温会升高"]
+    answer: A
+  - audio: "一位七十二岁的老人最近大学毕业了。她年轻时因为家里困难放弃了学业，退休后才重新拿起课本，用四年时间学完了历史专业的全部课程。毕业典礼上，她说自己学习不是为了文凭，而是想弥补年轻时的遗憾。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Une femme de soixante-douze ans vient d'obtenir son diplôme universitaire. Jeune, elle avait abandonné ses études parce que sa famille était dans le besoin ; elle n'a repris les livres qu'à la retraite, et a suivi en quatre ans tous les cours de la licence d'histoire. À la remise des diplômes, elle a déclaré qu'elle n'étudiait pas pour le diplôme, mais pour réparer un regret de jeunesse."
+    fr_en: "A seventy-two-year-old woman has just graduated from university. When she was young she gave up her studies because her family was in difficulty; only after retiring did she pick up her books again, completing the whole history degree in four years. At the graduation ceremony she said that she studied not for the diploma but to make up for a regret of her youth."
+    options: ["老人学的是历史专业", "老人年轻时就上过大学", "老人是为了找工作而学习", "老人用了两年就毕业了"]
+    answer: A
+  - audio: "据报道，一种会\"报警\"的牛奶包装已经研制成功。包装上有一个小圆点，牛奶新鲜时是绿色的，一旦变质就会变成红色，比看生产日期更加可靠。研究人员称，这种包装的成本不高，有望在两年内进入超市。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "On vient de mettre au point un emballage de lait qui « donne l'alerte ». Une petite pastille y est verte quand le lait est frais et devient rouge dès qu'il tourne : c'est plus fiable que la date de production. Selon les chercheurs, cet emballage coûte peu et pourrait arriver en supermarché d'ici deux ans."
+    fr_en: "Milk packaging that \"raises the alarm\" has reportedly been developed. A small dot on the pack is green when the milk is fresh and turns red as soon as it goes off, which is more reliable than checking the production date. Researchers say the packaging is not expensive and may reach supermarkets within two years."
+    options: ["牛奶变质后圆点会变红", "这种包装的成本非常高", "这种牛奶已经在超市销售", "包装上没有生产日期"]
+    answer: A
+  - audio: "由于游客过多，某古镇决定从本月起限制人数，每天最多接待八千人，门票须在网上购买。镇上的居民对此表示支持，他们说，以前节假日连出门买菜都困难，现在生活终于恢复了平静。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Face à l'afflux de touristes, un vieux bourg a décidé de limiter leur nombre à partir de ce mois : huit mille personnes par jour au maximum, avec des billets vendus uniquement en ligne. Les habitants approuvent : avant, disent-ils, pendant les vacances, il était difficile ne serait-ce que de sortir faire ses courses ; maintenant, la vie a enfin retrouvé son calme."
+    fr_en: "Because of too many tourists, an old town has decided to limit numbers from this month: at most eight thousand people a day, with tickets bought online. The residents support the move. They say that during holidays it used to be hard even to go out and buy groceries; now life has finally become peaceful again."
+    options: ["当地居民支持限制游客人数", "古镇从此不再接待游客", "门票可以在门口购买", "古镇的游客越来越少"]
+    answer: A
+  - audio: "近年来，\"共享厨房\"在一些社区悄悄流行起来。居民花十块钱就能使用两个小时，锅、油、盐一应俱全。来这里做饭的大多是独自居住的年轻人和老人。有人说，在这里吃的不只是饭，更是一份热闹。"
+    q: "下列哪项与原文内容相符？"
+    qfr: "Quelle phrase correspond à ce que tu as entendu ?"
+    qfr_en: "Which statement matches what you heard?"
+    fr: "Depuis quelques années, les « cuisines partagées » se répandent discrètement dans certains quartiers. Pour dix yuans, on peut les utiliser deux heures, avec casseroles, huile et sel à disposition. Ceux qui y cuisinent sont surtout des jeunes et des personnes âgées vivant seuls. Comme le dit l'un d'eux, on n'y vient pas seulement manger, mais chercher un peu de chaleur humaine."
+    fr_en: "In recent years \"shared kitchens\" have quietly become popular in some neighbourhoods. For ten yuan, residents can use one for two hours, with pans, oil and salt all provided. Most of those who cook there are young people and elderly people living alone. As one of them put it, what you get here is not just a meal but some lively company."
+    options: ["很多独居的人来共享厨房做饭", "使用共享厨房是免费的", "共享厨房需要自己带锅", "共享厨房只对老人开放"]
+    answer: A
+
+passage_group:
+  - audio: "很多人以为，竹子一直长得很快。事实上，毛竹在最初的四年里只长了几厘米，看上去几乎没有变化。可是从第五年春天开始，它每天能长几十厘米，六周左右就能长到十几米高。那么，前四年它在做什么呢？原来，它把力气都用在了地下，根向四周伸展，面积可以达到几百平方米。正因为有了这样的根，它后来才能站得稳、长得高。做事情也是如此，看不见成绩的日子并不等于浪费，那往往是在扎根。"
+    fr: "Beaucoup croient que le bambou pousse toujours vite. En réalité, le bambou moso ne grandit que de quelques centimètres pendant ses quatre premières années : on ne voit presque aucun changement. Mais à partir du printemps de la cinquième année, il pousse de plusieurs dizaines de centimètres par jour et dépasse dix mètres en six semaines environ. Que faisait-il donc avant ? Il mettait toute sa force sous terre : ses racines s'étendent sur plusieurs centaines de mètres carrés. C'est grâce à elles qu'il peut ensuite tenir debout et monter si haut. Il en va de même dans la vie : les jours sans résultat visible ne sont pas perdus, on y prend souvent racine."
+    fr_en: "Many people think bamboo always grows fast. In fact, in its first four years moso bamboo grows only a few centimetres and hardly seems to change. But from the spring of the fifth year it can grow tens of centimetres a day and reaches more than ten metres in about six weeks. So what was it doing during the first four years? It was putting all its strength underground, spreading its roots over as much as several hundred square metres. It is because of these roots that it can later stand firm and grow tall. The same is true of what we do: days without visible results are not wasted, they are often spent putting down roots."
+    items:
+      - q: "毛竹在前四年有什么特点？"
+        qfr: "Que se passe-t-il pendant les quatre premières années du bambou moso ?"
+        qfr_en: "What is moso bamboo like in its first four years?"
+        options: ["几乎看不出变化", "每天长几十厘米", "叶子非常茂盛", "很容易死去"]
+        answer: A
+      - q: "毛竹从什么时候开始快速生长？"
+        qfr: "Quand le bambou moso commence-t-il à pousser vite ?"
+        qfr_en: "When does moso bamboo start growing fast?"
+        options: ["第五年春天", "第一年夏天", "第四年冬天", "第六周以后"]
+        answer: A
+      - q: "前四年毛竹把力气用在哪儿了？"
+        qfr: "Où le bambou met-il sa force pendant les quatre premières années ?"
+        qfr_en: "Where does the bamboo put its strength in the first four years?"
+        options: ["让根向四周伸展", "长出更多叶子", "开花和结果", "抵抗寒冷的天气"]
+        answer: A
+      - q: "这段话主要想告诉我们什么？"
+        qfr: "Que veut surtout nous dire ce texte ?"
+        qfr_en: "What is the main message of this passage?"
+        options: ["积累的过程很重要", "成功要靠运气", "竹子的用处很多", "做事要越快越好"]
+        answer: A
+    extra: ["毛竹", "扎根", "茂盛"]
+  - audio: "你有没有过这样的经历：明明刚吃完饭，一看到甜点，又觉得自己吃得下？这并不是嘴馋那么简单。科学家发现，当我们反复吃同一种味道时，大脑对它的兴趣会逐渐降低，于是产生\"饱了\"的感觉。这时如果出现一种完全不同的味道，大脑又会重新兴奋起来，胃也会随之放松，腾出一些空间。这种现象在远古时代很有好处，它促使人们吃各种各样的食物，从而获得全面的营养。不过在食物丰富的今天，它却容易让人吃得过多。专家建议，吃甜点之前不妨先等二十分钟，那时候你也许就不想吃了。"
+    fr: "As-tu déjà vécu ça : tu viens de finir de manger, mais à la vue d'un dessert, tu te sens de nouveau capable d'avaler quelque chose ? Ce n'est pas simplement de la gourmandise. Les scientifiques ont découvert que lorsqu'on mange longtemps la même saveur, le cerveau s'y intéresse de moins en moins, d'où l'impression d'être rassasié. Si une saveur toute différente apparaît alors, le cerveau se réveille, et l'estomac se détend et libère un peu de place. Aux temps anciens, ce phénomène était très utile : il poussait à manger des aliments variés, donc à bien se nourrir. Mais aujourd'hui que la nourriture abonde, il fait facilement trop manger. Les experts conseillent d'attendre vingt minutes avant le dessert : tu n'en auras peut-être plus envie."
+    fr_en: "Have you ever had this experience: you have only just finished eating, yet when you see dessert you feel you could eat again? It is not simply greed. Scientists have found that when we keep eating the same flavour, the brain gradually loses interest in it, which gives us the feeling of being full. If a completely different flavour then appears, the brain gets excited again, and the stomach relaxes and makes some room. In ancient times this was very useful: it pushed people to eat all kinds of food and so to be well nourished. But today, when food is plentiful, it easily makes people eat too much. Experts suggest waiting twenty minutes before dessert; by then you may no longer want it."
+    items:
+      - q: "人为什么会产生\"饱了\"的感觉？"
+        qfr: "D'où vient l'impression d'être rassasié ?"
+        qfr_en: "Why do people get the feeling of being \"full\"?"
+        options: ["大脑对同一种味道失去兴趣", "胃里完全没有空间了", "吃饭的时间太长了", "食物的味道不好"]
+        answer: A
+      - q: "看到不同味道的食物时，胃会怎么样？"
+        qfr: "Que fait l'estomac devant une saveur différente ?"
+        qfr_en: "What does the stomach do when a different flavour appears?"
+        options: ["放松并腾出空间", "开始感到疼痛", "停止工作", "变得更小"]
+        answer: A
+      - q: "这种现象在远古时代有什么好处？"
+        qfr: "Quel était l'avantage de ce phénomène aux temps anciens ?"
+        qfr_en: "What was the benefit of this in ancient times?"
+        options: ["让人获得全面的营养", "让人节省食物", "让人吃得更慢", "让人更容易入睡"]
+        answer: A
+      - q: "专家有什么建议？"
+        qfr: "Que conseillent les experts ?"
+        qfr_en: "What do the experts suggest?"
+        options: ["吃甜点前先等一会儿", "饭前吃甜点", "每天只吃一种食物", "完全不要吃甜点"]
+        answer: A
+    extra: ["嘴馋", "腾出"]
+  - audio: "北宋有一位画家叫文同，他画的竹子远近闻名。为了画好竹子，他在屋子周围种了许多竹子，不论春夏秋冬、刮风下雨，他都要到竹林里去观察。时间长了，竹子在不同季节、不同天气里的样子，他都记得清清楚楚。因此，每次作画，他根本不需要画草稿，拿起笔来就能画得十分生动。有人问他有什么秘诀，他的朋友替他回答说：\"他画竹子的时候，心里早就有了现成的竹子。\"后来，人们就用\"胸有成竹\"来形容做事之前已经有了充分的准备和把握。"
+    fr: "Sous les Song du Nord vivait un peintre, Wen Tong, dont les bambous étaient célèbres partout. Pour bien les peindre, il en avait planté beaucoup autour de sa maison et allait les observer en toute saison, qu'il vente ou qu'il pleuve. À la longue, il connaissait parfaitement leur aspect selon la saison et le temps. Aussi, pour peindre, il n'avait besoin d'aucune esquisse : il prenait son pinceau et le résultat était plein de vie. À ceux qui demandaient son secret, un ami répondit à sa place : « Quand il peint un bambou, il l'a déjà tout prêt dans son cœur. » Depuis, on dit « avoir le bambou achevé dans la poitrine » de celui qui est bien préparé et sûr de lui avant d'agir."
+    fr_en: "In the Northern Song there was a painter called Wen Tong whose bamboos were famous far and wide. To paint them well he planted many around his house, and whatever the season, in wind or rain, he would go into the grove to observe them. In time he knew exactly what bamboo looked like in every season and every kind of weather. So when he painted he needed no sketch at all: he picked up his brush and the result was full of life. When people asked for his secret, a friend answered for him: \"When he paints bamboo, he already has a finished one in his mind.\" Later people used \"having a finished bamboo in one's chest\" to describe being fully prepared and confident before doing something."
+    items:
+      - q: "文同为什么在屋子周围种竹子？"
+        qfr: "Pourquoi Wen Tong plante-t-il des bambous autour de sa maison ?"
+        qfr_en: "Why did Wen Tong plant bamboo around his house?"
+        options: ["为了观察竹子", "为了卖钱", "为了挡风", "为了招待朋友"]
+        answer: A
+      - q: "文同画竹子时有什么特点？"
+        qfr: "Comment Wen Tong peint-il les bambous ?"
+        qfr_en: "What was special about the way Wen Tong painted bamboo?"
+        options: ["不需要先画草稿", "只在春天画", "要先请教朋友", "画得非常慢"]
+        answer: A
+      - q: "是谁解释了文同的秘诀？"
+        qfr: "Qui explique le secret de Wen Tong ?"
+        qfr_en: "Who explained Wen Tong's secret?"
+        options: ["他的朋友", "他的学生", "他自己", "他的父亲"]
+        answer: A
+      - q: "\"胸有成竹\"形容什么？"
+        qfr: "Que décrit l'expression 胸有成竹 ?"
+        qfr_en: "What does 胸有成竹 describe?"
+        options: ["做事前很有把握", "画画的水平很高", "非常喜欢植物", "身体十分健康"]
+        answer: A
+    extra: ["文同", "北宋", "秘诀", "胸有成竹"]
+  - audio: "城市里的路灯看似普通，其实大有学问。过去的路灯只管照明，天一黑就亮，天一亮就灭，后半夜街上几乎没有人，灯却依然亮着，十分浪费。如今，一些城市换上了\"聪明\"的路灯：有人或车经过时，它自动变亮；没有人时，它只保持微弱的光。据统计，仅这一项改变，每年就能节约一半以上的电。除此以外，灯杆上还装有摄像头和测量空气质量的设备，有的甚至能给电动汽车充电。不过，也有居民担心，灯杆上的摄像头会不会侵犯个人隐私。对此，管理部门表示，所有数据只用于交通管理，保存三十天后自动删除。"
+    fr: "Les lampadaires des villes ont l'air ordinaires, mais il y a beaucoup à en dire. Autrefois, ils ne servaient qu'à éclairer : allumés à la tombée de la nuit, éteints au lever du jour ; après minuit, les rues étaient presque vides mais ils restaient allumés, quel gaspillage ! Aujourd'hui, certaines villes ont installé des lampadaires « intelligents » : ils s'éclairent davantage au passage d'une personne ou d'une voiture, et ne gardent qu'une faible lueur le reste du temps. Selon les statistiques, ce seul changement économise plus de la moitié de l'électricité chaque année. Les poteaux portent aussi des caméras et des appareils qui mesurent la qualité de l'air ; certains peuvent même recharger les voitures électriques. Des habitants craignent toutefois que les caméras portent atteinte à leur vie privée. Les autorités répondent que toutes les données servent uniquement à gérer la circulation et sont effacées automatiquement au bout de trente jours."
+    fr_en: "Street lamps look ordinary, but there is a lot to them. In the past they simply gave light: on at dusk, off at dawn. After midnight there was hardly anyone in the streets, yet the lamps stayed on, which was very wasteful. Now some cities have installed \"smart\" lamps: when a person or a car passes they brighten automatically; when no one is there they keep only a faint light. According to statistics, this change alone saves more than half the electricity each year. The poles also carry cameras and equipment that measures air quality, and some can even charge electric cars. Some residents, however, worry that the cameras may invade their privacy. The authorities say that all data is used only for traffic management and is deleted automatically after thirty days."
+    items:
+      - q: "过去的路灯有什么问题？"
+        qfr: "Quel était le problème des anciens lampadaires ?"
+        qfr_en: "What was the problem with street lamps in the past?"
+        options: ["浪费电", "不够亮", "经常坏", "数量太少"]
+        answer: A
+      - q: "\"聪明\"的路灯什么时候会变亮？"
+        qfr: "Quand les lampadaires « intelligents » s'éclairent-ils davantage ?"
+        qfr_en: "When do the \"smart\" lamps get brighter?"
+        options: ["有人或车经过时", "空气质量不好时", "后半夜", "下雨的时候"]
+        answer: A
+      - q: "有些居民担心什么？"
+        qfr: "Que craignent certains habitants ?"
+        qfr_en: "What are some residents worried about?"
+        options: ["个人隐私受到侵犯", "电费会上涨", "路灯太亮影响睡眠", "充电不安全"]
+        answer: A
+      - q: "关于收集的数据，可以知道什么？"
+        qfr: "Que sait-on des données recueillies ?"
+        qfr_en: "What do we know about the data collected?"
+        options: ["三十天后会自动删除", "会卖给汽车公司", "由居民自己管理", "永远保存"]
+        answer: A
+    extra: ["灯杆", "隐私", "摄像头", "侵犯"]
+  - audio: "学习一门外语，究竟是先背单词好，还是先开口说好？一位研究语言学习三十年的教授给出了这样的答案：先听。他带领的团队把学生分成两组，第一组从第一天起就练习说话，第二组在头一个月里只听不说，通过图片和动作来理解意思。结果出乎意料，三个月后，第二组学生不仅听力更好，发音也更标准，而且更敢开口。教授解释说，婴儿也是先听了一年多才开始说话的。过早地要求学习者说，会使他们紧张，反而养成错误的发音习惯。当然，他也强调，听并不是随便听听，内容必须大致能听懂，否则效果会大打折扣。"
+    fr: "Pour apprendre une langue étrangère, vaut-il mieux commencer par mémoriser des mots ou par parler ? Un professeur qui étudie la question depuis trente ans répond : d'abord écouter. Son équipe a réparti des étudiants en deux groupes : le premier s'exerçait à parler dès le premier jour ; le second, pendant un mois, ne faisait qu'écouter, en comprenant le sens grâce à des images et des gestes. Résultat inattendu : au bout de trois mois, le second groupe comprenait mieux, prononçait mieux et osait davantage parler. Le professeur explique que les bébés aussi écoutent plus d'un an avant de parler. Exiger trop tôt que l'on parle rend nerveux et donne de mauvaises habitudes de prononciation. Bien sûr, il souligne qu'il ne s'agit pas d'écouter n'importe quoi : il faut comprendre à peu près le contenu, sinon l'effet est bien moindre."
+    fr_en: "When learning a foreign language, is it better to memorise words first or to start speaking first? A professor who has studied language learning for thirty years gives this answer: listen first. His team divided students into two groups. The first practised speaking from day one; the second spent the first month only listening, working out the meaning from pictures and movements. The result was unexpected: after three months the second group not only understood better but also had better pronunciation and were less afraid to speak. The professor explains that babies too listen for more than a year before they talk. Asking learners to speak too early makes them nervous and gives them bad pronunciation habits. Of course, he also stresses that listening does not mean listening to just anything: you must roughly understand the content, or the effect will be much weaker."
+    items:
+      - q: "第二组学生在头一个月里做什么？"
+        qfr: "Que fait le second groupe pendant le premier mois ?"
+        qfr_en: "What did the second group do in the first month?"
+        options: ["只听不说", "每天背单词", "练习写汉字", "跟外国人聊天"]
+        answer: A
+      - q: "三个月后，第二组学生怎么样？"
+        qfr: "Comment est le second groupe au bout de trois mois ?"
+        qfr_en: "What was the second group like after three months?"
+        options: ["发音更标准", "单词量很少", "听力没有进步", "更不敢开口"]
+        answer: A
+      - q: "教授为什么提到婴儿？"
+        qfr: "Pourquoi le professeur parle-t-il des bébés ?"
+        qfr_en: "Why does the professor mention babies?"
+        options: ["说明先听后说是自然的", "说明学外语要趁早", "说明婴儿学得很慢", "说明孩子不怕犯错"]
+        answer: A
+      - q: "教授强调了什么？"
+        qfr: "Sur quoi le professeur insiste-t-il ?"
+        qfr_en: "What does the professor stress?"
+        options: ["听的内容要大致能听懂", "听得越多越好，懂不懂没关系", "每天至少听三个小时", "一定要听新闻"]
+        answer: A
+  - audio: "骆驼为什么能在沙漠里长时间不喝水？许多人认为，它的驼峰里装满了水。其实，驼峰里储存的是脂肪。当食物不足的时候，这些脂肪可以转化成能量，帮助骆驼坚持一个月左右。骆驼真正的省水本领藏在别处：它的体温可以随着气温变化，白天升高，夜里降低，这样就很少出汗；它的鼻子还能把呼出的水分重新吸收回来。更让人惊讶的是，一旦找到水源，骆驼可以在十几分钟之内喝下一百多升水。正是靠着这些特殊的本领，骆驼才成了沙漠里最可靠的运输工具，被称为\"沙漠之舟\"。"
+    fr: "Pourquoi le chameau peut-il rester longtemps sans boire dans le désert ? Beaucoup pensent que ses bosses sont pleines d'eau. En fait, elles contiennent de la graisse. Quand la nourriture manque, cette graisse se transforme en énergie et lui permet de tenir environ un mois. Son vrai talent pour économiser l'eau est ailleurs : la température de son corps change avec celle de l'air, plus haute le jour, plus basse la nuit, si bien qu'il transpire très peu ; son nez récupère même l'humidité de l'air qu'il expire. Plus étonnant encore : quand il trouve de l'eau, il peut en boire plus de cent litres en une dizaine de minutes. C'est grâce à ces capacités que le chameau est devenu le moyen de transport le plus sûr du désert, surnommé « le bateau du désert »."
+    fr_en: "Why can camels go so long without drinking in the desert? Many people think their humps are full of water. In fact, what is stored there is fat. When food is short, this fat can be turned into energy and helps the camel hold out for about a month. Its real talent for saving water lies elsewhere: its body temperature changes with the air, rising by day and falling at night, so it sweats very little; its nose can even take back the moisture it breathes out. More surprising still, once it finds water a camel can drink over a hundred litres in ten minutes or so. Thanks to these special abilities, the camel became the most reliable means of transport in the desert, known as the \"ship of the desert\"."
+    items:
+      - q: "驼峰里储存的是什么？"
+        qfr: "Que contient la bosse du chameau ?"
+        qfr_en: "What is stored in the camel's hump?"
+        options: ["脂肪", "水分", "食物", "空气"]
+        answer: A
+      - q: "骆驼为什么很少出汗？"
+        qfr: "Pourquoi le chameau transpire-t-il peu ?"
+        qfr_en: "Why does the camel sweat so little?"
+        options: ["体温会随气温变化", "白天一直在睡觉", "身上的毛很短", "很少运动"]
+        answer: A
+      - q: "骆驼的鼻子有什么特别的作用？"
+        qfr: "À quoi sert le nez du chameau ?"
+        qfr_en: "What special job does the camel's nose do?"
+        options: ["吸收呼出的水分", "闻到远处的危险", "降低气温", "储存食物"]
+        answer: A
+      - q: "骆驼找到水源以后会怎么样？"
+        qfr: "Que fait le chameau quand il trouve de l'eau ?"
+        qfr_en: "What does a camel do when it finds water?"
+        options: ["短时间内喝下大量的水", "只喝很少的水", "先休息一个月", "把水带回家"]
+        answer: A
+    extra: ["骆驼", "驼峰", "脂肪", "沙漠之舟"]
+  - audio: "有一家书店，书架上的书都用牛皮纸包着，看不见书名，也看不见作者，纸上只写着几句简单的介绍，比如\"适合在雨天读\"\"写给刚刚失恋的你\"。老板说，现在的人买书，往往先看排行榜和评分，结果大家读的都是同样的书。他想让读者重新体验\"遇见\"一本书的惊喜。刚开始，很多人觉得这样做很冒险，谁会花钱买一本不知道内容的书呢？没想到，这种\"盲选\"的方式吸引了大批年轻人，店里的销售额比去年翻了一番。有顾客说，拆开包装的那一刻，就像收到了一份礼物。即使书不完全合自己的口味，也打开了一扇新的窗户。"
+    fr: "Dans une certaine librairie, tous les livres sont enveloppés de papier kraft : on ne voit ni le titre ni l'auteur, seulement quelques mots de présentation, comme « à lire un jour de pluie » ou « pour toi qui viens d'avoir un chagrin d'amour ». Selon le patron, les gens regardent aujourd'hui d'abord les classements et les notes, si bien que tout le monde lit la même chose. Il veut faire redécouvrir la surprise de « rencontrer » un livre. Au début, beaucoup trouvaient cela risqué : qui paierait pour un livre dont il ignore le contenu ? Contre toute attente, ce « choix à l'aveugle » a attiré quantité de jeunes, et les ventes ont doublé en un an. Un client raconte qu'au moment de déchirer l'emballage, on a l'impression de recevoir un cadeau. Même si le livre n'est pas tout à fait à son goût, il ouvre une nouvelle fenêtre."
+    fr_en: "In one bookshop, the books on the shelves are all wrapped in brown paper. You cannot see the title or the author, only a few simple words such as \"good for a rainy day\" or \"for you who have just had your heart broken\". The owner says that when people buy books these days they first look at rankings and ratings, and so everyone reads the same things. He wants readers to rediscover the surprise of \"meeting\" a book. At first many people thought it was risky: who would pay for a book without knowing what is in it? Unexpectedly, this \"blind choice\" attracted crowds of young people, and the shop's sales doubled compared with last year. One customer says that the moment of tearing off the wrapping is like receiving a present. Even if the book is not quite to your taste, it opens a new window."
+    items:
+      - q: "这家书店有什么特别之处？"
+        qfr: "Qu'est-ce que cette librairie a de particulier ?"
+        qfr_en: "What is special about this bookshop?"
+        options: ["看不见书名和作者", "只卖旧书", "书都放在地上", "晚上不关门"]
+        answer: A
+      - q: "老板为什么这样做？"
+        qfr: "Pourquoi le patron fait-il cela ?"
+        qfr_en: "Why does the owner do this?"
+        options: ["让读者体验遇见书的惊喜", "为了保护书不变脏", "因为书太贵了", "为了节省空间"]
+        answer: A
+      - q: "这种做法的结果怎么样？"
+        qfr: "Quel est le résultat ?"
+        qfr_en: "What was the result?"
+        options: ["销售额翻了一番", "很多人来退书", "书店关门了", "只有老人喜欢"]
+        answer: A
+      - q: "顾客觉得拆开包装像什么？"
+        qfr: "À quoi ressemble, pour un client, l'ouverture de l'emballage ?"
+        qfr_en: "What does unwrapping feel like to a customer?"
+        options: ["收到礼物", "参加考试", "打开窗户", "回到童年"]
+        answer: A
+    extra: ["牛皮纸", "排行榜", "盲选", "拆"]
+  - audio: "心理学上有一个著名的\"破窗理论\"：如果一座房子的窗户破了，没有人去修理，过不了多久，其他的窗户也会被人打破。同样，一面干净的墙上如果出现了几笔乱画而没有及时清除，很快就会被画得乱七八糟。这个理论说明，环境对人有很强的暗示作用。坏的现象如果得不到制止，就会让人觉得\"反正别人也这样做\"，从而不断扩大。因此，不论是管理一座城市，还是管理一个班级，都应该重视小问题，及时解决。反过来，好的行为同样能够传递。有人做过试验，在十分整洁的街道上，乱扔垃圾的人比平时减少了一大半。"
+    fr: "En psychologie, il existe une célèbre « théorie de la vitre brisée » : si une fenêtre d'une maison est cassée et que personne ne la répare, les autres seront bientôt brisées aussi. De même, si quelques gribouillages apparaissent sur un mur propre et ne sont pas effacés à temps, il en sera vite couvert. Cette théorie montre que l'environnement influence fortement les gens. Si on ne met pas fin à un mauvais comportement, chacun se dit « de toute façon, les autres font pareil » et le mal s'étend. C'est pourquoi, qu'on gère une ville ou une classe, il faut prendre au sérieux les petits problèmes et les régler à temps. À l'inverse, les bons comportements se transmettent aussi : une expérience a montré que dans une rue très propre, le nombre de gens qui jettent des déchets par terre baisse de plus de moitié."
+    fr_en: "In psychology there is a famous \"broken windows theory\": if one window of a house is broken and nobody repairs it, before long the other windows will be broken too. In the same way, if a few scribbles appear on a clean wall and are not removed in time, it will soon be covered in them. The theory shows that our surroundings have a strong influence on us. If bad behaviour is not stopped, people feel that \"everyone else does it anyway\", and so it spreads. So whether you are running a city or a class, you should take small problems seriously and solve them in time. On the other hand, good behaviour can spread too: an experiment showed that in a very clean street, the number of people dropping litter fell by more than half."
+    items:
+      - q: "破了的窗户没有人修，会怎么样？"
+        qfr: "Que se passe-t-il si personne ne répare la fenêtre cassée ?"
+        qfr_en: "What happens if nobody repairs the broken window?"
+        options: ["其他窗户也会被打破", "房子会很快卖掉", "邻居会来帮忙", "小偷会离开"]
+        answer: A
+      - q: "\"破窗理论\"说明了什么？"
+        qfr: "Que montre la théorie de la vitre brisée ?"
+        qfr_en: "What does the broken windows theory show?"
+        options: ["环境对人有暗示作用", "旧房子应该拆掉", "人天生喜欢破坏", "窗户的质量很重要"]
+        answer: A
+      - q: "根据这个理论，管理者应该怎么做？"
+        qfr: "Selon cette théorie, que doit faire un responsable ?"
+        qfr_en: "According to the theory, what should those in charge do?"
+        options: ["及时解决小问题", "只关心大问题", "多换几次窗户", "不让别人画画"]
+        answer: A
+      - q: "在整洁的街道上，人们会怎么样？"
+        qfr: "Que font les gens dans une rue propre ?"
+        qfr_en: "How do people behave in a clean street?"
+        options: ["更少乱扔垃圾", "走路更快", "更爱聊天", "更容易迷路"]
+        answer: A
+    extra: ["暗示", "乱七八糟"]
+  - audio: "说起中国的\"四大发明\"，很多人都知道造纸术。在纸出现以前，人们把字写在竹片、木片或者丝绸上。竹片很重，据说有位皇帝每天要看的文件重达几十公斤；丝绸虽然轻便，价格却非常昂贵，普通人根本用不起。到了东汉，一位名叫蔡伦的官员总结了前人的经验，用树皮、破布和旧渔网作为原料，造出了既便宜又好用的纸。从此，知识不再只属于少数人，书籍的数量也迅速增加。后来，这项技术沿着商路传到了阿拉伯，又传到了欧洲，对整个世界的文化发展都产生了深远的影响。"
+    fr: "Quand on parle des « quatre grandes inventions » de la Chine, beaucoup pensent au papier. Avant lui, on écrivait sur des lattes de bambou ou de bois, ou sur de la soie. Le bambou était lourd : on dit qu'un empereur devait lire chaque jour des dizaines de kilos de documents ; la soie, légère, coûtait très cher et n'était pas à la portée des gens ordinaires. Sous les Han orientaux, un fonctionnaire nommé Cai Lun rassembla l'expérience de ses prédécesseurs et, avec de l'écorce, des chiffons et de vieux filets de pêche, fabriqua un papier bon marché et pratique. Dès lors, le savoir n'appartint plus à quelques-uns, et le nombre de livres augmenta vite. La technique gagna ensuite le monde arabe par les routes commerciales, puis l'Europe, et marqua profondément la culture du monde entier."
+    fr_en: "When people talk about China's \"four great inventions\", many think of papermaking. Before paper, people wrote on strips of bamboo or wood, or on silk. Bamboo strips were heavy: it is said that one emperor had to read tens of kilos of documents a day; silk was light but very expensive, and ordinary people simply could not afford it. In the Eastern Han, an official named Cai Lun drew on the experience of those before him and, using tree bark, rags and old fishing nets, made paper that was both cheap and easy to use. From then on knowledge no longer belonged to just a few, and the number of books grew rapidly. Later the technique travelled along the trade routes to the Arab world and then to Europe, and had a deep influence on culture all over the world."
+    items:
+      - q: "在丝绸上写字有什么缺点？"
+        qfr: "Quel est l'inconvénient d'écrire sur la soie ?"
+        qfr_en: "What was the drawback of writing on silk?"
+        options: ["价格太贵", "重量太重", "颜色不好看", "容易着火"]
+        answer: A
+      - q: "蔡伦用什么造纸？"
+        qfr: "Avec quoi Cai Lun fabrique-t-il le papier ?"
+        qfr_en: "What did Cai Lun use to make paper?"
+        options: ["树皮、破布和旧渔网", "竹片和木片", "丝绸和棉花", "草和石头"]
+        answer: A
+      - q: "纸的出现带来了什么变化？"
+        qfr: "Qu'a changé l'apparition du papier ?"
+        qfr_en: "What change did paper bring?"
+        options: ["更多人能够获得知识", "皇帝不用看文件了", "丝绸变便宜了", "竹子越来越少"]
+        answer: A
+      - q: "造纸术后来怎么样了？"
+        qfr: "Qu'est devenue la technique du papier ?"
+        qfr_en: "What happened to papermaking later?"
+        options: ["传到了阿拉伯和欧洲", "只在中国使用", "很快就失传了", "被印刷代替了"]
+        answer: A
+    extra: ["蔡伦", "东汉", "造纸术", "渔网", "阿拉伯", "官员", "丝绸"]
+  - audio: "搬家的时候，你会发现自己有许多从来没用过的东西。那么，怎样判断一件物品该不该留下呢？有人提出了\"一年法则\"：一年之内没有用过的东西，以后用到的可能性也不大，可以送人或者卖掉。听起来简单，做起来却不容易，因为我们常常会想\"万一哪天用得着呢\"。其实，留着这些东西也是有代价的，它们占据空间，需要打扫，还让我们在找东西时浪费时间。不过，对于有纪念意义的物品，不必勉强自己扔掉，可以拍张照片，或者选出最珍贵的几件放进一个盒子里。整理房间，说到底是在整理自己的生活。"
+    fr: "Quand on déménage, on découvre quantité de choses dont on ne s'est jamais servi. Comment décider de garder ou non un objet ? Certains proposent la « règle d'un an » : ce qui n'a pas servi depuis un an ne servira probablement plus, on peut le donner ou le vendre. C'est simple à dire, moins à faire, car on pense souvent : « et si un jour j'en avais besoin ? » En réalité, garder ces choses a aussi un coût : elles prennent de la place, il faut les nettoyer, et elles nous font perdre du temps quand on cherche quelque chose. Pour les objets qui ont une valeur de souvenir, inutile toutefois de se forcer à les jeter : on peut les prendre en photo, ou choisir les plus précieux et les ranger dans une boîte. Au fond, ranger sa chambre, c'est mettre de l'ordre dans sa vie."
+    fr_en: "When you move house you discover many things you have never used. So how do you decide whether to keep something? Some people suggest the \"one-year rule\": anything you have not used within a year you will probably never use, so you can give it away or sell it. It sounds simple but is hard to do, because we often think \"what if I need it one day?\" In fact keeping these things has a cost too: they take up space, need cleaning, and waste our time when we look for something. As for things with sentimental value, there is no need to force yourself to throw them away: you can take a photo, or choose the most precious few and put them in a box. In the end, tidying your room is really tidying your life."
+    items:
+      - q: "\"一年法则\"是什么意思？"
+        qfr: "Que veut dire la « règle d'un an » ?"
+        qfr_en: "What does the \"one-year rule\" mean?"
+        options: ["一年没用过的东西可以处理掉", "每年要搬一次家", "每年只能买一件东西", "东西用一年就会坏"]
+        answer: A
+      - q: "为什么很多人做不到？"
+        qfr: "Pourquoi beaucoup n'y arrivent-ils pas ?"
+        qfr_en: "Why do many people fail to do it?"
+        options: ["担心以后用得着", "没有时间打扫", "东西卖不出去", "家里空间很大"]
+        answer: A
+      - q: "留着不用的东西有什么代价？"
+        qfr: "Quel est le coût des objets qu'on garde sans les utiliser ?"
+        qfr_en: "What is the cost of keeping things you don't use?"
+        options: ["占空间、浪费时间", "要交更多的税", "会影响健康", "让朋友不高兴"]
+        answer: A
+      - q: "对有纪念意义的物品，可以怎么做？"
+        qfr: "Que faire des objets souvenirs ?"
+        qfr_en: "What can you do with things that have sentimental value?"
+        options: ["拍照留念", "全部扔掉", "送给邻居", "每天使用"]
+        answer: A
+    extra: ["法则", "代价"]
+  - audio: |
+      女：各位听众，今天我们请到了古书修复师陈先生。陈先生，您是怎么走上这条路的？
+      男：说来很偶然。大学毕业那年，我陪同学去图书馆应聘，结果他没被录取，我却留下来了。
+      女：修复一本古书需要多长时间？
+      男：这要看损坏的程度。简单的几天就行，复杂的可能要一两年。我修过一本被水泡过的书，每一页都粘在一起，光是把它们分开就花了三个月。
+      女：这项工作最难的是什么？
+      男：不是技术，是耐心。我们有一个原则，叫"修旧如旧"，就是修好以后不能让它看上去像新的，要保留历史的痕迹。
+      女：现在有了电子扫描技术，古书的内容都可以保存在电脑里，您觉得修复还有必要吗？
+      男：当然有必要。电脑能保存文字，但保存不了纸张、墨色和前人留下的手印。那些东西，也是历史的一部分。
+    fr: "F : Chers auditeurs, nous recevons aujourd'hui M. Chen, restaurateur de livres anciens. M. Chen, comment en êtes-vous arrivé là ? H : Tout à fait par hasard. L'année de mon diplôme, j'ai accompagné un camarade à un entretien d'embauche à la bibliothèque ; lui n'a pas été pris, et moi je suis resté. F : Combien de temps faut-il pour restaurer un livre ancien ? H : Cela dépend des dégâts. Quelques jours pour les cas simples, un ou deux ans pour les plus complexes. J'ai réparé un livre qui avait trempé dans l'eau : toutes les pages étaient collées, rien que pour les séparer il a fallu trois mois. F : Qu'y a-t-il de plus difficile ? H : Pas la technique : la patience. Nous avons un principe, « restaurer l'ancien en le laissant ancien » : une fois réparé, le livre ne doit pas avoir l'air neuf, il faut garder les traces de l'histoire. F : Avec la numérisation, le contenu peut être conservé sur ordinateur ; la restauration est-elle encore nécessaire ? H : Bien sûr. L'ordinateur conserve le texte, mais pas le papier, ni la couleur de l'encre, ni les empreintes laissées par nos prédécesseurs. Cela aussi fait partie de l'histoire."
+    fr_en: "W: Listeners, our guest today is Mr Chen, who restores old books. Mr Chen, how did you get into this line of work? M: Quite by chance. The year I graduated, I went with a classmate to a job interview at the library; he wasn't taken on, but I stayed. W: How long does it take to restore an old book? M: It depends on the damage. A few days for simple cases, a year or two for complicated ones. I once repaired a book that had been soaked in water: all the pages were stuck together, and just separating them took three months. W: What is the hardest part? M: Not the technique but the patience. We have a principle, \"repair the old as old\": once mended, a book must not look new; the marks of history must be kept. W: Now that books can be scanned and their contents kept on computers, is restoration still necessary? M: Of course. A computer can keep the words, but not the paper, the colour of the ink or the handprints left by those before us. Those things are part of history too."
+    items:
+      - q: "男的是怎么开始做这份工作的？"
+        qfr: "Comment l'homme a-t-il commencé ce métier ?"
+        qfr_en: "How did the man start this job?"
+        options: ["陪同学应聘时被留下了", "从小就有这个理想", "父亲教给他的", "在网上看到了广告"]
+        answer: A
+      - q: "那本被水泡过的书，分开书页用了多久？"
+        qfr: "Combien de temps a-t-il fallu pour séparer les pages du livre trempé ?"
+        qfr_en: "How long did it take to separate the pages of the soaked book?"
+        options: ["三个月", "几天", "一两年", "三个星期"]
+        answer: A
+      - q: "\"修旧如旧\"是什么意思？"
+        qfr: "Que signifie 修旧如旧 ?"
+        qfr_en: "What does 修旧如旧 mean?"
+        options: ["修好后保留历史痕迹", "用旧的工具来修", "只修很旧的书", "修得跟新书一样"]
+        answer: A
+      - q: "男的认为修复古书怎么样？"
+        qfr: "Que pense l'homme de la restauration des livres anciens ?"
+        qfr_en: "What does the man think about restoring old books?"
+        options: ["仍然很有必要", "可以用电脑代替", "比以前更容易", "收入非常高"]
+        answer: A
+    extra: ["扫描", "粘", "墨色"]
+  - audio: |
+      女：您原来是银行经理，收入很高，为什么会回到农村养蜜蜂呢？
+      男：四十岁那年我生了一场大病，在医院躺了两个月。那时候我就想，以后要换一种活法。
+      女：家里人支持您吗？
+      男：开始时全家反对，尤其是我父亲。他说，我们辛辛苦苦供你读书，就是为了让你离开农村，你怎么又回来了？
+      女：养蜜蜂顺利吗？
+      男：第一年损失惨重，因为没有经验，冬天冻死了一大半。后来我跟着村里的老人学，又上网查资料，第三年才开始赚钱。
+      女：现在您的蜂蜜在网上卖得非常好，有什么诀窍？
+      男：我每天拍一段短视频，告诉大家蜜蜂在做什么，花开得怎么样。顾客买的不仅是蜂蜜，还有对这片土地的信任。
+      女：您后悔过吗？
+      男：钱是比以前少了，但是我晚上睡得着觉了。
+    fr: "F : Vous étiez directeur dans une banque, avec un bon salaire ; pourquoi être retourné à la campagne élever des abeilles ? H : À quarante ans, je suis tombé gravement malade et j'ai passé deux mois à l'hôpital. Je me suis alors dit qu'il fallait vivre autrement. F : Votre famille vous a-t-elle soutenu ? H : Au début, tout le monde était contre, surtout mon père. Il disait : « On s'est donné tant de mal pour payer tes études, justement pour que tu quittes la campagne, et voilà que tu reviens ? » F : L'élevage s'est-il bien passé ? H : La première année, les pertes ont été lourdes : faute d'expérience, plus de la moitié des abeilles sont mortes de froid. Ensuite j'ai appris avec les anciens du village, j'ai cherché sur internet, et je n'ai gagné de l'argent qu'à partir de la troisième année. F : Votre miel se vend maintenant très bien en ligne ; quel est votre secret ? H : Je filme chaque jour une courte vidéo pour montrer ce que font les abeilles, où en sont les fleurs. Les clients n'achètent pas que du miel, mais aussi la confiance en cette terre. F : Avez-vous des regrets ? H : Je gagne moins qu'avant, c'est vrai, mais la nuit, je dors."
+    fr_en: "W: You used to be a bank manager on a high salary; why did you go back to the countryside to keep bees? M: When I was forty I became seriously ill and spent two months in hospital. That was when I decided I had to live differently. W: Did your family support you? M: At first they were all against it, especially my father. He said, \"We worked so hard to pay for your studies precisely so that you could leave the countryside; why have you come back?\" W: Did the beekeeping go well? M: The first year I lost a great deal: I had no experience, and more than half the bees froze to death in the winter. Then I learned from the old people in the village and looked things up online, and only in the third year did I start making money. W: Your honey now sells very well online; what is the trick? M: Every day I film a short video telling people what the bees are doing and how the flowers are. What customers buy is not just honey but trust in this land. W: Have you ever regretted it? M: I do earn less than before, but at night I can sleep."
+    items:
+      - q: "男的为什么改变了生活？"
+        qfr: "Pourquoi l'homme a-t-il changé de vie ?"
+        qfr_en: "Why did the man change his life?"
+        options: ["生了一场大病", "被银行辞退了", "父亲要求他回家", "想赚更多的钱"]
+        answer: A
+      - q: "父亲当时是什么态度？"
+        qfr: "Quelle était l'attitude de son père ?"
+        qfr_en: "What was his father's attitude at the time?"
+        options: ["反对", "支持", "不关心", "非常高兴"]
+        answer: A
+      - q: "第一年养蜜蜂的结果怎么样？"
+        qfr: "Quel a été le résultat la première année ?"
+        qfr_en: "How did the first year of beekeeping turn out?"
+        options: ["损失很大", "赚了不少钱", "没有任何变化", "得了奖"]
+        answer: A
+      - q: "男的怎么让顾客信任他？"
+        qfr: "Comment gagne-t-il la confiance des clients ?"
+        qfr_en: "How does the man win customers' trust?"
+        options: ["每天拍短视频", "降低价格", "请明星做广告", "送礼物给顾客"]
+        answer: A
+    extra: ["蜜蜂", "蜂蜜", "诀窍", "惨重"]
+  - audio: |
+      女：欢迎您，王教练。您带的盲人足球队去年拿了全国冠军，很多人好奇，看不见怎么踢球呢？
+      男：我们的球里面装了铃铛，滚动时会响，队员靠耳朵来判断球的位置。所以比赛的时候，观众必须保持安静，进球以后才能鼓掌。
+      女：训练中最大的困难是什么？
+      男：害怕。一个看不见的人要在场上全力奔跑，这需要极大的勇气。刚开始，有的孩子连走路都要扶着墙。
+      女：那您是怎么帮助他们克服的？
+      男：我把自己的眼睛蒙上，跟他们一起跑，一起摔倒。只有这样，我才知道他们在怕什么，才知道该怎么喊话。
+      女：这些年您印象最深的是哪件事？
+      男：有个队员第一次进球以后哭了。他说，以前总是别人为他让路，这是第一次，别人为他欢呼。
+    fr: "F : Bienvenue, entraîneur Wang. Votre équipe de football pour aveugles a remporté le championnat national l'an dernier. Beaucoup se demandent : comment jouer sans voir ? H : Notre ballon contient un grelot qui sonne quand il roule ; les joueurs le situent à l'oreille. Pendant le match, le public doit donc rester silencieux ; on n'applaudit qu'après un but. F : Quelle est la plus grande difficulté à l'entraînement ? H : La peur. Courir de toutes ses forces sur un terrain sans rien voir demande un immense courage. Au début, certains enfants devaient se tenir au mur même pour marcher. F : Comment les avez-vous aidés à la surmonter ? H : Je me suis bandé les yeux, j'ai couru avec eux, je suis tombé avec eux. C'est seulement ainsi que j'ai su de quoi ils avaient peur et comment leur crier les consignes. F : Quel souvenir vous a le plus marqué ? H : Un joueur a pleuré après son premier but. Il a dit que jusque-là les autres s'écartaient pour le laisser passer ; c'était la première fois qu'on l'acclamait."
+    fr_en: "W: Welcome, coach Wang. Your blind football team won the national championship last year. Many people are curious: how can you play if you can't see? M: Our ball has a bell inside that rings as it rolls, and the players use their ears to work out where it is. So during a match the crowd must stay quiet and can only clap after a goal. W: What is the biggest difficulty in training? M: Fear. For someone who cannot see, running flat out on the pitch takes enormous courage. At first some of the children had to hold on to the wall just to walk. W: How did you help them overcome it? M: I covered my own eyes and ran with them and fell with them. Only then did I know what they were afraid of and how to call out to them. W: What has left the deepest impression on you over the years? M: One player cried after scoring his first goal. He said that people had always stepped aside for him; this was the first time they had cheered for him."
+    items:
+      - q: "队员怎么知道球在哪里？"
+        qfr: "Comment les joueurs savent-ils où est le ballon ?"
+        qfr_en: "How do the players know where the ball is?"
+        options: ["听球里铃铛的声音", "用手摸", "教练拉着他们", "球会发光"]
+        answer: A
+      - q: "比赛时观众要注意什么？"
+        qfr: "À quoi le public doit-il faire attention pendant le match ?"
+        qfr_en: "What must the crowd do during a match?"
+        options: ["保持安静", "不停地鼓掌", "不能坐下", "帮忙喊话"]
+        answer: A
+      - q: "教练怎么帮助队员克服害怕？"
+        qfr: "Comment l'entraîneur aide-t-il les joueurs à surmonter leur peur ?"
+        qfr_en: "How did the coach help the players overcome their fear?"
+        options: ["蒙上眼睛跟他们一起跑", "让他们扶着墙走", "减少训练时间", "请医生帮忙"]
+        answer: A
+      - q: "那个队员为什么哭了？"
+        qfr: "Pourquoi ce joueur a-t-il pleuré ?"
+        qfr_en: "Why did that player cry?"
+        options: ["第一次有人为他欢呼", "比赛输了", "摔倒受伤了", "想念家人"]
+        answer: A
+    extra: ["铃铛", "蒙", "盲人"]
+  - audio: |
+      女：李博士，您研究睡眠已经二十年了。人们常说每天要睡够八个小时，有科学根据吗？
+      男：八小时只是一个平均数。有的人睡六个半小时就精神十足，有的人却需要九个小时。关键不是数字，而是第二天的状态。
+      女：周末补觉有用吗？
+      男：可以缓解一些疲劳，但不能完全弥补。而且周日睡到中午，晚上就睡不着，周一反而更累。最好周末起床的时间比平时晚不超过一个小时。
+      女：很多人睡不着的时候会数羊，您怎么看？
+      男：数羊来自英语国家，因为英语里"羊"和"睡"的发音相近。对说中文的人来说，恐怕没什么效果。如果二十分钟还睡不着，不如起来，到光线暗一点儿的地方坐一会儿，困了再回床上。
+      女：您自己有失眠的时候吗？
+      男：有啊，尤其是上节目的前一天晚上。
+    fr: "F : Docteur Li, vous étudiez le sommeil depuis vingt ans. On dit souvent qu'il faut dormir huit heures ; est-ce fondé scientifiquement ? H : Huit heures, ce n'est qu'une moyenne. Certains sont en pleine forme après six heures et demie, d'autres ont besoin de neuf heures. L'essentiel n'est pas le chiffre, mais l'état dans lequel on est le lendemain. F : Est-ce utile de rattraper son sommeil le week-end ? H : Cela soulage un peu la fatigue, mais ne compense pas tout. Et si on dort jusqu'à midi le dimanche, on ne trouve pas le sommeil le soir, et le lundi on est encore plus fatigué. Le mieux est de ne pas se lever plus d'une heure plus tard que d'habitude. F : Beaucoup comptent les moutons quand ils n'arrivent pas à dormir ; qu'en pensez-vous ? H : Cela vient des pays anglophones, car en anglais « mouton » et « dormir » se prononcent presque pareil. Pour un sinophone, je crains que ce ne soit guère efficace. Si au bout de vingt minutes on ne dort toujours pas, mieux vaut se lever, s'asseoir un moment dans un endroit peu éclairé, et se recoucher quand on a sommeil. F : Vous arrive-t-il de faire des insomnies ? H : Oh oui, surtout la veille d'une émission."
+    fr_en: "W: Dr Li, you have been studying sleep for twenty years. People often say we need a full eight hours a night; is there any scientific basis for that? M: Eight hours is only an average. Some people are full of energy after six and a half hours, while others need nine. What matters is not the number but how you feel the next day. W: Is it useful to catch up on sleep at the weekend? M: It can relieve some tiredness but cannot fully make up for it. And if you sleep until noon on Sunday, you won't be able to sleep that night, and on Monday you'll be even more tired. It's best not to get up more than an hour later than usual at weekends. W: Many people count sheep when they can't sleep; what do you think? M: Counting sheep comes from English-speaking countries, because \"sheep\" and \"sleep\" sound alike in English. For Chinese speakers I'm afraid it does little. If you still can't sleep after twenty minutes, you had better get up, sit somewhere with dim light for a while, and go back to bed when you're sleepy. W: Do you ever have trouble sleeping yourself? M: Yes, especially the night before going on a programme."
+    items:
+      - q: "关于每天睡八个小时，李博士怎么看？"
+        qfr: "Que pense le docteur Li des huit heures de sommeil ?"
+        qfr_en: "What does Dr Li think about sleeping eight hours a day?"
+        options: ["因人而异", "每个人都必须做到", "八小时太短", "完全没有根据"]
+        answer: A
+      - q: "周末应该怎么睡？"
+        qfr: "Comment faut-il dormir le week-end ?"
+        qfr_en: "How should you sleep at the weekend?"
+        options: ["起床时间不要比平时晚太多", "睡到中午再起床", "晚上不要睡觉", "把一周的觉都补回来"]
+        answer: A
+      - q: "为什么数羊对说中文的人没什么效果？"
+        qfr: "Pourquoi compter les moutons est-il peu efficace pour un sinophone ?"
+        qfr_en: "Why does counting sheep do little for Chinese speakers?"
+        options: ["中文里\"羊\"和\"睡\"发音不同", "中国的羊比较少", "数数会让人兴奋", "中国人不喜欢羊"]
+        answer: A
+      - q: "睡不着的时候，李博士建议怎么做？"
+        qfr: "Que conseille le docteur Li quand on n'arrive pas à dormir ?"
+        qfr_en: "What does Dr Li suggest when you can't sleep?"
+        options: ["起来坐一会儿，困了再睡", "一直躺在床上", "看一会儿手机", "出门跑步"]
+        answer: A
+    extra: ["失眠", "弥补", "数羊"]
+  - audio: |
+      女：您的公司专门帮助老人学习使用智能手机，是什么让您想到做这件事的？
+      男：最初的想法来自我奶奶。有一次她去医院，因为不会在手机上挂号，在大厅里站了一个上午。
+      女：那你们是怎么教老人的呢？
+      男：我们不讲理论，只解决具体问题。今天学挂号，明天学叫车。教材用的是大字，每一步都配有图片。
+      女：老人学得慢，志愿者会不会着急？
+      男：所以我们对志愿者有一条规定：同一个问题，被问第十遍也要像第一遍那样回答。
+      女：您觉得老人最需要学会什么？
+      男：防骗。不少骗子专门打老人的主意。我们每节课最后都会留出十分钟，讲一个真实的例子。
+      女：今后有什么计划？
+      男：希望每个社区都有这样的课堂。总有一天，我们也会老，也会遇到自己不懂的新东西。
+    fr: "F : Votre entreprise aide les personnes âgées à se servir d'un smartphone ; d'où vous est venue cette idée ? H : L'idée vient de ma grand-mère. Un jour, à l'hôpital, elle est restée debout toute une matinée dans le hall parce qu'elle ne savait pas prendre rendez-vous sur son téléphone. F : Et comment enseignez-vous aux personnes âgées ? H : Pas de théorie, nous réglons des problèmes concrets. Aujourd'hui, prendre un rendez-vous à l'hôpital ; demain, appeler une voiture. Le manuel est imprimé en gros caractères, avec une image à chaque étape. F : Les anciens apprennent lentement ; les bénévoles ne s'impatientent-ils pas ? H : C'est pourquoi nous avons une règle : à la dixième fois qu'on pose la même question, il faut répondre comme à la première. F : Que doivent-ils surtout apprendre ? H : À ne pas se faire escroquer. Beaucoup d'escrocs visent les personnes âgées. À la fin de chaque cours, nous gardons dix minutes pour raconter un cas réel. F : Des projets ? H : J'espère qu'il y aura un cours comme celui-ci dans chaque quartier. Un jour, nous aussi serons vieux et nous nous heurterons à des nouveautés que nous ne comprendrons pas."
+    fr_en: "W: Your company helps elderly people learn to use smartphones; what gave you the idea? M: The original idea came from my grandmother. Once she went to the hospital, and because she couldn't make an appointment on her phone she stood in the hall for a whole morning. W: So how do you teach the elderly? M: We don't talk theory; we only solve practical problems. Today we learn to make a hospital appointment, tomorrow to call a car. The textbook is in large print with a picture for every step. W: Older people learn slowly; don't the volunteers get impatient? M: That's why we have a rule for volunteers: if you are asked the same question for the tenth time, answer it as if it were the first. W: What do you think older people most need to learn? M: How not to be cheated. Many swindlers target the elderly. At the end of every lesson we set aside ten minutes to tell a true story. W: What are your plans? M: I hope every neighbourhood will have a class like this. One day we too will be old and will meet new things we don't understand."
+    items:
+      - q: "男的为什么想到做这件事？"
+        qfr: "D'où vient l'idée de l'homme ?"
+        qfr_en: "What gave the man the idea?"
+        options: ["奶奶不会用手机挂号", "自己是医生", "看到了一则新闻", "朋友的建议"]
+        answer: A
+      - q: "他们的教学有什么特点？"
+        qfr: "Quelle est la particularité de leur enseignement ?"
+        qfr_en: "What is special about their teaching?"
+        options: ["解决具体问题", "主要讲理论", "只用文字说明", "每次上一整天"]
+        answer: A
+      - q: "对志愿者有什么规定？"
+        qfr: "Quelle est la règle pour les bénévoles ?"
+        qfr_en: "What is the rule for volunteers?"
+        options: ["多次被问也要耐心回答", "每人只能教一位老人", "不能回答重复的问题", "必须是大学生"]
+        answer: A
+      - q: "每节课最后十分钟讲什么？"
+        qfr: "De quoi parle-t-on pendant les dix dernières minutes ?"
+        qfr_en: "What do they talk about in the last ten minutes of each lesson?"
+        options: ["怎样防止被骗", "怎样叫车", "怎样买手机", "怎样保持健康"]
+        answer: A
+    extra: ["挂号", "骗子", "防骗"]
+  - audio: |
+      女：您好，刘先生。您用五年时间走遍了全国的老菜市场，还写成了一本书。为什么是菜市场，而不是名胜古迹？
+      男：名胜古迹是给游客看的，菜市场才是给当地人过日子的地方。想了解一座城市，早上六点去菜市场转一圈，比读三本旅游指南都管用。
+      女：给您留下印象最深的是哪里？
+      男：是西南的一个小镇。有位卖豆腐的大妈，三十年来每天凌晨两点起床，豆腐只做五十块，卖完就收摊。我问她为什么不多做一些，她说，再多就做不好了。
+      女：现在很多人在手机上买菜，菜市场会不会消失？
+      男：数量肯定会减少，但我相信不会消失。手机上买得到菜，却买不到讨价还价的乐趣，也听不到卖菜的人告诉你这种菜该怎么做。
+      女：下一本书打算写什么？
+      男：写夜市。看过了一座城市的早晨，也该看看它的晚上。
+    fr: "F : Bonjour, Monsieur Liu. En cinq ans, vous avez parcouru les vieux marchés de tout le pays et vous en avez fait un livre. Pourquoi les marchés, et non les sites célèbres ? H : Les sites célèbres sont faits pour les touristes ; le marché, c'est là que vivent les gens du lieu. Pour connaître une ville, faire un tour au marché à six heures du matin est plus utile que de lire trois guides de voyage. F : Lequel vous a le plus marqué ? H : Celui d'un petit bourg du Sud-Ouest. Une marchande de tofu s'y lève à deux heures du matin depuis trente ans ; elle n'en fait que cinquante morceaux et remballe quand tout est vendu. Je lui ai demandé pourquoi elle n'en faisait pas plus ; elle m'a dit : « Au-delà, je les ferais moins bien. » F : Beaucoup achètent maintenant leurs légumes sur téléphone ; les marchés vont-ils disparaître ? H : Il y en aura moins, c'est certain, mais je crois qu'ils ne disparaîtront pas. Sur le téléphone, on trouve des légumes, mais pas le plaisir de marchander, ni la marchande qui vous explique comment les cuisiner. F : Et votre prochain livre ? H : Sur les marchés de nuit. Après avoir vu le matin d'une ville, il faut bien voir sa nuit."
+    fr_en: "W: Hello, Mr Liu. You spent five years visiting old food markets all over the country and wrote a book about them. Why markets rather than famous sights? M: Famous sights are for tourists; the market is where local people live their lives. If you want to understand a city, a walk round the market at six in the morning is more use than reading three guidebooks. W: Which place made the deepest impression on you? M: A small town in the southwest. A woman there who sells tofu has got up at two every morning for thirty years. She makes only fifty pieces and packs up when they are sold. I asked her why she didn't make more, and she said that if she made more she couldn't make them well. W: Many people now buy vegetables on their phones; will markets disappear? M: There will certainly be fewer, but I believe they won't disappear. You can buy vegetables on a phone, but not the fun of bargaining, and you won't hear the seller telling you how to cook them. W: What will your next book be about? M: Night markets. Having seen a city's mornings, I ought to see its evenings too."
+    items:
+      - q: "男的为什么选择写菜市场？"
+        qfr: "Pourquoi l'homme a-t-il choisi d'écrire sur les marchés ?"
+        qfr_en: "Why did the man choose to write about markets?"
+        options: ["能了解当地人的生活", "不喜欢旅游", "东西比较便宜", "名胜古迹门票太贵"]
+        answer: A
+      - q: "卖豆腐的大妈为什么每天只做五十块？"
+        qfr: "Pourquoi la marchande ne fait-elle que cinquante morceaux de tofu ?"
+        qfr_en: "Why does the tofu seller make only fifty pieces a day?"
+        options: ["为了保证质量", "因为客人太少", "因为身体不好", "因为黄豆太贵"]
+        answer: A
+      - q: "男的怎么看菜市场的将来？"
+        qfr: "Comment l'homme voit-il l'avenir des marchés ?"
+        qfr_en: "How does the man see the future of markets?"
+        options: ["会减少，但不会消失", "很快就会消失", "会越来越多", "会全部搬到网上"]
+        answer: A
+      - q: "他下一本书写什么？"
+        qfr: "De quoi parlera son prochain livre ?"
+        qfr_en: "What will his next book be about?"
+        options: ["夜市", "豆腐的做法", "旅游指南", "手机购物"]
+        answer: A
+    extra: ["讨价还价", "豆腐", "收摊", "指南", "大妈"]
+
+essay:
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Tu partages un appartement de deux chambres et tu cherches un colocataire. Écris l'annonce : le logement, le quartier, ce que tu attends de la personne."
+    prompt_en: "You share a two-bedroom flat and are looking for a flatmate. Write the notice: the flat, the area, what you expect of the person."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Tu as perdu ton sac dans le métro. Écris un avis de recherche : où et quand, ce qu'il contient, comment te joindre, la récompense."
+    prompt_en: "You lost your bag in the metro. Write a lost-property notice: where and when, what is in it, how to reach you, the reward."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Tu as commandé un appareil sur internet et il est arrivé en panne. Écris au service client : le problème, ce que tu as déjà essayé, ce que tu demandes."
+    prompt_en: "You ordered an appliance online and it arrived broken. Write to customer service: the problem, what you have already tried, what you want them to do."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Tu organises une sortie de fin de semestre pour ta classe. Écris l'invitation : le programme, le rendez-vous, le prix, ce qu'il faut apporter."
+    prompt_en: "You are organising an end-of-term trip for your class. Write the invitation: the programme, the meeting point, the price, what to bring."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Tu poses ta candidature pour un stage dans une entreprise chinoise. Écris la lettre : tes études, tes points forts, pourquoi cette entreprise."
+    prompt_en: "You are applying for an internship at a Chinese company. Write the letter: your studies, your strengths, why this company."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Un ami chinois va passer un mois dans ta ville. Écris-lui un message de conseils : logement, transports, repas, choses à voir."
+    prompt_en: "A Chinese friend is going to spend a month in your city. Write a message with advice: where to stay, transport, food, things to see."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Ton immeuble est bruyant la nuit. Écris un avis poli à afficher dans l'entrée : le problème, ses conséquences, ce que tu proposes."
+    prompt_en: "Your building is noisy at night. Write a polite notice to put up in the entrance: the problem, its effects, what you suggest."
+    min_chars: 150
+  - kind: practical
+    only: ["3.0"]
+    prompt: "Tu ne pourras pas assister à l'examen de la semaine prochaine. Écris à ton professeur : la raison, tes excuses, la solution que tu proposes."
+    prompt_en: "You will not be able to take next week's exam. Write to your teacher: the reason, your apologies, the solution you propose."
+    min_chars: 150
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Le progrès technique favorise-t-il l'épanouissement des gens ou le limite-t-il ? Donne ton avis et défends-le avec des exemples."
+    prompt_en: "Does technological progress help people grow or hold them back? Give your view and support it with examples."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Faut-il interdire le téléphone portable à l'école ? Donne ton avis et réponds aux arguments contraires."
+    prompt_en: "Should mobile phones be banned at school? Give your view and answer the opposite arguments."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Certains pensent que l'échec apprend plus que la réussite. Es-tu d'accord ? Explique avec des exemples."
+    prompt_en: "Some people think failure teaches more than success. Do you agree? Explain with examples."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Vaut-il mieux travailler pour l'argent ou pour ce qu'on aime ? Donne ton avis et défends-le."
+    prompt_en: "Is it better to work for money or for what you love? Give your view and defend it."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Le télétravail doit-il devenir la règle ? Présente les avantages, les inconvénients, puis ta position."
+    prompt_en: "Should working from home become the norm? Present the advantages, the drawbacks and then your position."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Les intelligences artificielles remplaceront-elles un jour les professeurs ? Donne ton avis avec des raisons."
+    prompt_en: "Will artificial intelligence replace teachers one day? Give your view with reasons."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "Faut-il limiter le nombre de touristes dans les lieux célèbres ? Donne ton avis et propose des solutions."
+    prompt_en: "Should the number of tourists at famous places be limited? Give your view and suggest solutions."
+    min_chars: 300
+  - kind: argument
+    only: ["3.0"]
+    prompt: "« Qui voyage loin apprend plus que qui lit beaucoup. » Qu'en penses-tu ? Défends ton avis avec des exemples."
+    prompt_en: "\"Those who travel far learn more than those who read a lot.\" What do you think? Support your view with examples."
+    min_chars: 300

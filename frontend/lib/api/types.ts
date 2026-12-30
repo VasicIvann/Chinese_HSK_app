@@ -65,7 +65,7 @@ export type AccountSettings = {
   pinyin_locked: boolean;
   /** Interface language; null until the user picks one. */
   language?: "en" | "fr" | null;
-  /** Level being prepared, 1 to 5; null until chosen. */
+  /** Level being prepared, 1 to 6; null until chosen. */
   hsk_level?: HskLevel | null;
   /** XP aimed at each day (one of DAILY_GOALS). */
   daily_goal?: DailyGoal;

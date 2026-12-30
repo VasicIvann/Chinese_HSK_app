@@ -1364,6 +1364,266 @@
     "zh": "他改进了学习方法，从而提高了成绩。",
     "fr": "Il a amélioré sa méthode de travail et a ainsi amélioré ses notes."
    }
+  },
+  {
+   "id": "zhiyu-6",
+   "level": 6,
+   "code": "六16",
+   "point": "6-16",
+   "structure": "至于……",
+   "meaning": "quant à, pour ce qui est de",
+   "pattern": "première phrase，至于 + autre sujet，…",
+   "example": {
+    "zh": "我只负责翻译，至于价格，你得问经理。",
+    "fr": "Je m'occupe seulement de la traduction ; quant au prix, il faut demander au directeur."
+   }
+  },
+  {
+   "id": "yan-6",
+   "level": 6,
+   "code": "六14",
+   "point": "6-14",
+   "structure": "沿着……",
+   "meaning": "le long de, en suivant",
+   "pattern": "沿着 + chemin + verbe",
+   "example": {
+    "zh": "沿着这条河往前走，就能看到那座桥。",
+    "fr": "En suivant cette rivière, tu verras le pont."
+   }
+  },
+  {
+   "id": "ju-6",
+   "level": 6,
+   "code": "六19",
+   "point": "6-19",
+   "structure": "据……",
+   "meaning": "d'après, selon (source)",
+   "pattern": "据 + source / verbe，…",
+   "example": {
+    "zh": "据报道，明年票价会上涨。",
+    "fr": "D'après la presse, le prix des billets va augmenter l'an prochain."
+   }
+  },
+  {
+   "id": "chu-6",
+   "level": 6,
+   "code": "六18",
+   "point": "6-18",
+   "structure": "除……外",
+   "meaning": "à part, excepté",
+   "pattern": "除 + exception + 外，…",
+   "example": {
+    "zh": "除周一外，博物馆每天都开放。",
+    "fr": "Le musée est ouvert tous les jours sauf le lundi."
+   }
+  },
+  {
+   "id": "buliao-6",
+   "level": 6,
+   "code": "六21",
+   "point": "6-21",
+   "structure": "……，不料……",
+   "meaning": "mais, contre toute attente",
+   "pattern": "plan，不料 + surprise",
+   "example": {
+    "zh": "我们本来想去爬山，不料下起了大雨。",
+    "fr": "Nous voulions aller en montagne, mais contre toute attente il s'est mis à pleuvoir à verse."
+   }
+  },
+  {
+   "id": "suo-6",
+   "level": 6,
+   "code": "六22",
+   "point": "6-22",
+   "structure": "所……的",
+   "meaning": "ce que (verbe) ; style écrit",
+   "pattern": "(personne) + 所 + verbe + 的 + nom",
+   "example": {
+    "zh": "这正是我们所需要的帮助。",
+    "fr": "C'est exactement l'aide dont nous avons besoin."
+   }
+  },
+  {
+   "id": "haoburongyi-6",
+   "level": 6,
+   "code": "六31",
+   "point": "6-31",
+   "structure": "好不容易才……",
+   "meaning": "réussir à grand-peine",
+   "pattern": "好不容易才 + verbe + résultat",
+   "example": {
+    "zh": "我好不容易才买到这两张票。",
+    "fr": "J'ai eu bien du mal à acheter ces deux billets."
+   }
+  },
+  {
+   "id": "weile-er-6",
+   "level": 6,
+   "code": "六37",
+   "point": "6-37",
+   "structure": "为了……而……",
+   "meaning": "(faire) pour, dans le but de",
+   "pattern": "为了 + but + 而 + verbe",
+   "example": {
+    "zh": "他为了照顾父母而放弃了那份工作。",
+    "fr": "Il a renoncé à ce travail pour s'occuper de ses parents."
+   }
+  },
+  {
+   "id": "shier-6",
+   "level": 6,
+   "code": "六42",
+   "point": "6-42",
+   "structure": "时而……，时而……",
+   "meaning": "tantôt…, tantôt…",
+   "pattern": "时而 + A，时而 + B",
+   "example": {
+    "zh": "这几天的天气时而晴，时而下雨。",
+    "fr": "Ces jours-ci, il fait tantôt beau, tantôt il pleut."
+   }
+  },
+  {
+   "id": "budan-faner-6",
+   "level": 6,
+   "code": "六45",
+   "point": "6-45",
+   "structure": "不但没有……，反而……",
+   "meaning": "non seulement ne… pas, mais au contraire",
+   "pattern": "不但没有 + attendu，反而 + contraire",
+   "example": {
+    "zh": "吃了药，他的病不但没有好，反而更严重了。",
+    "fr": "Après avoir pris le médicament, loin de guérir, son état s'est aggravé."
+   }
+  },
+  {
+   "id": "lian-geng-6",
+   "level": 6,
+   "code": "六47",
+   "point": "6-47",
+   "structure": "连……都……，更……",
+   "meaning": "même… ; à plus forte raison…",
+   "pattern": "连 + A + 都…，更 + 不用说 / 别说 + B",
+   "example": {
+    "zh": "这道题连老师都不会做，更别说学生了。",
+    "fr": "Même le professeur ne sait pas résoudre cet exercice, alors les élèves…"
+   }
+  },
+  {
+   "id": "yaome-6",
+   "level": 6,
+   "code": "六48",
+   "point": "6-48",
+   "structure": "要么……，要么……",
+   "meaning": "soit…, soit… (à choisir)",
+   "pattern": "要么 + A，要么 + B",
+   "example": {
+    "zh": "周末要么去看电影，要么在家休息，你选吧。",
+    "fr": "Ce week-end, soit on va au cinéma, soit on se repose à la maison, à toi de choisir."
+   }
+  },
+  {
+   "id": "sui-que-6",
+   "level": 6,
+   "code": "六49",
+   "point": "6-49",
+   "structure": "虽……，却……",
+   "meaning": "bien que…, pourtant… (écrit)",
+   "pattern": "sujet + 虽 + A，却 + B",
+   "example": {
+    "zh": "房间虽小，却十分干净。",
+    "fr": "La chambre est petite, mais très propre."
+   }
+  },
+  {
+   "id": "buran-6",
+   "level": 6,
+   "code": "六50",
+   "point": "6-50",
+   "structure": "……，要不然……",
+   "meaning": "sinon",
+   "pattern": "conseil，要不然 + conséquence",
+   "example": {
+    "zh": "快点儿走吧，要不然就赶不上火车了。",
+    "fr": "Dépêchons-nous, sinon nous raterons le train."
+   }
+  },
+  {
+   "id": "fanshi-6",
+   "level": 6,
+   "code": "六51",
+   "point": "6-51",
+   "structure": "凡是……，都……",
+   "meaning": "tous ceux qui…, sans exception",
+   "pattern": "凡是 + catégorie，都 + …",
+   "example": {
+    "zh": "凡是认识他的人，都说他很热情。",
+    "fr": "Tous ceux qui le connaissent disent qu'il est chaleureux."
+   }
+  },
+  {
+   "id": "jiusuan-6",
+   "level": 6,
+   "code": "六52",
+   "point": "6-52",
+   "structure": "就算……，也……",
+   "meaning": "même si…",
+   "pattern": "就算 + supposition，也 + …",
+   "example": {
+    "zh": "就算再忙，你也应该按时吃饭。",
+    "fr": "Même très occupé, tu devrais manger à l'heure."
+   }
+  },
+  {
+   "id": "fei-buke-6",
+   "level": 6,
+   "code": "六55",
+   "point": "6-55",
+   "structure": "非……不可",
+   "meaning": "il faut absolument",
+   "pattern": "sujet + 非 + verbe + 不可",
+   "example": {
+    "zh": "这件事非你去不可。",
+    "fr": "C'est absolument à toi d'y aller."
+   }
+  },
+  {
+   "id": "yishi-6",
+   "level": 6,
+   "code": "六43",
+   "point": "6-43",
+   "structure": "一时……，一时……",
+   "meaning": "un moment…, un autre…",
+   "pattern": "一时 + A，一时 + B",
+   "example": {
+    "zh": "他一时说去，一时说不去，真让人着急。",
+    "fr": "Un coup il dit qu'il y va, un coup qu'il n'y va pas, c'est énervant."
+   }
+  },
+  {
+   "id": "bian-6",
+   "level": 6,
+   "code": "六44",
+   "point": "6-44",
+   "structure": "……便……",
+   "meaning": "alors, aussitôt (écrit)",
+   "pattern": "action 1，便 + action 2",
+   "example": {
+    "zh": "他听完这个消息，便马上回家了。",
+    "fr": "Dès qu'il eut entendu la nouvelle, il rentra chez lui."
+   }
+  },
+  {
+   "id": "dongdong-6",
+   "level": 6,
+   "code": "六61",
+   "point": "6-61",
+   "structure": "……什么就……什么",
+   "meaning": "(faire) exactement ce que…",
+   "pattern": "verbe + 什么 + 就 + verbe + 什么",
+   "example": {
+    "zh": "别客气，你想吃什么就点什么。",
+    "fr": "Ne te gêne pas, commande ce que tu as envie de manger."
+   }
   }
  ]
 }

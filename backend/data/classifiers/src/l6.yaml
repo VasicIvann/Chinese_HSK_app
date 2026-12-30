@@ -1,0 +1,325 @@
+# Classificateurs du niveau 6 (HSK 3.0 seulement). Voir ../README.md pour le format.
+# Points officiels 361-362 et mots marqués 量 dans la liste du niveau 6.
+
+- hanzi: 串
+  pinyin: chuàn
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les choses enfilées ou en grappe : brochettes, clés, raisin, perles."
+  usage_en: "Things threaded together or in a bunch: skewers, keys, grapes, beads."
+  explanation: "串 compte ce qui tient ensemble sur un fil, un bâton ou une tige : 一串钥匙, 一串葡萄, 两串羊肉. Aussi une suite de chiffres : 一串数字."
+  explanation_en: "串 counts things held together on a string, a stick or a stem: 一串钥匙, 一串葡萄, 两串羊肉. Also a string of numbers: 一串数字."
+  nouns: ["钥匙|clé (trousseau)|把|key (bunch)", "葡萄|raisin (grappe)||grapes (bunch)", "数字|chiffre (suite)|个|number (string)"]
+  examples:
+    - ["他从口袋里拿出一串钥匙。", "Il a sorti un trousseau de clés de sa poche.", "He took a bunch of keys out of his pocket."]
+    - ["妈妈买了一串葡萄。", "Maman a acheté une grappe de raisin.", "Mum bought a bunch of grapes."]
+  traps: "Une seule clé : 一把钥匙 ; le trousseau : 一串钥匙."
+  traps_en: "A single key: 一把钥匙; the whole bunch: 一串钥匙."
+  sentences:
+    - "他从口袋里拿出一{串}钥匙。 | 张 辆 匹 座 层 | Il a sorti un trousseau de clés de sa poche. | en=He took a bunch of keys out of his pocket. | alt=把:« une seule clé »"
+    - "妈妈买了一{串}葡萄。 | 张 辆 匹 座 层 | Maman a acheté une grappe de raisin. | en=Mum bought a bunch of grapes. | extra=葡萄"
+    - "纸上写着一{串}数字，像是电话号码。 | 匹 辆 座 套 首 | Sur le papier était écrite une suite de chiffres, sans doute un numéro de téléphone. | en=A string of numbers was written on the paper; it looked like a phone number."
+
+- hanzi: 滴
+  pinyin: dī
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les gouttes de liquide."
+  usage_en: "Drops of liquid."
+  explanation: "滴 compte les gouttes : 一滴水, 几滴眼泪, 两滴油. Répété, 一滴一滴 veut dire « goutte à goutte »."
+  explanation_en: "滴 counts drops: 一滴水, 几滴眼泪, 两滴油. Repeated, 一滴一滴 means \"drop by drop\"."
+  nouns: ["水|eau (goutte)|杯 口|water (drop)", "眼泪|larme||tear", "汗水|sueur (goutte)||sweat (drop)"]
+  examples:
+    - ["我们应该节约每一滴水。", "Nous devons économiser chaque goutte d'eau.", "We should save every drop of water."]
+    - ["她的脸上流下了几滴眼泪。", "Quelques larmes ont coulé sur son visage.", "A few tears ran down her face."]
+  traps: "Une gorgée ou un verre : 一口水, 一杯水 ; 滴 est la plus petite quantité."
+  traps_en: "A sip or a glass: 一口水, 一杯水; 滴 is the smallest amount."
+  sentences:
+    - "我们应该节约每一{滴}水。 | 辆 双 件 座 本 | Nous devons économiser chaque goutte d'eau. | en=We should save every drop of water. | alt=杯:« chaque verre d'eau »"
+    - "她的脸上流下了几{滴}眼泪。 | 辆 双 件 座 本 | Quelques larmes ont coulé sur son visage. | en=A few tears ran down her face."
+    - "他忙得连一{滴}水都没喝。 | 辆 双 件 座 条 | Il était si occupé qu'il n'a même pas bu une goutte d'eau. | en=He was so busy that he didn't drink even a drop of water. | ok=口"
+
+- hanzi: 股
+  pinyin: gǔ
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les courants, odeurs et élans : ce qu'on sent passer."
+  usage_en: "Currents, smells and surges: what you feel coming."
+  explanation: "股 compte ce qui arrive comme un courant : une odeur (一股香味), un souffle (一股冷风), une force (一股力量)."
+  explanation_en: "股 counts what comes like a current: a smell (一股香味), a gust (一股冷风), a surge of strength (一股力量)."
+  nouns: ["香味|parfum, bonne odeur|种 阵|fragrance", "力量|force, énergie|种|strength", "热情|enthousiasme||enthusiasm"]
+  examples:
+    - ["一进门，我就闻到一股香味。", "Dès l'entrée, j'ai senti une bonne odeur.", "As soon as I came in I smelled something delicious."]
+    - ["他的话给了我一股力量。", "Ses paroles m'ont donné de la force.", "His words gave me strength."]
+  traps: "Pour une odeur en général, « une sorte de » : 一种味道 ; 股 insiste sur ce qu'on sent arriver."
+  traps_en: "For a smell in general, \"a kind of\": 一种味道; 股 stresses that you feel it coming."
+  sentences:
+    - "一进门，我就闻到一{股}香味。 | 本 件 张 双 辆 | Dès l'entrée, j'ai senti une bonne odeur. | en=As soon as I came in I smelled something delicious. | ok=阵,种"
+    - "他的话给了我一{股}力量。 | 本 件 张 双 辆 | Ses paroles m'ont donné de la force. | en=His words gave me strength. | ok=种"
+    - "窗外吹进来一{股}冷风。 | 本 件 张 双 辆 | Un souffle d'air froid est entré par la fenêtre. | en=A gust of cold wind blew in through the window. | ok=阵"
+
+- hanzi: 栋
+  pinyin: dòng
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les bâtiments : immeubles, maisons, villas."
+  usage_en: "Buildings: blocks of flats, houses, villas."
+  explanation: "栋 compte un bâtiment entier : 一栋楼, 一栋别墅, 两栋房子."
+  explanation_en: "栋 counts a whole building: 一栋楼, 一栋别墅, 两栋房子."
+  nouns: ["楼|immeuble|座|building", "房子|maison|座 套 所|house", "别墅|villa|座 套 所|villa"]
+  examples:
+    - ["我家住在那栋白色的楼里。", "J'habite dans cet immeuble blanc.", "I live in that white building."]
+    - ["学校旁边新建了两栋楼。", "Deux nouveaux immeubles ont été construits à côté de l'école.", "Two new buildings have gone up next to the school."]
+  traps: "栋 = le bâtiment ; 套 = un appartement ; 层 = un étage ; 间 = une pièce."
+  traps_en: "栋 = the building; 套 = a flat; 层 = a floor; 间 = a room."
+  sentences:
+    - "我家住在那{栋}白色的楼里。 | 辆 匹 双 本 篇 | J'habite dans cet immeuble blanc. | en=I live in that white building. | ok=座"
+    - "学校旁边新建了两{栋}楼。 | 匹 双 本 篇 顿 | Deux nouveaux immeubles ont été construits à côté de l'école. | en=Two new buildings have gone up next to the school. | ok=座 | alt=层:« deux étages »"
+    - "这{栋}别墅有三层，还有一个花园。 | 匹 双 本 篇 顿 | Cette villa a trois étages et un jardin. | en=This villa has three floors and a garden. | ok=座,套,所 | extra=别墅"
+
+- hanzi: 艘
+  pinyin: sōu
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les bateaux."
+  usage_en: "Ships and boats."
+  explanation: "艘 compte les bateaux, surtout les grands : 一艘船, 两艘轮船."
+  explanation_en: "艘 counts ships, especially big ones: 一艘船, 两艘轮船."
+  nouns: ["船|bateau|条|ship, boat", "轮船|navire||steamer, ship"]
+  examples:
+    - ["海面上有一艘大船。", "Il y a un grand bateau sur la mer.", "There is a big ship on the sea."]
+    - ["这艘船能坐三千人。", "Ce bateau peut transporter trois mille personnes.", "This ship can carry three thousand people."]
+  traps: "Une petite barque se compte plutôt avec 条 : 一条小船."
+  traps_en: "A small boat is more often counted with 条: 一条小船."
+  sentences:
+    - "海面上有一{艘}大船。 | 辆 架 匹 座 头 | Il y a un grand bateau sur la mer. | en=There is a big ship on the sea. | ok=条"
+    - "这{艘}船能坐三千人。 | 辆 架 匹 座 头 | Ce bateau peut transporter trois mille personnes. | en=This ship can carry three thousand people. | ok=条"
+    - "港口里停着十几{艘}轮船。 | 辆 架 匹 座 头 | Une dizaine de navires sont à quai dans le port. | en=A dozen or so ships are docked in the harbour. | ok=条 | extra=港口,轮船"
+
+- hanzi: 户
+  pinyin: hù
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les foyers, les familles (statistiques, voisinage)."
+  usage_en: "Households, families (statistics, neighbourhood)."
+  explanation: "户 compte les foyers d'un village ou d'un immeuble : 村里有五十户人家."
+  explanation_en: "户 counts the households of a village or building: 村里有五十户人家."
+  nouns: ["人家|foyer, famille|家|household", "居民|résident (foyer)|个 名 位|resident (household)"]
+  examples:
+    - ["这个小村子只有二十户人家。", "Ce petit village n'a que vingt foyers.", "This little village has only twenty households."]
+    - ["这栋楼一共住着六十户居民。", "Cet immeuble compte soixante foyers en tout.", "Sixty households live in this building."]
+  traps: "Pour une famille en général : 一家人, 一个家庭 ; 户 est un terme de recensement."
+  traps_en: "For a family in general: 一家人, 一个家庭; 户 is a census-style word."
+  sentences:
+    - "这个小村子只有二十{户}人家。 | 辆 双 本 件 顿 | Ce petit village n'a que vingt foyers. | en=This little village has only twenty households."
+    - "这栋楼一共住着六十{户}居民。 | 辆 双 本 件 顿 | Cet immeuble compte soixante foyers en tout. | en=Sixty households live in this building. | ok=名,位,个 | extra=栋"
+    - "每{户}家庭都收到了一份通知。 | 辆 双 本 件 顿 | Chaque foyer a reçu un avis. | en=Every household received a notice. | ok=个"
+
+- hanzi: 粒
+  pinyin: lì
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les tout petits grains : riz, sable, comprimés."
+  usage_en: "Tiny grains: rice, sand, pills."
+  explanation: "粒 compte ce qui est petit et rond comme un grain : 一粒米, 一粒沙子, 两粒药."
+  explanation_en: "粒 counts what is small and round like a grain: 一粒米, 一粒沙子, 两粒药."
+  nouns: ["米|grain de riz|颗|grain of rice", "药|comprimé|片 颗|pill", "种子|graine|颗|seed"]
+  examples:
+    - ["碗里一粒米都没剩。", "Il ne reste pas un seul grain de riz dans le bol.", "There isn't a single grain of rice left in the bowl."]
+    - ["这种药每天吃两次，每次三粒。", "Ce médicament se prend deux fois par jour, trois comprimés à chaque fois.", "Take this medicine twice a day, three pills each time."]
+  traps: "粒 et 颗 se recouvrent ; 颗 va aussi pour ce qui est plus gros (dents, étoiles, cœur)."
+  traps_en: "粒 and 颗 overlap; 颗 is also used for bigger things (teeth, stars, a heart)."
+  sentences:
+    - "碗里一{粒}米都没剩。 | 辆 双 件 座 本 | Il ne reste pas un seul grain de riz dans le bol. | en=There isn't a single grain of rice left in the bowl. | ok=颗"
+    - "这种药每天吃两次，每次三{粒}。 | 辆 双 件 座 本 | Ce médicament se prend deux fois par jour, trois comprimés à chaque fois. | en=Take this medicine twice a day, three pills each time. | ok=片,颗"
+    - "他把几{粒}种子放进了土里。 | 辆 双 件 座 本 | Il a mis quelques graines dans la terre. | en=He put a few seeds into the soil. | ok=颗 | extra=种子"
+
+- hanzi: 株
+  pinyin: zhū
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les plantes et les arbres (registre écrit)."
+  usage_en: "Plants and trees (written style)."
+  explanation: "株 compte les plantes sur pied, surtout à l'écrit : 一株花, 一株小树."
+  explanation_en: "株 counts standing plants, mostly in writing: 一株花, 一株小树."
+  nouns: ["植物|plante|棵 种|plant", "树|arbre|棵|tree"]
+  examples:
+    - ["阳台上种着几株植物。", "Quelques plantes poussent sur le balcon.", "A few plants are growing on the balcony."]
+    - ["这株古树已经有一千年的历史了。", "Cet arbre ancien a déjà mille ans.", "This ancient tree is already a thousand years old."]
+  traps: "À l'oral, on dit plutôt 棵 : 一棵树, 一棵草."
+  traps_en: "In speech people usually say 棵: 一棵树, 一棵草."
+  sentences:
+    - "阳台上种着几{株}植物。 | 辆 双 件 座 本 | Quelques plantes poussent sur le balcon. | en=A few plants are growing on the balcony. | ok=棵,种 | extra=阳台"
+    - "这{株}古树已经有一千年的历史了。 | 辆 双 件 座 本 | Cet arbre ancien a déjà mille ans. | en=This ancient tree is already a thousand years old. | ok=棵"
+    - "春天到了，院子里那{株}桃树开花了。 | 辆 双 件 座 本 | Le printemps est là, le pêcher de la cour est en fleurs. | en=Spring is here, and the peach tree in the yard is in bloom. | ok=棵 | extra=桃"
+
+- hanzi: 局
+  pinyin: jú
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les parties et manches d'un jeu."
+  usage_en: "Games and sets in a match."
+  explanation: "局 compte les parties d'échecs, de cartes, ou les manches d'un match : 下一局棋, 第三局比赛."
+  explanation_en: "局 counts games of chess or cards, or the sets of a match: 下一局棋, 第三局比赛."
+  nouns: ["棋|partie d'échecs|盘|game of chess", "比赛|manche (d'un match)|场|set (of a match)"]
+  examples:
+    - ["爷爷每天都要跟邻居下一局棋。", "Grand-père fait chaque jour une partie d'échecs avec le voisin.", "Grandpa plays a game of chess with the neighbour every day."]
+    - ["这场比赛一共打了五局。", "Ce match s'est joué en cinq manches.", "This match went to five sets."]
+  traps: "场 = le match entier ; 局 = une manche."
+  traps_en: "场 = the whole match; 局 = one set."
+  sentences:
+    - "爷爷每天都要跟邻居下一{局}棋。 | 辆 双 件 座 本 | Grand-père fait chaque jour une partie d'échecs avec le voisin. | en=Grandpa plays a game of chess with the neighbour every day. | ok=盘 | extra=棋"
+    - "这场比赛一共打了五{局}。 | 辆 双 件 座 本 | Ce match s'est joué en cinq manches. | en=This match went to five sets."
+    - "前两{局}他都输了，后来才赢回来。 | 辆 双 件 座 本 | Il a perdu les deux premières manches avant de se rattraper. | en=He lost the first two sets and only later won it back. | ok=场,盘"
+
+- hanzi: 款
+  pinyin: kuǎn
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les modèles d'un produit."
+  usage_en: "Models of a product."
+  explanation: "款 compte les modèles : téléphones, voitures, vêtements, applications. 这款手机 = ce modèle de téléphone."
+  explanation_en: "款 counts models: phones, cars, clothes, apps. 这款手机 = this model of phone."
+  nouns: ["手机|téléphone (modèle)|部 个 种|phone (model)", "软件|logiciel, application|个 种|software, app", "车|voiture (modèle)|辆 种|car (model)"]
+  examples:
+    - ["这款手机今年卖得最好。", "C'est ce modèle de téléphone qui se vend le mieux cette année.", "This phone model is the best seller this year."]
+    - ["公司最近推出了三款新车。", "L'entreprise vient de lancer trois nouveaux modèles de voiture.", "The company has just launched three new car models."]
+  traps: "一部手机 = un appareil ; 一款手机 = un modèle."
+  traps_en: "一部手机 = one phone; 一款手机 = one model."
+  sentences:
+    - "这{款}手机今年卖得最好。 | 匹 座 顿 首 篇 | C'est ce modèle de téléphone qui se vend le mieux cette année. | en=This phone model is the best seller this year. | ok=种,个,部"
+    - "公司最近推出了三{款}新车。 | 匹 座 顿 首 篇 | L'entreprise vient de lancer trois nouveaux modèles de voiture. | en=The company has just launched three new car models. | ok=种,辆"
+    - "你用过这{款}学习软件吗？ | 匹 座 顿 首 篇 | As-tu déjà utilisé cette application pour apprendre ? | en=Have you used this learning app? | ok=种,个"
+
+- hanzi: 盘
+  pinyin: pán
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les plats servis dans une assiette ; les parties d'échecs."
+  usage_en: "Dishes served on a plate; games of chess."
+  explanation: "盘 compte ce qui est servi sur une assiette (一盘饺子, 两盘菜) et les parties d'échecs (一盘棋)."
+  explanation_en: "盘 counts what is served on a plate (一盘饺子, 两盘菜) and games of chess (一盘棋)."
+  nouns: ["饺子|raviolis (assiette)|个 碗|dumplings (plate)", "菜|plat|个 道|dish", "水果|fruits (assiette)|个 种|fruit (plate)"]
+  examples:
+    - ["服务员，再来一盘饺子。", "Garçon, encore une assiette de raviolis, s'il vous plaît.", "Waiter, another plate of dumplings, please."]
+    - ["桌子上放着一盘水果。", "Une assiette de fruits est posée sur la table.", "There is a plate of fruit on the table."]
+  traps: "道 compte les plats d'un menu ; 盘 l'assiette posée sur la table."
+  traps_en: "道 counts the courses of a menu; 盘 the plate on the table."
+  sentences:
+    - "服务员，再来一{盘}饺子。 | 辆 双 座 本 首 | Garçon, encore une assiette de raviolis, s'il vous plaît. | en=Waiter, another plate of dumplings, please. | ok=碗,份"
+    - "桌子上放着一{盘}水果。 | 辆 双 座 本 首 | Une assiette de fruits est posée sur la table. | en=There is a plate of fruit on the table. | ok=份 | alt=个:« un fruit »;种:« une sorte de fruit »"
+    - "三个人点了五{盘}菜，太多了。 | 辆 双 座 本 首 | À trois, ils ont commandé cinq plats, c'est trop. | en=The three of them ordered five dishes, which is too many. | ok=个,道,份"
+
+- hanzi: 轮
+  pinyin: lún
+  kind: both
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les tours, les cycles : discussions, compétitions."
+  usage_en: "Rounds and cycles: talks, competitions."
+  explanation: "轮 compte ce qui se fait par tours : 第一轮比赛, 新一轮讨论. Aussi la lune, à l'écrit : 一轮明月."
+  explanation_en: "轮 counts what goes in rounds: 第一轮比赛, 新一轮讨论. Also the moon, in writing: 一轮明月."
+  nouns: ["比赛|tour (de compétition)|场 次|round (of a competition)", "讨论|série de discussions|次 场|round of discussions"]
+  examples:
+    - ["他在第一轮比赛中就输了。", "Il a perdu dès le premier tour.", "He lost in the very first round."]
+    - ["双方进行了三轮讨论，终于达成了一致。", "Après trois séries de discussions, les deux parties sont enfin parvenues à un accord.", "After three rounds of talks the two sides finally reached agreement."]
+  traps: "次 compte simplement les fois ; 轮 dit qu'il y a des tours successifs."
+  traps_en: "次 just counts times; 轮 says there are successive rounds."
+  sentences:
+    - "他在第一{轮}比赛中就输了。 | 辆 双 座 本 首 | Il a perdu dès le premier tour. | en=He lost in the very first round. | ok=场,次"
+    - "双方进行了三{轮}讨论，终于达成了一致。 | 辆 双 座 本 首 | Après trois séries de discussions, les deux parties sont enfin parvenues à un accord. | en=After three rounds of talks the two sides finally reached agreement. | ok=次,场"
+    - "第二{轮}面试由经理亲自负责。 | 辆 双 座 本 首 | Le deuxième tour des entretiens est mené par le directeur lui-même. | en=The second round of interviews is led by the manager in person. | ok=场,次"
+
+- hanzi: 章
+  pinyin: zhāng
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les chapitres d'un livre."
+  usage_en: "Chapters of a book."
+  explanation: "章 compte les chapitres : 第一章, 这本书有十章. Une 章 se divise en 节 (sections)."
+  explanation_en: "章 counts chapters: 第一章, 这本书有十章. A 章 is divided into 节 (sections)."
+  nouns: ["小说|roman (chapitre)|本 部 篇|novel (chapter)"]
+  examples:
+    - ["这本小说一共有三十章。", "Ce roman compte trente chapitres.", "This novel has thirty chapters."]
+    - ["我刚看到第五章，别告诉我结果。", "Je n'en suis qu'au cinquième chapitre, ne me dis pas la fin.", "I've only got to chapter five; don't tell me the ending."]
+  traps: "章 (chapitre) et 张 (feuille) se prononcent pareil : attention à l'écrit."
+  traps_en: "章 (chapter) and 张 (sheet) sound the same: take care in writing."
+  sentences:
+    - "这本小说一共有三十{章}。 | 辆 双 座 件 顿 | Ce roman compte trente chapitres. | en=This novel has thirty chapters."
+    - "我刚看到第五{章}，别告诉我结果。 | 辆 双 座 件 顿 | Je n'en suis qu'au cinquième chapitre, ne me dis pas la fin. | en=I've only got to chapter five; don't tell me the ending."
+    - "论文的最后一{章}还没有写完。 | 辆 双 座 件 顿 | Le dernier chapitre du mémoire n'est pas encore terminé. | en=The last chapter of the thesis isn't finished yet. | ok=节,部分,段"
+
+- hanzi: 卷
+  pinyin: juǎn
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les rouleaux : papier, ruban, pellicule."
+  usage_en: "Rolls: paper, tape, film."
+  explanation: "卷 compte ce qui est enroulé : 一卷纸, 一卷胶带. Lu juàn, il compte les volumes d'un ouvrage : 第一卷."
+  explanation_en: "卷 counts what is rolled up: 一卷纸, 一卷胶带. Read juàn, it counts the volumes of a work: 第一卷."
+  nouns: ["纸|papier (rouleau)|张|paper (roll)", "胶带|ruban adhésif||adhesive tape"]
+  examples:
+    - ["家里没有纸了，你去买两卷回来。", "Il n'y a plus de papier à la maison, va en acheter deux rouleaux.", "We're out of paper at home; go and buy two rolls."]
+    - ["搬家的时候，我们用了五卷胶带。", "Pour le déménagement, nous avons utilisé cinq rouleaux de ruban adhésif.", "We used five rolls of tape when we moved."]
+  traps: "Une feuille : 一张纸 ; un rouleau : 一卷纸."
+  traps_en: "A sheet: 一张纸; a roll: 一卷纸."
+  sentences:
+    - "家里没有纸了，你去买两{卷}回来。 | 辆 双 座 顿 首 | Il n'y a plus de papier à la maison, va en acheter deux rouleaux. | en=We're out of paper at home; go and buy two rolls. | ok=包 | alt=张:« deux feuilles »"
+    - "搬家的时候，我们用了五{卷}胶带。 | 辆 双 座 顿 首 | Pour le déménagement, nous avons utilisé cinq rouleaux de ruban adhésif. | en=We used five rolls of tape when we moved. | extra=胶带"
+    - "他从包里拿出一{卷}画，慢慢打开。 | 辆 双 座 顿 首 | Il a sorti de son sac une peinture roulée et l'a ouverte lentement. | en=He took a rolled-up painting out of his bag and slowly opened it. | alt=张:« une peinture (à plat) »;幅:« un tableau »"
+
+- hanzi: 顶
+  pinyin: dǐng
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les chapeaux et les tentes : ce qui a un sommet."
+  usage_en: "Hats and tents: things with a top."
+  explanation: "顶 compte ce qui couvre par le haut : 一顶帽子, 一顶帐篷."
+  explanation_en: "顶 counts what covers from above: 一顶帽子, 一顶帐篷."
+  nouns: ["帽子|chapeau|个|hat", "帐篷|tente|个|tent"]
+  examples:
+    - ["外面太阳很大，戴顶帽子吧。", "Il y a beaucoup de soleil dehors, mets un chapeau.", "The sun is strong outside; put on a hat."]
+    - ["他头上戴着一顶红色的帽子。", "Il porte un chapeau rouge.", "He is wearing a red hat."]
+  traps: "À l'oral, 个 passe aussi : 一个帽子 ; mais jamais 件, réservé aux hauts."
+  traps_en: "In speech 个 also works: 一个帽子; but never 件, which is for tops."
+  sentences:
+    - "外面太阳很大，戴{顶}帽子吧。 | 辆 双 本 条 件 | Il y a beaucoup de soleil dehors, mets un chapeau. | en=The sun is strong outside; put on a hat. | ok=个"
+    - "他头上戴着一{顶}红色的帽子。 | 辆 双 本 条 件 | Il porte un chapeau rouge. | en=He is wearing a red hat. | ok=个"
+    - "我们在湖边搭了两{顶}帐篷。 | 辆 双 本 条 件 | Nous avons monté deux tentes au bord du lac. | en=We put up two tents by the lake. | ok=个 | extra=帐篷,搭"
+
+- hanzi: 番
+  pinyin: fān
+  kind: both
+  level: {"3.0": 6, "2.0": null}
+  usage: "Une fois faite à fond ; le double (翻一番)."
+  usage_en: "Something done thoroughly; doubling (翻一番)."
+  explanation: "番 compte une action qui demande du soin ou du temps : 考虑一番, 一番努力. 翻一番 veut dire « doubler »."
+  explanation_en: "番 counts an action done with care or at length: 考虑一番, 一番努力. 翻一番 means \"to double\"."
+  nouns: ["努力|effort (série d')||effort", "话|paroles (discours)|句 段|words (a talk)"]
+  examples:
+    - ["经过一番努力，他终于成功了。", "Après bien des efforts, il a enfin réussi.", "After a great deal of effort he finally succeeded."]
+    - ["他认真考虑了一番，才做出决定。", "Il a mûrement réfléchi avant de se décider.", "He thought it over carefully before deciding."]
+  traps: "次 dit seulement « une fois » ; 番 dit que l'on y a mis du temps et du soin. Avec 番, le nombre est presque toujours 一."
+  traps_en: "次 just says \"once\"; 番 says time and care went into it. With 番 the number is almost always 一."
+  sentences:
+    - "经过一{番}努力，他终于成功了。 | 辆 双 座 本 张 | Après bien des efforts, il a enfin réussi. | en=After a great deal of effort he finally succeeded."
+    - "他认真考虑了一{番}，才做出决定。 | 辆 双 座 本 张 | Il a mûrement réfléchi avant de se décider. | en=He thought it over carefully before deciding. | ok=下"
+    - "今年公司的收入翻了一{番}。 | 辆 双 座 本 张 | Cette année, les revenus de l'entreprise ont doublé. | en=The company's income doubled this year. | ok=倍"
+
+- hanzi: 枝
+  pinyin: zhī
+  kind: nominal
+  level: {"3.0": 6, "2.0": null}
+  usage: "Les branches et les fleurs avec leur tige."
+  usage_en: "Branches and flowers on their stem."
+  explanation: "枝 compte une fleur coupée avec sa tige ou une branche : 一枝花, 一枝梅花. Pour les stylos, on écrit 支."
+  explanation_en: "枝 counts a cut flower with its stem or a branch: 一枝花, 一枝梅花. For pens, write 支."
+  nouns: ["花|fleur (avec sa tige)|朵 束|flower (on its stem)"]
+  examples:
+    - ["花瓶里插着一枝花。", "Il y a une fleur dans le vase.", "There is a flower in the vase."]
+    - ["他每年都送给妈妈一枝红花。", "Chaque année, il offre une fleur rouge à sa mère.", "Every year he gives his mother a red flower."]
+  traps: "朵 = la fleur seule ; 枝 = la fleur avec sa tige ; 束 = un bouquet."
+  traps_en: "朵 = the bloom alone; 枝 = the flower with its stem; 束 = a bunch."
+  sentences:
+    - "花瓶里插着一{枝}花。 | 辆 双 座 本 顿 | Il y a une fleur dans le vase. | en=There is a flower in the vase. | ok=朵 | alt=束:« un bouquet » | extra=花瓶,插"
+    - "他每年都送给妈妈一{枝}红花。 | 辆 双 座 本 顿 | Chaque année, il offre une fleur rouge à sa mère. | en=Every year he gives his mother a red flower. | ok=朵 | alt=束:« un bouquet »"
+    - "她从树上剪下几{枝}桃花。 | 辆 双 座 本 顿 | Elle a coupé quelques branches de pêcher en fleurs. | en=She cut a few sprays of peach blossom from the tree. | ok=朵 | extra=桃,剪"

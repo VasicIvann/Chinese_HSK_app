@@ -204,7 +204,8 @@ def post_generate(
             # Five paragraphs = five questions (HSK 3.0 level 5); three sentences = one.
             group = 5 if count % 5 == 0 and payload.level >= 5 and version == "3.0" else None
         wanted = max(1, count // group) if group else count
-        wanted = min(wanted, 10)
+        # The texts of HSK 6 are long: two at a time, the bank completes the set.
+        wanted = min(wanted, 2 if payload.level >= 6 and group else 10)
         existing = exercise_service.pool(db, user.id, version, payload.level, item_type)
         release(db)  # Claude takes seconds: no database connection meanwhile
         try:
@@ -229,8 +230,8 @@ def post_generate(
             except InvalidItem as exc:
                 log.info("generated %s item dropped: %s", item_type, exc)
                 continue
-            # At most one character outside the level's lists (a name, a rare word).
-            if len(exercise_service.unknown_chars(item, version, payload.level)) > 1:
+            # At most one character outside the level's lists (a name, a rare word), four in the long texts of HSK 6.
+            if len(exercise_service.unknown_chars(item, version, payload.level)) > (4 if payload.level >= 6 else 1):
                 continue
             if kind and item.get("kind") != kind:
                 continue

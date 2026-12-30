@@ -1,4 +1,4 @@
-# HSK-format exercises (levels 1–5)
+# HSK-format exercises (levels 1–6)
 
 - `formats.json` — the parts of each paper, per version and level, in the order and
   with the number of questions of the real exam:
@@ -8,7 +8,9 @@
   Pictures of the real papers are replaced by French descriptions of the scene.
   HSK 3.0 level 2, writing part 1 is listed but not reproduced: the sample shows
   only six picture options and its instruction is not published in text.
-- `src/l1.yaml` … `src/l5.yaml` — the question bank, written for this app (format of
+  HSK 6 exists in the new format only (82 questions): news items, talks and interviews to listen to,
+  a text with ten blanks, sentences to put back, long texts, a practical text and an argued essay.
+- `src/l1.yaml` … `src/l6.yaml` — the question bank, written for this app (format of
   each item type: `app/services/exercise_schema.py`).
 - `src/l1_reading.yaml` … `src/l3_reading.yaml` — the reading (阅读) parts of levels
   1–3, HSK 3.0 format only: sentence ↔ picture, sentence ↔ reply, word in the blank,
@@ -16,6 +18,8 @@
 - `src/l4_reading.yaml`, `src/l5_reading.yaml` — the reading parts of levels 4–5 for
   both versions: cloze texts (选词填空), sentence ordering (排列顺序), short texts with
   four answers, longer texts with several questions.
+- `src/l6_reading.yaml` — level 6: `cloze` items are of two kinds, ten words to choose or five sentences
+  to put back (`options` + `ofr`: one shared list, one sentence too many).
 - From level 4 every question has four options, and the listening plays each
   recording once, as in the exam. Level 4–5 items give their English next to the
   French (`fr_en`, `q_en`, …); the build merges it into `data/i18n/en/bank.json`.

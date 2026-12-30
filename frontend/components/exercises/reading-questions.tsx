@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { LETTERS, PictureChoices, TextChoices } from "@/components/exercises/choices";
 import { Verdict, type QuestionResult } from "@/components/exercises/questions";
@@ -202,7 +202,10 @@ export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer, onAns
           <p className="text-sm text-muted-foreground">
             {t(`Question ${sub + 1} / ${item.items.length} on this text`, `Question ${sub + 1} / ${item.items.length} sur ce texte`)}
           </p>
-          <div className="rounded-xl border border-border bg-card px-4 py-5 text-lg leading-relaxed">
+          <div
+            tabIndex={item.text.length > LONG_TEXT ? 0 : undefined}
+            className={cn("rounded-xl border border-border bg-card px-4 py-5 text-lg leading-relaxed", item.text.length > LONG_TEXT && LONG_TEXT_BOX)}
+          >
             <ZhLines text={item.text} showPinyin={showPinyin} />
           </div>
           <StarQuestion key={sub} question={q} showPinyin={showPinyin} result={result} onAnswer={onAnswer} />
@@ -226,7 +229,11 @@ export function ReadingQuestion({ item, sub, showPinyin, result, onAnswer, onAns
   }
 }
 
-/** HSK 4-5: a text with numbered blanks; one blank per question, the current one framed. */
+/** From this many characters (HSK 6), a text gets its own scroll on a phone. */
+const LONG_TEXT = 260;
+const LONG_TEXT_BOX = "max-h-[46dvh] overflow-y-auto sm:max-h-none";
+
+/** HSK 4 to 6: a text with numbered blanks; one blank per question, the current one framed. */
 function ClozeQuestion({
   item,
   sub,
@@ -244,12 +251,22 @@ function ClozeQuestion({
   const q = item.items[sub];
   const pieces = item.text.split(/\{(\d+)\}/);
   const given = result ? q.options[result.given as number] : undefined;
+  // A long text scrolls in its own box on a phone: the current blank and the answers stay in view together.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const blank = box.current?.querySelector<HTMLElement>("[data-testid=blank]");
+    if (box.current && blank) box.current.scrollTop = blank.offsetTop - box.current.clientHeight / 2;
+  }, [sub]);
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">
         {t(`Blank ${sub + 1} / ${item.items.length} of this text`, `Trou ${sub + 1} / ${item.items.length} de ce texte`)}
       </p>
-      <div className="rounded-xl border border-border bg-card px-4 py-5 text-lg leading-loose">
+      <div
+        ref={box}
+        tabIndex={item.text.length > LONG_TEXT ? 0 : undefined}
+        className={cn("relative whitespace-pre-line rounded-xl border border-border bg-card px-4 py-5 text-lg leading-loose", item.text.length > LONG_TEXT && LONG_TEXT_BOX)}
+      >
         {pieces.map((piece, i) => {
           if (i % 2 === 0) return piece ? <ZhText key={i} text={piece} showPinyin={showPinyin} /> : null;
           const n = Number(piece);

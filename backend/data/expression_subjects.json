@@ -68,5 +68,19 @@
     {"subject": "Les réseaux sociaux rapprochent-ils ou éloignent-ils les gens ?", "keywords": ["网络", "交流", "距离", "现象"]},
     {"subject": "Quelle place doit avoir la tradition dans la société moderne ?", "keywords": ["传统", "现代", "文化", "保持"]},
     {"subject": "Décrivez la ville idéale où vous aimeriez vivre dans dix ans.", "keywords": ["理想", "交通", "环境", "生活"]}
+  ],
+  "6": [
+    { "subject": "Le progrès technique nous rend-il plus libres ou plus dépendants ?", "keywords": ["科技", "依赖", "自由", "改变"] },
+    { "subject": "Faut-il préserver les vieux quartiers ou construire du neuf ?", "keywords": ["保护", "传统", "发展", "居民"] },
+    { "subject": "Racontez une décision difficile et ce qu'elle a changé dans votre vie.", "keywords": ["选择", "犹豫", "后悔", "收获"] },
+    { "subject": "L'argent fait-il le bonheur ? Défendez votre point de vue.", "keywords": ["幸福", "财富", "满足", "追求"] },
+    { "subject": "Pourquoi remet-on toujours les choses au lendemain ? Proposez des solutions.", "keywords": ["压力", "计划", "习惯", "效率"] },
+    { "subject": "Les médias nous informent-ils bien ? Expliquez.", "keywords": ["媒体", "真实", "消息", "判断"] },
+    { "subject": "Présentez une personne de l'histoire que vous admirez et dites pourquoi.", "keywords": ["历史", "贡献", "精神", "影响"] },
+    { "subject": "Quelles différences culturelles vous ont le plus surpris ?", "keywords": ["文化", "差异", "误会", "尊重"] },
+    { "subject": "Faut-il travailler moins pour vivre mieux ?", "keywords": ["工作", "时间", "健康", "平衡"] },
+    { "subject": "Comment convaincre les gens de protéger l'environnement ?", "keywords": ["环保", "浪费", "责任", "行动"] },
+    { "subject": "Apprendre seul ou avec un professeur : comparez les deux méthodes.", "keywords": ["自学", "指导", "效果", "坚持"] },
+    { "subject": "Décrivez un métier qui aura disparu dans trente ans et un métier qui apparaîtra.", "keywords": ["职业", "未来", "机器", "代替"] }
   ]
 }

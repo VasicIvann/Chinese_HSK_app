@@ -1,0 +1,428 @@
+# HSK 6 — reading, texts written for this app (new format 3.0 only).
+# cloze: ten words to choose, or five sentences to put back (six shared options, in the order of the blanks, the last one is too many).
+
+cloze:
+  - text: |
+      在贵州的一个山村里，有一所只有十二名学生的小学。校长姓杨，今年五十八岁，他已经在这里（1）了三十六年。年轻时，他有好几次机会去县城工作，但每次走到村口，看见孩子们（2）的眼神，他又把行李放下了。
+      学校的条件很（3）。教室漏雨，他就自己爬上屋顶修理；没有音乐老师，他就从头学起，用一台旧电子琴教孩子们唱歌。冬天，山路结冰，他每天早上走到河边，把学生一个一个地（4）过桥去。有人（5）他算过，这些年他走过的路，加起来足足可以绕地球一圈。
+      三年前，一位记者把他的故事写成了（6），引起了广泛的关注。很快，新的教学楼盖起来了，图书、电脑也从全国各地寄来。（7）这些变化，杨校长既高兴又有些不安。他说，自己不过是做了一个老师应该做的事，不值得大家这样（8）。
+      如今，当年的学生有的当了医生，有的成了工程师，还有两个大学毕业以后（9）回到村里，接过了他手中的粉笔。每到教师节，杨校长的手机就响个不停。他常说，山再高，也（10）不住孩子们想看世界的心。
+    fr: "Dans un village de montagne du Guizhou, il y a une école primaire de douze élèves seulement. Le directeur, M. Yang, cinquante-huit ans, y enseigne depuis trente-six ans. Jeune, il a eu plusieurs fois l'occasion d'aller travailler au chef-lieu, mais chaque fois qu'il arrivait à la sortie du village et voyait le regard plein d'attente des enfants, il reposait ses bagages. Les conditions sont très rudes. Le toit fuit ? Il y monte pour le réparer. Pas de professeur de musique ? Il apprend de zéro et fait chanter les enfants sur un vieux clavier. L'hiver, quand le chemin est gelé, il va chaque matin à la rivière et fait traverser le pont aux élèves, un par un. Quelqu'un a calculé pour lui que le chemin parcouru toutes ces années ferait le tour de la Terre. Il y a trois ans, un journaliste a tiré de son histoire un reportage qui a suscité un large intérêt. Bientôt, un nouveau bâtiment est sorti de terre, des livres et des ordinateurs sont arrivés de tout le pays. Face à ces changements, M. Yang est heureux mais un peu gêné : il n'a fait, dit-il, que ce qu'un enseignant doit faire, et ne mérite pas qu'on le complimente ainsi. Aujourd'hui, parmi ses anciens élèves, il y a des médecins, des ingénieurs, et deux d'entre eux, une fois diplômés, sont revenus d'eux-mêmes au village prendre la craie de ses mains. À chaque fête des enseignants, son téléphone n'arrête pas de sonner. Il dit souvent : si haute que soit la montagne, elle n'arrêtera pas l'envie qu'ont les enfants de voir le monde."
+    fr_en: "In a mountain village in Guizhou there is a primary school with only twelve pupils. The head, Mr Yang, is fifty-eight and has taught there for thirty-six years. When he was young he had several chances to work in the county town, but each time he reached the edge of the village and saw the hopeful look in the children's eyes, he put his bags down again. Conditions at the school are very hard. When the classroom roof leaked he climbed up and mended it himself; with no music teacher, he learned from scratch and taught the children to sing with an old keyboard. In winter, when the mountain path freezes, he walks to the river every morning and sees the pupils across the bridge one by one. Someone worked it out for him: the distance he has walked over the years adds up to a full trip round the earth. Three years ago a journalist turned his story into a report, which attracted wide attention. Soon a new building went up, and books and computers arrived from all over the country. Faced with these changes, Mr Yang was both happy and a little uneasy. He said he had only done what a teacher should do and did not deserve such praise. Today some of his former pupils are doctors, some are engineers, and two of them chose to came back to the village after university to take the chalk from his hands. Every Teachers' Day his phone never stops ringing. He often says that however high the mountains are, they cannot block children's wish to see the world."
+    items:
+      - options: ["坚持", "支持", "维持", "保持"]
+        answer: A
+      - options: ["期待", "等候", "约会", "打算"]
+        answer: A
+      - options: ["艰苦", "艰难", "痛苦", "困惑"]
+        answer: A
+      - options: ["送", "搬", "寄", "推"]
+        answer: A
+      - options: ["替", "被", "向", "由"]
+        answer: A
+      - options: ["报道", "报纸", "预报", "报名"]
+        answer: A
+      - options: ["面对", "面前", "对面", "当面"]
+        answer: A
+      - options: ["称赞", "称呼", "赞成", "夸张"]
+        answer: A
+      - options: ["主动", "自动", "被动", "活动"]
+        answer: A
+      - options: ["挡", "抢", "挂", "碰"]
+        answer: A
+    extra: ["贵州", "杨", "粉笔", "漏", "县城", "电子琴"]
+  - text: |
+      提起洗碗机，许多家庭的第一反应是"没必要"。他们认为，几个碗随手就洗了，何必花几千块钱买一台机器呢？然而，最近几年，洗碗机的销量却（1）上升，尤其受到双职工家庭的（2）。
+      这种变化首先与生活（3）有关。下班回到家，做饭、辅导孩子已经让人筋疲力尽，饭后的一堆碗筷常常成为夫妻争吵的（4）。一位网友幽默地说，洗碗机洗掉的不是油污，而是家庭矛盾。其次，人们对健康更加（5）。洗碗机用七十度以上的热水冲洗，能够（6）杀死细菌，这一点手洗很难做到。
+      那么，它会不会很费水呢？实际上，（7）相反。专家做过测试，用手洗六个人的餐具，平均要用掉四十多升水，而洗碗机只需要十升左右。当然，洗碗机也有自己的（8）：体积较大，有些老房子的厨房里根本（9）不下；另外，铁锅和木制的筷子也不适合放进去洗。
+      因此，买不买洗碗机，还是要（10）自己家里的情况来决定，不必盲目跟风。
+    fr: "Quand on parle de lave-vaisselle, la première réaction de beaucoup de familles est : « inutile ». Quelques bols, cela se lave en un tour de main ; pourquoi dépenser plusieurs milliers de yuans ? Pourtant, ces dernières années, les ventes augmentent sans cesse, et l'appareil est surtout apprécié des couples où tous deux travaillent. Ce changement tient d'abord au rythme de vie. Rentré du travail, entre la cuisine et les devoirs des enfants, on est déjà épuisé, et la pile de vaisselle devient souvent la cause des disputes conjugales. Un internaute plaisante : ce que lave le lave-vaisselle, ce n'est pas la graisse, ce sont les conflits familiaux. Ensuite, on est plus attentif à la santé. La machine lave à plus de soixante-dix degrés et tue les bactéries de façon efficace, ce qui est difficile à la main. Mais consomme-t-elle beaucoup d'eau ? En fait, c'est justement le contraire. D'après des tests, laver à la main la vaisselle de six personnes demande en moyenne plus de quarante litres, contre une dizaine pour la machine. Bien sûr, elle a aussi ses défauts : elle est volumineuse et ne rentre pas dans certaines vieilles cuisines ; et les poêles en fer et les baguettes en bois n'y vont pas. Acheter ou non un lave-vaisselle doit donc se décider selon la situation de chaque foyer, sans suivre aveuglément la mode."
+    fr_en: "Mention a dishwasher and many families' first reaction is \"no need\". A few bowls can be washed in no time, they think, so why spend thousands on a machine? Yet in the last few years sales of dishwashers have risen steadily, and they are especially welcomed by families where both partners work. The change has to do first with the pace of life. After work, cooking and helping the children with homework are already exhausting, and the pile of dishes after dinner often becomes the cause of quarrels between couples. One internet user joked that what a dishwasher washes away is not grease but family conflict. Second, people are more careful about health. A dishwasher rinses with water at over seventy degrees and kills bacteria effectively, which is hard to do by hand. So does it use a lot of water? In fact it is exactly the opposite. Tests by experts show that washing the dishes of six people by hand uses over forty litres on average, while a dishwasher needs only about ten. Of course dishwashers have their drawbacks too: they are rather big, and some old kitchens simply cannot fit one; besides, iron pans and wooden chopsticks are not suitable for them. So whether to buy a dishwasher should be decided according to your own household's situation; there is no need to follow the trend blindly."
+    items:
+      - options: ["不断", "不料", "不免", "不许"]
+        answer: A
+      - options: ["欢迎", "迎接", "热情", "喜悦"]
+        answer: A
+      - options: ["节奏", "节约", "节省", "季节"]
+        answer: A
+      - options: ["原因", "结论", "成果", "目标"]
+        answer: A
+      - options: ["重视", "重复", "严重", "沉重"]
+        answer: A
+      - options: ["有效地", "有趣地", "有限地", "有名地"]
+        answer: A
+      - options: ["恰恰", "刚刚", "往往", "渐渐"]
+        answer: A
+      - options: ["缺点", "缺少", "错误", "困难"]
+        answer: A
+      - options: ["放", "坐", "写", "盖"]
+        answer: A
+      - options: ["根据", "依靠", "证据", "关于"]
+        answer: A
+    extra: ["洗碗机", "筋疲力尽", "双职工", "盲目跟风", "油污", "辅导", "喜悦"]
+  - text: |
+      很多人在公园里见过这样的场景：一群老人围着石桌下象棋，旁边站着的人比下棋的人还要（1）。象棋在中国有着悠久的历史，它的规则并不（2），但真正下好却需要多年的练习。
+      棋盘中间有一条"河"，把双方（3）开来。红黑两方各有十六个棋子，分别代表将军、士兵、战车和马。有意思的是，每一种棋子都有自己的走法：士兵只能向前，不能（4）；马走"日"字；而"将"虽然地位最高，却只能在小小的方格里（5）。有人说，这就像人生，每个人都有自己的能力，也有自己的（6）。
+      下象棋最忌讳的是着急。高手往往在走一步之前，已经（7）到了后面的五六步。有时候，为了最后的胜利，他们甚至愿意（8）掉一个重要的棋子。
+      近年来，随着网络的发展，越来越多的年轻人开始在手机上下棋。对手可能在千里之外，水平也有高有低。不过老人们还是（9）坐在树下，听棋子落在石桌上的声音。他们说，输赢并不重要，重要的是有人（10）着。
+    fr: "Beaucoup ont vu cette scène dans un parc : un groupe de personnes âgées joue aux échecs chinois autour d'une table de pierre, et les gens debout autour sont plus nombreux encore que les joueurs. Le jeu a une longue histoire en Chine ; ses règles ne sont pas compliquées, mais il faut des années pour bien jouer. Au milieu de l'échiquier coule un « fleuve » qui sépare les deux camps. Rouges et noirs ont chacun seize pièces : général, soldats, chars, chevaux… Détail amusant, chaque pièce a sa façon de se déplacer : les soldats ne peuvent qu'avancer, jamais reculer ; le cheval trace le caractère 日 ; et le général, bien que le plus haut placé, ne peut se déplacer que dans un petit carré. C'est comme la vie, dit-on : chacun a ses capacités, et aussi ses limites. Le pire défaut est la précipitation. Avant de jouer un coup, un maître a souvent déjà réfléchi aux cinq ou six suivants. Parfois, pour gagner à la fin, il accepte même de sacrifier une pièce importante. Ces dernières années, avec internet, de plus en plus de jeunes jouent sur leur téléphone. L'adversaire est peut-être à mille kilomètres, et son niveau varie. Mais les anciens préfèrent toujours s'asseoir sous les arbres et écouter le bruit des pièces sur la pierre. Gagner ou perdre importe peu, disent-ils ; l'important est d'avoir quelqu'un pour vous tenir compagnie."
+    fr_en: "Many people have seen this scene in a park: a group of old people playing Chinese chess round a stone table, with even more people standing by than playing. Chinese chess has a long history; its rules are not complicated, but playing really well takes years of practice. In the middle of the board there is a \"river\" that separates the two sides. Red and black each have sixteen pieces: generals, soldiers, chariots and horses. The interesting thing is that each piece has its own way of moving: soldiers can only go forward and cannot go back; the horse moves in the shape of the character 日; and the general, although the highest in rank, can only move within a small square. Some say it is like life: everyone has their own abilities, and also their own limits. The worst thing in chess is haste. Before making a move, a master has often already thought five or six moves ahead. Sometimes, for the final victory, they are even willing to sacrifice an important piece. In recent years, with the growth of the internet, more and more young people have begun to play on their phones. The opponent may be a thousand miles away, and standards vary. But the old people still prefer to sit under the trees and listen to the pieces landing on the stone table. Winning or losing doesn't matter, they say; what matters is having someone to keep you company you."
+    items:
+      - options: ["多", "远", "早", "少"]
+        answer: A
+      - options: ["复杂", "简单", "普通", "奇怪"]
+        answer: A
+      - options: ["分", "离", "拆", "关"]
+        answer: A
+      - options: ["后退", "前进", "停止", "转弯"]
+        answer: A
+      - options: ["活动", "激动", "主动", "感动"]
+        answer: A
+      - options: ["限制", "控制", "制度", "期限"]
+        answer: A
+      - options: ["考虑", "怀疑", "担心", "后悔"]
+        answer: A
+      - options: ["牺牲", "伤害", "忘记", "破坏"]
+        answer: A
+      - options: ["宁愿", "难怪", "未必", "何必"]
+        answer: A
+      - options: ["陪", "赔", "跟随", "带领"]
+        answer: A
+    extra: ["象棋", "忌讳", "将军", "士兵", "战车", "棋盘", "棋子", "宁愿", "牺牲"]
+  - text: |
+      故宫里有这样一群人，他们的工作是修理古代的钟表。这些钟表大多是几百年前从外国运来的，有的会唱歌，有的能写字，（1）。
+      修理一座复杂的古钟，往往需要一年以上的时间。首先要把几千个零件一个一个地拆下来，编上号码，（2）。接着，再找出问题所在，进行修理。如果有的零件已经坏得无法使用，（3），因为市场上根本买不到。
+      这份工作看起来十分枯燥，每天面对的都是冰冷的金属。可是王师傅却说，（4）。当一座沉默了一百多年的古钟重新响起来的时候，他觉得自己好像在和从前的工匠对话。
+      有一年，一部介绍他们工作的纪录片在网上走红，许多年轻人因此报名来故宫工作。王师傅很高兴，不过他总是先提醒他们：（5），不如先问问自己，能不能在一张桌子前坐上十年。
+    fr: "Dans la Cité interdite, un groupe de personnes a pour métier de réparer les horloges anciennes. La plupart sont venues de l'étranger il y a des siècles ; certaines chantent, d'autres écrivent, chacune est unique. Réparer une horloge complexe demande souvent plus d'un an. Il faut d'abord démonter une à une plusieurs milliers de pièces, les numéroter, puis les nettoyer avec soin. Ensuite on cherche la panne et on répare. Si une pièce est trop abîmée pour servir, il ne reste qu'à en fabriquer une soi-même, car on n'en trouve pas dans le commerce. Ce travail paraît très monotone : on n'a chaque jour devant soi que du métal froid. Pourtant, dit maître Wang, il ne s'est jamais ennuyé. Quand une horloge muette depuis plus de cent ans se remet à sonner, il a l'impression de dialoguer avec les artisans d'autrefois. Une année, un documentaire sur leur travail a connu un grand succès en ligne, et beaucoup de jeunes ont postulé à la Cité interdite. Maître Wang en est ravi, mais il les prévient toujours : plutôt que d'envier la réussite des autres, demandez-vous plutôt si vous êtes capables de rester dix ans assis devant une table."
+    fr_en: "In the Forbidden City there is a group of people whose job is to repair old clocks. Most of the clocks were brought from abroad hundreds of years ago; some can sing, some can write, and each one is unique. Repairing a complicated old clock often takes more than a year. First, several thousand parts must be taken out one by one, numbered, and then carefully cleaned. Then the problem has to be found and repaired. If a part is too damaged to use, the only thing to do is make one yourself, because it simply cannot be bought anywhere. The job looks very dull: every day you face nothing but cold metal. But Master Wang says that he has never found it boring. When an old clock that has been silent for more than a hundred years starts to ring again, he feels as if he were talking with the craftsmen of the past. One year a documentary about their work became a hit online, and many young people applied to work in the Forbidden City. Master Wang was delighted, but he always warns them first: rather than envying other people's achievements, it would be better to ask yourself whether you can sit at one desk for ten years."
+    options: ["每一座都是独一无二的", "再仔细地清洗干净", "就只能自己动手做一个", "他从来没有觉得无聊", "与其羡慕别人的成绩", "钟表的价格一年比一年便宜"]
+    ofr: ["chacune est unique", "puis les nettoyer avec soin", "il ne reste qu'à en fabriquer une soi-même", "il ne s'est jamais ennuyé", "plutôt que d'envier la réussite des autres", "le prix des horloges baisse d'année en année"]
+    ofr_en: ["and each one is unique", "and then carefully cleaned", "the only thing to do is make one yourself", "he has never found it boring", "rather than envying other people's achievements", "clocks get cheaper year by year"]
+    extra: ["故宫", "零件", "枯燥", "纪录片", "工匠", "拆"]
+  - text: |
+      很多人觉得沙漠里什么也没有，其实不然。在西北的一片沙漠边上，有一家只有十间客房的旅馆，（1）。老板姓马，过去是一名司机，常年在沙漠公路上跑运输。
+      有一次，他的车半夜坏在了路上，四周一片漆黑。他又冷又怕，抬头一看，（2）。那一刻他忽然明白，城里人花多少钱也买不到这样的夜晚。第二年，他就卖掉了卡车，在这里盖起了旅馆。
+      旅馆没有电视，网络信号也很差，（3）。晚上十点以后，所有的灯都会关掉，客人们躺在沙地上，听老板讲星星的故事。很多人第一次发现，（4）。
+      也有人劝马老板多盖一些房间，趁机多赚点儿钱。他却摇摇头说，人一多，灯就多了，（5）。对他来说，留住这片黑暗，比什么都重要。
+    fr: "Beaucoup pensent qu'il n'y a rien dans le désert ; c'est faux. En bordure d'un désert du Nord-Ouest se trouve un hôtel de dix chambres seulement, et pourtant il faut souvent réserver six mois à l'avance. Le patron, M. Ma, était autrefois chauffeur et transportait des marchandises toute l'année sur les routes du désert. Une nuit, son camion est tombé en panne, dans une obscurité totale. Il avait froid et peur ; il a levé la tête, et il a vu un ciel rempli d'étoiles. À cet instant, il a compris que les citadins ne pourraient à aucun prix s'offrir une nuit pareille. L'année suivante, il a vendu son camion et bâti son hôtel ici. Il n'y a pas de télévision, le réseau est très mauvais, mais aucun client ne s'est jamais plaint. Après dix heures du soir, toutes les lumières s'éteignent ; allongés sur le sable, les clients écoutent le patron raconter les étoiles. Beaucoup découvrent pour la première fois que le silence aussi est un plaisir. Certains lui conseillent de construire plus de chambres pour en profiter et gagner davantage. Il secoue la tête : plus de monde, c'est plus de lumières, et on ne verrait plus les étoiles. Pour lui, préserver cette obscurité compte plus que tout."
+    fr_en: "Many people think there is nothing in the desert, but that is not so. On the edge of a desert in the northwest there is a hotel with only ten rooms, yet you often have to book half a year ahead. The owner, Mr Ma, used to be a driver who carried goods along the desert highway all year round. One night his truck broke down on the road, with pitch darkness all around. Cold and frightened, he looked up, and saw a sky full of stars. At that moment he suddenly understood that people from the city could not buy a night like this at any price. The next year he sold his truck and built the hotel here. The hotel has no television and the signal is very poor, but no guest has ever complained. After ten at night all the lights are turned off, and the guests lie on the sand listening to the owner's stories about the stars. Many discover for the first time that silence can be a pleasure too. Some have advised Mr Ma to build more rooms and take the chance to earn more. He shakes his head and says that with more people there would be more lights, and the stars could no longer be seen. To him, keeping this darkness matters more than anything."
+    options: ["却常常需要提前半年预订", "看见了满天的星星", "但是从来没有客人抱怨", "原来安静也是一种享受", "星星就看不见了", "沙漠里的水比城里便宜"]
+    ofr: ["et pourtant il faut souvent réserver six mois à l'avance", "il a vu un ciel rempli d'étoiles", "mais aucun client ne s'est jamais plaint", "le silence aussi est un plaisir", "on ne verrait plus les étoiles", "l'eau coûte moins cher dans le désert qu'en ville"]
+    ofr_en: ["yet you often have to book half a year ahead", "saw a sky full of stars", "but no guest has ever complained", "silence can be a pleasure too", "the stars could no longer be seen", "water is cheaper in the desert than in the city"]
+    extra: ["漆黑", "旅馆", "沙漠"]
+  - text: |
+      "对不起"三个字，说起来容易，说好却很难。心理学家研究了上千个道歉的例子，发现有效的道歉通常包含几个部分。第一，要说清楚自己错在哪里，（1）。如果只说"如果让你不高兴了，我很抱歉"，对方会觉得你其实并不认为自己有错。
+      第二，不要急着解释。很多人一道歉就开始讲理由："我迟到是因为堵车。"（2），但在对方听来，却像是在推卸责任。
+      第三，要提出补救的办法。打碎了别人的杯子，光说抱歉是不够的，（3）。行动往往比语言更能说明诚意。
+      最后，也是最容易被忽略的一点：（4）。受到伤害的人需要时间，我们不能因为已经道了歉，就要求对方马上忘掉一切。
+      道歉并不会让人显得软弱。恰恰相反，（5）。愿意承认错误，说明你把这段关系看得比面子更重要。
+    fr: "« Je suis désolé » : facile à dire, difficile à bien dire. Des psychologues ont étudié plus de mille excuses et constaté que celles qui fonctionnent comportent en général plusieurs éléments. Premièrement, dire clairement en quoi l'on a eu tort, au lieu de passer vite dessus en restant vague. Si l'on dit seulement « si je t'ai contrarié, je suis désolé », l'autre sent qu'au fond, on ne se croit pas en faute. Deuxièmement, ne pas se dépêcher de se justifier. Beaucoup, à peine excusés, donnent leurs raisons : « Je suis en retard à cause des embouteillages. » Ces raisons sont peut-être vraies, mais aux oreilles de l'autre, cela revient à fuir ses responsabilités. Troisièmement, proposer une réparation. Si l'on a cassé la tasse de quelqu'un, dire pardon ne suffit pas, il faut aussi en acheter une neuve pour la remplacer. Les actes montrent souvent mieux la sincérité que les mots. Enfin, le point le plus facilement oublié : ne pas forcer l'autre à pardonner tout de suite. Celui qui a été blessé a besoin de temps ; on ne peut exiger qu'il oublie tout sur-le-champ sous prétexte qu'on s'est excusé. S'excuser ne donne pas l'air faible. Bien au contraire, cela demande beaucoup de courage. Accepter de reconnaître son erreur montre qu'on tient plus à la relation qu'à sauver la face."
+    fr_en: "\"I'm sorry\": easy to say, hard to say well. Psychologists studied over a thousand apologies and found that the ones that work usually have several parts. First, say clearly what you did wrong, instead of passing over it vaguely. If you only say \"I'm sorry if I upset you\", the other person will feel that you don't really think you were at fault. Second, don't rush to explain. Many people start giving reasons as soon as they apologise: \"I'm late because of the traffic.\" These reasons may well be true, but to the other person it sounds like avoiding responsibility. Third, offer a way to put things right. If you have broken someone's cup, saying sorry is not enough, you should also buy a new one to replace it. Actions often show sincerity better than words. Last, and most easily overlooked: don't force the other person to forgive you at once. A person who has been hurt needs time; we cannot demand that they forget everything at once just because we have apologised. Apologising does not make you look weak. Quite the opposite, it takes a great deal of courage. Being willing to admit a mistake shows that you value the relationship more than your pride."
+    options: ["而不是含糊地一句带过", "这些理由也许是真的", "还应该买一个新的赔给人家", "不要强迫对方立刻原谅你", "它需要很大的勇气", "道歉的次数越多越好"]
+    ofr: ["au lieu de passer vite dessus en restant vague", "Ces raisons sont peut-être vraies", "il faut aussi en acheter une neuve pour la remplacer", "ne pas forcer l'autre à pardonner tout de suite", "cela demande beaucoup de courage", "plus on s'excuse souvent, mieux c'est"]
+    ofr_en: ["instead of passing over it vaguely", "These reasons may well be true", "you should also buy a new one to replace it", "don't force the other person to forgive you at once", "it takes a great deal of courage", "the more often you apologise the better"]
+    extra: ["道歉", "推卸", "含糊", "诚意"]
+  - text: |
+      每年春天，成千上万只大雁从南方飞回北方，路程长达几千公里。它们飞行时总是排成"人"字形或者"一"字形，（1）？
+      科学家用飞机模型做了试验，结果发现，前面的大雁扇动翅膀时，会在身后产生一股向上的气流，（2）。这样一来，整个队伍比单独飞行时能多飞百分之七十左右的距离。
+      不过，领头的大雁得不到任何帮助，（3）。所以，它不会一直飞在最前面，累了就退到队伍后边，由另一只接替它的位置。
+      如果有一只大雁生病或者受伤了，（4），直到它恢复健康或者死去，然后再一起追赶前面的队伍。
+      看着天上的大雁，我们不难明白一个道理：（5）。在漫长的旅途中，懂得互相帮助、轮流承担，才能到达最远的目的地。
+    fr: "Chaque printemps, des milliers d'oies sauvages reviennent du sud vers le nord, un voyage de plusieurs milliers de kilomètres. Elles volent toujours en V ou en ligne ; pourquoi donc ? Des scientifiques ont fait des essais avec des maquettes d'avion : en battant des ailes, l'oie de devant crée derrière elle un courant d'air ascendant, et celle de derrière économise beaucoup de forces. Ainsi, le groupe peut parcourir environ 70 % de distance de plus qu'une oie seule. Mais l'oie de tête ne reçoit aucune aide, c'est donc elle qui se fatigue le plus vite. Elle ne reste donc pas toujours devant : fatiguée, elle recule à l'arrière et une autre prend sa place. Si une oie est malade ou blessée, deux compagnes restent pour s'en occuper, jusqu'à ce qu'elle guérisse ou meure, puis elles repartent ensemble rattraper le groupe. En regardant les oies dans le ciel, on comprend aisément une chose : la force d'un seul est limitée. Dans un long voyage, c'est en s'entraidant et en se relayant qu'on atteint les buts les plus lointains."
+    fr_en: "Every spring thousands upon thousands of wild geese fly back from the south to the north, a journey of several thousand kilometres. They always fly in a V or in a line; why is that? Scientists ran tests with model aircraft and found that when the goose in front beats its wings it creates an upward current of air behind it, and the geese behind can save a lot of energy. In this way the whole group can fly about seventy per cent farther than a goose on its own. The leading goose, however, gets no help at all, and so tires most easily. So it does not stay in front the whole time: when it is tired it drops to the back and another takes its place. If a goose falls ill or is hurt, two companions stay behind to look after it, until it recovers or dies, and then they set off together to catch up with the group. Watching the geese in the sky, it is easy to understand one thing: the strength of one alone is limited. On a long journey, only by helping each other and taking turns can we reach the farthest destination."
+    options: ["这究竟是为什么呢", "后面的大雁就能省不少力气", "因此也最容易疲劳", "就会有两只同伴留下来照顾它", "一个人的力量是有限的", "大雁冬天喜欢吃鱼"]
+    ofr: ["pourquoi donc", "et celle de derrière économise beaucoup de forces", "c'est donc elle qui se fatigue le plus vite", "deux compagnes restent pour s'en occuper", "la force d'un seul est limitée", "l'hiver, les oies aiment manger du poisson"]
+    ofr_en: ["why is that", "and the geese behind can save a lot of energy", "and so tires most easily", "two companions stay behind to look after it", "the strength of one alone is limited", "geese like eating fish in winter"]
+    extra: ["大雁", "扇动", "翅膀", "气流"]
+
+read_passage:
+  - text: |
+      南方的一座城市里，有一条"会说话"的小街。街道两边的墙上，画的不是广告，而是老居民的故事：理发师傅用了四十年的剪刀，裁缝阿姨的第一台缝纫机，还有孩子们放学以后玩的跳房子。
+      五年前，这条街差点儿被拆掉。房子太旧，年轻人都搬走了，只剩下二十几户老人。一位学建筑的大学生为了写论文来到这里，住了三个月，却舍不得走了。她发现，这里的每一扇门后面都藏着一段历史，于是她挨家挨户地聊天，把听来的故事画在了墙上。
+      照片传到网上以后，参观的人一下子多了起来。有人建议把老房子改成酒吧和商店，她却没有答应。她组织居民开会，大家约定：一楼可以开小店，但是必须由本地居民自己经营；晚上九点以后不许大声说话；墙上的画，只能讲这条街上真实发生过的事。
+      现在，理发师傅又重新开张了，裁缝阿姨收了两个徒弟。有的年轻人也搬了回来。大学生说，保护一条老街，不是把它变成博物馆，而是让人们愿意继续在这里生活下去。
+    fr: "Dans une ville du Sud, il y a une petite rue « qui parle ». Sur les murs, pas de publicités, mais les histoires des anciens habitants : les ciseaux que le coiffeur utilise depuis quarante ans, la première machine à coudre de la couturière, la marelle à laquelle jouaient les enfants après l'école. Il y a cinq ans, cette rue a failli être démolie. Les maisons étaient trop vieilles, les jeunes étaient partis, il ne restait qu'une vingtaine de foyers âgés. Une étudiante en architecture, venue pour son mémoire, y a vécu trois mois et n'a plus voulu repartir. Elle a découvert que chaque porte cachait un morceau d'histoire ; elle a bavardé de maison en maison et peint sur les murs les récits entendus. Une fois les photos sur internet, les visiteurs ont afflué. On a proposé de transformer les vieilles maisons en bars et en boutiques ; elle a refusé. Elle a réuni les habitants et tous se sont mis d'accord : on peut ouvrir un petit commerce au rez-de-chaussée, mais il doit être tenu par les gens du quartier ; pas de bruit après neuf heures du soir ; les peintures ne racontent que ce qui s'est vraiment passé dans la rue. Aujourd'hui, le coiffeur a rouvert, la couturière a deux apprentis, et des jeunes sont même revenus. Protéger une vieille rue, dit l'étudiante, ce n'est pas en faire un musée, c'est donner envie aux gens de continuer à y vivre."
+    fr_en: "In a city in the south there is a little street that \"talks\". The walls on both sides are painted not with advertisements but with the stories of its old residents: the scissors the barber has used for forty years, the dressmaker's first sewing machine, the hopscotch children used to play after school. Five years ago the street was almost pulled down. The houses were too old, the young people had moved away, and only some twenty elderly households were left. A student of architecture came here to write her thesis, stayed three months, and could not bear to leave. She found that a piece of history was hidden behind every door, so she went from house to house chatting and painted the stories she heard on the walls. Once the photos went online, visitors suddenly poured in. Some people suggested turning the old houses into bars and shops, but she did not agree. She called the residents together and they made an agreement: small shops may open on the ground floor but must be run by local residents; no loud talking after nine at night; the paintings may only tell things that really happened in the street. Now the barber has opened again, the dressmaker has taken on two apprentices, and some young people have moved back. The student says that protecting an old street does not mean turning it into a museum but making people want to go on living there."
+    items:
+      - q: "小街墙上画的是什么？"
+        qfr: "Que représentent les peintures de la rue ?"
+        qfr_en: "What is painted on the walls of the street?"
+        options: ["老居民的故事", "商店的广告", "名人的照片", "城市的地图"]
+        answer: A
+      - q: "大学生当初为什么来到这里？"
+        qfr: "Pourquoi l'étudiante est-elle d'abord venue ici ?"
+        qfr_en: "Why did the student first come here?"
+        options: ["为了写论文", "为了开酒吧", "因为房租便宜", "来看望亲戚"]
+        answer: A
+      - q: "居民们约定了什么？"
+        qfr: "Sur quoi les habitants se sont-ils mis d'accord ?"
+        qfr_en: "What did the residents agree on?"
+        options: ["小店由本地居民自己经营", "游客不能拍照", "晚上不许出门", "老房子都改成商店"]
+        answer: A
+      - q: "大学生认为应该怎样保护老街？"
+        qfr: "Comment faut-il protéger une vieille rue, selon l'étudiante ?"
+        qfr_en: "How does the student think an old street should be protected?"
+        options: ["让人们愿意继续在这里生活", "把它变成博物馆", "不让游客进来", "全部重新建造"]
+        answer: A
+    extra: ["裁缝", "缝纫机", "剪刀", "徒弟", "挨家挨户", "酒吧", "理发", "拆"]
+  - text: |
+      你在超市里有没有注意过，牛奶总是放在最里面的角落？这并不是偶然。牛奶是许多家庭每天都要买的东西，放得越远，顾客经过的货架就越多，顺手买下其他商品的可能性也就越大。
+      超市里类似的安排还有很多。比如，与成人视线一样高的位置，放的往往是利润最高的商品，而便宜的则放在最下面，要弯腰才能看到。孩子喜欢的糖果和玩具，则正好放在孩子伸手就能拿到的地方。收银台旁边总是摆着口香糖和小零食，因为人们排队时无事可做，最容易一时冲动。
+      音乐也有讲究。研究表明，播放节奏较慢的音乐时，顾客走得慢，停留的时间更长，花的钱也比平时多出三成左右。相反，在用餐高峰时间，快餐店会播放节奏快的音乐，好让客人快点儿吃完离开。
+      那么，怎样才能不多花钱呢？方法其实很简单：出门前列一张购物单，不要饿着肚子去，拿篮子而不推车。只要做到这三点，你就能省下不少钱。
+    fr: "As-tu remarqué qu'au supermarché, le lait est toujours dans le coin le plus reculé ? Ce n'est pas un hasard. Beaucoup de familles en achètent chaque jour : plus il est loin, plus les clients passent devant de rayons, et plus ils risquent de prendre autre chose au passage. Il y a bien d'autres dispositions du même genre. À hauteur des yeux d'un adulte se trouvent souvent les produits qui rapportent le plus, les moins chers étant tout en bas, visibles seulement en se penchant. Les bonbons et les jouets, eux, sont juste à portée de main des enfants. Près des caisses, il y a toujours des chewing-gums et des petits en-cas, car dans la file, on n'a rien à faire et on cède facilement à l'impulsion. La musique aussi est étudiée. Des recherches montrent qu'avec une musique lente, les clients marchent moins vite, restent plus longtemps et dépensent environ 30 % de plus. À l'inverse, aux heures de pointe, les fast-foods passent une musique rapide pour que les clients finissent vite et s'en aillent. Comment ne pas trop dépenser ? C'est simple : faire une liste avant de partir, ne pas y aller le ventre vide, prendre un panier plutôt qu'un chariot. Avec ces trois règles, on économise beaucoup."
+    fr_en: "Have you ever noticed that in a supermarket the milk is always in the farthest corner? This is no accident. Milk is something many families buy every day; the farther away it is, the more shelves customers pass and the more likely they are to pick up other things. There are many similar arrangements. For example, at adult eye level you usually find the products with the highest profit, while the cheap ones are at the very bottom, where you have to bend down to see them. The sweets and toys children like are placed exactly where a child can reach them. Next to the checkout there are always chewing gum and small snacks, because people waiting in line have nothing to do and most easily act on impulse. Music is carefully chosen too. Research shows that when slow music is played, customers walk more slowly, stay longer and spend about thirty per cent more than usual. By contrast, at peak meal times fast-food restaurants play fast music so that customers finish quickly and leave. So how can you avoid spending too much? It is quite simple: write a shopping list before you go out, don't go when you are hungry, and take a basket rather than a trolley. Do these three things and you will save a good deal of money."
+    items:
+      - q: "牛奶为什么放在超市最里面？"
+        qfr: "Pourquoi le lait est-il au fond du magasin ?"
+        qfr_en: "Why is the milk at the back of the supermarket?"
+        options: ["让顾客经过更多的货架", "那里的温度最低", "买牛奶的人很少", "方便工作人员搬运"]
+        answer: A
+      - q: "与成人视线一样高的位置放着什么商品？"
+        qfr: "Que trouve-t-on à hauteur des yeux d'un adulte ?"
+        qfr_en: "What products are at adult eye level?"
+        options: ["利润最高的", "最便宜的", "快要过期的", "孩子喜欢的"]
+        answer: A
+      - q: "播放慢节奏的音乐会使顾客怎么样？"
+        qfr: "Quel est l'effet d'une musique lente sur les clients ?"
+        qfr_en: "What effect does slow music have on customers?"
+        options: ["停留更久，花钱更多", "很快离开", "心情不好", "不愿意排队"]
+        answer: A
+      - q: "下列哪项是作者建议的省钱方法？"
+        qfr: "Quel conseil l'auteur donne-t-il pour économiser ?"
+        qfr_en: "Which way of saving money does the author suggest?"
+        options: ["出门前写好购物单", "跟孩子一起去", "推一辆大车", "饿的时候去"]
+        answer: A
+    extra: ["货架", "收银台", "口香糖", "零食", "视线", "弯腰", "利润"]
+  - text: |
+      明朝有一位医生叫李时珍，他出生在一个医生家庭。那时候，医生的社会地位不高，父亲希望他参加考试，将来做官。可是他一连考了三次都没有通过，于是下定决心学医。
+      在给人看病的过程中，李时珍发现，古代的医书虽然内容丰富，却有不少错误，有的把两种不同的植物说成一种，有的把有毒的药说成可以长期服用。他想，医书上的一个错误，就可能害死一个病人。从三十五岁起，他开始重新编写一部完整的药书。
+      为了弄清每一种药的真实情况，他带着学生走遍了大半个中国。他向农民、渔民、猎人请教，亲自爬上高山采药，有时还冒着危险亲口品尝。有一次，为了了解一种花能不能让人失去知觉，他喝下了用这种花泡的酒，结果真的昏了过去。
+      二十七年以后，这部书终于完成了，全书近两百万字，记录了一千八百多种药物，还配有一千多幅图。这就是著名的《本草纲目》。遗憾的是，书正式出版的时候，李时珍已经去世了。后来，这部书被翻译成多种文字，直到今天仍然有很高的价值。
+    fr: "Sous les Ming vécut un médecin, Li Shizhen, né dans une famille de médecins. À l'époque, leur position sociale était modeste, et son père voulait qu'il passe les examens pour devenir fonctionnaire. Mais il échoua trois fois de suite et décida d'étudier la médecine. En soignant les gens, Li Shizhen s'aperçut que les livres anciens, bien que riches, contenaient beaucoup d'erreurs : certains confondaient deux plantes, d'autres disaient qu'on pouvait prendre longtemps des remèdes en fait toxiques. Une seule erreur, se dit-il, peut tuer un malade. À trente-cinq ans, il se mit à réécrire un traité complet des remèdes. Pour vérifier chaque remède, il parcourut avec ses élèves plus de la moitié de la Chine. Il interrogea paysans, pêcheurs et chasseurs, grimpa lui-même en montagne pour cueillir des plantes, et en goûta parfois au péril de sa vie. Un jour, pour savoir si une fleur pouvait faire perdre connaissance, il but un alcool où elle avait macéré, et s'évanouit pour de bon. Vingt-sept ans plus tard, le livre fut enfin achevé : près de deux millions de caractères, plus de mille huit cents remèdes, plus de mille illustrations. C'est le célèbre Compendium de matière médicale. Hélas, à sa parution officielle, Li Shizhen était déjà mort. Traduit depuis en de nombreuses langues, l'ouvrage garde encore aujourd'hui une grande valeur."
+    fr_en: "In the Ming dynasty there was a doctor called Li Shizhen, born into a family of doctors. In those days doctors had a low social position, and his father hoped he would take the examinations and become an official. But he failed three times in a row and so made up his mind to study medicine. While treating patients, Li Shizhen found that although the old medical books were rich in content, they contained many mistakes: some described two different plants as one, others said that poisonous drugs could be taken for a long time. One mistake in a medical book, he thought, could kill a patient. From the age of thirty-five he began to write a complete new book of medicines. To find out the truth about each one, he travelled with his students over more than half of China. He asked farmers, fishermen and hunters for advice, climbed high mountains himself to gather herbs, and sometimes risked danger by tasting them. Once, to find out whether a certain flower could make people lose consciousness, he drank wine in which it had been soaked, and really did pass out. Twenty-seven years later the book was finally finished: nearly two million characters, over eighteen hundred medicines and more than a thousand pictures. This is the famous Compendium of Materia Medica. Sadly, by the time it was formally published Li Shizhen had already died. The book was later translated into many languages and is still of great value today."
+    items:
+      - q: "李时珍的父亲希望他做什么？"
+        qfr: "Que voulait le père de Li Shizhen ?"
+        qfr_en: "What did Li Shizhen's father want him to do?"
+        options: ["考试做官", "当医生", "去旅行", "种植药材"]
+        answer: A
+      - q: "李时珍为什么要重新编写药书？"
+        qfr: "Pourquoi Li Shizhen réécrit-il un traité des remèdes ?"
+        qfr_en: "Why did Li Shizhen want to write a new book of medicines?"
+        options: ["古代医书有不少错误", "古代没有医书", "皇帝要求他写", "为了赚更多的钱"]
+        answer: A
+      - q: "他喝花泡的酒是为了什么？"
+        qfr: "Pourquoi boit-il l'alcool où a macéré la fleur ?"
+        qfr_en: "Why did he drink the wine with the flower in it?"
+        options: ["了解这种花的作用", "治自己的病", "庆祝书写完了", "让自己睡得更好"]
+        answer: A
+      - q: "关于《本草纲目》，下列哪项正确？"
+        qfr: "Que peut-on dire du Compendium ?"
+        qfr_en: "Which is true about the Compendium?"
+        options: ["出版时作者已经去世", "只用了三年就写完了", "没有任何图画", "现在已经没有价值了"]
+        answer: A
+    extra: ["李时珍", "明朝", "本草纲目", "猎人", "渔民", "知觉", "做官", "昏", "服用", "药材", "采"]
+  - text: |
+      随着生活水平的提高，养宠物的人越来越多。可是，有一种"宠物"既不用喂，也不会生病，更不会把家里弄乱，那就是最近流行起来的"人工智能宠物"。它们外表像毛茸茸的小动物，能听懂主人的话，还会根据主人的语气做出不同的反应。
+      购买这种宠物的，不仅有孩子，更多的是独自在大城市工作的年轻人。二十八岁的小周说，每天加班到深夜回到家，听见它发出高兴的叫声，一天的疲劳就减轻了一半。她也想过养一只真正的猫，但是工作太忙，经常出差，怕照顾不好它。
+      对于这种现象，专家的看法并不一致。有人认为，它能够缓解孤独，尤其适合老人和病人；也有人担心，机器永远不会生气，也不会提出要求，习惯了这种"完美"的关系，人们可能会越来越不愿意面对真实的、有矛盾的人际关系。
+      小周对此倒看得很开。她说，自己清楚地知道它是一台机器，就像知道电影里的故事是假的一样，但这并不妨碍她被感动。不过，她也给自己定了一个规矩：每个周末，至少要跟一个真正的朋友见面。
+    fr: "Avec l'amélioration du niveau de vie, de plus en plus de gens ont un animal de compagnie. Mais il existe un « animal » qu'on n'a pas besoin de nourrir, qui ne tombe pas malade et ne met pas la maison en désordre : l'« animal à intelligence artificielle », devenu récemment à la mode. Il ressemble à une petite bête toute duveteuse, comprend ce que dit son maître et réagit selon le ton de sa voix. Ceux qui en achètent ne sont pas seulement des enfants : ce sont surtout de jeunes gens qui travaillent seuls dans les grandes villes. Xiao Zhou, vingt-huit ans, raconte qu'en rentrant tard après des heures supplémentaires, il lui suffit d'entendre son petit cri joyeux pour que la moitié de sa fatigue s'envole. Elle a pensé à prendre un vrai chat, mais elle est trop occupée, voyage souvent pour le travail et craint de mal s'en occuper. Les avis des experts divergent. Pour les uns, il soulage la solitude, surtout celle des personnes âgées et des malades ; d'autres craignent qu'une machine qui ne se fâche jamais et ne demande rien n'habitue les gens à une relation « parfaite », et qu'ils aient de moins en moins envie d'affronter les relations réelles, avec leurs conflits. Xiao Zhou, elle, prend la chose avec philosophie. Elle sait très bien que c'est une machine, dit-elle, comme on sait que l'histoire d'un film est inventée, ce qui n'empêche pas d'être ému. Elle s'est tout de même fixé une règle : chaque week-end, voir au moins un véritable ami."
+    fr_en: "As living standards rise, more and more people keep pets. But there is one kind of \"pet\" that needs no feeding, never falls ill and never makes a mess of the house: the \"AI pet\" that has recently become popular. It looks like a furry little animal, understands what its owner says, and reacts differently according to the owner's tone of voice. It is not only children who have them; most buyers are young people working alone in big cities. Xiao Zhou, twenty-eight, says that when she gets home late at night after working overtime and hears its happy cry, half the day's tiredness disappears. She has thought of getting a real cat, but she is too busy and often travels for work, and is afraid she could not look after it well. Experts disagree about this. Some believe it can relieve loneliness and is especially suitable for the elderly and the sick; others worry that since a machine never gets angry and never makes demands, people who get used to such a \"perfect\" relationship may be less and less willing to face real relationships, with their conflicts. Xiao Zhou takes it lightly. She says she knows perfectly well that it is a machine, just as she knows that the story in a film is made up, but that doesn't stop her being moved. Still, she has set herself a rule: every weekend she must meet at least one real friend."
+    items:
+      - q: "人工智能宠物有什么特点？"
+        qfr: "Quelle est la particularité de l'animal à intelligence artificielle ?"
+        qfr_en: "What is special about AI pets?"
+        options: ["能对主人的语气做出反应", "需要每天喂", "容易生病", "会把家里弄乱"]
+        answer: A
+      - q: "小周为什么没有养真正的猫？"
+        qfr: "Pourquoi Xiao Zhou n'a-t-elle pas de vrai chat ?"
+        qfr_en: "Why doesn't Xiao Zhou have a real cat?"
+        options: ["怕没时间照顾好它", "不喜欢动物", "房东不同意", "猫的价格太贵"]
+        answer: A
+      - q: "有些专家担心什么？"
+        qfr: "Que craignent certains experts ?"
+        qfr_en: "What are some experts worried about?"
+        options: ["人们不愿面对真实的人际关系", "机器会伤害主人", "机器的价格会上涨", "老人学不会使用"]
+        answer: A
+      - q: "小周给自己定了什么规矩？"
+        qfr: "Quelle règle Xiao Zhou s'est-elle fixée ?"
+        qfr_en: "What rule has Xiao Zhou set herself?"
+        options: ["周末至少见一个朋友", "每天早点儿睡觉", "每个月换一个新宠物", "周末不看手机"]
+        answer: A
+    extra: ["毛茸茸", "人工智能", "宠物", "喂", "妨碍", "语气"]
+  - text: |
+      "茶马古道"并不是一条路，而是中国西南地区许多条山路的总称。一千多年以前，高原上的人们主要吃牛羊肉，喝奶，缺少蔬菜，茶叶便成了他们生活中不可缺少的东西，当地甚至有"宁可三日无粮，不可一日无茶"的说法。可是，高原不产茶。另一方面，内地需要大量的好马。于是，用茶换马的贸易就这样开始了。
+      这些山路极其难走。有的地方一边是高山，一边是深谷，只能容一匹马通过。运茶的队伍叫"马帮"，走一趟往往要半年。领头的马脖子上挂着铃铛，一是为了提醒对面来的人让路，二是为了吓走野兽。
+      也有不少人买不起马，只能自己背茶。一个成年人要背一百多斤，走几步就得停下来休息。他们不敢把茶放下，因为放下就很难再背起来，所以用一根木棍撑在背后，站着休息。时间长了，石头路上留下了一个个小洞，至今还能看到。
+      二十世纪中期，公路修通以后，马帮渐渐消失了。如今，古道成了徒步爱好者喜欢的路线。走在上面，看着那些小洞，人们仿佛还能听见当年的铃声。
+    fr: "L'« ancienne route du thé et des chevaux » n'est pas une route, mais le nom donné à de nombreux chemins de montagne du sud-ouest de la Chine. Il y a plus de mille ans, les habitants des hauts plateaux se nourrissaient surtout de viande de bœuf et de mouton et de lait, et manquaient de légumes ; le thé leur était donc devenu indispensable. On disait même là-bas : « Plutôt trois jours sans grain qu'un jour sans thé. » Or le plateau ne produit pas de thé. De son côté, l'intérieur du pays avait besoin de beaucoup de bons chevaux. Ainsi naquit l'échange du thé contre les chevaux. Ces chemins étaient extrêmement difficiles. Par endroits, entre la montagne d'un côté et le ravin de l'autre, il n'y avait place que pour un cheval. Les convois de thé s'appelaient « caravanes de chevaux » ; un voyage durait souvent six mois. Le cheval de tête portait un grelot au cou, d'abord pour prévenir ceux qui venaient en face de céder le passage, ensuite pour faire fuir les bêtes sauvages. Beaucoup de gens, trop pauvres pour un cheval, portaient eux-mêmes le thé. Un adulte portait plus de cinquante kilos et devait s'arrêter tous les quelques pas. Ils n'osaient pas poser leur charge, trop difficile à remettre sur le dos : ils la calaient sur un bâton et se reposaient debout. À la longue, ces bâtons ont creusé dans les pierres du chemin de petits trous que l'on voit encore. Au milieu du XXe siècle, avec l'ouverture des routes, les caravanes ont peu à peu disparu. Aujourd'hui, l'ancienne route est appréciée des randonneurs. En y marchant, devant ces petits trous, on croit encore entendre les grelots d'autrefois."
+    fr_en: "The \"Ancient Tea Horse Road\" is not one road but the general name for many mountain paths in southwest China. Over a thousand years ago, people on the high plateau lived mainly on beef, mutton and milk and lacked vegetables, so tea became something they could not do without. There was even a local saying: \"Better three days without grain than one day without tea.\" But the plateau does not produce tea. The interior, on the other hand, needed large numbers of good horses. And so the trade of tea for horses began. These mountain paths were extremely hard going. In some places, with a high mountain on one side and a deep valley on the other, there was only room for one horse to pass. The teams carrying tea were called \"horse caravans\", and one trip often took half a year. The leading horse wore a bell round its neck, first to warn people coming the other way to make room, and second to frighten away wild animals. Many people could not afford a horse and had to carry the tea on their own backs. An adult would carry over fifty kilos and had to stop and rest every few steps. They did not dare put the tea down, because it would be very hard to lift again, so they propped it up from behind with a wooden stick and rested standing up. Over time the sticks left little holes in the stone path, which can still be seen today. In the middle of the twentieth century, once motor roads were opened, the caravans gradually disappeared. Today the old road is a favourite route for hikers. Walking along it and looking at those little holes, you can almost still hear the bells of those days."
+    items:
+      - q: "高原上的人为什么离不开茶？"
+        qfr: "Pourquoi les habitants du plateau ne pouvaient-ils se passer de thé ?"
+        qfr_en: "Why couldn't people on the plateau do without tea?"
+        options: ["吃的蔬菜很少", "天气太热", "茶叶非常便宜", "没有水喝"]
+        answer: A
+      - q: "领头的马为什么挂着铃铛？"
+        qfr: "Pourquoi le cheval de tête porte-t-il un grelot ?"
+        qfr_en: "Why did the leading horse wear a bell?"
+        options: ["提醒对面的人让路", "让马走得更快", "方便计算时间", "为了好看"]
+        answer: A
+      - q: "石头路上的小洞是怎么来的？"
+        qfr: "D'où viennent les petits trous dans les pierres ?"
+        qfr_en: "Where did the little holes in the stone path come from?"
+        options: ["休息时用木棍撑出来的", "马走路留下的", "下雨造成的", "修路时挖的"]
+        answer: A
+      - q: "马帮为什么消失了？"
+        qfr: "Pourquoi les caravanes ont-elles disparu ?"
+        qfr_en: "Why did the horse caravans disappear?"
+        options: ["公路修通了", "高原上开始种茶", "马越来越少", "人们不再喝茶"]
+        answer: A
+    extra: ["茶马古道", "马帮", "铃铛", "徒步", "木棍", "高原", "深谷", "野兽", "粮", "宁可"]
+  - text: |
+      "拖延"几乎是每个人都有的毛病。明明知道报告明天要交，却先去整理书桌，再看几段视频，一直到晚上十一点才打开电脑。许多人把这归结为"懒"，心理学家却不这么看。他们认为，拖延的根源往往不是懒，而是害怕：怕做不好，怕被批评，怕结果证明自己能力不足。
+      换句话说，人们逃避的不是任务本身，而是任务带来的坏情绪。看视频能让人暂时忘掉这种情绪，可是时间过去了，压力反而更大，于是就更想逃避，形成了恶性循环。
+      那么，怎样打破这个循环呢？一个有效的办法是"五分钟法"：告诉自己只做五分钟，五分钟以后可以停下来。因为目标很小，大脑就不会感到害怕；而一旦开始了，大多数人都会继续做下去。另一个办法是把大任务分成小步骤。"写论文"听起来很可怕，"找三篇资料"就容易多了。
+      最后，不要过分责备自己。一项对大学生的研究发现，那些因为拖延而原谅了自己的学生，下一次考试前反而更早开始复习。对自己宽容一点儿，才有力气重新出发。
+    fr: "« Remettre à plus tard » : presque tout le monde a ce défaut. On sait très bien que le rapport est à rendre demain, mais on range d'abord son bureau, on regarde quelques vidéos, et on n'ouvre l'ordinateur qu'à onze heures du soir. Beaucoup y voient de la paresse ; les psychologues ne sont pas de cet avis. Pour eux, l'origine est souvent non la paresse mais la peur : peur de mal faire, d'être critiqué, que le résultat prouve qu'on n'est pas à la hauteur. Autrement dit, ce que l'on fuit n'est pas la tâche elle-même, mais l'émotion désagréable qu'elle provoque. Regarder des vidéos fait oublier un moment cette émotion, mais le temps passe, la pression augmente, on a encore plus envie de fuir : c'est un cercle vicieux. Comment le briser ? Un moyen efficace est la « règle des cinq minutes » : se dire qu'on ne travaillera que cinq minutes et qu'on pourra ensuite s'arrêter. L'objectif étant petit, le cerveau n'a pas peur ; et une fois lancés, la plupart des gens continuent. Un autre moyen est de découper une grande tâche en petites étapes. « Écrire un mémoire » fait peur ; « trouver trois documents », beaucoup moins. Enfin, il ne faut pas trop se blâmer. Une étude menée auprès d'étudiants a montré que ceux qui s'étaient pardonné d'avoir traîné commençaient plus tôt leurs révisions pour l'examen suivant. Un peu d'indulgence envers soi-même donne la force de repartir."
+    fr_en: "Almost everyone has the habit of putting things off. You know perfectly well that the report is due tomorrow, but you first tidy your desk, then watch a few videos, and don't open the computer until eleven at night. Many people put this down to laziness, but psychologists see it differently. They believe the root of it is often not laziness but fear: fear of doing badly, of being criticised, of the result proving that you are not good enough. In other words, what people are running away from is not the task itself but the bad feelings it brings. Watching videos lets you forget those feelings for a while, but as time passes the pressure grows, you want to escape even more, and a vicious circle forms. So how can you break it? One effective method is the \"five-minute rule\": tell yourself you will work for only five minutes and can stop after that. Because the goal is small, the brain is not afraid; and once they have started, most people carry on. Another method is to divide a big task into small steps. \"Write a thesis\" sounds frightening; \"find three sources\" is much easier. Finally, don't blame yourself too much. A study of university students found that those who forgave themselves for putting things off actually started revising earlier for the next exam. Only by being a little kinder to yourself will you have the strength to set off again."
+    items:
+      - q: "心理学家认为拖延的主要原因是什么？"
+        qfr: "Quelle est, selon les psychologues, la cause principale ?"
+        qfr_en: "What do psychologists think is the main cause of putting things off?"
+        options: ["害怕做不好", "身体太累", "工作太简单", "没有时间"]
+        answer: A
+      - q: "看视频会带来什么结果？"
+        qfr: "Quel est le résultat de regarder des vidéos ?"
+        qfr_en: "What is the result of watching videos?"
+        options: ["压力变得更大", "任务很快完成", "学到很多知识", "睡得更好"]
+        answer: A
+      - q: "\"五分钟法\"为什么有效？"
+        qfr: "Pourquoi la « règle des cinq minutes » est-elle efficace ?"
+        qfr_en: "Why does the \"five-minute rule\" work?"
+        options: ["目标小，不会让人害怕", "五分钟就能做完", "可以得到奖励", "别人会来帮忙"]
+        answer: A
+      - q: "对大学生的研究说明了什么？"
+        qfr: "Que montre l'étude sur les étudiants ?"
+        qfr_en: "What does the study of students show?"
+        options: ["原谅自己有助于改变", "批评越多进步越快", "考试前不用复习", "拖延对成绩没有影响"]
+        answer: A
+    extra: ["拖延", "恶性循环", "责备", "宽容", "懒", "步骤", "逃避"]
+  - text: |
+      在很多人的印象里，图书管理员的工作就是把书放回书架。可是，在丹麦的一座图书馆里，你能借到的不是书，而是"人"。这里的每一本"真人书"都有一个书名，比如"失明的摄影师""曾经的囚犯""单身爸爸"。读者可以选一本，面对面地聊三十分钟，问任何想问的问题。
+      这个主意最早来自几个年轻人。二〇〇〇年，他们的一位朋友在街上被人打伤，他们因此开始思考：人与人之间的偏见，到底是从哪里来的？他们发现，人们往往害怕自己不了解的人。那么，如果给大家一个坐下来谈话的机会，情况会不会不同？
+      活动的规则很简单：读者要尊重"书"，"书"也有权利不回答某些问题。"书"不拿任何报酬，他们愿意把自己的经历说出来，只是希望被理解。一位读者说，他原来很怕坐过牢的人，可是聊完以后才发现，对方和自己一样，最担心的是孩子的学习。
+      如今，这种"真人图书馆"已经走进了几十个国家，中国的不少城市也举办过类似的活动。有人说得好：不要只看封面，就决定一本书值不值得读。
+    fr: "Pour beaucoup, le travail d'un bibliothécaire consiste à remettre les livres sur les étagères. Mais dans une bibliothèque du Danemark, ce qu'on emprunte, ce ne sont pas des livres, ce sont des « personnes ». Chaque « livre vivant » a un titre, par exemple « Le photographe aveugle », « Un ancien prisonnier », « Un père célibataire ». Le lecteur en choisit un, et peut discuter avec lui face à face pendant trente minutes en posant toutes les questions qu'il veut. L'idée vient de quelques jeunes. En 2000, un de leurs amis avait été agressé dans la rue ; ils se sont alors demandé d'où viennent les préjugés entre les gens. Ils ont constaté qu'on a souvent peur de ceux qu'on ne connaît pas. Et si l'on donnait à chacun l'occasion de s'asseoir pour parler, les choses changeraient-elles ? Les règles sont simples : le lecteur doit respecter le « livre », et celui-ci a le droit de ne pas répondre à certaines questions. Les « livres » ne sont pas payés ; s'ils acceptent de raconter leur vie, c'est seulement dans l'espoir d'être compris. Un lecteur raconte qu'il avait très peur des anciens détenus ; après la discussion, il a découvert que l'autre, comme lui, s'inquiétait surtout des études de ses enfants. Aujourd'hui, ces « bibliothèques vivantes » existent dans des dizaines de pays, et bien des villes chinoises ont organisé des activités semblables. Comme on dit justement : ne décidez pas qu'un livre mérite d'être lu d'après sa seule couverture."
+    fr_en: "In many people's minds, a librarian's job is to put books back on the shelves. But in one library in Denmark, what you can borrow is not books but \"people\". Every \"living book\" here has a title, such as \"The blind photographer\", \"A former prisoner\" or \"A single father\". Readers choose one and can talk face to face for thirty minutes, asking any question they like. The idea first came from a few young people. In 2000 a friend of theirs was attacked and hurt in the street, and this made them start to think: where does prejudice between people really come from? They found that people are often afraid of those they don't know. So if everyone were given a chance to sit down and talk, would things be different? The rules are simple: readers must respect the \"books\", and the \"books\" have the right not to answer some questions. The \"books\" are not paid; they are willing to tell their stories only in the hope of being understood. One reader said he used to be afraid of people who had been in prison, but after the conversation he discovered that the other person, just like him, worried most about his children's studies. Today such \"human libraries\" have reached dozens of countries, and many Chinese cities have held similar events. As someone put it so well: don't decide whether a book is worth reading just by looking at the cover."
+    items:
+      - q: "在这座图书馆里，读者可以做什么？"
+        qfr: "Que peut-on faire dans cette bibliothèque ?"
+        qfr_en: "What can readers do in this library?"
+        options: ["跟\"真人书\"聊天", "免费拿走书", "学习摄影", "帮忙整理书架"]
+        answer: A
+      - q: "这个主意是怎么产生的？"
+        qfr: "Comment l'idée est-elle née ?"
+        qfr_en: "How did the idea come about?"
+        options: ["朋友被打伤引起了思考", "图书馆的书太少", "政府提出了要求", "一位作家的建议"]
+        answer: A
+      - q: "关于活动的规则，下列哪项正确？"
+        qfr: "Que disent les règles ?"
+        qfr_en: "Which is true about the rules?"
+        options: ["\"书\"可以拒绝回答问题", "\"书\"可以得到报酬", "每次能聊三个小时", "读者不能提问"]
+        answer: A
+      - q: "最后一句话是什么意思？"
+        qfr: "Que veut dire la dernière phrase ?"
+        qfr_en: "What does the last sentence mean?"
+        options: ["不要只凭外表判断别人", "封面漂亮的书更好看", "买书以前要先看封面", "读书比聊天更有用"]
+        answer: A
+    extra: ["丹麦", "偏见", "囚犯", "坐过牢", "真人", "报酬", "失明"]
+  - text: |
+      二十四节气是中国古人根据太阳的位置总结出来的一套时间制度。它把一年分成二十四段，每段大约十五天，每个节气的名字都非常形象："惊蛰"是说春雷响了，把藏在地下睡觉的虫子惊醒了；"白露"是说天气转凉，草叶上出现了白色的露水。
+      对农民来说，节气就是一张工作表，什么时候播种，什么时候收获，都离不开它。有一句老话说："清明前后，种瓜种豆。"直到今天，不少农民仍然按照节气来安排农活。
+      节气也影响着人们的饮食。立春要吃春饼，冬至北方人吃饺子，南方人吃汤圆。中医认为，人的身体应该随着季节的变化而调整，春天宜早起，冬天宜早睡。
+      二〇一六年，二十四节气被联合国列入人类非物质文化遗产名录。有趣的是，生活在城市里的年轻人虽然不种地，却重新对它产生了兴趣。有设计师为每个节气画了一张手机壁纸，发布以后，下载量超过了一千万次。一位网友留言说："以前觉得每天都一样，现在才发现，每隔十五天，风和阳光都不一样。"
+    fr: "Les vingt-quatre périodes solaires sont un système du temps que les anciens Chinois ont établi d'après la position du soleil. Il divise l'année en vingt-quatre parties d'environ quinze jours, aux noms très imagés : « Réveil des insectes » dit que le tonnerre du printemps tire de leur sommeil les insectes cachés sous terre ; « Rosée blanche », que le temps fraîchit et qu'une rosée blanche apparaît sur l'herbe. Pour les paysans, c'est un calendrier de travail : quand semer, quand récolter, tout en dépend. Un vieux dicton dit : « Autour de Qingming, plante courges et haricots. » Aujourd'hui encore, beaucoup organisent ainsi les travaux des champs. Ces périodes influencent aussi l'alimentation. À Lichun, on mange des crêpes de printemps ; au solstice d'hiver, des raviolis dans le Nord et des boulettes de riz gluant dans le Sud. La médecine chinoise considère que le corps doit s'adapter aux saisons : se lever tôt au printemps, se coucher tôt en hiver. En 2016, l'ONU a inscrit les vingt-quatre périodes solaires au patrimoine culturel immatériel de l'humanité. Chose amusante, les jeunes citadins, qui ne cultivent pourtant rien, s'y intéressent de nouveau. Un designer a dessiné un fond d'écran pour chacune : ils ont été téléchargés plus de dix millions de fois. Un internaute a écrit : « Avant, tous les jours me semblaient pareils ; je découvre maintenant que tous les quinze jours, le vent et la lumière changent. »"
+    fr_en: "The twenty-four solar terms are a system of time worked out by the ancient Chinese from the position of the sun. It divides the year into twenty-four parts of about fifteen days each, and each has a very vivid name: \"Awakening of Insects\" says that the spring thunder has woken the insects sleeping underground; \"White Dew\" says that the weather is turning cool and white dew has appeared on the grass. To farmers the solar terms are a work timetable: when to sow and when to harvest all depends on them. An old saying goes, \"Around Qingming, plant melons and beans.\" Even today many farmers plan their work by the solar terms. They also influence what people eat. At the Beginning of Spring you eat spring pancakes; at the Winter Solstice northerners eat dumplings and southerners eat sweet rice balls. Chinese medicine holds that the body should adjust to the changing seasons: get up early in spring and go to bed early in winter. In 2016 the United Nations added the twenty-four solar terms to its list of humanity's intangible cultural heritage. Interestingly, young people in the cities, though they don't farm, have become interested in them again. One designer drew a phone wallpaper for each solar term, and they were downloaded more than ten million times. One internet user commented: \"I used to think every day was the same; now I've discovered that every fifteen days the wind and the sunlight are different.\""
+    items:
+      - q: "二十四节气是根据什么总结出来的？"
+        qfr: "D'après quoi les périodes solaires ont-elles été établies ?"
+        qfr_en: "What were the solar terms based on?"
+        options: ["太阳的位置", "月亮的大小", "动物的活动", "皇帝的命令"]
+        answer: A
+      - q: "\"惊蛰\"的名字跟什么有关？"
+        qfr: "À quoi se rapporte le nom 惊蛰 ?"
+        qfr_en: "What is the name 惊蛰 about?"
+        options: ["春雷惊醒虫子", "草叶上的露水", "第一场雪", "水果成熟"]
+        answer: A
+      - q: "根据这篇文章，冬至时南方人吃什么？"
+        qfr: "D'après le texte, que mangent les gens du Sud au solstice d'hiver ?"
+        qfr_en: "According to the text, what do southerners eat at the Winter Solstice?"
+        options: ["汤圆", "饺子", "春饼", "面条"]
+        answer: A
+      - q: "那位网友的话说明了什么？"
+        qfr: "Que montre le message de l'internaute ?"
+        qfr_en: "What does the internet user's comment show?"
+        options: ["节气让他注意到生活的变化", "他觉得每天都很无聊", "他想回农村种地", "他不相信节气"]
+        answer: A
+    extra: ["节气", "惊蛰", "白露", "露水", "虫子", "惊醒", "冬至", "汤圆", "春饼", "壁纸", "非物质文化遗产", "名录", "立春", "清明", "饺子", "农活", "中医", "播种"]
+  - text: |
+      周末去哪儿玩儿？越来越多的城里人选择去郊区"当农民"。他们租下一小块地，自己种菜，这种农场被称为"市民农园"。一块三十平方米的地，一年的租金大约是一千五百元，农场提供工具、种子和技术指导，平时没空儿来的人，还可以请农场的工作人员代为浇水。
+      李女士三年前租了一块地。刚开始她什么都不懂，把草当成菜，把菜苗全拔掉了，闹了不少笑话。第一年的收获算下来，每斤西红柿的成本高达四十块钱，比超市里贵了好几倍。可是她说，这笔账不能这么算。儿子以前从来不吃青菜，自从亲手种了以后，每顿都抢着吃；丈夫以前周末总是抱着手机，如今也愿意出来活动了。最让她高兴的是，她还认识了一群"菜友"，谁家的黄瓜熟了，就会给大家分一些。
+      当然，也有人坚持不下去。农场负责人介绍，每年大约有三成的客户到了夏天就不再来了，因为天气太热，草又长得太快。他总是提醒新客户：种地不像网上的照片那么浪漫，请先想好了再签合同。
+    fr: "Où aller le week-end ? De plus en plus de citadins choisissent d'aller « faire le paysan » en banlieue. Ils louent un petit bout de terrain et y cultivent leurs légumes : ce sont les « jardins citoyens ». Une parcelle de trente mètres carrés coûte environ mille cinq cents yuans par an ; la ferme fournit outils, graines et conseils, et ceux qui n'ont pas le temps de venir peuvent demander au personnel d'arroser à leur place. Mme Li a loué une parcelle il y a trois ans. Au début, elle n'y connaissait rien : prenant les herbes pour des légumes, elle a arraché tous les plants, on en a bien ri. La première année, tous comptes faits, la livre de tomates lui revenait à quarante yuans, plusieurs fois plus cher qu'au supermarché. Mais selon elle, il ne faut pas compter ainsi. Son fils, qui ne mangeait jamais de légumes verts, se jette dessus à chaque repas depuis qu'il en cultive ; son mari, qui passait ses week-ends sur son téléphone, sort maintenant volontiers. Ce qui lui plaît le plus, c'est d'avoir rencontré des « amis de potager » : quand les concombres de l'un sont mûrs, tout le monde en a. Bien sûr, certains abandonnent. D'après le responsable, environ 30 % des clients ne viennent plus dès l'été, car il fait trop chaud et l'herbe pousse trop vite. Il prévient toujours les nouveaux : cultiver n'est pas aussi romantique que sur les photos d'internet, réfléchissez bien avant de signer."
+    fr_en: "Where shall we go at the weekend? More and more city people choose to go to the suburbs and \"be farmers\". They rent a small piece of land and grow their own vegetables; such farms are called \"citizens' gardens\". A plot of thirty square metres costs about 1,500 yuan a year. The farm provides tools, seeds and technical advice, and people who don't have time to come can ask the staff to water for them. Ms Li rented a plot three years ago. At first she knew nothing: she took the weeds for vegetables and pulled up all the seedlings, which gave everyone a good laugh. When she added up the first year's harvest, the tomatoes had cost her as much as forty yuan a jin, several times more than in the supermarket. But she says you can't work it out that way. Her son never used to eat green vegetables, but since growing them himself he fights for them at every meal; her husband used to spend weekends glued to his phone, and now he too is willing to come out and be active. What pleases her most is that she has got to know a group of \"vegetable friends\": when someone's cucumbers are ripe, they share them with everyone. Of course, some people don't keep it up. The farm manager says that every year about thirty per cent of customers stop coming in summer, because it is too hot and the weeds grow too fast. He always warns new customers: farming is not as romantic as in the photos online, so please think it over before you sign the contract."
+    items:
+      - q: "没时间来的客户可以怎么办？"
+        qfr: "Que peuvent faire les clients qui n'ont pas le temps ?"
+        qfr_en: "What can customers do if they have no time to come?"
+        options: ["请工作人员帮忙浇水", "把地还给农场", "在家里种菜", "每年少交一半的钱"]
+        answer: A
+      - q: "第一年李女士种的西红柿怎么样？"
+        qfr: "Que sait-on des tomates de Mme Li la première année ?"
+        qfr_en: "What about Ms Li's tomatoes in the first year?"
+        options: ["成本比超市的价格高", "卖了很多钱", "全部送给了邻居", "味道非常酸"]
+        answer: A
+      - q: "种菜给李女士的家人带来了什么变化？"
+        qfr: "Qu'est-ce que le potager a changé dans la famille ?"
+        qfr_en: "What change did growing vegetables bring to Ms Li's family?"
+        options: ["儿子开始爱吃青菜", "丈夫更爱看手机了", "一家人搬到了郊区", "儿子想当农民"]
+        answer: A
+      - q: "农场负责人想提醒新客户什么？"
+        qfr: "De quoi le responsable prévient-il les nouveaux clients ?"
+        qfr_en: "What does the manager want to warn new customers about?"
+        options: ["种地没有想象的那么轻松", "要多带孩子来", "合同可以随时取消", "夏天是最好的季节"]
+        answer: A
+    extra: ["租金", "菜苗", "拔", "浇水", "黄瓜", "种子", "西红柿", "草"]
+  - text: |
+      世界上使用人数最多的符号，也许不是哪个国家的文字，而是手机里的表情符号。据统计，全球每天发送的表情超过一百亿个。一张小小的笑脸，真的能代替语言吗？
+      语言学家认为，表情符号更像说话时的手势和语气。同样是"好的"两个字，后面加上一个笑脸，就显得热情；什么都不加，有时反而让人觉得冷淡。在看不见对方脸的网络上，它们弥补了文字的不足。
+      然而，同一个表情，在不同的人眼里可能有完全不同的含义。一项调查发现，对于那个微笑的黄脸，五十岁以上的人大多认为它表示友好，而许多年轻人却觉得它表示"我不想跟你说话了"。有一位经理就因为常常给新员工发这个表情，被误会了好几个月。不同的文化之间，差别就更大了。竖起大拇指在很多地方表示称赞，在个别国家却是不礼貌的动作。
+      所以，在给不熟悉的人发表情之前，最好先想一想：对方会怎么理解？重要的事情，还是用文字清清楚楚地写出来比较可靠。
+    fr: "Les signes les plus utilisés au monde ne sont peut-être pas ceux d'une écriture nationale, mais les émojis de nos téléphones. D'après les statistiques, plus de dix milliards sont envoyés chaque jour. Un petit visage souriant peut-il vraiment remplacer la langue ? Pour les linguistes, les émojis ressemblent plutôt aux gestes et au ton de la conversation. Un simple « d'accord » suivi d'un sourire paraît chaleureux ; sans rien, il semble parfois froid. En ligne, où l'on ne voit pas le visage de l'autre, ils comblent les lacunes de l'écrit. Mais un même émoji peut avoir des sens tout à fait différents selon les gens. Une enquête a montré que pour le petit visage jaune qui sourit, la plupart des plus de cinquante ans y voient de l'amitié, tandis que beaucoup de jeunes comprennent « je n'ai plus envie de te parler ». Un directeur, qui l'envoyait souvent à ses nouveaux employés, a ainsi été mal compris pendant des mois. D'une culture à l'autre, l'écart est encore plus grand : le pouce levé exprime l'approbation dans bien des endroits, mais c'est un geste impoli dans quelques pays. Avant d'envoyer un émoji à quelqu'un qu'on connaît peu, mieux vaut donc se demander comment il le comprendra. Pour les choses importantes, il est plus sûr de les écrire clairement avec des mots."
+    fr_en: "The most widely used symbols in the world may not be the writing of any country but the emojis on our phones. According to statistics, more than ten billion are sent every day. Can a tiny smiling face really replace language? Linguists think emojis are more like the gestures and tone we use when we speak. The same words \"all right\" seem warm with a smiling face after them; with nothing added, they can feel rather cold. Online, where you cannot see the other person's face, emojis make up for what writing lacks. However, the same emoji may mean completely different things to different people. One survey found that most people over fifty think the smiling yellow face is friendly, while many young people feel it means \"I don't want to talk to you any more\". One manager who often sent it to new staff was misunderstood for months. Between cultures the differences are even greater: a raised thumb means praise in many places but is an impolite gesture in a few countries. So before sending an emoji to someone you don't know well, it is best to think first: how will they understand it? For important matters, it is still more reliable to write things out clearly in words."
+    items:
+      - q: "语言学家认为表情符号像什么？"
+        qfr: "À quoi les linguistes comparent-ils les émojis ?"
+        qfr_en: "What do linguists compare emojis to?"
+        options: ["说话时的手势和语气", "古代的文字", "一种外语", "孩子的图画"]
+        answer: A
+      - q: "很多年轻人怎么理解那个微笑的黄脸？"
+        qfr: "Comment beaucoup de jeunes comprennent-ils le visage jaune souriant ?"
+        qfr_en: "How do many young people understand the smiling yellow face?"
+        options: ["不想再聊了", "非常友好", "表示感谢", "身体不舒服"]
+        answer: A
+      - q: "那位经理遇到了什么问题？"
+        qfr: "Quel problème a eu le directeur ?"
+        qfr_en: "What problem did the manager have?"
+        options: ["被新员工误会了", "手机坏了", "找不到新员工", "不会发表情"]
+        answer: A
+      - q: "作者有什么建议？"
+        qfr: "Que conseille l'auteur ?"
+        qfr_en: "What does the author suggest?"
+        options: ["重要的事情用文字写清楚", "多用表情代替文字", "不要跟年轻人聊天", "每天少看手机"]
+        answer: A
+    extra: ["表情", "符号", "竖", "大拇指", "微笑", "冷淡", "含义", "手势"]

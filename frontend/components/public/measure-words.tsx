@@ -12,7 +12,7 @@ export const MEASURE_WORDS = {
     hubTitle: "Chinese measure words, and what they count",
     hubMeta: (n: number) => `Chinese measure words: ${n} classifiers with examples`,
     hubDescription: (n: number) =>
-      `The ${n} measure words (量词) of HSK 1 to 5: what each one counts, the nouns it goes with, example sentences and common mistakes.`,
+      `The ${n} measure words (量词) of HSK 1 to 6: what each one counts, the nouns it goes with, example sentences and common mistakes.`,
     hubIntro:
       "In Chinese you do not say “three books” but “three volumes of book”: 三本书. The word in the middle depends on the noun. Here are the ones the HSK asks for, level by level.",
     level: (n: number) => `HSK ${n}`,
@@ -32,7 +32,7 @@ export const MEASURE_WORDS = {
     hubTitle: "Les classificateurs chinois, et ce qu'ils comptent",
     hubMeta: (n: number) => `Classificateurs chinois : ${n} spécificatifs avec exemples`,
     hubDescription: (n: number) =>
-      `Les ${n} classificateurs (量词) du HSK 1 au HSK 5 : ce que chacun compte, les noms qui vont avec, des phrases d'exemple et les erreurs fréquentes.`,
+      `Les ${n} classificateurs (量词) du HSK 1 au HSK 6 : ce que chacun compte, les noms qui vont avec, des phrases d'exemple et les erreurs fréquentes.`,
     hubIntro:
       "En chinois, on ne dit pas « trois livres » mais « trois volumes de livre » : 三本书. Le mot du milieu dépend du nom. Voici ceux que le HSK demande, niveau par niveau.",
     level: (n: number) => `HSK ${n}`,

@@ -102,5 +102,20 @@
  "Écris un court texte (environ 80 caractères)": "Write a short text (about 80 characters)",
  "99 : utilise les cinq mots donnés (ex. 元旦、放松、礼物、表演、善良) ; 100 : écris sur une image (décrite ici). Environ 80 caractères ; Claude corrige ton texte et le note.": "99: use the five given words (e.g. 元旦、放松、礼物、表演、善良); 100: write about a picture (described here). About 80 characters; Claude corrects and scores your text.",
  "Entraînement : une phrase avec un mot ou une structure": "Practice: a sentence with a word or a structure",
- "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle.": "Not part of the exam. A word from your vocabulary or a grammar structure (up to HSK 5): write a sentence that uses it; Claude corrects it and, if it's wrong, suggests a model sentence."
+ "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 5) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle.": "Not part of the exam. A word from your vocabulary or a grammar structure (up to HSK 5): write a sentence that uses it; Claude corrects it and, if it's wrong, suggests a model sentence.",
+ "Écoute l'information, choisis la phrase qui lui correspond": "Listen to the news item, choose the sentence that matches it",
+ "Huit courtes informations, comme à la radio. Pour chacune, une seule des quatre phrases A, B, C, D dit la même chose.": "Eight short news items, as on the radio. For each one, only one of the four sentences A, B, C, D says the same thing.",
+ "Cinq textes longs lus par une personne (science, histoire, société), quatre questions chacun. Quatre réponses A, B, C, D.": "Five long passages read by one person (science, history, society), four questions each. Four answers A, B, C, D.",
+ "Écoute l'interview, réponds aux questions": "Listen to the interview, answer the questions",
+ "Trois interviews entre une journaliste et son invité, quatre questions chacune. Quatre réponses A, B, C, D.": "Three interviews between a journalist and a guest, four questions each. Four answers A, B, C, D.",
+ "Complète le texte : choisis le mot": "Complete the text: choose the word",
+ "Un long texte avec dix trous ; pour chaque trou, quatre mots A, B, C, D.": "One long text with ten blanks; for each blank, four words A, B, C, D.",
+ "Replace les phrases dans le texte": "Put the sentences back into the text",
+ "Deux textes avec cinq trous chacun ; pour chaque texte, six phrases A–F, dont une en trop.": "Two texts with five blanks each; for each text, six sentences A–F, one of which is not needed.",
+ "Cinq textes longs (récit, article, histoire), quatre questions chacun. Quatre réponses A, B, C, D.": "Five long texts (stories, articles, history), four questions each. Four answers A, B, C, D.",
+ "Écris un texte pratique (150 caractères ou plus)": "Write a practical text (150 characters or more)",
+ "Une annonce, une lettre, un message : dis tout ce que la situation demande, en au moins 150 caractères. Claude corrige ton texte et le note.": "A notice, a letter, a message: say everything the situation calls for, in at least 150 characters. Claude corrects and scores your text.",
+ "Défends ton opinion (300 caractères ou plus)": "Defend your opinion (300 characters or more)",
+ "Une question de société : donne ton avis et défends-le avec des raisons et des exemples, en au moins 300 caractères. Claude corrige ton texte et le note.": "A question about society: give your view and support it with reasons and examples, in at least 300 characters. Claude corrects and scores your text.",
+ "Hors examen. Un mot de ton vocabulaire ou une structure de grammaire (jusqu'au HSK 6) : écris une phrase qui l'utilise ; Claude la corrige et, si elle est fausse, propose une phrase modèle.": "Not part of the exam. A word from your vocabulary or a grammar structure (up to HSK 6): write a sentence that uses it; Claude corrects it and, if it's wrong, suggests a model sentence."
 }

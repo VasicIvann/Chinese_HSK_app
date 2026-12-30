@@ -15,7 +15,7 @@ export type Level = (typeof LEVELS)[number];
 export const VERSION_LEVELS: Record<Version, Level[]> = { "3.0": [1, 2, 3, 4, 5, 6], "2.0": [1, 2, 3, 4, 5] };
 /** Levels whose grammar and measure words are written. */
 export const GRAMMAR_LEVELS: Level[] = [1, 2, 3, 4, 5, 6];
-export const MEASURE_WORD_LEVELS: Level[] = [1, 2, 3, 4, 5];
+export const MEASURE_WORD_LEVELS: Level[] = [1, 2, 3, 4, 5, 6];
 
 export type Word = { hanzi: string; pinyin: string; meaning: string; kinds: string[] };
 export type Example = { zh: string; text: string };

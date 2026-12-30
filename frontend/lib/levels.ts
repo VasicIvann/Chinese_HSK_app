@@ -1,12 +1,12 @@
 /**
- * The levels offered, by HSK version and by section. HSK 6 exists only in the new format (3.0):
- * a section offers it once its content is written.
+ * The levels offered, by HSK version and by section. HSK 6 exists only in the new format (3.0).
+ * Raise a section here once its content is written.
  */
 import type { HskLevel, HskVersion } from "@/lib/api/types";
 
 export type LevelTopic = "words" | "grammar" | "papers" | "classifiers" | "expression";
 
-const NEW_FORMAT: Record<LevelTopic, HskLevel> = { words: 6, grammar: 6, papers: 5, classifiers: 5, expression: 5 };
+const NEW_FORMAT: Record<LevelTopic, HskLevel> = { words: 6, grammar: 6, papers: 6, classifiers: 6, expression: 6 };
 
 export function topLevel(version: HskVersion, topic: LevelTopic = "words"): HskLevel {
   return version === "2.0" ? 5 : NEW_FORMAT[topic];

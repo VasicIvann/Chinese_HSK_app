@@ -31,7 +31,7 @@ DATA = BACKEND / "data" / "classifiers"
 SRC = DATA / "src"
 OUT = DATA / "classifiers.json"
 VERSIONS = ("3.0", "2.0")
-LEVELS = (1, 2, 3, 4, 5)
+LEVELS = (1, 2, 3, 4, 5, 6)
 EN_FILE = BACKEND / "data" / "i18n" / "en" / "classifiers.json"
 KINDS = {"nominal", "verbal", "both"}
 BLANK = re.compile(r"\{([^{}]+)\}")
@@ -137,7 +137,7 @@ def build(check_only: bool) -> int:
             if en:
                 pair(fr, en[0])
             if min_level(zh, "3.0", PROPER | {hz}) is None:
-                warnings[f"exemple hors HSK 1-5 (3.0) : {zh}"] += 1
+                warnings[f"exemple hors HSK 1-6 (3.0) : {zh}"] += 1
         if not examples:
             print(f"✗ {where}: aucun exemple")
             problems += 1
