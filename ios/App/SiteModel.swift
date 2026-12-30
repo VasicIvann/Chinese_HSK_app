@@ -122,14 +122,26 @@ extension SiteModel: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         log.notice("page received")
-        // The page draws itself from here; a moment later there is something to see.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.show() }
+        guard state != .shown else { return }
+        // The splash screen stays until the page has drawn something (3 s at most).
+        Task {
+            _ = try? await web.callAsyncJavaScript(Self.drawn, contentWorld: .defaultClient)
+            show()
+        }
     }
 
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { show() }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        web.scrollView.refreshControl?.endRefreshing()
+    }
+
+    private static let drawn = """
+    await new Promise((done) => {
+      setTimeout(done, 3000);
+      new PerformanceObserver((list) => list.getEntriesByName("first-contentful-paint").length && setTimeout(done, 60)).observe({ type: "paint", buffered: true });
+    });
+    """
 
     private func show() {
-        web.scrollView.refreshControl?.endRefreshing()
         guard state != .shown, web.url != nil else { return }
         log.notice("shown")
         state = .shown
