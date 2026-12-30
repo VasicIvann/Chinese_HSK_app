@@ -102,7 +102,7 @@ def test_bigger_chests_are_better_deals_for_good_cards() -> None:
 def test_one_xp_is_one_coin_counted_once(client) -> None:
     headers = _signup(client)
     progress = client.get("/v1/progress/me", headers=headers).json()
-    assert progress["game"] == {"coins": game.WELCOME_COINS, "chests": 1}
+    assert progress["game"] == {"coins": game.WELCOME_COINS, "chests": 1, "gifts": 0}
     _set(client, headers, "speaking")  # 5 right answers: 35 XP
     xp = client.get("/v1/progress/me", headers=headers).json()["xp"]
     assert xp == ps.set_xp(5, 5) == 35
@@ -152,7 +152,7 @@ def test_open_a_won_chest_then_buy_one(client) -> None:
     assert bought.status_code == 200 and bought.json()["coins"] == 0
     assert client.post("/v1/game/chests/open", json={"kind": "bamboo", "buy": True}, headers=headers).status_code == 409
     assert _state(client, headers)["chests_opened"] == 2
-    assert client.get("/v1/progress/me", headers=headers).json()["game"] == {"coins": 0, "chests": 0}
+    assert client.get("/v1/progress/me", headers=headers).json()["game"] == {"coins": 0, "chests": 0, "gifts": 0}
 
 
 def test_copies_that_no_longer_serve_become_coins(client) -> None:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String
 
 from app.core.utc import utcnow
 from app.db.base import Base
@@ -59,3 +59,28 @@ class UserClaim(Base):
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     key = Column(String(64), primary_key=True)
     claimed_at = Column(DateTime, default=utcnow, nullable=False)
+
+
+class Gift(Base):
+    """Coins offered with a few words. `user_id` is the one who receives: exported and deleted with them."""
+
+    __tablename__ = "gifts"
+    __table_args__ = (
+        Index("ix_gifts_user_opened", "user_id", "opened_at"),
+        Index("ix_gifts_sender_created", "sender_id", "created_at"),
+        {"extend_existing": True},
+    )
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    # Empty when the sender deleted their account.
+    sender_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    # From the site's own bank (Admin page), not from a learner's wallet.
+    from_site = Column(Boolean, nullable=False, default=False)
+    coins = Column(Integer, nullable=False)
+    message = Column(String(200), nullable=False, default="")
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    # The coins are paid at this moment.
+    opened_at = Column(DateTime, nullable=True)
+    # The message was reported: its sender cannot write to this learner any more.
+    reported_at = Column(DateTime, nullable=True)

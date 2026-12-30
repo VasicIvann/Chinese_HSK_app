@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 
+import { GiftSetting } from "@/components/gifts/gift-setting";
 import { useProgress } from "@/components/progress/progress-chips";
 import { Flame, formatXp, ProfileAvatar, RANK_INK, RANK_KEYS, RankBadge, useRankName } from "@/components/progress/rank";
 import { Button } from "@/components/ui/button";
@@ -499,6 +500,7 @@ export function LeaderboardSettings({ progress }: { progress: ProgressSummary })
         />
         {t.hide}
       </label>
+      <GiftSetting />
     </div>
   );
 }

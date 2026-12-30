@@ -13,14 +13,15 @@ from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
 from app.models import User
-from app.services import achievement_service, avatar_service, game_service, progress_service
+from app.services import achievement_service, avatar_service, game_service, gift_service, progress_service
 
 router = APIRouter(tags=["progress"])
 
 
 def _summary(db: Session, user: User) -> dict[str, Any]:
     data = progress_service.summary(db, user)
-    return {**data, "game": game_service.badge(db, progress_service.get_progress(db, user.id))}
+    game = game_service.badge(db, progress_service.get_progress(db, user.id))
+    return {**data, "game": {**game, "gifts": gift_service.waiting(db, user.id)}}
 
 
 def nickname_http_error(exc: progress_service.NicknameError) -> HTTPException:

@@ -10,12 +10,12 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import Table, delete, select
+from sqlalchemy import Table, delete, select, update
 from sqlalchemy.orm import Session
 
 from app.core.utc import utcnow
 from app.db.base import Base
-from app.models import User
+from app.models import Gift, User
 
 # Never exported: secrets, even hashed.
 _HIDDEN_USER_COLUMNS = {"password_hash"}
@@ -55,12 +55,16 @@ def export_user_data(db: Session, user: User) -> dict[str, Any]:
     for table in user_tables():
         rows = db.execute(select(table).where(table.c.user_id == user.id).order_by(*table.primary_key.columns))
         data[table.name] = [{key: _plain(value) for key, value in row._mapping.items()} for row in rows]
+    # Written by this learner, kept with the one who received them.
+    sent = db.scalars(select(Gift).where(Gift.sender_id == user.id, Gift.from_site.is_(False)).order_by(Gift.id))
+    data["gifts_sent"] = [{"coins": g.coins, "message": g.message, "created_at": _plain(g.created_at)} for g in sent]
     return data
 
 
 def delete_user(db: Session, user: User) -> None:
     """Deletes the user's rows in every table, then the account (ON DELETE CASCADE is not
     relied on: SQLite ignores it without PRAGMA foreign_keys)."""
+    db.execute(update(Gift).where(Gift.sender_id == user.id).values(sender_id=None))
     for table in reversed(user_tables()):
         db.execute(delete(table).where(table.c.user_id == user.id))
     db.delete(user)
