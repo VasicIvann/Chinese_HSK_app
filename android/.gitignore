@@ -6,3 +6,4 @@ local.properties
 *.apk
 *.aab
 *.p12
+tests.txt

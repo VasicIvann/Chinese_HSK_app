@@ -1,5 +1,6 @@
 package com.hsktrainer.app
 
+import android.content.Intent
 import android.net.Uri
 import com.google.androidbrowserhelper.trusted.LauncherActivity
 
@@ -10,8 +11,6 @@ import com.google.androidbrowserhelper.trusted.LauncherActivity
 class MainActivity : LauncherActivity() {
 
     /** Links, shortcuts and the widget may choose the page, never another site. */
-    override fun getLaunchingUrl(): Uri {
-        val url = super.getLaunchingUrl()
-        return if (Links.isOurs(url.scheme, url.host)) url else Uri.parse(Links.HOME)
-    }
+    override fun getUrlForIntent(intent: Intent): Uri? =
+        intent.data?.takeIf { Links.isOurs(it.scheme, it.host) }
 }

@@ -13,12 +13,16 @@ shot() { sleep "${2:-6}"; adb exec-out screencap -p > "$OLDPWD/$out/$1.png"; ech
 top() { adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1; }
 
 adb shell settings put system accelerometer_rotation 0
+adb root || true
+adb wait-for-device
 # The emulator says it is ready a little early: its home screen is still starting.
 sleep 25
 # Chrome: no welcome screens, and the link between the site and the app is taken for granted (the
 # test build is not signed with the key named by the site).
 adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=https://hsktrainer.com" > /data/local/tmp/chrome-command-line'
+adb shell chmod 644 /data/local/tmp/chrome-command-line
 adb shell am set-debug-app --persistent com.android.chrome || true
+adb shell am force-stop com.android.chrome
 adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true
 adb shell dumpsys package com.android.chrome | grep -m1 versionName || true
 
@@ -57,7 +61,10 @@ shot 6-offline 8
 adb shell svc wifi enable; adb shell svc data enable
 
 # Widget, permissions.
-./gradlew connectedDebugAndroidTest --console=plain | grep -v "^> Task.*UP-TO-DATE\|NO-SOURCE"
+# (Not with Gradle, which removes the app, and its pictures, at the end.)
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee tests.txt
+grep -q "^OK (" tests.txt || failed=yes
 adb pull "/sdcard/Android/data/$app/files/widget" "$OLDPWD/$out/" || true
 
 if adb logcat -d -b crash | grep -A20 "com.hsktrainer"; then
