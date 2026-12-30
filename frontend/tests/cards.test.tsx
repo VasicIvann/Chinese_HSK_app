@@ -151,10 +151,14 @@ describe("quests, shop and collection", () => {
     fireEvent.click(await screen.findByRole("button", { name: /^山 p, sens 山\. Peut monter/ }));
     const dialog = await screen.findByRole("dialog", { name: "山 p" });
     expect(within(dialog).getByText("histoire de 山")).toBeInTheDocument();
+    // The five frames are announced; the first level has none yet.
+    expect(within(dialog).getByRole("list", { name: "Les cadres à gagner" })).toHaveTextContent("SimpleBronzeArgentOrImpérial");
+    expect(dialog.querySelector(".game-card-lively > .game-card-border")).toBeNull();
     fireEvent.click(within(dialog).getByRole("button", { name: /Passer au niveau 2/ }));
     expect(posts).toEqual([]);
     fireEvent.click(within(dialog).getByRole("button", { name: "écrire 山 (guided)" }));
     expect(await within(dialog).findByText("Niveau 2 !")).toBeInTheDocument();
+    expect(dialog.querySelector(".game-card-lively > .game-card-border img")).toHaveAttribute("src", "/card-art/frame-2.webp");
     expect(posts).toEqual([["/v1/game/cards/upgrade", { key: "nature.mountain" }]]);
     expect(within(dialog).getByRole("button", { name: /Passer au niveau 3/ })).toBeDisabled();
     fireEvent.keyDown(dialog, { key: "Escape" });

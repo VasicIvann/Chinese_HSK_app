@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { cardArt } from "@/components/game/card-face";
+import { cardArt, cardFrame } from "@/components/game/card-face";
 import { adviceFor } from "@/lib/pronunciation/advice";
 import { SAMPLE_RATE, trackPitch } from "@/lib/pronunciation/pitch";
 import { checkWord } from "@/lib/pronunciation/recognition";
@@ -133,6 +133,8 @@ describe("files of the site", () => {
     expect(missing).toEqual([]);
 
     const { cards } = JSON.parse(fs.readFileSync(path.join(root, "../../backend/data/cards/cards.json"), "utf8")) as { cards: { key: string; hanzi: string; family: string }[] };
+    for (const level of [2, 3, 4, 5]) expect(fs.statSync(path.join(root, cardFrame(level)!)).size).toBeGreaterThan(5_000);
+    expect(cardFrame(1)).toBeNull();
     for (const card of cards) {
       // The picture behind the word: enough for a large card, light enough for a page of them.
       const picture = fs.statSync(path.join(root, cardArt(card.key)));

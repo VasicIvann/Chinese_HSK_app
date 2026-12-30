@@ -1,16 +1,20 @@
 # Coins, chests and cards
 
 Rules: `backend/app/services/game_service.py` (tests: `backend/tests/test_game.py`). Cards: `backend/data/cards/cards.json`
-(8 families of 12, texts in English and French). Interface: `frontend/components/game/`, styles in `frontend/app/game.css`.
+(174 cards: the 12 animals of the zodiac and 9 families of 18, texts in English and French). Interface: `frontend/components/game/`, styles in `frontend/app/game.css`.
 
 - **Coins** come from practice only: 1 XP = 1 coin, paid when the account is next read (`xp_counted`). Nothing can be bought
   with money, and nothing gives XP or a better place on the leaderboard. Keep it that way: chance-based rewards sold for money
   are regulated or banned in several countries, and learners can be minors.
 - **Chests**: price, number of cards, odds and promise are in `CHESTS`; the app shows them as they are. An epic card comes
   within 25 cards at the latest, a legendary one within 120. The best card of a chest is always shown last.
-- **Economy**, checked by simulation: with 440 coins a day (about 300 XP and the quests), half the collection in a week,
-  90 cards in a month, all 96 in about three months. Change prices and odds together, and simulate again.
+- **Economy**, checked by simulation: with 440 coins a day (about 300 XP and the quests), half the collection in twelve days,
+  130 cards in a month, 160 in three months, all 174 in about a year; the first silver frames within a month, the first gold
+  ones in the third, imperial ones from the fifth or sixth. Change prices, odds and copies together, and simulate again.
 - **Levels**: spare copies and coins raise a card; its character is written by hand first (from memory from level 3).
+  Each level gives the card a richer frame, around the same picture: none, bronze, silver, gold, then the imperial one with
+  its two dragons (`frontend/public/card-art/frame-<level>.webp`, drawn by `docs/card-art/frames.py`). A frame stands out of
+  the card by 7 % of its width: leave that much room around a card.
 - **Quests**: the daily goal and two others that change every day; one can be swapped a day (no microphone at hand).
 - Chests are also given at sign-up, for each rank, for the three quests of a day and for a complete family (`user_claims`
   makes sure of once only).

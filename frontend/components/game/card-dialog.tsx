@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 
-import { CardFace, CARD_TEXT } from "@/components/game/card-face";
+import { CardFace, CardFrames, CARD_TEXT } from "@/components/game/card-face";
 import { Coin } from "@/components/game/chest";
 import { Particles } from "@/components/game/particles";
 import { HanziBoard, type BoardHandle } from "@/components/handwriting/hanzi-board";
@@ -25,7 +25,7 @@ const M = messages({
     close: "Close",
     level: (n: number, max: number) => `Level ${n} of ${max}`,
     copies: (have: number, need: number) => `${have} of ${need} copies`,
-    max: "This card is at the top level.",
+    max: "This card is at the top level: it wears the imperial frame.",
     upgrade: (n: number) => `Go to level ${n}`,
     needCopies: (n: number) => `${n} more ${n === 1 ? "copy" : "copies"} to find in the chests.`,
     needCoins: (n: string) => `${n} coins missing. Each XP earns you one.`,
@@ -45,7 +45,7 @@ const M = messages({
     close: "Fermer",
     level: (n: number, max: number) => `Niveau ${n} sur ${max}`,
     copies: (have: number, need: number) => `${have} exemplaire${have > 1 ? "s" : ""} sur ${need}`,
-    max: "Cette carte est au niveau maximum.",
+    max: "Cette carte est au niveau maximum : elle porte le cadre impérial.",
     upgrade: (n: number) => `Passer au niveau ${n}`,
     needCopies: (n: number) => `Encore ${n} exemplaire${n > 1 ? "s" : ""} à trouver dans les coffres.`,
     needCoins: (n: string) => `Il te manque ${n} pièces. Chaque XP t'en rapporte une.`,
@@ -175,8 +175,8 @@ export function CardDialog({ card, game, onClose }: Props) {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-[15rem_1fr] sm:gap-7">
-            <div className="mx-auto flex w-56 flex-col gap-2 sm:w-full">
-              <CardFace key={raised} card={card} seal={family?.hanzi} written lively bare={bare} />
+            <div className="mx-auto flex w-56 flex-col gap-4 pt-2 sm:w-full sm:pt-1">
+              <CardFace key={raised} card={card} seal={family?.hanzi} written lively bare={bare} fresh={raised > 0} />
               <Button variant="ghost" size="sm" onClick={() => setBare((b) => !b)} aria-pressed={bare}>
                 {bare ? <Type className="h-4 w-4" /> : <ImageIcon className="h-4 w-4" />}
                 {bare ? t.word : t.picture}
@@ -207,6 +207,7 @@ export function CardDialog({ card, game, onClose }: Props) {
                   <span className="font-semibold">{t.level(card.level, game.max_level)}</span>
                   {card.need !== null && <span className="tabular-nums text-muted-foreground">{t.copies(card.copies, card.need)}</span>}
                 </div>
+                <CardFrames card={card} max={game.max_level} />
                 {card.need === null || card.cost === null ? (
                   <p className="text-sm text-muted-foreground">{t.max}</p>
                 ) : (

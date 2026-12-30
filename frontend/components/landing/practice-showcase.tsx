@@ -18,7 +18,7 @@ const M = messages({
     write: "Write by hand",
     writeText: "Draw the characters with your finger. Every stroke is checked, in the right order, with the model or from memory.",
     collect: "Open chests, collect cards",
-    collectText: "Your practice earns coins. They open chests holding 96 cards on Chinese culture, from noodles to the phoenix.",
+    collectText: "Your practice earns coins. They open chests holding 174 cards on Chinese culture, from noodles to the phoenix.",
     chart: "The voice of a learner drawn over the model, for the word 学习",
     phoenix: "phoenix",
     dumplings: "dumplings",
@@ -31,7 +31,7 @@ const M = messages({
     write: "Écris à la main",
     writeText: "Trace les caractères au doigt. Chaque trait est vérifié, dans le bon ordre, avec le modèle ou de mémoire.",
     collect: "Ouvre des coffres, collectionne des cartes",
-    collectText: "Tes entraînements rapportent des pièces. Elles ouvrent des coffres qui cachent 96 cartes sur la culture chinoise, des nouilles au phénix.",
+    collectText: "Tes entraînements rapportent des pièces. Elles ouvrent des coffres qui cachent 174 cartes sur la culture chinoise, des nouilles au phénix.",
     chart: "La voix d’un élève dessinée sur le modèle, pour le mot 学习",
     phoenix: "phénix",
     dumplings: "raviolis",
@@ -72,8 +72,8 @@ export function PracticeShowcase() {
   }, []);
 
   const cards: Shown[] = [
-    { key: "food.dumpling", family: "food", hanzi: "饺子", pinyin: "jiǎozi", rarity: "rare", meaning: t.dumplings, level: 2 },
-    { key: "myths.phoenix", family: "myths", hanzi: "凤凰", pinyin: "fènghuáng", rarity: "legendary", meaning: t.phoenix, level: 3 },
+    { key: "food.dumpling", family: "food", hanzi: "饺子", pinyin: "jiǎozi", rarity: "rare", meaning: t.dumplings, level: 3 },
+    { key: "myths.phoenix", family: "myths", hanzi: "凤凰", pinyin: "fènghuáng", rarity: "legendary", meaning: t.phoenix, level: 5 },
     { key: "nature.panda", family: "nature", hanzi: "熊猫", pinyin: "xióngmāo", rarity: "epic", meaning: t.panda, level: 1 },
   ];
 
