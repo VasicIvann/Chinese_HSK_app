@@ -10,6 +10,7 @@ import { ProgressListener } from "@/components/progress/progress-listener";
 import { ReturningPrompts } from "@/components/returning-prompts";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/lib/auth/auth-context";
+import { syncReminder } from "@/lib/reminders";
 import { useStudySettings } from "@/lib/study-settings";
 
 export default function AuthenticatedLayout({
@@ -42,6 +43,7 @@ function SignedIn({ children }: { children: React.ReactNode }) {
   const welcome = usePathname() === "/welcome";
   // New accounts (sign-up form or Google) go through the welcome steps once.
   const { onboarding } = useStudySettings();
+  useEffect(() => void syncReminder(), []);
   useEffect(() => {
     if (onboarding && !welcome) router.replace("/welcome");
   }, [onboarding, welcome, router]);

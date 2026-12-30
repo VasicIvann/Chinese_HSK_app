@@ -11,9 +11,11 @@ import { VisitCounter } from "@/components/visit-counter";
 import { AuthProvider } from "@/lib/auth/auth-context";
 import { LanguageProvider } from "@/lib/i18n";
 import { initMonitoring } from "@/lib/monitoring";
+import { startPwa } from "@/lib/pwa";
 
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => initMonitoring(), []);
+  useEffect(() => startPwa(), []);
   const [queryClient] = useState(
     () =>
       new QueryClient({

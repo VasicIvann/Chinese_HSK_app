@@ -1,0 +1,111 @@
+import { getReminder, postDevice, putReminder, removeDevice, type Reminder } from "@/lib/api/reminders";
+import { isApple, isStandalone } from "@/lib/pwa";
+
+/** Notifications of this browser or phone. The time of the reminder is on the account. */
+
+export type PushSupport =
+  | "ok"
+  /** iPhone and iPad: only once the site is on the home screen. */
+  | "install"
+  /** Refused earlier: only the settings of the browser can change that. */
+  | "blocked"
+  | "no";
+
+export function pushSupport(): PushSupport {
+  if (typeof window === "undefined") return "no";
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    return isApple() && !isStandalone() ? "install" : "no";
+  }
+  return Notification.permission === "denied" ? "blocked" : "ok";
+}
+
+const SYNC_KEY = "hsk.reminderSync";
+const SYNC_EVERY = 24 * 60 * 60 * 1000;
+
+function bytes(key: string): Uint8Array<ArrayBuffer> {
+  const raw = atob(key.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+}
+
+function text(buffer: ArrayBuffer | null): string {
+  return btoa(String.fromCharCode(...new Uint8Array(buffer ?? new ArrayBuffer(0))))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+async function registration(): Promise<ServiceWorkerRegistration> {
+  await navigator.serviceWorker.register("/sw.js");
+  return navigator.serviceWorker.ready;
+}
+
+async function subscribe(key: string): Promise<void> {
+  const { pushManager } = await registration();
+  let subscription = await pushManager.getSubscription();
+  // Made with an older key of the server: useless.
+  if (subscription && text(subscription.options.applicationServerKey) !== key) {
+    await subscription.unsubscribe();
+    subscription = null;
+  }
+  subscription ??= await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+  await postDevice({ endpoint: subscription.endpoint, p256dh: text(subscription.getKey("p256dh")), auth: text(subscription.getKey("auth")) });
+  remember();
+}
+
+function remember() {
+  try {
+    localStorage.setItem(SYNC_KEY, String(Date.now()));
+  } catch {
+    // storage blocked: done again at the next visit
+  }
+}
+
+export class PushRefused extends Error {}
+
+/** Turns the reminder on: asks for the permission, registers this device, saves the time. */
+export async function turnOn(time: string, key?: string): Promise<Reminder> {
+  // First, while the click is recent: some browsers refuse the question later.
+  if ((await Notification.requestPermission()) !== "granted") throw new PushRefused();
+  await subscribe(key ?? (await getReminder()).key);
+  return putReminder(time);
+}
+
+/** Whether this very device receives notifications. */
+export async function deviceOn(): Promise<boolean> {
+  if (pushSupport() !== "ok" || Notification.permission !== "granted") return false;
+  const found = await navigator.serviceWorker.getRegistration();
+  return !!(await found?.pushManager.getSubscription());
+}
+
+/**
+ * Once a day at most: browsers renew their subscription now and then, and a traveller changes
+ * time zone (the server reads it from each request).
+ */
+export async function syncReminder(): Promise<void> {
+  try {
+    if (pushSupport() !== "ok" || Notification.permission !== "granted") return;
+    if (Date.now() - Number(localStorage.getItem(SYNC_KEY) ?? 0) < SYNC_EVERY) return;
+    const reminder = await getReminder();
+    remember();
+    if (!reminder.time) return;
+    await subscribe(reminder.key);
+    await putReminder(reminder.time);
+  } catch {
+    // no network, or a browser without a push service: tried again tomorrow
+  }
+}
+
+/** Signing out: this device must not show the reminders of that account any more. */
+export async function forgetDevice(token: string | null): Promise<void> {
+  try {
+    localStorage.removeItem(SYNC_KEY);
+    if (!("serviceWorker" in navigator)) return;
+    const found = await navigator.serviceWorker.getRegistration();
+    const subscription = await found?.pushManager?.getSubscription();
+    if (!subscription) return;
+    if (token) await removeDevice(subscription.endpoint, token).catch(() => undefined);
+    await subscription.unsubscribe();
+  } catch {
+    // nothing to undo
+  }
+}

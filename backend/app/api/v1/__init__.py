@@ -13,6 +13,7 @@ from app.api.v1 import (
     mastery,
     progress,
     quizzes,
+    reminders,
     reports,
     saved_words,
     site,
@@ -36,5 +37,6 @@ api_router.include_router(reports.router)
 api_router.include_router(progress.router)
 api_router.include_router(game.router)
 api_router.include_router(site.router)
+api_router.include_router(reminders.router)
 
 __all__ = ["api_router"]

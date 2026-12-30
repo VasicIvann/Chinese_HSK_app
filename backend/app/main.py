@@ -18,7 +18,7 @@ from app.core.monitoring import init_monitoring
 from app.core.rate_limit import GlobalRateLimitMiddleware
 from app.db.base import register_models
 from app.db.session import engine
-from app.services import traffic_service
+from app.services import reminder_service, traffic_service
 
 
 # Requests waiting for Claude keep a thread for seconds: with the default 40, a few dozen of them
@@ -29,7 +29,9 @@ WORKER_THREADS = 80
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     anyio.to_thread.current_default_thread_limiter().total_tokens = WORKER_THREADS
+    reminder_service.clock.start()
     yield
+    reminder_service.clock.stop()
     # Render stops the instance at each deploy: keep the visits counted since the last write.
     await anyio.to_thread.run_sync(traffic_service.flush)
 

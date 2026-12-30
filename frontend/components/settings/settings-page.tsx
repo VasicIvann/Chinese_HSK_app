@@ -16,6 +16,8 @@ import { useProgress } from "@/components/progress/progress-chips";
 import { SwitchTrack } from "@/components/quiz/quiz-setup";
 import { DesignMotionSwitch, DesignPicker } from "@/components/settings/design-picker";
 import { GoalPicker } from "@/components/settings/goal-picker";
+import { InstallSetting } from "@/components/settings/install-setting";
+import { ReminderSetting } from "@/components/settings/reminder-setting";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
@@ -128,6 +130,7 @@ export function SettingsPage() {
         <Row label={t.goal} how={t.goalHow}>
           <GoalPicker value={goal} onChange={(next) => void save({ daily_goal: next }).catch(() => undefined)} />
         </Row>
+        <ReminderSetting />
         <Row
           label={t.pinyin}
           how={t.pinyinHow}
@@ -162,6 +165,7 @@ export function SettingsPage() {
           <DesignPicker />
           <DesignMotionSwitch />
         </Row>
+        <InstallSetting />
       </Section>
 
       <Section id="profile" title={t.profile}>

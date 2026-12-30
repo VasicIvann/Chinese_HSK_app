@@ -63,6 +63,8 @@ class Settings(BaseSettings):
     CAPTCHA_ENABLED: bool = False
     # Claude-powered features need a confirmed e-mail address. Off only in tests.
     REQUIRE_VERIFIED_EMAIL: bool = True
+    # Daily reminders sent by the API itself (app/services/reminder_service.py). Off in tests.
+    REMINDERS_ENABLED: bool = True
     # Per-IP request limits (app/core/rate_limit.py). Off only in tests.
     RATE_LIMITS_ENABLED: bool = True
 

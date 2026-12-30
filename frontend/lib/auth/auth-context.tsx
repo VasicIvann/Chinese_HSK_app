@@ -22,6 +22,7 @@ import {
   setStoredUser,
 } from "@/lib/auth/storage";
 import { tr } from "@/lib/i18n/language";
+import { forgetDevice } from "@/lib/reminders";
 
 type AuthState = {
   user: UserPublic | null;
@@ -73,6 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(() => {
+    void forgetDevice(getStoredToken());
     clearSession();
     setOverride(null);
   }, []);
