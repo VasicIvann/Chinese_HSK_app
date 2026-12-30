@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { VOCABULARY, VocabularyList } from "@/components/public/vocabulary";
-import { LEVELS, wordCount } from "@/lib/public/content";
+import { VERSION_LEVELS, wordCount } from "@/lib/public/content";
 import { findList, listSlug, vocabularyPaths } from "@/lib/public/routes";
 import { pageMetadata } from "@/lib/public/seo";
 
@@ -11,7 +11,7 @@ type Props = { params: Promise<{ list: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return (["3.0", "2.0"] as const).flatMap((version) => LEVELS.map((level) => ({ list: listSlug(version, level, "fr") })));
+  return (["3.0", "2.0"] as const).flatMap((version) => VERSION_LEVELS[version].map((level) => ({ list: listSlug(version, level, "fr") })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

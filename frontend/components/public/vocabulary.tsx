@@ -2,20 +2,20 @@ import Link from "next/link";
 
 import { StudyList } from "@/components/public/client";
 import { LevelLinks, PageTitle, Practise, PublicPage } from "@/components/public/shell";
-import { comparedWithOld, type Lang, type Level, LEVELS, type Version, type Word, wordCount, words } from "@/lib/public/content";
+import { comparedWithOld, type Lang, GRAMMAR_LEVELS, type Level, type Version, VERSION_LEVELS, type Word, wordCount, words } from "@/lib/public/content";
 import { grammarLevelPaths, hubPaths, vocabularyPaths } from "@/lib/public/routes";
 
-export const NUMERALS = ["", "一", "二", "三", "四", "五"];
+export const NUMERALS = ["", "一", "二", "三", "四", "五", "六"];
 const count = (n: number, lang: Lang) => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US").format(n);
 
 export const VOCABULARY = {
   en: {
     hub: "HSK vocabulary",
-    hubTitle: "HSK vocabulary lists, levels 1 to 5",
+    hubTitle: "HSK vocabulary lists, levels 1 to 6",
     hubDescription:
-      "The complete word lists of the new HSK 3.0 and the old HSK 2.0, levels 1 to 5, with characters, pinyin and English meaning. Free, no account needed.",
+      "The complete word lists of the new HSK 3.0 (levels 1 to 6) and the old HSK 2.0 (levels 1 to 5), with characters, pinyin and English meaning. Free, no account needed.",
     hubIntro:
-      "Since 13 December 2026 the HSK follows a new syllabus, HSK 3.0, with its own word lists. Here are all the words of levels 1 to 5, and the old lists if your book still uses them.",
+      "Since 13 December 2026 the HSK follows a new syllabus, HSK 3.0, with its own word lists. Here are all the words of levels 1 to 6, and the old lists if your book still uses them.",
     now: "New HSK 3.0",
     nowText: "The current lists, from the exam syllabus published in November 2025.",
     old: "Old HSK 2.0",
@@ -30,7 +30,9 @@ export const VOCABULARY = {
     intro: (n: number, added: string, total: string) =>
       n === 1 ? `The ${added} words to know for HSK 1.` : `HSK ${n} adds ${added} words to the levels below, for a total of ${total}.`,
     compared: (c: { same: string; earlier: string; later: string; absent: string }, n: number) =>
-      `Compared with the old HSK 2.0 lists: ${c.same} of these words were already at HSK ${n}, ${n > 1 ? `${c.earlier} were at a lower level, ` : ""}${c.later} at a higher one, and ${c.absent} were not in levels 1 to 5.`,
+      n > 5
+        ? `${c.earlier} of these words were already in levels 1 to 5 of the old HSK 2.0.`
+        : `Compared with the old HSK 2.0 lists: ${c.same} of these words were already at HSK ${n}, ${n > 1 ? `${c.earlier} were at a lower level, ` : ""}${c.later} at a higher one, and ${c.absent} were not in levels 1 to 5.`,
     oldNote: "This is the old list. The exam has used the new one since 13 December 2026.",
     seeNew: (n: number) => `See the new HSK ${n} list`,
     seeOld: (n: number) => `See the old HSK ${n} list`,
@@ -52,11 +54,11 @@ export const VOCABULARY = {
   },
   fr: {
     hub: "Vocabulaire HSK",
-    hubTitle: "Listes de vocabulaire HSK, niveaux 1 à 5",
+    hubTitle: "Listes de vocabulaire HSK, niveaux 1 à 6",
     hubDescription:
-      "Les listes complètes du nouveau HSK 3.0 et de l'ancien HSK 2.0, niveaux 1 à 5, avec caractères, pinyin et traduction en français. Gratuit, sans compte.",
+      "Les listes complètes du nouveau HSK 3.0 (niveaux 1 à 6) et de l'ancien HSK 2.0 (niveaux 1 à 5), avec caractères, pinyin et traduction en français. Gratuit, sans compte.",
     hubIntro:
-      "Depuis le 13 décembre 2026, le HSK suit un nouveau programme, le HSK 3.0, avec ses propres listes de mots. Voici tous les mots des niveaux 1 à 5, et les anciennes listes si ton manuel les utilise encore.",
+      "Depuis le 13 décembre 2026, le HSK suit un nouveau programme, le HSK 3.0, avec ses propres listes de mots. Voici tous les mots des niveaux 1 à 6, et les anciennes listes si ton manuel les utilise encore.",
     now: "Nouveau HSK 3.0",
     nowText: "Les listes actuelles, tirées du programme d'examen publié en novembre 2025.",
     old: "Ancien HSK 2.0",
@@ -72,7 +74,9 @@ export const VOCABULARY = {
     intro: (n: number, added: string, total: string) =>
       n === 1 ? `Les ${added} mots à connaître pour le HSK 1.` : `Le HSK ${n} ajoute ${added} mots aux niveaux précédents, soit ${total} au total.`,
     compared: (c: { same: string; earlier: string; later: string; absent: string }, n: number) =>
-      `Par rapport aux anciennes listes HSK 2.0 : ${c.same} de ces mots étaient déjà au HSK ${n}, ${n > 1 ? `${c.earlier} à un niveau inférieur, ` : ""}${c.later} à un niveau supérieur, et ${c.absent} n'étaient pas dans les niveaux 1 à 5.`,
+      n > 5
+        ? `${c.earlier} de ces mots étaient déjà dans les niveaux 1 à 5 de l'ancien HSK 2.0.`
+        : `Par rapport aux anciennes listes HSK 2.0 : ${c.same} de ces mots étaient déjà au HSK ${n}, ${n > 1 ? `${c.earlier} à un niveau inférieur, ` : ""}${c.later} à un niveau supérieur, et ${c.absent} n'étaient pas dans les niveaux 1 à 5.`,
     oldNote: "C'est l'ancienne liste. L'examen utilise la nouvelle depuis le 13 décembre 2026.",
     seeNew: (n: number) => `Voir la nouvelle liste HSK ${n}`,
     seeOld: (n: number) => `Voir l'ancienne liste HSK ${n}`,
@@ -106,7 +110,7 @@ export function VocabularyHub({ lang }: { lang: Lang }) {
           <h2 className="text-2xl font-semibold tracking-tight">{version === "3.0" ? t.now : t.old}</h2>
           <p className="mt-1 text-muted-foreground">{version === "3.0" ? t.nowText : t.oldText}</p>
           <ul className="mt-5 divide-y divide-border border-y border-border">
-            {LEVELS.map((level) => {
+            {VERSION_LEVELS[version].map((level) => {
               const { added, total } = wordCount(version, level);
               return (
                 <li key={level}>
@@ -132,7 +136,7 @@ export function VocabularyHub({ lang }: { lang: Lang }) {
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Up to 1,600 rows: written as one HTML string, far lighter for the browser than as many components. */
+/** Up to 1,800 rows: written as one HTML string, far lighter for the browser than as many components. */
 export function rowsHtml(list: Word[], kinds: Record<string, string>): string {
   return list
     .map(
@@ -172,18 +176,22 @@ export function VocabularyList({ lang, version, level }: { lang: Lang; version: 
           <p className="text-base">{t.oldNote}</p>
         )}
         <p className="flex flex-wrap gap-x-6 gap-y-1 text-base">
-          <Link href={vocabularyPaths(other, level)[lang]} className="text-primary underline-offset-4 hover:underline">
-            {version === "3.0" ? t.seeOld(level) : t.seeNew(level)}
-          </Link>
-          <Link href={grammarLevelPaths(level)[lang]} className="text-primary underline-offset-4 hover:underline">
-            {t.grammar(level)}
-          </Link>
+          {VERSION_LEVELS[other].includes(level) && (
+            <Link href={vocabularyPaths(other, level)[lang]} className="text-primary underline-offset-4 hover:underline">
+              {version === "3.0" ? t.seeOld(level) : t.seeNew(level)}
+            </Link>
+          )}
+          {GRAMMAR_LEVELS.includes(level) && (
+            <Link href={grammarLevelPaths(level)[lang]} className="text-primary underline-offset-4 hover:underline">
+              {t.grammar(level)}
+            </Link>
+          )}
         </p>
       </PageTitle>
       <div className="mt-10">
         <LevelLinks
           label={t.levels}
-          items={LEVELS.map((l) => ({ name: t.level(l), href: vocabularyPaths(version, l)[lang], current: l === level }))}
+          items={VERSION_LEVELS[version].map((l) => ({ name: t.level(l), href: vocabularyPaths(version, l)[lang], current: l === level }))}
         />
       </div>
       <div className="mt-10">

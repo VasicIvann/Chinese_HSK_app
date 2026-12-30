@@ -1,4 +1,4 @@
-# HSK 3.0 vocabulary, levels 1–5
+# HSK 3.0 vocabulary, levels 1–6
 
 Source: **HSK 考试大纲** (HSK Examination Syllabus), published November 2025 by the
 Center for Language Education and Cooperation (中外语言交流合作中心), in force since
@@ -12,6 +12,7 @@ July 2026 — the word list of the new HSK exam. Official PDF linked from
 | `hsk3.csv` | 500 | 1,000 |
 | `hsk4.csv` | 1,000 | 2,000 |
 | `hsk5.csv` | 1,600 | 3,600 |
+| `hsk6.csv` | 1,800 | 5,400 |
 
 Columns: `hanzi`, `pinyin`, `translation` (French), `alt_translations`,
 `part_of_speech` (as printed in the syllabus), `homograph` (sense number when the
@@ -38,3 +39,9 @@ based), matched on hanzi + pinyin, tidied (first sense as the main meaning) and
 proofread against the French sense; every single character, homograph and missing
 word was written by hand from the French meaning, so the English sense is the one
 the syllabus teaches. Loaded by migration `0010_english_meanings`.
+
+## Level 6
+
+`hsk6.csv` is built by `scripts/build_vocabulary_6.py` from `src/hsk6_official.csv` (same extraction of the
+syllabus) and `src/hsk6_{1..5}.txt`, where every French and English meaning was written by hand, guided by the
+part of speech. Loaded by migration `0025_hsk6_vocabulary`, in version 3.0 only.

@@ -21,7 +21,7 @@ def test_english_export_has_no_french_left() -> None:
 
 def test_official_word_counts() -> None:
     words = json.loads(build()["vocabulary.json"])["3.0"]
-    assert [len(words[str(level)]) for level in range(1, 6)] == [300, 200, 500, 1000, 1600]
+    assert [len(words[str(level)]) for level in range(1, 7)] == [300, 200, 500, 1000, 1600, 1800]
 
 
 def test_question_counts_of_the_guide_match_the_exam_formats() -> None:

@@ -72,7 +72,7 @@ const M = messages({
 
 export function TonesPage() {
   const { version } = useHskVersion();
-  const [level, setLevel] = useExerciseLevel();
+  const [level, setLevel] = useExerciseLevel("words");
   const t = useT(M);
   const [size, setSize] = useState<(typeof SIZES)[number]>(10);
   const [session, setSession] = useState<{ mode: ToneMode; words: ToneWord[]; n: number } | null>(null);

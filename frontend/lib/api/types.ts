@@ -73,7 +73,7 @@ export type AccountSettings = {
   onboarding?: boolean;
 };
 
-export type HskLevel = 1 | 2 | 3 | 4 | 5;
+export type HskLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type DailyGoal = 50 | 100 | 200 | 400;
 
 export type EntryPublic = {

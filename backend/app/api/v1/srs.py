@@ -62,7 +62,7 @@ def post_rate(
     return MasterySnapshotResponse.model_validate(snapshot)
 
 
-MAX_SESSION_SIZE = 4000  # HSK 3.0 levels 1-5 = 3,600 words (2.0: 2,496)
+MAX_SESSION_SIZE = 6000  # HSK 3.0 levels 1-6 = 5,400 words (2.0: 2,496)
 
 
 def _quiz_keys_or_404(db: Session, raw: list[str]) -> list[str]:

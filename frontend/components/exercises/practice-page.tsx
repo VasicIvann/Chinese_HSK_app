@@ -195,7 +195,7 @@ const WORD_SOURCES: { value: SentenceWords; icon: typeof History }[] = [
 
 export function PracticePage({ section }: { section: Section }) {
   const { version } = useHskVersion();
-  const [level, setLevel] = useExerciseLevel();
+  const [level, setLevel] = useExerciseLevel("papers");
   const [active, setActive] = useState<{ set: ExerciseSet; part: string } | null>(null);
   const [words, setWords] = useSentenceWords();
   const t = useT(M);
@@ -259,7 +259,7 @@ export function PracticePage({ section }: { section: Section }) {
         <HskVersionToggle />
       </div>
 
-      <LevelPicker level={level} onChange={setLevel} />
+      <LevelPicker level={level} topic="papers" onChange={setLevel} />
       <p className="-mt-3 text-sm text-muted-foreground">
         {t.format(VERSION_INFO[version].label, VERSION_INFO[version].hint)}
       </p>

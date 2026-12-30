@@ -11,6 +11,8 @@ import { ApiError } from "@/lib/api/client";
 import { dayOf, isoDay, useExam, useSaveExam, type ExamChoice, type ExamPlan } from "@/lib/api/exam";
 import type { HskLevel } from "@/lib/api/types";
 import { messages, useLanguage, useT } from "@/lib/i18n";
+import { useHskVersion } from "@/lib/hsk-version";
+import { withinLevels } from "@/lib/levels";
 import { useStudySettings } from "@/lib/study-settings";
 
 const M = messages({
@@ -105,7 +107,9 @@ function ExamForm({ plan, busy, onSave, onCancel }: { plan: ExamPlan | null; bus
   const [level, setLevel] = useState<HskLevel | null>(plan?.level ?? null);
   const [date, setDate] = useState(plan && plan.phase !== "passed" ? plan.date : "");
   const [below, setBelow] = useState(plan?.scope === "all");
-  const chosen = level ?? accountLevel;
+  const { version } = useHskVersion();
+  const picked = level ?? accountLevel;
+  const chosen = picked && withinLevels(picked, version);
   return (
     <form
       className="flex flex-col gap-4"

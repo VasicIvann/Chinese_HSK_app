@@ -23,7 +23,7 @@ recorded in quiet; learners' voices were not measured. Consonants and vowels are
 speech recognition (optional, off by default, sends the voice to Google or Apple) says which word was understood.
 
 ## Recordings
-`frontend/public/voice/`: 3,264 HSK words read by Yue Tan (audio-cmn, CC BY-SA 4.0), kept only when their usual reading is
+`frontend/public/voice/`: 4,362 HSK words read by Yue Tan (audio-cmn, CC BY-SA 4.0), kept only when their usual reading is
 the one of the list and their tones were confirmed by the analysis. Used by every "listen" button; other texts use the
 device's voice.
 

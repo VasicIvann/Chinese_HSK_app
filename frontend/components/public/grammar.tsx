@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Examples, Paragraphs } from "@/components/public/examples";
 import { Heading, LevelLinks, PageTitle, Practise, PublicPage } from "@/components/public/shell";
 import { NUMERALS } from "@/components/public/vocabulary";
-import { grammarOfLevel, type GrammarPoint, type Lang, type Level, LEVELS } from "@/lib/public/content";
+import { grammarOfLevel, type GrammarPoint, type Lang, type Level, GRAMMAR_LEVELS } from "@/lib/public/content";
 import { grammarLevelPaths, grammarPointPaths, hubPaths, vocabularyPaths } from "@/lib/public/routes";
 
 export const GRAMMAR = {
@@ -84,7 +84,7 @@ export function GrammarHub({ lang }: { lang: Lang }) {
         <p>{t.hubIntro}</p>
       </PageTitle>
       <ul className="mb-16 mt-12 divide-y divide-border border-y border-border">
-        {LEVELS.map((level) => {
+        {GRAMMAR_LEVELS.map((level) => {
           const points = grammarOfLevel(level, lang);
           return (
             <li key={level}>
@@ -150,7 +150,7 @@ export function GrammarLevel({ lang, level }: { lang: Lang; level: Level }) {
       <div className="mt-10">
         <LevelLinks
           label={t.levels}
-          items={LEVELS.map((l) => ({ name: t.level(l), href: grammarLevelPaths(l)[lang], current: l === level }))}
+          items={GRAMMAR_LEVELS.map((l) => ({ name: t.level(l), href: grammarLevelPaths(l)[lang], current: l === level }))}
         />
       </div>
       <div className="mb-16 mt-12 space-y-12">
