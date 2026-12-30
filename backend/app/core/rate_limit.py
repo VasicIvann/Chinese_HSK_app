@@ -50,6 +50,8 @@ LIMITS: dict[str, Limit] = {
     "feedback": Limit(5, 3600),
     # Coins offered to other learners, all accounts of one IP together.
     "gifts": Limit(30, 3600),
+    # Referral codes tried.
+    "referral": Limit(20, 3600),
     # "Send me one now", to check that notifications arrive.
     "push_test": Limit(6, 600),
 }

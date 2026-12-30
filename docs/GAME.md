@@ -42,3 +42,10 @@ characters. The coins leave the wallet at once and are paid when the red envelop
 - "Signaler" sends the message to the Admin page and blocks its sender for that learner.
 - Settings, Profile: gifts can be refused. Learners hidden from the leaderboard cannot receive any.
 - Admin page, on an account: coins from the site's bank, without limit, signed HSK Trainer.
+
+## Bring a friend
+
+`referral_service.py`. A code created on the account page (nickname + 5 characters) or its link
+(`/signup?code=…`). It is entered at sign-up, or in the welcome steps for accounts made with Google, within 7 days
+and once. 1,000 coins each, in an envelope of the site: at once for the newcomer, and for the one who invited when
+the newcomer has 50 XP (empty accounts are worth nothing), 30 times at most.

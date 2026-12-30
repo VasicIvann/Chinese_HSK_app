@@ -14,6 +14,8 @@ class RegisterRequest(BaseModel):
     locale: Literal["fr", "en"] = "fr"
     # Public name on the leaderboard (optional: a random one is given otherwise).
     nickname: str | None = Field(default=None, max_length=40)
+    # Code of the learner who invited them.
+    referral_code: str | None = Field(default=None, max_length=40)
     # Cloudflare Turnstile token (anti-bot check).
     captcha_token: str | None = Field(default=None, max_length=4096)
 

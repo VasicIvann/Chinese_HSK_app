@@ -32,6 +32,7 @@ export type TokenResponse = {
 };
 
 export type RegisterRequest = {
+  referral_code?: string;
   email: string;
   password: string;
   locale?: "fr" | "en";

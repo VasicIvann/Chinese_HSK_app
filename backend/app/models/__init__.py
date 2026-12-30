@@ -15,6 +15,7 @@ from app.models.game import Gift, UserCard, UserChest, UserClaim, UserWallet
 from app.models.mastery import UserVocabMastery
 from app.models.progress import UserAchievement, UserAvatar, UserDailyActivity, UserProgress
 from app.models.quiz import Entry, Quiz, QuizEntry
+from app.models.referral import Referral, ReferralCode
 from app.models.reminder import PushDevice, UserReminder
 from app.models.review import ReviewLog
 from app.models.saved_word import SavedWord
@@ -32,6 +33,8 @@ __all__ = [
     "PushDevice",
     "Quiz",
     "QuizEntry",
+    "Referral",
+    "ReferralCode",
     "ReviewLog",
     "SavedWord",
     "SiteCounter",

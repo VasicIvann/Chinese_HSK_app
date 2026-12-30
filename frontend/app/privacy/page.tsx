@@ -39,7 +39,7 @@ function english(): { title: string; intro: React.ReactNode; sections: LegalSect
               exercise results, saved words, the texts you write in free writing and their corrections, the
               characters you draw, the example sentences and exercises generated for you, the problems you report, and
               your coins, chests and cards, and the gifts of coins with their messages (read only by the person who receives
-              them, and by us when they are reported).
+              them, and by us when they are reported), and who invited you with a referral code.
             </li>
             <li>
               <strong>Your voice:</strong> nothing. In the Speaking section, the recording is analysed on your device and
@@ -213,7 +213,7 @@ function french(): { title: string; intro: React.ReactNode; sections: LegalSecti
               résultats d’exercices, mots sauvegardés, textes écrits en expression libre et leurs corrections,
               caractères dessinés, phrases d’exemple et exercices générés pour toi, les erreurs que tu signales, et tes
               pièces, coffres et cartes, et les cadeaux de pièces avec leurs messages (lus seulement par la personne qui les
-              reçoit, et par nous s’ils sont signalés).
+              reçoit, et par nous s’ils sont signalés), et qui t’a parrainé.
             </li>
             <li>
               <strong>Ta voix :</strong> rien. Dans la partie Parler, l’enregistrement est analysé sur ton appareil et
