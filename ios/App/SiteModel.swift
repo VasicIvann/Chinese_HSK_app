@@ -15,7 +15,6 @@ final class SiteModel: NSObject, ObservableObject {
     @Published private(set) var state = State.loading
     /// Colour of the page, behind the status bar.
     @Published private(set) var background = UIColor(named: "LaunchBackground") ?? .systemBackground
-    @Published private(set) var scheme: ColorScheme?
 
     let web: WKWebView
     private var wanted = Links.home
@@ -61,9 +60,7 @@ final class SiteModel: NSObject, ObservableObject {
     }
 
     private func follow(_ color: UIColor?) {
-        guard state == .shown, let color else { return }
-        background = color
-        scheme = color.isDark ? .dark : .light
+        if state == .shown, let color { background = color }
     }
 
     func open(_ url: URL) {

@@ -34,7 +34,7 @@ shot 1-first-screen 5
 start -page signup
 shot 2-signup 12
 xcrun simctl ui "$phone" appearance dark
-shot 3-dark 4
+shot 3-dark 6
 xcrun simctl ui "$phone" appearance light
 start -page fr
 shot 4-home-page 12
