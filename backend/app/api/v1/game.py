@@ -25,8 +25,8 @@ class OpenRequest(BaseModel):
 
 
 class SpinRequest(BaseModel):
-    # again: another spin, paid. double: another one with everything doubled.
-    mode: Literal["free", "again", "double"] = "free"
+    # again: another spin, paid.
+    mode: Literal["free", "again"] = "free"
 
 
 class CardRequest(BaseModel):

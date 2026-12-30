@@ -52,10 +52,11 @@ the newcomer has 50 XP (empty accounts are worth nothing), 30 times at most.
 
 ## The wheel of the day
 
-`wheel_service.py`, `components/game/wheel*.tsx`, `app/wheel.css`. Twelve places on the quiz home, one free spin a
+`wheel_service.py`, `components/game/wheel*.tsx`, `app/wheel.css`. Thirteen places on the quiz home, one free spin a
 day (learner's time zone). The server draws; the page only turns the wheel to the place it was given.
 
-- A spin is worth about 142 coins (chests at their price). Another one costs 200, or 400 with everything doubled:
-  more than it brings even with an empty wallet, where nothing can be lost. `tests/test_wheel.py` checks it.
+- One place is Double (15 %, the most frequent one): the wheel starts again by itself, without that place, and
+  everything counts twice, losses included (never under zero).
+- A spin is worth about 170 coins (chests at their price). Another one costs 250: more than it brings even with an empty wallet, where nothing can be lost. `tests/test_wheel.py` checks it.
 - Five paid spins a day at most, and the odds are shown under the wheel.
 - Coins cannot be bought with money. If that ever changes, the stores' rules on paid random items apply.

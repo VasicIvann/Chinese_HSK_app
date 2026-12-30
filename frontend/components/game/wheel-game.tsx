@@ -15,7 +15,7 @@ import { ApiError } from "@/lib/api/client";
 import { PROGRESS_KEY } from "@/lib/api/progress";
 import { spinWheel, WHEEL_KEY, type WheelMode, type WheelSpin, type WheelState } from "@/lib/api/wheel";
 import { sounds } from "@/lib/game/sounds";
-import { ease, luckOf, SPIN_MS, STEP, stopAngle } from "@/lib/game/wheel";
+import { doubledPlaces, ease, luckOf, SPIN_MS, stepOf, stopAngle } from "@/lib/game/wheel";
 import { messages, useLocale, useT } from "@/lib/i18n";
 import { haptic } from "@/lib/native";
 import { useQuietNotices } from "@/lib/quiet";
@@ -34,14 +34,17 @@ const M = messages({
     chest: (name: string) => name,
     chests: (name: string) => `2 × ${name}`,
     again: "Spin again",
-    double: "Everything ×2",
+    double: "Double!",
+    doubleHow: "It starts again, and everything counts twice.",
+    turningTwice: "It turns, and everything counts twice…",
+    doublePlace: "Double",
     left: (n: number) => (n === 1 ? "One more paid spin today" : `${n} more paid spins today`),
     none: "That is all for today. The wheel comes back tomorrow.",
     openChest: "See my chests",
     done: "Continue",
     have: "Your coins",
     odds: "The odds",
-    oddsHow: "On average a spin brings about 142 coins, chests included. Spinning again costs more than that: it is for fun, not to get rich.",
+    oddsHow: "On Double, the wheel starts again by itself with everything ×2, losses included. On average a spin brings about 170 coins, chests included. Spinning again costs more than that: it is for fun, not to get rich.",
     failed: "The wheel is stuck. Please try again.",
     close: "Close",
   },
@@ -58,19 +61,24 @@ const M = messages({
     chest: (name: string) => name,
     chests: (name: string) => `2 × ${name}`,
     again: "Relancer",
-    double: "Tout ×2",
+    double: "Double !",
+    doubleHow: "Elle repart, et tout compte deux fois.",
+    turningTwice: "Elle tourne, et tout compte deux fois…",
+    doublePlace: "Double",
     left: (n: number) => (n === 1 ? "Encore une relance aujourd'hui" : `Encore ${n} relances aujourd'hui`),
     none: "C'est tout pour aujourd'hui. La roue revient demain.",
     openChest: "Voir mes coffres",
     done: "Continuer",
     have: "Tes pièces",
     odds: "Les chances",
-    oddsHow: "Un tour rapporte en moyenne 142 pièces, coffres compris. Relancer coûte plus que ça : c'est pour s'amuser, pas pour s'enrichir.",
+    oddsHow: "Sur Double, la roue repart toute seule avec tout en ×2, pertes comprises. Un tour rapporte en moyenne 170 pièces, coffres compris. Relancer coûte plus que ça : c'est pour s'amuser, pas pour s'enrichir.",
     failed: "La roue est coincée. Réessaie.",
     close: "Fermer",
   },
 });
 
+/** Time to see "Double", then to see the numbers change, before it starts again. */
+const DOUBLE_MS = [1700, 900];
 const COLORS = ["#ffd34a", "#f3a51d", "#fff0b8", "#d5402f", "#2c8a5f"];
 
 /** Full screen: the wheel turns, then says what it gave. Decided by the server before it starts. */
@@ -83,12 +91,15 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
   const [turning, setTurning] = useState(false);
   const [times, setTimes] = useState<1 | 2>(1);
   const [result, setResult] = useState<WheelSpin | null>(null);
+  /** It has just stopped on Double. */
+  const [doubling, setDoubling] = useState(false);
   const [burst, setBurst] = useState(0);
   const disc = useRef<HTMLDivElement>(null);
   const pointer = useRef<SVGSVGElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const angle = useRef(0);
   const frame = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   // Badges and envelopes wait until the wheel is closed.
   useQuietNotices(true);
 
@@ -116,13 +127,13 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
   );
 
   const turnTo = useCallback(
-    (spin: WheelSpin) => {
+    (index: number, step: number, then: () => void) => {
       const from = angle.current;
-      const to = stopAngle(from, spin.index);
+      const to = stopAngle(from, index, step);
       const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       const lasts = still ? 0 : SPIN_MS;
       const start = performance.now();
-      let place = Math.floor(from / STEP + 0.5);
+      let place = Math.floor(from / step + 0.5);
       let kick = 0;
       let last = start;
       const draw = (now: number) => {
@@ -131,7 +142,7 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
         angle.current = at;
         disc.current?.style.setProperty("--turn", at.toFixed(2));
         // Each place that goes by lifts the pointer, which falls back.
-        const passing = Math.floor(at / STEP + 0.5);
+        const passing = Math.floor(at / step + 0.5);
         if (passing !== place) {
           place = passing;
           kick = 24;
@@ -144,18 +155,49 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
         if (p < 1) frame.current = requestAnimationFrame(draw);
         else {
           pointer.current?.style.setProperty("--kick", "0");
-          arrive(spin);
+          then();
         }
       };
       frame.current = requestAnimationFrame(draw);
     },
-    [arrive]
+    []
   );
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      clearTimeout(timer.current);
+    },
+    []
+  );
+
+  /** Straight to its place, or by Double: a stop, the wheel turns to gold, and off again. */
+  const play = useCallback(
+    (spin: WheelSpin) => {
+      const { places } = spin.state;
+      const double = places.findIndex((place) => place.double);
+      if (spin.times === 1 || double < 0) return turnTo(spin.index, stepOf(places), () => arrive(spin));
+      const golden = doubledPlaces(places);
+      turnTo(double, stepOf(places), () => {
+        setDoubling(true);
+        setBurst((b) => b + 1);
+        sounds.lucky(true);
+        haptic("success", [30, 40, 30, 40, 80]);
+        timer.current = setTimeout(() => {
+          angle.current = 0;
+          disc.current?.style.setProperty("--turn", "0");
+          setTimes(2);
+          setDoubling(false);
+          sounds.upgrade();
+          timer.current = setTimeout(() => turnTo(golden.indexOf(places[spin.index]), stepOf(golden), () => arrive(spin)), DOUBLE_MS[1]);
+        }, DOUBLE_MS[0]);
+      });
+    },
+    [turnTo, arrive]
+  );
 
   const spin = useMutation({
     mutationFn: spinWheel,
-    onSuccess: turnTo,
+    onSuccess: play,
     onError: (error) => {
       setTurning(false);
       toast.error(error instanceof ApiError && error.detail ? error.detail : t.failed);
@@ -166,12 +208,15 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
     if (turning) return;
     setResult(null);
     setTurning(true);
-    setTimes(mode === "double" ? 2 : 1);
+    if (times === 2) {
+      // Back to the wheel of every day.
+      setTimes(1);
+      angle.current = 0;
+      disc.current?.style.setProperty("--turn", "0");
+    }
     if (mode !== "free") setState((s) => ({ ...s, coins: s.coins - s.prices[mode] }));
     sounds.knock(1);
-    // The numbers double before everybody's eyes, then it starts.
-    if (mode === "double") setTimeout(() => spin.mutate(mode), 650);
-    else spin.mutate(mode);
+    spin.mutate(mode);
   };
 
   // Closed while it turns: what it gave is already paid.
@@ -202,7 +247,9 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
           : state.places[result.index].coins < 0
             ? t.spared
             : t.nothing;
-  const paid = (mode: "again" | "double") => state.paid_left > 0 && state.coins >= state.prices[mode];
+  // What is drawn: after Double, the wheel without that place.
+  const places = times === 2 ? doubledPlaces(state.places) : state.places;
+  const won = doubling ? places.findIndex((place) => place.double) : result ? places.indexOf(state.places[result.index]) : null;
 
   return createPortal(
     <div
@@ -236,7 +283,7 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
             <path d="M22 50 10 25a13 13 0 1 1 24 0Z" fill="#cf2f25" />
             <circle cx="22" cy="18" r="6.5" fill="var(--rim-edge)" />
           </svg>
-          <Wheel ref={disc} places={state.places} times={times} won={result?.index ?? null} running={turning} />
+          <Wheel ref={disc} places={places} times={times} won={won} running={turning} />
         </div>
 
         <div aria-live="polite" className="flex min-h-[6.5rem] flex-col items-center justify-center text-center">
@@ -253,8 +300,18 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
                 {luck.pinyin}, « {t.luck[luck.key]} »
               </p>
             </div>
+          ) : doubling ? (
+            <div className="wheel-result flex flex-col items-center gap-1" data-luck="great">
+              <p className="flex items-center gap-3 text-3xl font-extrabold">
+                <span className="hanzi" lang="zh-CN">
+                  加倍
+                </span>
+                {t.double}
+              </p>
+              <p className="opacity-85">{t.doubleHow}</p>
+            </div>
           ) : (
-            <p className="text-lg opacity-85">{turning ? t.turning : state.free ? t.ready : state.paid_left > 0 ? t.left(state.paid_left) : t.none}</p>
+            <p className="text-lg opacity-85">{turning ? (times === 2 ? t.turningTwice : t.turning) : state.free ? t.ready : state.paid_left > 0 ? t.left(state.paid_left) : t.none}</p>
           )}
         </div>
 
@@ -273,24 +330,18 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
                 </Button>
               )}
               {state.paid_left > 0 && (
-                <div className="grid grid-cols-2 gap-2.5">
-                  {(["again", "double"] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      disabled={turning || !paid(mode)}
-                      onClick={() => launch(mode)}
-                      className="flex min-h-14 flex-col items-center justify-center rounded-xl border-2 border-white/35 bg-white/10 px-2 py-1.5 font-bold transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-45 data-[gold]:border-[#ffd968] data-[gold]:bg-[#b97812]/70"
-                      data-gold={mode === "double" ? "" : undefined}
-                    >
-                      {t[mode]}
-                      <span className="wheel-price text-sm font-semibold opacity-90">
-                        <Coin className="h-4 w-4" />
-                        {fmt(state.prices[mode])}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                <button
+                  type="button"
+                  disabled={turning || state.coins < state.prices.again}
+                  onClick={() => launch("again")}
+                  className="flex min-h-14 flex-col items-center justify-center rounded-xl border-2 border-[#ffd968] bg-[#b97812]/70 px-2 py-1.5 font-bold transition-colors hover:bg-[#b97812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-45"
+                >
+                  {t.again}
+                  <span className="wheel-price text-sm font-semibold opacity-90">
+                    <Coin className="h-4 w-4" />
+                    {fmt(state.prices.again)}
+                  </span>
+                </button>
               )}
               {result && (
                 <>
@@ -309,7 +360,7 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
                 .sort((a, b) => b.odds - a.odds)
                 .map((place, i) => (
                   <li key={i} className="flex justify-between gap-2 tabular-nums">
-                    <span className="truncate">{place.chest ? chestNames.name[place.chest] : fmt(place.coins)}</span>
+                    <span className="truncate">{place.double ? t.doublePlace : place.chest ? chestNames.name[place.chest] : fmt(place.coins)}</span>
                     <span className="shrink-0 whitespace-nowrap opacity-80">{place.odds.toLocaleString(locale)} %</span>
                   </li>
                 ))}

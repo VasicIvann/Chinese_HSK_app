@@ -1,8 +1,9 @@
-"""The wheel of the day: twelve places, one free spin a day, then paid ones.
+"""The wheel of the day: thirteen places, one free spin a day, then paid ones.
 
-A spin is worth about 142 coins (chests at their price). Spinning again costs 200, and 400 with everything
-doubled: always more than it brings on average, even for a learner with nothing left to lose. The odds are
-shown next to the wheel, and paid spins stop after a few: it is a pause between two sessions, not the point.
+One place is "Double" (15 %): the wheel starts again by itself, without that place and with everything doubled,
+losses included. A spin is worth about 170 coins (chests at their price) and spinning again costs 250: always more
+than it brings on average, even for a learner with nothing left to lose. The odds are shown next to the wheel, and
+paid spins stop after a few: it is a pause between two sessions, not the point.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ class Place:
     odds: float  # %
     coins: int = 0
     chest: str | None = None
+    double: bool = False
 
     @property
     def value(self) -> int:
@@ -32,20 +34,22 @@ class Place:
 
 # In the order of the wheel, clockwise from the top (drawn by frontend/components/game/wheel.tsx).
 PLACES: tuple[Place, ...] = (
-    Place(17, coins=100),
-    Place(12, chest="bamboo"),
-    Place(14, coins=-100),
-    Place(9, coins=300),
-    Place(6, chest="lacquer"),
-    Place(13, coins=0),
-    Place(14, coins=200),
+    Place(14, coins=100),
+    Place(10, chest="bamboo"),
+    Place(12, coins=-100),
+    Place(8, coins=300),
+    Place(5, chest="lacquer"),
+    Place(11, coins=0),
+    Place(15, double=True),
+    Place(12, coins=200),
     Place(2, chest="jade"),
-    Place(6, coins=-500),
-    Place(5, coins=500),
+    Place(5, coins=-500),
+    Place(4.5, coins=500),
     Place(0.5, chest="dragon"),
-    Place(1.5, coins=1_000),
+    Place(1, coins=1_000),
 )
-PRICES = {"again": 200, "double": 400}
+DOUBLE = next(i for i, p in enumerate(PLACES) if p.double)
+PRICES = {"again": 250}
 PAID_A_DAY = 5
 
 
@@ -74,12 +78,15 @@ def state(db: Session, user_id: int, now: datetime | None = None) -> dict[str, A
         "prices": PRICES,
         "coins": game_service.badge(db, progress)["coins"],
         "resets_at": game_service._day_start_utc(day + timedelta(days=1), progress.timezone).isoformat(),
-        "places": [{"coins": p.coins, "chest": p.chest, "odds": p.odds} for p in PLACES],
+        "places": [{"coins": p.coins, "chest": p.chest, "double": p.double, "odds": p.odds} for p in PLACES],
     }
 
 
 def spin(db: Session, user_id: int, mode: str, now: datetime | None = None, rng: random.Random | None = None) -> dict[str, Any]:
-    """`mode`: free | again | double. Everything is paid at once; the page then turns the wheel."""
+    """`mode`: free | again. Everything is paid at once; the page then turns the wheel.
+
+    `times` 2: it stopped on Double first, then on `index`, where everything counts twice.
+    """
     progress = progress_service.get_progress(db, user_id)
     day = progress_service.local_today(progress.timezone, now)
     prefix = f"wheel:{day.isoformat()}:"
@@ -93,9 +100,13 @@ def spin(db: Session, user_id: int, mode: str, now: datetime | None = None, rng:
         _, paid = _spins(db, user_id, day)
         if paid >= PAID_A_DAY or not game_service._claim(db, user_id, f"{prefix}{paid + 1}"):
             raise WheelError("limit")
-    index = (rng or random.SystemRandom()).choices(range(len(PLACES)), weights=[p.odds for p in PLACES])[0]
+    rng = rng or random.SystemRandom()
+    times = 1
+    index = rng.choices(range(len(PLACES)), weights=[p.odds for p in PLACES])[0]
+    if PLACES[index].double:
+        times = 2
+        index = rng.choices(range(len(PLACES)), weights=[0 if p.double else p.odds for p in PLACES])[0]
     place = PLACES[index]
-    times = 2 if mode == "double" else 1
     change = _apply(db, progress, place, times)
     db.expire_all()
     return {"index": index, "times": times, "change": change, "chest": place.chest, "state": state(db, user_id, now)}
