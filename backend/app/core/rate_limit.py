@@ -48,6 +48,8 @@ LIMITS: dict[str, Limit] = {
     # Page views counted, and messages from the feedback form.
     "visits": Limit(120, 60),
     "feedback": Limit(5, 3600),
+    # "Send me one now", to check that notifications arrive.
+    "push_test": Limit(6, 600),
 }
 
 

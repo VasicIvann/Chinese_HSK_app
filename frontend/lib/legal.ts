@@ -7,5 +7,5 @@ export const LEGAL = {
   contactEmail: "ivannvasic05@gmail.com",
   /** Region of the Neon database. */
   databaseRegion: { en: "on servers in the United States (Virginia)", fr: "sur des serveurs aux États-Unis (Virginie)" },
-  updated: { en: "29 December 2026", fr: "29 décembre 2026" },
+  updated: { en: "30 December 2026", fr: "30 décembre 2026" },
 } as const;

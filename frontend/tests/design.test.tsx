@@ -8,6 +8,8 @@ import { ReturningPrompts } from "@/components/returning-prompts";
 import { DESIGN_SCRIPT } from "@/lib/design-script";
 
 vi.mock("@/components/progress/nickname-prompt", () => ({ NicknamePrompt: () => <p>nickname question</p> }));
+// An account without a nickname: the daily reminder is never asked during the same visit.
+vi.mock("@/components/progress/progress-chips", () => ({ useProgress: () => ({ data: { nickname_prompt: true } }) }));
 
 const root = document.documentElement;
 /** What the page does before it is painted, on a fresh load. */

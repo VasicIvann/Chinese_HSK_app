@@ -15,6 +15,7 @@ from app.models.game import UserCard, UserChest, UserClaim, UserWallet
 from app.models.mastery import UserVocabMastery
 from app.models.progress import UserAchievement, UserAvatar, UserDailyActivity, UserProgress
 from app.models.quiz import Entry, Quiz, QuizEntry
+from app.models.reminder import PushDevice, UserReminder
 from app.models.review import ReviewLog
 from app.models.saved_word import SavedWord
 from app.models.site import Feedback, SiteCounter
@@ -27,6 +28,7 @@ __all__ = [
     "ExpressionAttempt",
     "Feedback",
     "GeneratedExercise",
+    "PushDevice",
     "Quiz",
     "QuizEntry",
     "ReviewLog",
@@ -42,6 +44,7 @@ __all__ = [
     "UserDailyUsage",
     "UserSetting",
     "UserProgress",
+    "UserReminder",
     "UserVocabMastery",
     "UserWallet",
     "WordDrawing",

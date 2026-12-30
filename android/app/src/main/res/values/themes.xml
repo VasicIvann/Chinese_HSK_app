@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.App" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
+    <!-- Never seen: the splash picture covers it until the site is ready. -->
+    <style name="Theme.App.Launcher" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

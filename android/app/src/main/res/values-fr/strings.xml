@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_words">Vocabulaire</string>
+    <string name="shortcut_words_long">Réviser le vocabulaire</string>
+    <string name="shortcut_speaking">Oral</string>
+    <string name="shortcut_speaking_long">Travailler la prononciation</string>
+    <string name="shortcut_writing">Écriture</string>
+    <string name="shortcut_writing_long">Écrire à la main</string>
+    <string name="shortcut_chests">Coffres</string>
+    <string name="shortcut_chests_long">Coffres et cartes</string>
+    <string name="widget_name">Mot du jour</string>
+    <string name="widget_about">Un mot chinois par jour, avec son pinyin et son sens.</string>
+    <string name="widget_next">Mot suivant</string>
+    <string name="widget_word">%1$s, %2$s : %3$s</string>
+</resources>

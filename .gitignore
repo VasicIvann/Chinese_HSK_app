@@ -33,6 +33,7 @@ __pycache__/
 # OS / editor
 .DS_Store
 Thumbs.db
+hsk-android-key/
 
 # Drafts of the card pictures (docs/card-art)
 docs/card-art/out/
