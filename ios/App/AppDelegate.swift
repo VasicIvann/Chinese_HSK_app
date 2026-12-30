@@ -15,11 +15,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         return configuration
     }
 
-    /// A reminder touched: back to the exercises.
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        await MainActor.run { SiteModel.shared.open(Links.home) }
-    }
-
     /// The app is open: nothing to remind, except when the learner tries the notification.
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         notification.request.identifier == Reminders.trialID ? [.banner, .sound] : []

@@ -67,13 +67,13 @@ struct WordEntryView: View {
                     }
                 }
                 .containerBackground(WordView.paper, for: .widget)
-                .widgetURL(URL(string: "hsktrainer://comprehension"))
+                .widgetURL(URL(string: "hsktrainer://open"))
         } else {
             WordView(word: entry.word, family: family)
                 .padding(family == .systemSmall || family == .systemMedium ? 14 : 0)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(family == .systemSmall || family == .systemMedium ? WordView.paper : .clear)
-                .widgetURL(URL(string: "hsktrainer://comprehension"))
+                .widgetURL(URL(string: "hsktrainer://open"))
         }
     }
 }
