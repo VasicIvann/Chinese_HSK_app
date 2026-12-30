@@ -8,6 +8,7 @@ import { ListenButton } from "@/components/listen-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { SessionStamp, ShareSession } from "@/components/progress/session-end";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { useQuietNotices } from "@/lib/quiet";
 import { useChineseSpeech } from "@/lib/speech";
@@ -100,6 +101,7 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
       {done ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
+            <SessionStamp right={score} total={firstTries.length} words={firstTries.filter((r) => r.correct).map((r) => r.word.hanzi)} />
             <p className="text-sm text-muted-foreground">{tr("Your score (first try)", "Ton score (premier essai)")}</p>
             <p className="text-5xl font-semibold">
               {score}
@@ -131,6 +133,7 @@ export function ToneSession({ mode, words, title, onExit, onRestart, onFinish }:
               <Button variant="outline" onClick={onExit}>
                 {tr("Back", "Retour")}
               </Button>
+              <ShareSession kind="tones" right={score} total={firstTries.length} />
             </div>
           </CardContent>
         </Card>

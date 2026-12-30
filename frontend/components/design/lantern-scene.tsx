@@ -34,7 +34,7 @@ const KAI = '"Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", "Songti SC", serif
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
 /** A paper lantern (孔明灯) with its glow, drawn once for each size and wish. */
-function drawLantern(width: number, wish: string | null, night: boolean, ratio: number): HTMLCanvasElement {
+export function drawLantern(width: number, wish: string | null, night: boolean, ratio: number): HTMLCanvasElement {
   const height = width * 1.32;
   const pad = width * 1.25;
   const canvas = document.createElement("canvas");
@@ -110,7 +110,7 @@ function drawLantern(width: number, wish: string | null, night: boolean, ratio: 
 }
 
 /** Moon or sun, ranges of mountains in the mist, and the water: they never move. */
-function drawLandscape(width: number, height: number, night: boolean, ratio: number): HTMLCanvasElement {
+export function drawLandscape(width: number, height: number, night: boolean, ratio: number): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = Math.ceil(width * ratio);
   canvas.height = Math.ceil(height * ratio);

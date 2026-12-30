@@ -1,0 +1,89 @@
+/* The end of a session: the seal stamped on the results (components/progress/session-end.tsx). */
+.session-stamp {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  rotate: -7deg;
+  border-radius: 0.9rem;
+  background: #bb2a1c;
+  /* The seal does not press evenly. */
+  background-image: radial-gradient(circle at 22% 18%, rgb(255 255 255 / 0.16) 0 5%, transparent 9%), radial-gradient(circle at 81% 73%, rgb(255 255 255 / 0.14) 0 4%, transparent 8%);
+  color: #fff6ea;
+  box-shadow: inset 0 0 0 4px #bb2a1c, inset 0 0 0 6.5px rgb(255 246 234 / 0.85);
+  font-size: 2.45rem;
+  line-height: 1.06;
+}
+.session-stamp > span {
+  writing-mode: vertical-rl;
+  letter-spacing: 0;
+}
+html[data-design="porcelain"] .session-stamp {
+  border-radius: 50%;
+  background: #fbfdff;
+  color: #1f47a8;
+  box-shadow: inset 0 0 0 5px #1f47a8, inset 0 0 0 9px #fbfdff, inset 0 0 0 10.5px #1f47a8, 0 12px 26px -12px rgb(16 40 110 / 0.55);
+  font-size: 1.95rem;
+}
+html[data-design="pixel"] .session-stamp {
+  rotate: 0deg;
+  border-radius: 0;
+  background: #ffd23f;
+  color: #1b1838;
+  box-shadow: inset 5px 5px 0 #fff0a8, inset -5px -5px 0 #c98a12, -4px 0 0 0 var(--design-ink), 4px 0 0 0 var(--design-ink), 0 -4px 0 0 var(--design-ink), 0 4px 0 0 var(--design-ink);
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+html[data-design="lanterns"] .session-stamp {
+  rotate: 0deg;
+  width: 6rem;
+  border-radius: 46% 46% 34% 34% / 40% 40% 52% 52%;
+  background: linear-gradient(to top, #fff1b8, #ffc65c 24%, #f0733a 62%, #b9322d);
+  color: rgb(96 12 12 / 0.9);
+  box-shadow: 0 0 46px 2px rgb(255 160 70 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .session-stamp {
+    animation: stamp-down 0.42s 0.25s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+  html[data-design="porcelain"] .session-stamp {
+    animation: plate-turn 0.9s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+  }
+  html[data-design="pixel"] .session-stamp {
+    animation: block-hop 0.6s 0.2s steps(7) backwards;
+  }
+  html[data-design="lanterns"] .session-stamp {
+    animation: lantern-in 1.1s 0.1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+}
+@keyframes stamp-down {
+  0% {
+    opacity: 0;
+    transform: scale(2.3) rotate(9deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(0.93);
+  }
+}
+@keyframes plate-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-210deg) scale(0.4);
+  }
+}
+@keyframes block-hop {
+  0% {
+    transform: translateY(0) scale(0);
+  }
+  45% {
+    transform: translateY(-34px);
+  }
+}
+@keyframes lantern-in {
+  from {
+    opacity: 0;
+    transform: translateY(90px) rotate(5deg);
+  }
+}

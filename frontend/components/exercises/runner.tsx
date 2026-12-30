@@ -11,6 +11,7 @@ import { MissedQuestions } from "@/components/exercises/missed";
 import { ReportButton } from "@/components/exercises/report-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { SessionStamp, ShareSession } from "@/components/progress/session-end";
 import { SessionXp, useXpBaseline } from "@/components/progress/session-xp";
 import { ApiError } from "@/lib/api/client";
 import {
@@ -351,6 +352,7 @@ function Summary({
     <div className="flex flex-col gap-5">
       <Card>
         <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
+          <SessionStamp right={score} total={questions.length} />
           <p className="text-sm text-muted-foreground">{t.yourScore}</p>
           <p className="text-5xl font-semibold">
             {score}
@@ -414,6 +416,7 @@ function Summary({
         <Button variant="outline" onClick={onExit}>
           {t.backToParts}
         </Button>
+        <ShareSession kind={set.section} right={score} total={questions.length} />
       </div>
     </div>
   );
