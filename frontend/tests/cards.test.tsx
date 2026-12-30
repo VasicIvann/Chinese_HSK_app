@@ -161,6 +161,19 @@ describe("quests, shop and collection", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("puts the picture of the word behind it, and shows it alone on demand", async () => {
+    render();
+    fireEvent.click(await screen.findByRole("button", { name: /^山/ }));
+    const dialog = await screen.findByRole("dialog");
+    const face = dialog.querySelector(".game-card-body")!;
+    expect(face.querySelector("img")).toHaveAttribute("src", "/card-art/nature-mountain.webp");
+    expect(face).not.toHaveAttribute("data-bare");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Voir l'illustration" }));
+    expect(face).toHaveAttribute("data-bare");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Afficher le mot" }));
+    expect(face).not.toHaveAttribute("data-bare");
+  });
+
   it("hides the words of the cards not found yet, and shows a card just bought", async () => {
     render();
     fireEvent.click(await screen.findByRole("tab", { name: /Mythes/ }));
