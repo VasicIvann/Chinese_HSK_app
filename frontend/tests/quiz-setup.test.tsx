@@ -31,7 +31,7 @@ function renderSetup(onStart = vi.fn()) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
-      <QuizSetup onStart={onStart} />
+      <QuizSetup onStart={onStart} onWheelQuiz={vi.fn()} />
     </QueryClientProvider>
   );
   return onStart;

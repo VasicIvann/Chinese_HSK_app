@@ -12,6 +12,7 @@ const PLACES = [coins(100), chest("bamboo"), coins(-100), coins(300), chest("lac
 let state: WheelState;
 let next: Partial<WheelSpin>;
 const modes: string[] = [];
+const onQuiz = vi.fn();
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/lib/api/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/client")>()),
@@ -27,7 +28,7 @@ vi.mock("@/lib/api/client", async (importOriginal) => ({
 const wrap = () =>
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <WheelCard />
+      <WheelCard onQuiz={onQuiz} />
     </QueryClientProvider>
   );
 
@@ -62,6 +63,24 @@ describe("where the wheel stops", () => {
 });
 
 describe("the wheel of the day", () => {
+  it("is closed until the quiz of the day is done", async () => {
+    state = { ...state, quiz: { size: 20, done: 0, open: false } };
+    const { unmount } = wrap();
+    expect(await screen.findByText("Un quiz de 20 mots de révision, et tu peux la lancer.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Tourner" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Lancer le quiz" }));
+    expect(onQuiz).toHaveBeenCalledTimes(1);
+    unmount();
+    state = { ...state, quiz: { size: 20, done: 8, open: false } };
+    const half = wrap();
+    expect(await screen.findByRole("button", { name: "Continuer" })).toBeInTheDocument();
+    expect(screen.getByText("Encore 12 mots et tu peux la lancer.")).toBeInTheDocument();
+    half.unmount();
+    state = { ...state, quiz: { size: 20, done: 20, open: true } };
+    wrap();
+    expect(await screen.findByRole("button", { name: "Tourner" })).toBeInTheDocument();
+  });
+
   it("gives a free spin, then sells others", async () => {
     next = { index: 3, change: 300 };
     wrap();

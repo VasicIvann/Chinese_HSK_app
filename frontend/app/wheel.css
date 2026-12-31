@@ -294,3 +294,34 @@
     transform: translateX(7px);
   }
 }
+
+/* Before the quiz of the day: the wheel waits, under a padlock. */
+.wheel-locked {
+  filter: saturate(0.45) brightness(0.72);
+}
+.wheel-lock {
+  position: absolute;
+  inset: 0;
+  width: 46%;
+  height: 46%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--rim-edge, #e9bb55);
+  border-radius: 999px;
+  background: var(--hub, #fff6e3);
+  color: var(--hub-ink, #a3211a);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
+}
+.wheel-progress {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+}
+.wheel-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffd34a;
+}

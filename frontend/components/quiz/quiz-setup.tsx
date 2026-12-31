@@ -117,6 +117,8 @@ const WORD_SETS: { value: WordSet; icon: typeof Layers }[] = [
 
 type Props = {
   onStart: (params: QuizStartParams) => void;
+  /** The quiz of the day that opens the wheel. */
+  onWheelQuiz: () => void;
   isLoading?: boolean;
 };
 
@@ -126,7 +128,7 @@ type CountChoice = number | "max" | "custom";
 
 const MODES: QuizMode[] = ["auto-assess", "pinyin-input", "hanzi-input"];
 
-export function QuizSetup({ onStart, isLoading }: Props) {
+export function QuizSetup({ onStart, onWheelQuiz, isLoading }: Props) {
   const { version } = useHskVersion();
   const t = useT(M);
   // Selection kept per version: switching back restores it.
@@ -202,7 +204,7 @@ export function QuizSetup({ onStart, isLoading }: Props) {
         <p className="mt-1 text-muted-foreground">{t.intro}</p>
       </div>
 
-      <WheelCard />
+      <WheelCard onQuiz={onWheelQuiz} disabled={isLoading} />
       <ExamCard onStart={onStart} disabled={isLoading} />
       <WeakCard />
 

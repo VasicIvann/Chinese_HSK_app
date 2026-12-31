@@ -89,6 +89,7 @@ export function QuizSummary({
   plannedCount,
   saving = false,
   xpBaseline,
+  reward,
 }: {
   history: HistoryItem[];
   onRestart: () => void;
@@ -100,6 +101,8 @@ export function QuizSummary({
   saving?: boolean;
   /** XP total when the session started (see useXpBaseline). */
   xpBaseline?: number | null;
+  /** What the session has opened (the wheel), above its words. */
+  reward?: React.ReactNode;
 }) {
   const t = useT(M);
   const c = useT(COMMON);
@@ -152,6 +155,8 @@ export function QuizSummary({
           <ShareSession kind="vocab" right={correct} total={total} className="w-full sm:w-auto" />
         </CardContent>
       </Card>
+
+      {reward}
 
       <Card>
         <CardHeader>
