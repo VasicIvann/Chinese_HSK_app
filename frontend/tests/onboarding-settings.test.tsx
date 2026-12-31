@@ -182,7 +182,7 @@ describe("settings page", () => {
 
   it("the level is preselected in the vocabulary quiz", async () => {
     settings = { ...settings, hsk_level: 3 };
-    wrap(<QuizSetup onStart={vi.fn()} />);
+    wrap(<QuizSetup onStart={vi.fn()} onWheelQuiz={vi.fn()} />);
     await waitFor(() => expect(screen.getByRole("button", { name: "HSK 3" })).toHaveAttribute("aria-pressed", "true"));
     fireEvent.click(screen.getByRole("button", { name: "HSK 3" })); // and can be taken off
     expect(screen.getByRole("button", { name: "HSK 3" })).toHaveAttribute("aria-pressed", "false");

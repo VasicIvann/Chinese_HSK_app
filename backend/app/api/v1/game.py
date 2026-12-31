@@ -7,13 +7,16 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.core.language import tr
 from app.db.session import get_db
-from app.models import User
+from app.models import Entry, User
+from app.schemas import DueEntry
 from app.services import game_service, wheel_service
+from app.services.synonym_service import synonyms_for
 
 router = APIRouter(prefix="/game", tags=["game"])
 
@@ -122,13 +125,22 @@ def get_wheel(db: Session = Depends(get_db), user: User = Depends(get_current_us
     return data
 
 
-@router.post("/wheel", summary="Spin the wheel: free once a day, then paid.")
+@router.post("/wheel/quiz", summary="The quiz that opens the wheel: today's words still to rate (empty when it is done).")
+def post_wheel_quiz(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> list[DueEntry]:
+    ids = _do(db, lambda: wheel_service.start_quiz(db, user.id))
+    entries = {e.id: e for e in db.scalars(select(Entry).where(Entry.id.in_(ids)))}
+    synonyms = synonyms_for(db, ids)
+    return [DueEntry.model_validate(entries[i]).model_copy(update={"synonyms": synonyms.get(i, [])}) for i in ids]
+
+
+@router.post("/wheel", summary="Spin the wheel: free once a day after the quiz, then paid.")
 def post_wheel(payload: SpinRequest, db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict[str, Any]:
     try:
         return _do(db, lambda: wheel_service.spin(db, user.id, payload.mode))
     except wheel_service.WheelError as exc:
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, {
+            "quiz": tr("Finish your quiz of the day first: it opens the wheel.", "Termine d'abord ton quiz du jour : il ouvre la roue."),
             "used": tr("You have already had your free spin today.", "Tu as déjà utilisé ton tour gratuit aujourd'hui."),
             "limit": tr("No more spins today. The wheel comes back tomorrow.", "Plus de tour aujourd'hui. La roue revient demain."),
         }[exc.code]) from exc

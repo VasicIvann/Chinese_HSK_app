@@ -22,6 +22,7 @@ LEVEL_KEY = "hsk_level"
 GOAL_KEY = "daily_goal"
 ONBOARDING_KEY = "onboarding_done"
 EXAM_KEY = "exam"  # JSON, see exam_service
+WHEEL_QUIZ_KEY = "wheel_quiz"  # JSON, see wheel_service
 HSK_LEVELS = (1, 2, 3, 4, 5, 6)  # 6: only in version 3.0
 # XP a day (10 vocabulary cards known = 50 XP).
 DAILY_GOALS = (50, 100, 200, 400)

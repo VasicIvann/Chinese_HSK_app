@@ -248,7 +248,7 @@ describe("English: vocabulary quiz", () => {
 
   it("setup screen", async () => {
     const { QuizSetup } = await import("@/components/quiz/quiz-setup");
-    const { container } = renderEn(<QuizSetup onStart={() => undefined} />);
+    const { container } = renderEn(<QuizSetup onStart={() => undefined} onWheelQuiz={() => undefined} />);
     expect(await screen.findByText("Choose your levels")).toBeInTheDocument();
     expect(await screen.findByText("Due")).toBeInTheDocument();
     expectNoFrench(container);

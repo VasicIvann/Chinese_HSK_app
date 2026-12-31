@@ -4,10 +4,15 @@ One place is "Double" (15 %): the wheel starts again by itself, without that pla
 losses included. A spin is worth about 170 coins (chests at their price) and spinning again costs 250: always more
 than it brings on average, even for a learner with nothing left to lose. The odds are shown next to the wheel, and
 paid spins stop after a few: it is a pause between two sessions, not the point.
+
+The wheel is earned: every day, a quiz of twenty words to review opens it. The words are chosen here and kept until
+the next day (one setting, `wheel_quiz`), and a word counts once it has been rated: a quiz left half-way goes on where
+it stopped, on any device, and the page cannot open the wheel by itself.
 """
 
 from __future__ import annotations
 
+import json
 import random
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -16,8 +21,11 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import UserClaim, UserProgress, UserWallet
+from app.core.utc import utcnow
+from app.models import Entry, Quiz, ReviewLog, UserClaim, UserProgress, UserWallet
 from app.services import game_service, progress_service
+from app.services.srs_service import select_due_entries
+from app.services.version_service import WHEEL_QUIZ_KEY, _get_setting, _put_setting, get_hsk_level, get_user_version
 
 
 @dataclass(frozen=True)
@@ -51,10 +59,11 @@ PLACES: tuple[Place, ...] = (
 DOUBLE = next(i for i, p in enumerate(PLACES) if p.double)
 PRICES = {"again": 250}
 PAID_A_DAY = 5
+QUIZ_WORDS = 20
 
 
 class WheelError(ValueError):
-    """`code`: used (no free spin left today) | limit (no paid one either)."""
+    """`code`: quiz (not done today) | used (no free spin left today) | limit (no paid one either)."""
 
     def __init__(self, code: str) -> None:
         super().__init__(code)
@@ -68,12 +77,65 @@ def _spins(db: Session, user_id: int, day: date) -> tuple[bool, int]:
     return f"{prefix}free" in keys, len(keys - {f"{prefix}free"})
 
 
+def _quiz(db: Session, user_id: int, day: date) -> tuple[list[int], int] | None:
+    """The quiz of the day: (words still to rate, words it had). None: not started."""
+    raw = _get_setting(db, user_id, WHEEL_QUIZ_KEY)
+    quiz = json.loads(raw) if raw else {}
+    if quiz.get("day") != day.isoformat():
+        return None
+    words: list[int] = quiz["words"]
+    # A word withdrawn from the lists since then must not keep the wheel closed.
+    left = set(
+        db.scalars(
+            select(Entry.id).where(
+                Entry.id.in_(words),
+                Entry.is_active.is_(True),
+                Entry.id.not_in(
+                    select(ReviewLog.entry_id).where(ReviewLog.user_id == user_id, ReviewLog.reviewed_at >= datetime.fromisoformat(quiz["at"]))
+                ),
+            )
+        )
+    )
+    return [i for i in words if i in left], len(words)
+
+
+def _quiz_words(db: Session, user_id: int) -> list[int]:
+    """The words due for review, the most overdue first. Not enough: the ones coming back soonest,
+    then new words, from the learner's level up."""
+    version = get_user_version(db, user_id)
+    level = get_hsk_level(db, user_id) or 1
+    quizzes = db.execute(select(Quiz.key, Quiz.level).where(Quiz.version == version, Quiz.level.is_not(None))).all()
+    keys = [key for key, _ in quizzes]
+    words = [e.id for e, _ in select_due_entries(db, user_id=user_id, quiz_keys=keys, count=QUIZ_WORDS, only_seen=True)]
+    for key, _ in sorted(quizzes, key=lambda q: (q.level < level, abs(q.level - level))):
+        if len(words) >= QUIZ_WORDS:
+            break
+        new = select_due_entries(db, user_id=user_id, quiz_keys=key, count=QUIZ_WORDS, only_new=True)
+        words += [e.id for e, _ in new if e.id not in words][: QUIZ_WORDS - len(words)]
+    return words
+
+
+def start_quiz(db: Session, user_id: int, now: datetime | None = None) -> list[int]:
+    """The words left in the quiz of the day; chosen the first time it is opened. Empty: it is done."""
+    day = progress_service.local_today(progress_service.get_progress(db, user_id).timezone, now)
+    quiz = _quiz(db, user_id, day)
+    if quiz is not None:
+        return quiz[0]
+    words = _quiz_words(db, user_id)
+    _put_setting(db, user_id, WHEEL_QUIZ_KEY, json.dumps({"day": day.isoformat(), "at": utcnow().isoformat(), "words": words}))
+    return words
+
+
 def state(db: Session, user_id: int, now: datetime | None = None) -> dict[str, Any]:
     progress = progress_service.get_progress(db, user_id)
     day = progress_service.local_today(progress.timezone, now)
     free_used, paid = _spins(db, user_id, day)
+    quiz = _quiz(db, user_id, day)
+    size = quiz[1] if quiz else QUIZ_WORDS
     return {
         "free": not free_used,
+        # Before the first spin of the day: a quiz of words to review.
+        "quiz": {"size": size, "done": size - len(quiz[0]) if quiz else 0, "open": free_used or (quiz is not None and not quiz[0])},
         "paid_left": max(0, PAID_A_DAY - paid),
         "prices": PRICES,
         "coins": game_service.badge(db, progress)["coins"],
@@ -91,6 +153,10 @@ def spin(db: Session, user_id: int, mode: str, now: datetime | None = None, rng:
     day = progress_service.local_today(progress.timezone, now)
     prefix = f"wheel:{day.isoformat()}:"
     game_service.badge(db, progress)  # the wallet, with the coins of the last XP
+    if not _spins(db, user_id, day)[0]:
+        quiz = _quiz(db, user_id, day)
+        if quiz is None or quiz[0]:
+            raise WheelError("quiz")
     if mode == "free":
         if not game_service._claim(db, user_id, f"{prefix}free"):
             raise WheelError("used")

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { toast } from "sonner";
 
 import { QuizQuestion } from "@/components/quiz/quiz-question";
+import { WheelCard } from "@/components/game/wheel-card";
 import { QuizSetup, type QuizStartParams } from "@/components/quiz/quiz-setup";
 import { useXpBaseline } from "@/components/progress/session-xp";
 import { QuizSummary } from "@/components/quiz/quiz-summary";
@@ -16,6 +17,7 @@ import { ApiError } from "@/lib/api/client";
 import { getDueEntries, postRate } from "@/lib/api/endpoints";
 import { EXAM_KEY } from "@/lib/api/exam";
 import { getSavedWordEntries } from "@/lib/api/saved-words";
+import { startWheelQuiz, WHEEL_KEY } from "@/lib/api/wheel";
 import type { DueEntry, MasterySnapshotResponse, RatingEnum } from "@/lib/api/types";
 import { useQuizSession } from "@/lib/hooks/use-quiz-session";
 import { quizLabel } from "@/lib/hsk-version";
@@ -55,6 +57,7 @@ const M = messages({
     quit: "Quit",
     youHad: (r: string) => `You had chosen “${r}”. Pick the right rating.`,
     savedWords: "Saved words",
+    wheelQuiz: "Quiz of the wheel",
     noSaved: "No saved words to review yet.",
   },
   fr: {
@@ -77,6 +80,7 @@ const M = messages({
     quit: "Quitter",
     youHad: (r: string) => `Tu avais mis « ${r} ». Choisis la bonne note.`,
     savedWords: "Mots sauvegardés",
+    wheelQuiz: "Quiz de la roue",
     noSaved: "Aucun mot sauvegardé à réviser pour l'instant.",
   },
 });
@@ -93,8 +97,8 @@ export default function ComprehensionPage() {
   useQuietNotices(phase === "running");
   const [config, setConfig] = useState<SessionConfig | null>(null);
   const [questions, setQuestions] = useState<DueEntry[]>([]);
-  // Session limited to the saved words (Account → "Review these words").
-  const [savedMode, setSavedMode] = useState(false);
+  // Words chosen for the session: the saved ones (Account → "Review these words"), or the quiz that opens the wheel.
+  const [special, setSpecial] = useState<"saved" | "wheel" | null>(null);
   const queryClient = useQueryClient();
   const t = useT(M);
 
@@ -133,6 +137,7 @@ export default function ComprehensionPage() {
       queryClient.invalidateQueries({ queryKey: ["mastery"] });
       queryClient.invalidateQueries({ queryKey: ["account-overview"] });
       queryClient.invalidateQueries({ queryKey: EXAM_KEY });
+      queryClient.invalidateQueries({ queryKey: WHEEL_KEY });
     },
     onError: (error: unknown) => {
       const detail = error instanceof ApiError ? error.detail : t.network;
@@ -161,6 +166,7 @@ export default function ComprehensionPage() {
           return;
         }
         setConfig(cfg);
+        setSpecial(null);
         setQuestions(entries);
         session.reset(entries);
         setPhase("running");
@@ -172,6 +178,29 @@ export default function ComprehensionPage() {
     },
     [session, t]
   );
+
+  // The quiz of the day, chosen by the server: twenty words to review, or those left of it.
+  const handleWheelQuiz = useCallback(async () => {
+    setPhase("loading");
+    try {
+      // The last answers first: a word already rated must not come back.
+      await rateQueue.current.catch(() => undefined);
+      const entries = await startWheelQuiz();
+      if (entries.length === 0) {
+        void queryClient.invalidateQueries({ queryKey: WHEEL_KEY });
+        setPhase("setup");
+        return;
+      }
+      setConfig({ quizzes: [], count: entries.length, mode: "auto-assess", words: "seen" });
+      setQuestions(entries);
+      session.reset(entries);
+      setSpecial("wheel");
+      setPhase("running");
+    } catch (error) {
+      toast.error(t.loadFailed(error instanceof ApiError ? error.detail : t.network));
+      setPhase("setup");
+    }
+  }, [session, t, queryClient]);
 
   // Arriving from the account page (?saved=1): review the saved words only.
   const savedStarted = useRef(false);
@@ -189,7 +218,7 @@ export default function ComprehensionPage() {
         setConfig({ quizzes: [], count: entries.length, mode: "auto-assess", words: "seen" });
         setQuestions(entries);
         session.reset(entries);
-        setSavedMode(true);
+        setSpecial("saved");
         setPhase("running");
       })
       .catch((error) => {
@@ -271,11 +300,11 @@ export default function ComprehensionPage() {
     setPhase("setup");
     setConfig(null);
     setQuestions([]);
-    setSavedMode(false);
+    setSpecial(null);
   }, []);
 
   if (phase === "setup" || phase === "loading") {
-    return <QuizSetup onStart={handleStart} isLoading={phase === "loading"} />;
+    return <QuizSetup onStart={handleStart} onWheelQuiz={handleWheelQuiz} isLoading={phase === "loading"} />;
   }
 
   if (phase === "summary") {
@@ -286,6 +315,7 @@ export default function ComprehensionPage() {
         plannedCount={session.state.questions.length}
         saving={pending > 0}
         xpBaseline={xpBaseline}
+        reward={special === "wheel" ? <WheelCard onQuiz={handleWheelQuiz} disabled={pending > 0} /> : undefined}
         onBack={
           session.canGoBack
             ? () => {
@@ -315,8 +345,8 @@ export default function ComprehensionPage() {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <p className="flex-1 text-sm text-muted-foreground">
-          {savedMode ? t.savedWords : config?.quizzes.map(quizLabel).join(" + ")}
-          {!savedMode && config?.words === "new" ? t.newTag : !savedMode && config?.words === "seen" ? t.reviewTag : ""} · {t.question} {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
+          {special === "saved" ? t.savedWords : special === "wheel" ? t.wheelQuiz : config?.quizzes.map(quizLabel).join(" + ")}
+          {!special && config?.words === "new" ? t.newTag : !special && config?.words === "seen" ? t.reviewTag : ""} · {t.question} {Math.min(session.state.currentIndex + 1, session.state.questions.length)} /{" "}
           {session.state.questions.length}
         </p>
         {currentEntry && <SaveWordButton entry={currentEntry} />}

@@ -59,6 +59,11 @@ the newcomer has 50 XP (empty accounts are worth nothing), 30 times at most.
 `wheel_service.py`, `components/game/wheel*.tsx`, `app/wheel.css`. Thirteen places on the quiz home, one free spin a
 day (learner's time zone). The server draws; the page only turns the wheel to the place it was given.
 
+- The wheel is earned: each day, a quiz of twenty words opens it. `POST /game/wheel/quiz` picks them once a day: the words
+  due for review (most overdue first), then the ones coming back soonest, then new words from the learner's level up. They
+  are kept in the setting `wheel_quiz`; a word counts once it has been rated, so a quiz left half-way goes on where it
+  stopped. The server refuses a spin until all are rated; paid spins come after the free one.
+
 - One place is Double (15 %, the most frequent one): the wheel starts again by itself, without that place, and
   everything counts twice, losses included (never under zero).
 - A spin is worth about 170 coins (chests at their price). Another one costs 250: more than it brings even with an empty wallet, where nothing can be lost. `tests/test_wheel.py` checks it.
