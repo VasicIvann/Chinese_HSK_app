@@ -73,7 +73,7 @@ kotlin {
 
 dependencies {
     // Shows the site full screen in the phone's browser engine, with its notifications.
-    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.7.4")
+    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.8.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20250517")
