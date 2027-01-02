@@ -64,17 +64,14 @@ def _spin(user_id: int, mode: str, *indexes: int, now: datetime | None = None) -
 
 def test_the_places_and_the_price_of_another_spin() -> None:
     assert sorted((p.coins, p.chest or "") for p in wheel.PLACES if not p.double) == sorted(
-        [(c, "") for c in (0, 100, 200, 300, 500, 1000, -100, -500)] + [(0, c) for c in ("bamboo", "lacquer", "jade", "dragon")]
+        [(c, "") for c in (0, 50, 100, 200, 300, 400, 500, 1000)] + [(0, c) for c in ("bamboo", "lacquer", "jade", "dragon")]
     )
     assert sum(p.odds for p in wheel.PLACES) == 100
-    # Never worth it in the long run, even with an empty wallet, where nothing can be lost.
-    for losses_count in (True, False):
-        plain = sum(p.odds * (p.value if losses_count else max(0, p.value)) for p in wheel.PLACES) / 100
-        double = wheel.PLACES[wheel.DOUBLE].odds / 100
-        value = plain + double * 2 * plain / (1 - double)
-        assert value < wheel.PRICES["again"]
-        if losses_count:
-            assert 165 < value < 175  # the figure given under the wheel
+    plain = sum(p.odds * p.value for p in wheel.PLACES) / 100
+    double = wheel.PLACES[wheel.DOUBLE].odds / 100
+    value = plain + double * 2 * plain / (1 - double)
+    assert 250 < value < 260  # the figure given under the wheel
+    assert value < wheel.PRICES["again"] == 300  # never worth it in the long run
     # A good chance: no other place comes more often.
     assert max(wheel.PLACES, key=lambda p: p.odds).double
 
@@ -98,24 +95,21 @@ def test_what_each_place_does(headers) -> None:
     user_id = _set(1000)
     _quiz_done(user_id)
     assert _spin(user_id, "free", _at(300))["state"]["coins"] == 1300
-    lost = _spin(user_id, "again", _at(-500))
-    assert (lost["change"], lost["state"]["coins"], lost["state"]["paid_left"]) == (-500, 550, 4)
+    won = _spin(user_id, "again", _at(50))
+    assert (won["change"], won["state"]["coins"], won["state"]["paid_left"]) == (50, 1050, 4)
     twice = _spin(user_id, "again", wheel.DOUBLE, _at(1000))
-    assert (twice["change"], twice["times"], twice["state"]["coins"]) == (2000, 2, 2300)
+    assert (twice["change"], twice["times"], twice["state"]["coins"]) == (2000, 2, 2750)
     chests = _spin(user_id, "again", wheel.DOUBLE, _at(0, "jade"))
-    assert (chests["change"], chests["chest"], chests["state"]["coins"]) == (0, "jade", 2050)
+    assert (chests["change"], chests["chest"], chests["state"]["coins"]) == (0, "jade", 2450)
     with SessionLocal() as db:
         assert db.get(UserChest, (user_id, "jade")).count == 2
         assert db.get(UserWallet, user_id).waiting == 3  # with the welcome one
-    lost = _spin(user_id, "again", wheel.DOUBLE, _at(-500))
-    assert (lost["change"], lost["times"], lost["state"]["coins"]) == (-1000, 2, 800)
-    # Never under zero.
-    _set(300)
-    assert _spin(user_id, "again", _at(-100)) | {"state": 0} == {"index": _at(-100), "times": 1, "change": -50, "chest": None, "state": 0}
+    nothing = _spin(user_id, "again", wheel.DOUBLE, _at(0))
+    assert (nothing["change"], nothing["times"], nothing["state"]["coins"]) == (0, 2, 2150)
 
 
 def test_paid_spins_need_coins_and_have_an_end(client, headers) -> None:
-    user_id = _set(249)
+    user_id = _set(299)
     _quiz_done(user_id)
     with pytest.raises(GameError):
         _spin(user_id, "again", 0)
@@ -125,7 +119,7 @@ def test_paid_spins_need_coins_and_have_an_end(client, headers) -> None:
         _spin(user_id, "again", _at(0))
     res = client.post("/v1/game/wheel", headers=headers, json={"mode": "again"})
     assert res.status_code == 409
-    assert client.get("/v1/game/wheel", headers=headers).json()["coins"] == 3750  # the refused one cost nothing
+    assert client.get("/v1/game/wheel", headers=headers).json()["coins"] == 3500  # the refused one cost nothing
     with SessionLocal() as db:
         assert db.get(UserProgress, user_id).xp == 0  # coins only
 

@@ -22,7 +22,7 @@ vi.mock("@/lib/api/wheel", async (importOriginal) => ({
     free: true,
     quiz: { size: 2, done: rated.length, open: rated.length === 2 },
     paid_left: 5,
-    prices: { again: 250 },
+    prices: { again: 300 },
     coins: 0,
     resets_at: "2026-12-31T00:00:00",
     places: [{ coins: 100, chest: null, odds: 100 }],

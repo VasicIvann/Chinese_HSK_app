@@ -65,7 +65,8 @@ day (learner's time zone). The server draws; the page only turns the wheel to th
   stopped. The server refuses a spin until all are rated; paid spins come after the free one.
 
 - One place is Double (15 %, the most frequent one): the wheel starts again by itself, without that place, and
-  everything counts twice, losses included (never under zero).
-- A spin is worth about 170 coins (chests at their price). Another one costs 250: more than it brings even with an empty wallet, where nothing can be lost. `tests/test_wheel.py` checks it.
+  everything counts twice. Nothing is ever lost on the wheel.
+- A spin is worth about 254 coins (chests at their price). Another one costs 300: the free one is a real gift, the others
+  cost a little more than they bring. `tests/test_wheel.py` checks it.
 - Five paid spins a day at most, and the odds are shown under the wheel.
 - Coins cannot be bought with money. If that ever changes, the stores' rules on paid random items apply.

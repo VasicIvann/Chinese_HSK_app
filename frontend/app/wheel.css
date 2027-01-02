@@ -102,9 +102,6 @@
 .wheel-sector[data-tone="gold"] {
   fill: #d99412;
 }
-.wheel-sector[data-tone="loss"] {
-  fill: #cf2f25;
-}
 .wheel-sector[data-tone="chest"] {
   fill: #2c8a5f;
 }
@@ -135,7 +132,6 @@
   transition: opacity 0.4s;
 }
 .wheel-label[data-tone="empty"],
-.wheel-label[data-tone="loss"],
 .wheel-label[data-tone="double"] {
   color: #fff;
 }
@@ -254,9 +250,6 @@
   .wheel-result {
     animation: wheel-result 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
   }
-  .wheel-result[data-luck="bad"] {
-    animation: wheel-bad 0.45s;
-  }
 }
 @keyframes wheel-stud {
   50% {
@@ -282,16 +275,6 @@
   from {
     opacity: 0;
     transform: translateY(14px) scale(0.86);
-  }
-}
-@keyframes wheel-bad {
-  20%,
-  60% {
-    transform: translateX(-7px);
-  }
-  40%,
-  80% {
-    transform: translateX(7px);
   }
 }
 
