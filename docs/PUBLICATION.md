@@ -53,7 +53,7 @@ Réponses aux formulaires (**Contenu de l'application**) :
 | Règles de confidentialité | `https://www.hsktrainer.com/privacy` |
 | Accès à l'application | Restreint : donne l'adresse et le mot de passe d'un compte de test (crée-le sur le site, avec l'e-mail confirmé) |
 | Annonces | Non |
-| Classification du contenu | Catégorie « Référence, actualités ou éducation » ; non à toutes les questions (violence, jeux d'argent, achats…). Les utilisateurs n'échangent pas de messages entre eux ; un pseudo et une photo sont visibles au classement |
+| Classification du contenu | Catégorie « Référence, actualités ou éducation » ; non à la violence, à l'argent réel et aux achats ; **oui aux éléments aléatoires** (coffres et roue du jour, gratuits, voir en bas de page). Les utilisateurs n'échangent pas de messages entre eux ; un pseudo et une photo sont visibles au classement |
 | Public cible | 16-17 ans et 18 ans et plus (les conditions du site demandent 15 ans) |
 | Application d'actualités, santé, finance, administration | Non |
 | Contenu créé par IA | Oui, l'IA corrige des textes et crée des exemples ; les utilisateurs peuvent signaler un contenu avec « Signaler une erreur » ou « Donner mon avis » |
@@ -135,7 +135,7 @@ Textes et images : `ios/store`. Dans la fiche :
 | --- | --- |
 | Règles de confidentialité | `https://www.hsktrainer.com/privacy` |
 | Données collectées | Adresse e-mail, identifiant, photo (profil), autres contenus de l'utilisateur, interactions avec le produit, diagnostics. Toutes liées à ton compte sauf les diagnostics, but « Fonctionnalités de l'app », **aucun suivi** |
-| Classification par âge | Non partout. Coffres : ils se gagnent en s'entraînant, rien n'est vendu contre de l'argent |
+| Classification par âge | Non partout, sauf les éléments aléatoires (voir en bas de page). Coffres et roue : ils se gagnent en s'entraînant, rien n'est vendu contre de l'argent |
 | Connexion requise | Donne l'e-mail et le mot de passe du compte de test |
 | Notes pour l'équipe d'examen | Le texte de `ios/store/review-notes.md` |
 | Chiffrement | Déjà déclaré dans l'application |

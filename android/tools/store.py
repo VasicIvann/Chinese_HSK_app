@@ -24,7 +24,7 @@ PAGES = [
     ("speaking", "#1d3f86", "#eef4ff", ("arts-opera", "idioms-jiayou"), {"fr": "Parle : tes tons<br>se dessinent", "en": "Speak, and see<br>your tones"}),
     ("writing", "#1c6b52", "#effaf1", ("arts-brush", "nature-bamboo"), {"fr": "Écris à la main,<br>trait par trait", "en": "Write by hand,<br>stroke by stroke"}),
     ("exam", "#f0dcb4", "#2a1c14", ("zodiac-rat", "food-tea"), {"fr": "Les épreuves du HSK 3.0,<br>de A à Z", "en": "The HSK 3.0 exam,<br>part by part"}),
-    ("cards", "#2c0f3a", "#ffe3a8", ("zodiac-dragon", "myths-phoenix"), {"fr": "Ouvre des coffres,<br>collectionne 96 cartes", "en": "Open chests,<br>collect 96 cards"}),
+    ("cards", "#2c0f3a", "#ffe3a8", ("zodiac-dragon", "myths-phoenix"), {"fr": "Ouvre des coffres,<br>collectionne 174 cartes", "en": "Open chests,<br>collect 174 cards"}),
 ]
 WIDGET = {
     "fr": ("Un mot par jour,<br>sur ton écran d’accueil", [("雪", "xuě", "neige"), ("加油", "jiāyóu", "courage"), ("朋友", "péngyou", "ami")]),
