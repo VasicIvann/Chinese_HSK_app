@@ -20,21 +20,19 @@ export function stopAngle(from: number, index: number, step: number, random = Ma
   return start + TURNS * 360 + wanted;
 }
 
-export type Tone = "empty" | "coins" | "gold" | "loss" | "chest" | "double";
+export type Tone = "empty" | "coins" | "gold" | "chest" | "double";
 export function toneOf(place: Pick<WheelPlace, "coins" | "chest" | "double">): Tone {
   if (place.double) return "double";
   if (place.chest) return "chest";
   if (place.coins === 0) return "empty";
-  if (place.coins < 0) return "loss";
   return place.coins >= 1000 ? "gold" : "coins";
 }
 
 /** 签: the words on the sticks drawn in a temple to know one's luck. */
-export type Luck = { key: "great" | "good" | "nothing" | "bad"; hanzi: string; pinyin: string };
+export type Luck = { key: "great" | "good" | "nothing"; hanzi: string; pinyin: string };
 export function luckOf(spin: Pick<WheelSpin, "index" | "chest"> & { places: WheelPlace[] }): Luck {
   const tone = toneOf(spin.places[spin.index]);
   if (tone === "gold" || spin.chest === "dragon" || spin.chest === "jade") return { key: "great", hanzi: "大吉", pinyin: "dàjí" };
   if (tone === "coins" || tone === "chest") return { key: "good", hanzi: "吉", pinyin: "jí" };
-  if (tone === "loss") return { key: "bad", hanzi: "小凶", pinyin: "xiǎoxiōng" };
   return { key: "nothing", hanzi: "平", pinyin: "píng" };
 }

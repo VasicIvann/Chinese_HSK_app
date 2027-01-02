@@ -1,9 +1,9 @@
 """The wheel of the day: thirteen places, one free spin a day, then paid ones.
 
-One place is "Double" (15 %): the wheel starts again by itself, without that place and with everything doubled,
-losses included. A spin is worth about 170 coins (chests at their price) and spinning again costs 250: always more
-than it brings on average, even for a learner with nothing left to lose. The odds are shown next to the wheel, and
-paid spins stop after a few: it is a pause between two sessions, not the point.
+One place is "Double" (15 %): the wheel starts again by itself, without that place and with everything doubled.
+Nothing is ever lost on it. A spin is worth about 254 coins (chests at their price) and spinning again costs 300: the
+free one is a real gift, the others cost a little more than they bring on average. The odds are shown next to the
+wheel, and paid spins stop after a few: it is a pause between two sessions, not the point.
 
 The wheel is earned: every day, a quiz of twenty words to review opens it. The words are chosen here and kept until
 the next day (one setting, `wheel_quiz`), and a word counts once it has been rated: a quiz left half-way goes on where
@@ -22,7 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.utc import utcnow
-from app.models import Entry, Quiz, ReviewLog, UserClaim, UserProgress, UserWallet
+from app.models import Entry, Quiz, ReviewLog, UserClaim, UserProgress
 from app.services import game_service, progress_service
 from app.services.srs_service import select_due_entries
 from app.services.version_service import WHEEL_QUIZ_KEY, _get_setting, _put_setting, get_hsk_level, get_user_version
@@ -40,24 +40,25 @@ class Place:
         return game_service.CHESTS[self.chest].price if self.chest else self.coins
 
 
-# In the order of the wheel, clockwise from the top (drawn by frontend/components/game/wheel.tsx).
+# In the order of the wheel, clockwise from the top (drawn by frontend/components/game/wheel.tsx): coins (yellow)
+# every other place, so that two neighbours never look the same.
 PLACES: tuple[Place, ...] = (
     Place(14, coins=100),
     Place(10, chest="bamboo"),
-    Place(12, coins=-100),
     Place(8, coins=300),
-    Place(5, chest="lacquer"),
     Place(11, coins=0),
+    Place(12, coins=50),
+    Place(5, chest="lacquer"),
+    Place(4.5, coins=500),
     Place(15, double=True),
     Place(12, coins=200),
     Place(2, chest="jade"),
-    Place(5, coins=-500),
-    Place(4.5, coins=500),
+    Place(5, coins=400),
     Place(0.5, chest="dragon"),
     Place(1, coins=1_000),
 )
 DOUBLE = next(i for i, p in enumerate(PLACES) if p.double)
-PRICES = {"again": 250}
+PRICES = {"again": 300}
 PAID_A_DAY = 5
 QUIZ_WORDS = 20
 
@@ -179,17 +180,12 @@ def spin(db: Session, user_id: int, mode: str, now: datetime | None = None, rng:
 
 
 def _apply(db: Session, progress: UserProgress, place: Place, times: int) -> int:
-    """Pays the place; returns the coins really won or lost (a wallet never goes under zero)."""
+    """Pays the place; returns the coins won."""
     if place.chest:
         for _ in range(times):
             game_service._earn(db, progress.user_id, chest=place.chest)
         return 0
     coins = place.coins * times
-    if coins < 0:
-        db.expire_all()
-        coins = -min(-coins, db.get(UserWallet, progress.user_id).coins)
-        if coins:
-            game_service.pay(db, progress, -coins)
-    elif coins > 0:
+    if coins:
         game_service.receive_coins(db, progress, coins)
     return coins

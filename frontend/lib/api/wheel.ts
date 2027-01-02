@@ -23,7 +23,7 @@ export type WheelSpin = {
   index: number;
   /** 2: it stopped on Double first. */
   times: 1 | 2;
-  /** Coins really won or lost (0 for a chest). */
+  /** Coins won (0 for a chest). */
   change: number;
   chest: ChestKind | null;
   state: WheelState;

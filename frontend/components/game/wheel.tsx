@@ -29,7 +29,7 @@ type Props = {
 
 /**
  * 转盘: the wheel. The rim stands still; the disc turns by its --turn (degrees), set by the page.
- * Colours: black for nothing, yellow for coins, gold for the thousand, red for losses, green for chests,
+ * Colours: black for nothing, yellow for coins, gold for the thousand, green for chests,
  * violet for the place that doubles everything.
  * The rim and the lights wear the design (app/wheel.css).
  */
@@ -69,8 +69,7 @@ export const Wheel = forwardRef<HTMLDivElement, Props>(function Wheel({ places, 
               ) : (
                 <>
                   <b key={times} className="wheel-number">
-                    {place.coins < 0 ? "−" : ""}
-                    {Math.abs(place.coins * times)}
+                    {place.coins * times}
                   </b>
                   {place.coins !== 0 && <Coin className="wheel-coin" />}
                 </>

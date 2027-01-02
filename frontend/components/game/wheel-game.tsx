@@ -26,11 +26,9 @@ const M = messages({
     ready: "One free spin a day",
     spin: "Spin the wheel",
     turning: "It turns…",
-    luck: { great: "great luck", good: "luck", nothing: "neither good nor bad", bad: "a little bad luck" },
+    luck: { great: "great luck", good: "luck", nothing: "neither good nor bad" },
     won: (n: string) => `+${n} coins`,
-    lost: (n: string) => `−${n} coins`,
     nothing: "Nothing this time",
-    spared: "Nothing to lose: your purse is empty",
     chest: (name: string) => name,
     chests: (name: string) => `2 × ${name}`,
     again: "Spin again",
@@ -44,7 +42,7 @@ const M = messages({
     done: "Continue",
     have: "Your coins",
     odds: "The odds",
-    oddsHow: "On Double, the wheel starts again by itself with everything ×2, losses included. On average a spin brings about 170 coins, chests included. Spinning again costs more than that: it is for fun, not to get rich.",
+    oddsHow: "On Double, the wheel starts again by itself with everything ×2. On average a spin brings about 250 coins, chests included. Spinning again costs more than that: it is for fun, not to get rich.",
     failed: "The wheel is stuck. Please try again.",
     close: "Close",
   },
@@ -53,11 +51,9 @@ const M = messages({
     ready: "Un tour gratuit par jour",
     spin: "Lancer la roue",
     turning: "Elle tourne…",
-    luck: { great: "grande chance", good: "chance", nothing: "ni bien ni mal", bad: "petite malchance" },
+    luck: { great: "grande chance", good: "chance", nothing: "ni bien ni mal" },
     won: (n: string) => `+${n} pièces`,
-    lost: (n: string) => `−${n} pièces`,
     nothing: "Rien, cette fois",
-    spared: "Rien à perdre : ta bourse est vide",
     chest: (name: string) => name,
     chests: (name: string) => `2 × ${name}`,
     again: "Relancer",
@@ -71,7 +67,7 @@ const M = messages({
     done: "Continuer",
     have: "Tes pièces",
     odds: "Les chances",
-    oddsHow: "Sur Double, la roue repart toute seule avec tout en ×2, pertes comprises. Un tour rapporte en moyenne 170 pièces, coffres compris. Relancer coûte plus que ça : c'est pour s'amuser, pas pour s'enrichir.",
+    oddsHow: "Sur Double, la roue repart toute seule avec tout en ×2. Un tour rapporte en moyenne 250 pièces, coffres compris. Relancer coûte plus que ça : c'est pour s'amuser, pas pour s'enrichir.",
     failed: "La roue est coincée. Réessaie.",
     close: "Fermer",
   },
@@ -242,11 +238,7 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
       ? (result.times === 2 ? t.chests : t.chest)(chestNames.name[result.chest])
       : result.change > 0
         ? t.won(fmt(result.change))
-        : result.change < 0
-          ? t.lost(fmt(-result.change))
-          : state.places[result.index].coins < 0
-            ? t.spared
-            : t.nothing;
+        : t.nothing;
   // What is drawn: after Double, the wheel without that place.
   const places = times === 2 ? doubledPlaces(state.places) : state.places;
   const won = doubling ? places.findIndex((place) => place.double) : result ? places.indexOf(state.places[result.index]) : null;
@@ -288,9 +280,9 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
 
         <div aria-live="polite" className="flex min-h-[6.5rem] flex-col items-center justify-center text-center">
           {result && luck ? (
-            <div key={burst + state.paid_left} className="wheel-result flex flex-col items-center gap-1" data-luck={luck.key}>
+            <div key={burst + state.paid_left} className="wheel-result flex flex-col items-center gap-1">
               <p className="flex items-center gap-2.5 text-balance font-extrabold tabular-nums data-[long]:text-2xl text-3xl" data-long={result.chest ? "" : undefined}>
-                {result.chest ? <Chest kind={result.chest} className="!w-14" /> : result.change !== 0 && <Coin className="h-8 w-8" />}
+                {result.chest ? <Chest kind={result.chest} className="!w-14" /> : result.change > 0 && <Coin className="h-8 w-8" />}
                 {said}
               </p>
               <p className="opacity-85">
@@ -301,7 +293,7 @@ export function WheelGame({ initial, onClose }: { initial: WheelState; onClose: 
               </p>
             </div>
           ) : doubling ? (
-            <div className="wheel-result flex flex-col items-center gap-1" data-luck="great">
+            <div className="wheel-result flex flex-col items-center gap-1">
               <p className="flex items-center gap-3 text-3xl font-extrabold">
                 <span className="hanzi" lang="zh-CN">
                   加倍

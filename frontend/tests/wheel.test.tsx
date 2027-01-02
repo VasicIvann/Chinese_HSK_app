@@ -8,7 +8,7 @@ import { doubledPlaces, luckOf, stepOf, stopAngle, toneOf } from "@/lib/game/whe
 
 const coins = (n: number): WheelPlace => ({ coins: n, chest: null, odds: 10 });
 const chest = (kind: NonNullable<WheelPlace["chest"]>): WheelPlace => ({ coins: 0, chest: kind, odds: 2 });
-const PLACES = [coins(100), chest("bamboo"), coins(-100), coins(300), chest("lacquer"), coins(0), { ...coins(0), double: true }, coins(200), chest("jade"), coins(-500), coins(500), chest("dragon"), coins(1000)];
+const PLACES = [coins(100), chest("bamboo"), coins(300), coins(0), coins(50), chest("lacquer"), coins(500), { ...coins(0), double: true }, coins(200), chest("jade"), coins(400), chest("dragon"), coins(1000)];
 let state: WheelState;
 let next: Partial<WheelSpin>;
 const modes: string[] = [];
@@ -34,7 +34,7 @@ const wrap = () =>
 
 beforeEach(() => {
   modes.length = 0;
-  state = { free: true, paid_left: 5, prices: { again: 250 }, coins: 600, resets_at: "2026-12-31T00:00:00", places: PLACES };
+  state = { free: true, paid_left: 5, prices: { again: 300 }, coins: 600, resets_at: "2026-12-31T00:00:00", places: PLACES };
   // Turns at once.
   vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce"), addEventListener: vi.fn(), removeEventListener: vi.fn() }));
 });
@@ -55,9 +55,9 @@ describe("where the wheel stops", () => {
   });
 
   it("has a colour and a luck for each prize", () => {
-    expect(PLACES.map(toneOf)).toEqual(["coins", "chest", "loss", "coins", "chest", "empty", "double", "coins", "chest", "loss", "coins", "chest", "gold"]);
+    expect(PLACES.map(toneOf)).toEqual(["coins", "chest", "coins", "empty", "coins", "chest", "coins", "double", "coins", "chest", "coins", "chest", "gold"]);
     const luck = (index: number) => luckOf({ index, chest: PLACES[index].chest, places: PLACES }).hanzi;
-    expect([luck(12), luck(11), luck(0), luck(5), luck(9)]).toEqual(["大吉", "大吉", "吉", "平", "小凶"]);
+    expect([luck(12), luck(11), luck(0), luck(3), luck(4)]).toEqual(["大吉", "大吉", "吉", "平", "吉"]);
     expect(doubledPlaces(PLACES)).toHaveLength(12); // Double does not come twice
   });
 });
@@ -82,14 +82,14 @@ describe("the wheel of the day", () => {
   });
 
   it("gives a free spin, then sells others", async () => {
-    next = { index: 3, change: 300 };
+    next = { index: 2, change: 300 };
     wrap();
     fireEvent.click(await screen.findByRole("button", { name: "Tourner" }));
     fireEvent.click(await screen.findByRole("button", { name: "Lancer la roue" }));
     expect(await screen.findByText("+300 pièces")).toBeInTheDocument();
     expect(screen.getByText("Encore 5 relances aujourd'hui")).toBeInTheDocument();
     // It stops on Double, says so, then starts again with everything doubled.
-    next = { index: 8, chest: "jade", times: 2 };
+    next = { index: 9, chest: "jade", times: 2 };
     fireEvent.click(screen.getByRole("button", { name: /Relancer/ }));
     expect(await screen.findByText("Double !")).toBeInTheDocument();
     expect(screen.queryByText(/Coffret de jade$/, { selector: "p" })).toBeNull();
@@ -102,7 +102,7 @@ describe("the wheel of the day", () => {
   });
 
   it("does not sell what one cannot pay, and shows the odds", async () => {
-    state = { ...state, free: false, coins: 249 };
+    state = { ...state, free: false, coins: 299 };
     wrap();
     fireEvent.click(await screen.findByRole("button", { name: /Rejouer/ }));
     expect(await screen.findByRole("button", { name: /Relancer/ })).toBeDisabled();
